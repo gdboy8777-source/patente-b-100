@@ -102,7 +102,7 @@ function QuizRun({ run, onExit }: { run: Run; onExit: () => void }) {
             <div className="text-xs text-slate-500">#{k + 1} · {topicName(q.t).it}</div>
             <Bi it={q.q} bn={q.bn} />
             <div className="mt-2 text-sm"><b>Tua risposta · তোমার উত্তর:</b> {ans[k] === null ? "—" : ans[k] ? "VERO" : "FALSO"} · <b className="text-emerald-700">Corretta · সঠিক: {q.a ? "VERO (সত্য)" : "FALSO (মিথ্যা)"}</b></div>
-            <div className="mt-1 text-sm bg-emerald-50 rounded-lg p-2"><div>{q.ref}</div><div className="text-slate-700">{q.why}</div></div>
+            <div className="mt-1 text-sm bg-emerald-50 rounded-lg p-2"><div>{q.ref}</div>{q.why && q.why !== q.ref && <div className="text-slate-700">{q.why}</div>}<div className="text-slate-700 mt-1">{q.bnWhy}</div></div>
           </Card>
         ))}
       </div>
@@ -131,7 +131,7 @@ function QuizRun({ run, onExit }: { run: Run; onExit: () => void }) {
       {!mock && answered && (
         <Card className={ans[i] === q.a ? "!bg-emerald-50" : "!bg-red-50"}>
           <div className="font-bold">{ans[i] === q.a ? "Corretto · ঠিক ✓" : "Sbagliato · ভুল ✗"}</div>
-          <div className="text-sm mt-1">{q.ref}</div><div className="text-sm text-slate-700">{q.why}</div>
+          <div className="text-sm mt-1">{q.ref}</div>{q.why && q.why !== q.ref && <div className="text-sm text-slate-700">{q.why}</div>}<div className="text-sm text-slate-700 mt-1">{q.bnWhy}</div>
         </Card>
       )}
       <div className="flex flex-wrap gap-1.5 justify-center" aria-label="progresso">

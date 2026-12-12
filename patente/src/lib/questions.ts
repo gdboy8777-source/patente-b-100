@@ -4,7 +4,7 @@ import { Q3 } from "../data/q3";
 import { Q4 } from "../data/q4";
 import { Q5 } from "../data/q5";
 
-export type Question = { id: string; t: number; q: string; bn: string; a: boolean; ref: string; why: string };
+export type Question = { id: string; t: number; q: string; bn: string; a: boolean; ref: string; why: string; bnWhy: string };
 
 export const QUESTIONS: Question[] = (() => {
   const out: Question[] = []; let t = 0; let n = 1;
@@ -12,7 +12,8 @@ export const QUESTIONS: Question[] = (() => {
     const l = raw.trim(); if (!l) continue;
     if (l.startsWith("## ")) { t = parseInt(l.slice(3), 10); continue; }
     const p = l.split("|"); if (p.length < 5) continue;
-    out.push({ id: "q" + String(n++).padStart(4, "0"), t, a: p[0] === "1", q: p[1], bn: p[2], ref: p[3], why: p.slice(4).join("|") });
+    // campo 4 = riferimento in italiano, campo 5 = "perché" in bengalese (vedi nota di formato in cima a q1.ts)
+    out.push({ id: "q" + String(n++).padStart(4, "0"), t, a: p[0] === "1", q: p[1], bn: p[2], ref: p[3], why: p[3], bnWhy: p.slice(4).join("|") });
   }
   return out;
 })();

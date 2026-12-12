@@ -22,6 +22,13 @@ export const SIGN_CATS = [
   { k: "delineatori", it: "Delineatori", bn: "দিকনির্দেশক স্তম্ভ", icon: "◀" },
 ];
 
+const famImg = (k: string) => {
+  const all = SIGNS.filter((s) => s.cat === k), ok = all.filter((s) => !s.ph).length;
+  return `${ok}/${all.length} img`;
+};
+
+const normFig = (f: string) => (/^II\s/.test(f) ? f : "II " + f.replace(/^mod\.\s*/, "mod. ")).trim();
+
 const Img = ({ s, cls }: { s: Sign; cls: string }) =>
   s.img ? <img src={s.img} alt={s.it} loading="lazy" className={cls + " object-contain"} /> :
     <div className={cls + " flex flex-col items-center justify-center bg-amber-50 border-2 border-dashed border-amber-400 rounded-xl text-amber-800 text-center p-2"}><div className="text-3xl">⚠</div><div className="text-[11px]">immagine mancante · ছবি নেই</div></div>;
@@ -58,16 +65,16 @@ export default function Segnali({ go }: { go: Go }) {
       </Card>
       <div className="cattabs flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" style={{ scrollbarWidth: "thin" }}>
         {SIGN_CATS.map((c) => (
-          <button key={c.k} onClick={() => setCat(c.k)} className={`shrink-0 min-h-[44px] px-3 rounded-full text-sm font-semibold border ${cat === c.k ? "bg-[#0e7a4e] text-white border-[#0e7a4e]" : "bg-white text-slate-700"}`}>{c.icon} {c.it}<span className="block text-[10px] font-normal leading-none">{c.bn}</span></button>
+          <button key={c.k} onClick={() => setCat(c.k)} className={`shrink-0 min-h-[44px] px-3 rounded-full text-sm font-semibold border ${cat === c.k ? "bg-[#0e7a4e] text-white border-[#0e7a4e]" : "bg-white text-slate-700"}`}>{c.icon} {c.it}<span className="block text-[10px] font-normal leading-none">{c.bn}{c.k !== "all" ? ` · ${famImg(c.k)}` : ""}</span></button>
         ))}
       </div>
-      <div className="text-sm text-slate-600">{list.length} segnali · {list.length}টি সাইন</div>
+      <div className="text-sm text-slate-600">{list.length} segnali · {list.length}টি সাইন · {list.filter((s) => !s.ph).length} con immagine · {list.filter((s) => s.ph).length} senza · {list.filter((s) => s.figura).length} con figura</div>
       <div className="grid grid-cols-2 gap-2">
         {list.map((s, i) => (
           <button key={s.id} onClick={() => { setFc(i); setFlip(true); }} className="text-left bg-white rounded-2xl border border-emerald-900/10 p-2 shadow-sm min-h-[44px]">
             <Img s={s} cls="w-full h-24 mb-1" />
             <div className="text-[13px] font-semibold leading-tight break-words">{s.it}</div>
-            {s.figura && <div className="text-[11px] text-slate-500">figura II {s.figura.replace("mod. ", "")}</div>}
+            {s.figura && <div className="text-[11px] text-slate-500">figura {normFig(s.figura)}</div>}
             <div className="text-[12px] text-slate-600 leading-tight">{s.bn}</div>
             <div className="text-[11px] mt-0.5">{st.signs[s.id] === true ? "✅" : st.signs[s.id] === false ? "❌" : ""}</div>
           </button>
@@ -82,7 +89,7 @@ export default function Segnali({ go }: { go: Go }) {
           ) : (
             <div className="mt-3 space-y-2">
               <div className="flex items-start gap-2"><div className="flex-1"><Bi big it={cur.it} bn={cur.bn} /></div><Speak text={cur.it} /></div>
-              {cur.figura && <div className="text-xs bg-white rounded-lg px-2 py-1 inline-block">DPR 495/1992 · figura II {cur.figura.replace("mod. ", "")}</div>}
+              {cur.figura && <div className="text-xs bg-white rounded-lg px-2 py-1 inline-block">DPR 495/1992 · figura {normFig(cur.figura)}</div>}
               {cur.tip && <div className="bg-emerald-50 rounded-xl p-2 text-sm"><b>Consiglio · পরীক্ষার টিপ:</b> {cur.tip}</div>}
               {cur.lic && <div className="text-[11px] text-slate-500">Licenza · লাইসেন্স: {cur.lic}</div>}
               {cur.ph && <Note>Immagine non trovata in fonti libere. Il segnale non è stato disegnato a mano. · আসল ছবি পাওয়া যায়নি, নিজে আঁকা হয়নি।</Note>}

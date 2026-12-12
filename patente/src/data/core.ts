@@ -1,35 +1,38 @@
 // Dati di base: topic, numeri, piano 16 giorni, mappa mentale, fonti ufficiali
 export type Bi = { it: string; bn: string };
 
-export const TOPICS: { id: number; it: string; bn: string }[] = [
-  { id: 1, it: "Segnali di pericolo", bn: "বিপদ সংকেত" },
-  { id: 2, it: "Segnali di divieto", bn: "নিষেধ সংকেত" },
-  { id: 3, it: "Segnali di obbligo", bn: "বাধ্যতামূলক সংকেত" },
-  { id: 4, it: "Segnali di precedenza", bn: "আগে যাওয়ার সংকেত" },
-  { id: 5, it: "Segnaletica orizzontale e semafori", bn: "রাস্তার দাগ ও ট্রাফিক বাতি" },
-  { id: 6, it: "Pannelli integrativi", bn: "সহায়ক প্যানেল" },
-  { id: 7, it: "Segnali temporanei e cantieri", bn: "অস্থায়ী সাইন ও কাজের এলাকা" },
-  { id: 8, it: "Limiti di velocità e distanza", bn: "গতিসীমা ও দূরত্ব" },
-  { id: 9, it: "Precedenza e incroci", bn: "আগে যাওয়ার নিয়ম ও মোড়" },
-  { id: 10, it: "Sorpasso", bn: "ওভারটেক" },
-  { id: 11, it: "Sosta e fermata", bn: "পার্কিং ও থামা" },
-  { id: 12, it: "Autostrade e strade extraurbane", bn: "অটোস্ট্রাডা ও শহরের বাইরের রাস্তা" },
-  { id: 13, it: "Documenti e obblighi", bn: "কাগজপত্র ও দায়িত্ব" },
-  { id: 14, it: "Patente e punti", bn: "লাইসেন্স ও পয়েন্ট" },
-  { id: 15, it: "Assicurazione RCA", bn: "বাধ্যতামূলক বিমা (RCA)" },
-  { id: 16, it: "Revisione e manutenzione", bn: "রিভিশন ও রক্ষণাবেক্ষণ" },
-  { id: 17, it: "Guasti e sicurezza passiva", bn: "ত্রুটি ও নিরাপত্তা সরঞ্জাম" },
-  { id: 18, it: "Pneumatici e sospensioni", bn: "টায়ার ও সাসপেনশন" },
-  { id: 19, it: "Luci e dispositivi", bn: "বাতি ও যন্ত্রপাতি" },
-  { id: 20, it: "Alcol, droghe, farmaci", bn: "মদ, মাদক, ওষুধ" },
-  { id: 21, it: "Prima assistenza e 112", bn: "প্রাথমিক চিকিৎসা ও ১১২" },
-  { id: 22, it: "Comportamento in incidente", bn: "দুর্ঘটনায় করণীয়" },
-  { id: 23, it: "Utenti deboli", bn: "পথচারী ও সাইকেলওয়ালা" },
-  { id: 24, it: "Condizioni atmosferiche", bn: "আবহাওয়া ও রাস্তা" },
-  { id: 25, it: "Efficienza del veicolo e ambiente", bn: "গাড়ির দক্ষতা ও পরিবেশ" },
+export const TOPICS: { id: number; it: string; bn: string; giust?: string }[] = [
+  { id: 1, it: "Definizioni stradali e di traffico", bn: "রাস্তা ও যানবাহনের সংজ্ঞা", giust: "utenti deboli" },
+  { id: 2, it: "Segnali di pericolo", bn: "বিপদ সংকেত" },
+  { id: 3, it: "Segnali di divieto", bn: "নিষেধ সংকেত" },
+  { id: 4, it: "Segnali di obbligo", bn: "বাধ্যতামূলক সংকেত" },
+  { id: 5, it: "Segnali di precedenza", bn: "আগে যাওয়ার সংকেত" },
+  { id: 6, it: "Segnaletica orizzontale e segni sugli ostacoli", bn: "রাস্তার দাগ" },
+  { id: 7, it: "Semafori e agenti del traffico", bn: "ট্রাফিক বাতি ও পুলিশ" },
+  { id: 8, it: "Segnali di indicazione", bn: "তথ্য সাইন" },
+  { id: 9, it: "Segnali complementari, temporanei e di cantiere", bn: "অস্থায়ী ও কাজের এলাকার সাইন" },
+  { id: 10, it: "Pannelli integrativi", bn: "সহায়ক প্যানেল" },
+  { id: 11, it: "Limiti di velocità, pericolo e passaggi a livello", bn: "গতিসীমা ও রেলক্রসিং" },
+  { id: 12, it: "Distanza di sicurezza", bn: "নিরাপদ দূরত্ব" },
+  { id: 13, it: "Norme di circolazione e posizione sulla carreggiata", bn: "চলাচলের নিয়ম ও লেন" },
+  { id: 14, it: "Esempi di precedenza agli incroci", bn: "মোড়ে আগে যাওয়ার উদাহরণ" },
+  { id: 15, it: "Norme sul sorpasso", bn: "ওভারটেকের নিয়ম" },
+  { id: 16, it: "Fermata, sosta, arresto e partenza", bn: "থামা ও পার্কিং" },
+  { id: 17, it: "Ingombro della carreggiata, veicolo fermo e autostrade", bn: "রাস্তা আটকানো, নষ্ট গাড়ি ও অটোস্ট্রাডা" },
+  { id: 18, it: "Uso delle luci, dispositivi acustici, spie e simboli", bn: "বাতি, হর্ন ও সতর্কবাতি" },
+  { id: 19, it: "Cinture, seggiolini, casco e dispositivi di sicurezza", bn: "সিটবেল্ট, বাচ্চার সিট ও হেলমেট" },
+  { id: 20, it: "Patenti, documenti di circolazione e sanzioni", bn: "লাইসেন্স, কাগজ ও জরিমানা" },
+  { id: 21, it: "Prevenzione e comportamento in caso di incidente", bn: "দুর্ঘটনা এড়ানো ও দুর্ঘটনায় করণীয়" },
+  { id: 22, it: "Condizioni fisiche, alcool, droga e primo soccorso", bn: "শরীর, মদ, মাদক ও প্রাথমিক চিকিৎসা" },
+  { id: 23, it: "Responsabilità civile, penale e assicurazione RCA", bn: "দায় ও বিমা (RCA)" },
+  { id: 24, it: "Consumi, ambiente e inquinamento", bn: "জ্বালানি, পরিবেশ ও দূষণ" },
+  { id: 25, it: "Elementi del veicolo, manutenzione e tenuta di strada", bn: "গাড়ির অংশ, রক্ষণাবেক্ষণ ও রাস্তায় দৃঢ়তা" },
 ];
 export const topicName = (id: number) => TOPICS.find((t) => t.id === id)!;
-// Topic da cui l'esame prende 2 domande (dalla specifica)
+// Argomenti da cui la scheda d'esame prende 2 domande.
+// Ripartizione ufficiale pubblicata dal MIT con il nuovo listato (circolare 19281 del 5 lug 2024):
+// 2 domande da segnali di precedenza (5), distanza di sicurezza (12), norme di circolazione (13),
+// ingombro/veicolo fermo/autostrade (17), condizioni fisiche-alcool-primo soccorso (22); 1 dagli altri 20.
 export const EXAM_DOUBLE = [5, 12, 13, 17, 22];
 
 export const EXAM = [
@@ -37,7 +40,7 @@ export const EXAM = [
   { it: "20 minuti", bn: "সময় ২০ মিনিট" },
   { it: "Massimo 3 errori: il 4° errore = bocciato", bn: "সর্বোচ্চ ৩ ভুল। ৪র্থ ভুল হলে ফেল" },
   { it: "Risposta non data = errore", bn: "উত্তর না দিলে সেটাও ভুল" },
-  { it: "25 argomenti; da 5, 12, 13, 17, 22 escono 2 domande", bn: "২৫ টপিক; ৫, ১২, ১৩, ১৭, ২২ থেকে ২টি করে প্রশ্ন আসে" },
+  { it: "25 argomenti: 2 domande da 5, 12, 13, 17, 22 e 1 dagli altri 20", bn: "২৫ টপিক: ৫, ১২, ১৩, ১৭, ২২ থেকে ২টি, বাকি ২০টি থেকে ১টি" },
   { it: "2 tentativi in 6 mesi, almeno 30 giorni tra l'uno e l'altro", bn: "৬ মাসে ২ বার পরীক্ষা, দুই বারের মাঝে অন্তত ৩০ দিন" },
   { it: "Foglio rosa valido 12 mesi; prova pratica: 3 tentativi in 11 mesi", bn: "ফোলিও রোজা ১২ মাস বৈধ; প্র্যাকটিক্যাল ১১ মাসে ৩ বার" },
 ];

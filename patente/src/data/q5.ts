@@ -1,92 +1,131 @@
+// Domande — formato: V (1=vero, 0=falso) | italiano | bengali | riferimento italiano | perché in bengalese
+// Il numero dopo ## è l'argomento UFFICIALE (1–25 del listato ministeriale A-B).
 export const Q5 = `
-## 21
-1|Il 112 è il numero unico di emergenza.|১১২ হলো একমাত্র জরুরি নম্বর।|Numero unico europeo.|পুলিশ, অ্যাম্বুলেন্স, ফায়ার — সব।
-1|Chiamando il 112 devo indicare il luogo, il numero dei feriti e il tipo di incidente.|১১২ এ ফোন করলে জায়গা, আহতের সংখ্যা ও দুর্ঘটনার ধরন বলতে হয়।|Primo soccorso.|পরিষ্কার তথ্য।
-0|A un ferito non cosciente va dato da bere.|অজ্ঞান আহতকে পানি খাওয়াতে হয়।|Non va dato nulla.|দম আটকে যেতে পারে।
-1|Non devo spostare un ferito se non è necessario.|প্রয়োজন না হলে আহতকে সরানো উচিত নয়।|Primo soccorso.|মেরুদণ্ডের ক্ষতি হতে পারে।
-1|Se il ferito non respira, devo chiamare i soccorsi e, se so farlo, praticare la rianimazione.|আহত শ্বাস না নিলে সাহায্য ডাকো, জানলে কৃত্রিম শ্বাস দাও।|Primo soccorso.|সময় কম।
-1|Per fermare un'emorragia si comprime la ferita.|রক্ত বন্ধ করতে ক্ষতস্থান চেপে ধরতে হয়।|Primo soccorso.|পরিষ্কার কাপড় দিয়ে।
-0|Il casco di un motociclista ferito va tolto subito.|আহত মোটরসাইকেল চালকের হেলমেট সঙ্গে সঙ্গে খুলতে হয়।|Non va tolto.|ঘাড়ের ক্ষতি হতে পারে।
-1|L'incidente va segnalato con il triangolo.|দুর্ঘটনার জায়গা ত্রিভুজ দিয়ে চিহ্নিত করতে হয়।|Art. 162.|অন্যকে সতর্ক।
-1|Coprire il ferito aiuta a evitare la perdita di calore.|আহতকে ঢেকে রাখলে শরীরের তাপ কমে না।|Primo soccorso.|শক এড়ায়।
-1|Devo verificare coscienza e respirazione del ferito.|আহতের জ্ঞান ও শ্বাস আছে কিনা দেখতে হয়।|Primo soccorso.|প্রথম ধাপ।
-1|L'omissione di soccorso è un reato.|সাহায্য না করা অপরাধ।|Art. 593 c.p.|থেমে সাহায্য করো।
-0|Chi presta soccorso può spostare il ferito in ogni caso.|সাহায্যকারী যেকোনো অবস্থায় আহতকে নাড়াতে পারে।|Solo se necessario.|শুধু আগুন বা বিপদ থাকলে।
-1|In caso di incendio dell'auto devo allontanare le persone e chiamare il 112.|গাড়িতে আগুন লাগলে সবাইকে সরিয়ে ১১২ ডাকতে হয়।|Primo soccorso.|দূরে সরো।
-0|Se esce fumo dal cofano devo aprirlo subito.|বোনেট থেকে ধোঁয়া উঠলে সঙ্গে সঙ্গে খুলতে হয়।|Pericoloso.|আগুন ঝলকে উঠতে পারে।
-1|Chi soccorre deve proteggersi dal pericolo, ad esempio dal traffico.|সাহায্যকারীকে নিজেকে বিপদ থেকে বাঁচাতে হয়।|Primo soccorso.|নিজে আহত হলে কাউকে বাঁচাতে পারবে না।
-0|Dare farmaci al ferito è una buona pratica.|আহতকে ওষুধ খাওয়ানো ভালো কাজ।|Non farlo.|চিকিৎসক ছাড়া নয়।
-1|Il 112 è valido in tutta l'Unione Europea.|১১২ পুরো ইউরোপীয় ইউনিয়নে কাজ করে।|Numero unico europeo.|কল ফ্রি।
-## 22
-1|In caso di incidente con feriti ho l'obbligo di fermarmi e prestare soccorso.|আহতসহ দুর্ঘটনায় থামতে ও সাহায্য করতে বাধ্য।|Art. 189 CdS.|অপরাধ না করতে।
-1|Chi non si ferma dopo un incidente con feriti commette reato.|আহতসহ দুর্ঘটনায় না থেমে চলে গেলে অপরাধ।|Art. 189.|পালানো গুরুতর।
-0|Dopo un incidente con soli danni alle cose posso andarmene lasciando un biglietto.|শুধু জিনিসপত্রের ক্ষতি হলে নোট রেখে চলে যাওয়া যায়।|Devo fermarmi.|পরিচয় দিতে হয়।
-1|L'incidente va segnalato con triangolo e luci di emergenza.|দুর্ঘটনা ত্রিভুজ ও হ্যাজার্ড দিয়ে জানাতে হয়।|Art. 162.|অন্যরা সামলে নেয়।
-1|Prima di scendere dal veicolo devo indossare il giubbotto retroriflettente.|নামার আগে রিফ্লেক্টিভ জ্যাকেট পরতে হয়।|Art. 162.|দৃশ্যমান হও।
-1|Se i veicoli intralciano la circolazione devo spostarli, quando è sicuro.|গাড়ি রাস্তা আটকালে নিরাপদ হলে সরাতে হয়।|Art. 161.|জ্যাম ও দুর্ঘটনা বাড়ে।
-1|Devo chiamare il 112.|১১২ এ ফোন করতে হবে।|Art. 189.|সাহায্য আসবে।
-1|Devo fornire i miei dati agli altri coinvolti.|জড়িত অন্যদের আমার তথ্য দিতে হয়।|Art. 189.|বিমা দাবির জন্য।
-1|Per un incidente lieve si può compilare la constatazione amichevole.|ছোট দুর্ঘটনায় কনস্তাতাতসিওনে আমিকেভোলে ভরা যায়।|CAI.|দুজনের সম্মতি।
-0|La constatazione amichevole può essere compilata solo dalle forze dell'ordine.|শুধু পুলিশ ফর্মটি ভরতে পারে।|Dai conducenti.|চালকরা নিজেরাই।
-1|Devo fermarmi anche se l'incidente non è colpa mia.|দোষ আমার না হলেও থামতে হবে।|Art. 189.|যে-ই জড়িত।
-0|Se non è colpa mia posso allontanarmi.|দোষ না থাকলে চলে যাওয়া যায়।|No.|কোনো ব্যতিক্রম নেই।
-1|La velocità eccessiva è tra le principali cause di incidente.|অতিরিক্ত গতি দুর্ঘটনার প্রধান কারণগুলোর একটি।|Statistiche.|গতি কমাও।
-1|In autostrada dopo un incidente mi porto oltre il guard rail.|অটোস্ট্রাডায় দুর্ঘটনার পর গার্ড রেলের পেছনে যেতে হয়।|Art. 176.|নিরাপদ জায়গা।
-0|La distanza di sicurezza non influisce sul rischio di incidenti.|নিরাপদ দূরত্ব দুর্ঘটনার ঝুঁকিতে প্রভাব ফেলে না।|Influisce.|অনেক ধাক্কা এতে হয়।
-1|Il tamponamento è spesso causato da una distanza di sicurezza insufficiente.|পেছন থেকে ধাক্কা প্রায়ই কম দূরত্বের কারণে।|Art. 149.|২ সেকেন্ড।
-0|Chi tampona è sempre incolpevole.|যে পেছন থেকে ধাক্কা দেয় সে সবসময় নির্দোষ।|Di norma responsabile.|দূরত্ব রাখার দায়িত্ব তার।
-## 23
-1|I pedoni sulle strisce pedonali hanno la precedenza.|জেব্রা ক্রসিংয়ে পথচারী আগে যায়।|Art. 191 CdS.|থামো।
-1|Quando svolto devo dare la precedenza ai pedoni che attraversano.|ঘোরার সময় পারাপারকারী পথচারীকে আগে দিতে হয়।|Art. 191.|সব মোড়ে।
+## 5
+1|Al segnale di STOP devo sempre arrestarmi.|STOP সাইনে সবসময় থামতে হয়।|Art. 145 CdS.|কেউ না এলেও পুরো থামা চাই।
+0|Al segnale di dare precedenza devo sempre fermarmi.|'আগে যেতে দাও' সাইনে সবসময় থামতে হয়।|Mi fermo solo se necessario.|প্রয়োজন হলে থামি, নইলে ধীরে চলে যেতে পারি।
+1|Il triangolo con il vertice verso il basso significa dare precedenza.|নিচের দিকে ছুঁচোলো ত্রিভুজ মানে আগে যেতে দাও।|Segnali di precedenza.|এটা বিপদ সাইন নয়।
+1|Il rombo giallo indica che ho il diritto di precedenza.|হলুদ রম্বস মানে আমার আগে যাওয়ার অধিকার।|Segnali di precedenza.|যতক্ষণ সাইন আছে, তুমি মূল রাস্তায়।
+0|Il rombo barrato conferma il diritto di precedenza.|কাটা রম্বস আগে যাওয়ার অধিকার নিশ্চিত করে।|Indica la fine.|কাটা রম্বস অধিকার শেষ করে।
+1|Il segnale di STOP ha forma ottagonale.|STOP সাইন আটকোনা।|Segnali di precedenza.|আটকোনা শুধু STOP-এর।
+1|Al segnale di STOP devo fermarmi alla linea di arresto.|STOP-এ থামার দাগের আগে থামতে হয়।|Art. 145.|দাগ না থাকলে সাইনের সামনে।
+0|Se al STOP non arriva nessuno posso passare senza fermarmi.|STOP-এ কেউ না এলে না থেমেই চলে যাওয়া যায়।|Arresto obbligatorio.|না থামলে জরিমানা।
+1|Il preavviso di STOP avvisa che più avanti c'è un STOP.|STOP-এর আগাম সাইন বলছে সামনে STOP।|Segnali di preavviso.|আগে থেকে গতি কমাও।
+1|Nei sensi unici alternati il segnale rosso a sinistra impone di dare precedenza ai veicoli del senso opposto.|পালা করে যাওয়ার সরু জায়গায় লাল তীরের সাইনে উল্টো দিকের গাড়িকে আগে দিতে হয়।|Segnali di precedenza.|লাল তীর আমার দিকে।
+1|Il segnale 'diritto di precedenza nei sensi unici alternati' mi dà la precedenza.|এই সাইনে সরু জায়গায় আমি আগে যাই।|Segnali di precedenza.|নীল তীর আমার দিকে।
+1|La striscia trasversale con triangoli indica di dare precedenza.|ত্রিভুজওয়ালা আড়াআড়ি দাগ মানে আগে যেতে দাও।|Segnaletica orizzontale.|এটা 'dare precedenza' সাইনের দাগ।
+1|Prima di svoltare a sinistra devo dare precedenza ai veicoli che procedono in senso opposto.|বামে ঘোরার আগে উল্টো দিক থেকে আসা গাড়িকে আগে যেতে দিতে হয়।|Art. 154.|সোজা যাওয়া গাড়ির অধিকার।
+1|Il segnale di STOP prevale sulla precedenza a destra.|STOP সাইন ডান দিকের নিয়মের চেয়ে বড়।|Art. 145.|সাইন > সাধারণ নিয়ম।
+
+## 10
+0|Un divieto con pannello 'eccetto residenti' vieta il transito anche ai residenti.|'শুধু বাসিন্দারা ছাড়া' প্যানেল থাকলে বাসিন্দাদেরও নিষেধ।|Eccezione.|eccetto মানে ছাড়া। বাসিন্দারা পারে।
+1|Un divieto di sosta con pannello di rimozione forzata permette di far rimuovere il veicolo.|রিমুভাল প্যানেলসহ পার্কিং নিষেধ থাকলে গাড়ি টেনে সরানো হতে পারে।|Art. 159 CdS.|অবৈধ পার্কিং হলে কর্তৃপক্ষ গাড়ি সরাতে পারে।
+1|Il pannello integrativo completa il significato del segnale a cui è abbinato.|সহায়ক প্যানেল মূল সাইনের অর্থ সম্পূর্ণ করে।|Reg. art. 83.|প্যানেল ছাড়া সাইনের পুরো মানে বোঝা যায় না।
+0|Il pannello integrativo ha un significato autonomo, senza il segnale principale.|সহায়ক প্যানেল মূল সাইন ছাড়াই নিজে অর্থ বহন করে।|Non è autonomo.|প্যানেল সবসময় মূল সাইনের সঙ্গে থাকে।
+1|Il pannello di distanza indica a quanta distanza si trova il pericolo o l'inizio della prescrizione.|দূরত্বের প্যানেল বলে বিপদ বা নিষেধ কত দূরে।|Pannelli integrativi.|মিটার লেখা থাকে।
+1|Il pannello di estesa indica la lunghezza del tratto in cui vale il segnale.|'এস্টেসা' প্যানেল বলে সাইন কতটা পথ জুড়ে চলবে।|Pannelli integrativi.|কিলোমিটার বা মিটার লেখা থাকে।
+1|Con il pannello 'eccetto autobus' gli autobus possono transitare.|'eccetto autobus' প্যানেল থাকলে বাস যেতে পারে।|Pannello di eccezione.|eccetto = ছাড়া।
+0|Un divieto con pannello di orari vale a qualsiasi ora.|সময় লেখা প্যানেল থাকলেও নিষেধ সবসময় চলে।|Vale solo negli orari.|শুধু লেখা সময়ে প্রযোজ্য।
+1|Un segnale con pannello di orari vale solo negli orari indicati.|সময়ের প্যানেলসহ সাইন শুধু লেখা সময়ে প্রযোজ্য।|Pannello di validità.|বাকি সময়ে সাইন বন্ধ।
+1|Il pannello 'inizio' indica dove comincia il tratto in cui vale il segnale.|'inizio' প্যানেল বলে কোথা থেকে সাইন শুরু।|Pannelli integrativi.|এর পরে 'continua' ও 'fine' থাকে।
+0|Il pannello 'fine' indica l'inizio della prescrizione.|'fine' প্যানেলে নিষেধ শুরু হয়।|Indica la fine.|fine মানে শেষ।
+1|Il pannello con simbolo di pioggia indica che il segnale vale quando piove.|বৃষ্টির চিহ্নের প্যানেলের মানে সাইন বৃষ্টির সময় প্রযোজ্য।|Pannello di validità.|বৃষ্টিতে বিপদ বাড়ে।
+1|Il pannello di limitazione indica a quali veicoli si applica il segnale.|সীমাবদ্ধতার প্যানেল বলে কোন গাড়ির জন্য সাইন।|Pannello di limitazione.|যেমন শুধু ট্রাক।
+1|Il pannello del tornante con numero indica la numerazione progressiva dei tornanti.|পেঁচানো বাঁকের নম্বর প্যানেল বাঁকের ক্রমিক নম্বর দেয়।|Pannello modello II 6-p2.|পাহাড়ি রাস্তায় থাকে।
+0|Un pannello con sagoma di motocicletta sotto un divieto consente il transito delle moto.|নিষেধ সাইনের নিচে মোটরসাইকেলের ছবির প্যানেল থাকলে মোটরসাইকেল যেতে পারে।|Indica i veicoli vietati.|প্যানেলে যার ছবি, তার জন্যই নিষেধ।
+1|Il pannello 'rimozione forzata' avverte che il veicolo può essere rimosso.|'রিমুভাল' প্যানেল জানায় গাড়ি টেনে নেওয়া হতে পারে।|Art. 159 CdS.|অবৈধ পার্কিংয়ে।
+
+## 15
+1|Il segnale di divieto di sorpasso vieta di superare i veicoli.|ওভারটেক নিষেধ সাইন ওভারটেক করতে দেয় না।|Art. 148 CdS.|সাইন যতক্ষণ আছে, ফাঁকা থাকলেও ওভারটেক নয়।
+0|Il divieto di sorpasso vale solo in curva.|ওভারটেক নিষেধ কেবল বাঁকে প্রযোজ্য।|Vale fino al segnale di fine.|সাইন থেকে শেষ সাইন পর্যন্ত নিষেধ।
+0|La striscia longitudinale continua può essere superata per sorpassare.|অবিচ্ছিন্ন দাগ ওভারটেকের জন্য পার করা যায়।|Non si può superare.|ধারাবাহিক দাগ পার হওয়া নিষেধ।
+1|La striscia discontinua consente il sorpasso se la strada è libera.|ভাঙা দাগে ফাঁকা হলে ওভারটেক করা যায়।|Segnaletica orizzontale.|ভাঙা দাগ সীমা নয়।
+0|In prossimità di un incrocio è sempre consentito sorpassare.|মোড়ের কাছে সবসময় ওভারটেক করা যায়।|Di norma vietato.|মোড়ে ঝুঁকি।
+1|Il sorpasso si effettua a sinistra.|ওভারটেক বাম দিক দিয়ে করতে হয়।|Art. 148.|ডান নয়।
+0|Il sorpasso si effettua a destra quando è più comodo.|সুবিধা হলে ডান দিক দিয়ে ওভারটেক।|Normalmente a sinistra.|বাম দিক।
+1|Prima di sorpassare devo accertarmi che la strada sia libera.|ওভারটেকের আগে রাস্তা ফাঁকা কিনা দেখতে হয়।|Art. 148.|সামনে ও পেছনে।
+1|È vietato sorpassare in curva senza visibilità.|দৃশ্যমানতা ছাড়া বাঁকে ওভারটেক নিষেধ।|Art. 148.|সামনে কী আছে জানো না।
+0|Posso sorpassare in prossimità di un dosso.|ঢিবির কাছে ওভারটেক করা যায়।|Vietato.|সামনে দেখা যায় না।
+1|Prima di sorpassare devo segnalare con la freccia a sinistra.|ওভারটেকের আগে বাম ইন্ডিকেটর দিতে হয়।|Art. 148.|সংকেত দাও।
+0|Il conducente che viene sorpassato deve aumentare la velocità.|যাকে ওভারটেক করা হচ্ছে সে গতি বাড়াবে।|Non deve accelerare.|বাড়ালে ওভারটেক কঠিন হয়।
+1|Il conducente sorpassato deve agevolare il sorpasso, senza accelerare.|যাকে ওভারটেক করা হচ্ছে সে সুবিধা করে দেবে, গতি বাড়াবে না।|Art. 148.|ডানে সরে যাবে।
+1|Dopo il sorpasso devo rientrare a destra senza intralciare.|ওভারটেকের পর কাউকে বিরক্ত না করে ডানে ফিরতে হয়।|Art. 148.|ফাঁক নিশ্চিত হয়ে।
+0|Presso un passaggio a livello il sorpasso è consentito.|রেলক্রসিংয়ের কাছে ওভারটেক করা যায়।|Vietato.|রেলক্রসিংয়ে নিষেধ।
+1|È vietato sorpassare un veicolo fermo davanti alle strisce per far passare i pedoni.|জেব্রার সামনে পথচারীর জন্য থেমে থাকা গাড়িকে ওভারটেক নিষেধ।|Art. 148.|পথচারী দেখা যায় না।
+1|Il sorpasso a destra è consentito se il veicolo davanti ha segnalato di svoltare a sinistra e si è portato al centro.|সামনের গাড়ি বামে ঘোরার ইশারা দিয়ে মাঝে সরে গেলে ডান দিক দিয়ে যাওয়া যায়।|Art. 148.|ব্যতিক্রম।
+0|Posso sorpassare in galleria sopra la linea continua.|টানেলে অবিচ্ছিন্ন দাগ পেরিয়ে ওভারটেক করা যায়।|Vietato.|দাগ পার করা যায় না।
+1|È vietato sorpassare un veicolo che sta già sorpassando un altro.|যে গাড়ি নিজেই ওভারটেক করছে তাকে ওভারটেক নিষেধ।|Art. 148.|দুজন একসাথে বিপদ।
+0|Se la linea è discontinua posso sorpassare anche se vedo un'auto in arrivo.|ভাঙা দাগ থাকলে উল্টো দিকে গাড়ি দেখলেও ওভারটেক করা যায়।|No.|আগে ফাঁকা দেখো।
+1|Durante il sorpasso devo mantenere una distanza laterale di sicurezza.|ওভারটেকের সময় পাশে নিরাপদ ফাঁক রাখতে হয়।|Art. 148.|ঘেঁষে নয়।
+0|In salita posso sorpassare con minore attenzione.|চড়াইয়ে কম সতর্কতায় ওভারটেক করা যায়।|Più attenzione.|চড়াইয়ে দৃশ্যমানতা কম।
+0|La RCA copre i danni al proprio veicolo.|RCA নিজের গাড়ির ক্ষতিও পূরণ করে।|Copre i terzi.|অন্যের ক্ষতি।
+1|La RCA copre i danni causati a terzi.|RCA অন্যের ক্ষতি পূরণ করে।|Art. 2054 c.c.|তৃতীয় পক্ষ।
+1|La RCA non copre i danni fisici subiti dal conducente responsabile.|দোষী চালকের নিজের আঘাত RCA কভার করে না।|Art. 2054.|নিজের দায়।
+0|Se il veicolo non è assicurato il proprietario non risponde dei danni.|বিমা না থাকলে মালিক ক্ষতির দায়ী নয়।|Risponde.|মালিকই দায়ী।
+1|In caso di veicolo non assicurato interviene il Fondo di garanzia vittime della strada.|বিমাহীন গাড়ির ক্ষেত্রে ভিক্টিম ফান্ড সাহায্য করে।|Codice delle assicurazioni.|ভুক্তভোগীর সুরক্ষা।
+1|Le forze dell'ordine possono verificare la copertura assicurativa con le banche dati.|পুলিশ ডাটাবেসে বিমা আছে কিনা দেখতে পারে।|Art. 193.|কাগজ না থাকলেও।
+0|La RCA copre anche il furto del veicolo.|RCA গাড়ি চুরিও কভার করে।|Serve garanzia furto.|আলাদা কভারেজ।
 1|Nel sorpassare un ciclista devo lasciare almeno 1,5 m di distanza laterale.|সাইকেল ওভারটেকে পাশে কমপক্ষে ১.৫ মিটার ফাঁক রাখতে হয়।|Art. 148.|দুর্ঘটনা এড়ায়।
-0|I ciclisti devono sempre usare il marciapiede.|সাইকেলওয়ালারা সবসময় ফুটপাথে চলবে।|Vietato.|রাস্তা বা সাইকেল লেন।
-1|Vicino alle scuole devo ridurre la velocità.|স্কুলের কাছে গতি কমাতে হয়।|Art. 141.|বাচ্চারা হঠাৎ আসে।
-1|Davanti a un pedone non vedente con bastone bianco devo fermarmi.|সাদা লাঠিওয়ালা অন্ধ পথচারীর সামনে থামতে হয়।|Art. 191.|অগ্রাধিকার।
-0|Se vedo bambini sul bordo strada posso mantenere la velocità.|রাস্তার ধারে বাচ্চা দেখলে গতি একই রাখা যায়।|Rallentare.|অপ্রত্যাশিত।
-1|Anziani e persone con disabilità possono avere tempi di attraversamento più lunghi.|বয়স্ক ও প্রতিবন্ধীদের রাস্তা পার হতে বেশি সময় লাগে।|Art. 191.|ধৈর্য ধরো।
-1|Davanti a un autobus fermo devo prestare attenzione ai pedoni che attraversano.|থামা বাসের সামনে-পেছন দিয়ে পথচারী আসতে পারে, সাবধান।|Art. 141.|দেখা যায় না।
-0|Posso suonare il clacson ai pedoni per farli sbrigare.|পথচারীদের তাড়া দিতে হর্ন বাজানো যায়।|Vietato.|হর্ন বিপদের জন্য।
-1|Di notte i ciclisti devono avere luci accese.|রাতে সাইকেলে বাতি জ্বালাতে হয়।|Art. 182.|দেখা যাওয়ার জন্য।
-0|In città il motociclista può non indossare il casco.|শহরে মোটরসাইকেল চালক হেলমেট না পরলেও চলে।|Obbligatorio.|সবসময় বাধ্যতামূলক।
-1|Il casco è obbligatorio per i motociclisti.|মোটরসাইকেল আরোহীদের হেলমেট বাধ্যতামূলক।|Art. 171.|মাথা বাঁচায়।
-1|Ciclisti e motociclisti possono trovarsi nell'angolo cieco.|সাইকেল ও মোটরবাইক চালক ব্লাইন্ড স্পটে থাকতে পারে।|Sicurezza.|আয়না ও ঘাড় ঘুরিয়ে দেখো।
-0|Le biciclette non devono rispettare il semaforo.|সাইকেলকে ট্রাফিক বাতি মানতে হয় না।|Devono rispettarlo.|সবার জন্য।
-1|Prima di aprire la portiera controllo che non arrivino ciclisti.|দরজা খোলার আগে সাইকেল আসছে কিনা দেখি।|Art. 157.|পাশ দিয়ে যায়।
-1|Nelle aree pedonali il transito dei veicoli è vietato salvo autorizzazione.|পথচারী এলাকায় অনুমতি ছাড়া গাড়ি নিষেধ।|Art. 7 CdS.|ZTL-এর মতো।
-## 24
-1|Con la pioggia lo spazio di frenatura aumenta.|বৃষ্টিতে থামার দূরত্ব বাড়ে।|Art. 141.|দূরত্ব বাড়াও।
-1|Con la nebbia accendo gli anabbaglianti e i fendinebbia e riduco la velocità.|কুয়াশায় লো-বিম ও ফগ লাইট জ্বালাই, গতি কমাই।|Art. 153.|দৃশ্যমান হও।
-0|Con la nebbia è corretto seguire da vicino il veicolo che precede.|কুয়াশায় সামনের গাড়ির খুব কাছ ধরে চলা ঠিক।|Aumentare distanza.|আরও দূরত্ব রাখো।
-1|Sul ghiaccio devo evitare frenate brusche.|বরফে হঠাৎ ব্রেক করা চলবে না।|Art. 141.|পিছলে যাবে।
-1|In caso di aquaplaning tolgo il piede dall'acceleratore.|অ্যাকুয়াপ্লেনিংয়ে অ্যাক্সিলারেটর থেকে পা তুলি।|Art. 141.|ধীরে গতি কমে।
-0|In caso di aquaplaning devo frenare a fondo.|অ্যাকুয়াপ্লেনিংয়ে জোরে ব্রেক করতে হয়।|Non frenare.|আরও পিছলাবে।
-1|Con vento laterale devo tenere salda la presa del volante.|পাশের বাতাসে স্টিয়ারিং শক্ত ধরে রাখতে হয়।|Art. 141.|ঝাপটা আসে।
-1|Su fondo scivoloso è utile partire con marcia alta (seconda).|পিচ্ছিল রাস্তায় দ্বিতীয় গিয়ারে শুরু করলে সুবিধা।|Tecnica di guida.|চাকা ঘোরে না।
-1|Con le catene non devo superare i 50 km/h.|চেইন থাকলে ৫০ কিমি/ঘণ্টার বেশি নয়।|Art. 142.|ক্ষতি ও বিপদ।
-0|Con la neve posso andare a qualsiasi velocità se ho un 4x4.|৪x৪ হলে বরফে যে গতিতে খুশি চালানো যায়।|No.|থামা সহজ নয়।
-1|Con il sole radente è utile usare occhiali da sole o la visiera.|নিচু সূর্যের আলোয় সানগ্লাস বা ভাইজার ব্যবহার করা ভালো।|Sicurezza.|চোখ ধাঁধায়।
-1|All'uscita da una galleria possono esserci vento laterale o cambio di aderenza.|টানেল থেকে বেরোলে পাশের বাতাস বা গ্রিপ বদলাতে পারে।|Art. 141.|হাত শক্ত।
-0|Con la pioggia si spengono le luci.|বৃষ্টিতে বাতি নিভিয়ে দিতে হয়।|Si tengono accese.|দৃশ্যমান থাকো।
-1|Con il parabrezza appannato devo usare lo sbrinatore.|কাচ ঝাপসা হলে ডিফগার ব্যবহার করতে হয়।|Sicurezza.|সামনে স্পষ্ট দেখো।
-1|Ponti e zone d'ombra ghiacciano prima.|ব্রিজ ও ছায়ায় আগে বরফ জমে।|Art. 141.|শীতে সাবধান।
-0|Il ghiaccio si forma solo sotto i -10 gradi.|বরফ শুধু মাইনাস ১০ ডিগ্রির নিচে হয়।|Può formarsi sotto i 3-4 gradi.|৩-৪ ডিগ্রিতেও হয়।
-1|Dopo forti piogge possono esserci allagamenti sulla strada.|ভারী বৃষ্টির পর রাস্তায় পানি জমতে পারে।|Art. 141.|গভীরতা অজানা।
+
+## 20
+1|Durante la guida devo avere con me la patente.|গাড়ি চালানোর সময় সঙ্গে লাইসেন্স রাখতে হয়।|Art. 180 CdS.|না থাকলে জরিমানা।
+1|Devo avere con me la carta di circolazione del veicolo.|সঙ্গে গাড়ির রেজিস্ট্রেশন কাগজ রাখতে হয়।|Art. 180.|পুলিশ চাইতে পারে।
+1|Se fermato dalle forze dell'ordine devo esibire patente e carta di circolazione.|পুলিশ থামালে লাইসেন্স ও গাড়ির কাগজ দেখাতে হয়।|Art. 180.|না দেখালে জরিমানা।
+0|Se l'auto è di mio padre non serve la carta di circolazione.|গাড়ি বাবার হলে কাগজ লাগে না।|Serve sempre.|যে চালায় সে নেয়।
+0|Posso usare il telefono in mano alla guida se vado piano.|আস্তে চালালে হাতে ফোন ধরা যায়।|Vietato.|সবসময় নিষেধ।
+1|È consentito usare il telefono solo con vivavoce o auricolare.|ফোন শুধু স্পিকার বা ইয়ারফোনে ব্যবহার করা যায়।|Art. 173 CdS.|দুই হাত স্টিয়ারিংয়ে।
+1|Non è consentito guidare con cuffie collegate ad apparecchi audio.|গান শোনার হেডফোন পরে গাড়ি চালানো নিষেধ।|Art. 173.|শব্দ শোনা জরুরি।
+1|Alla scadenza la patente deve essere rinnovata.|মেয়াদ শেষ হলে লাইসেন্স নবায়ন করতে হয়।|Art. 126 CdS.|নইলে বৈধ নয়।
+1|In caso di smarrimento della patente devo denunciare e richiedere il duplicato.|লাইসেন্স হারালে অভিযোগ করে ডুপ্লিকেট নিতে হয়।|Art. 126.|পুলিশে জানাও।
+0|Posso guidare con patente scaduta se ho già fatto la domanda di rinnovo.|রিনিউয়ের আবেদন করলেও মেয়াদ শেষ লাইসেন্সে চালানো যায়।|Vietato.|নতুন কার্ড হাতে আসা পর্যন্ত নয়।
+1|Le targhe devono essere ben visibili e leggibili.|নম্বর প্লেট পরিষ্কার ও পড়ার মতো থাকতে হবে।|Art. 100 CdS.|ময়লা ঢাকা নয়।
+0|Posso guidare un veicolo per il quale non ho la categoria di patente.|যে ক্যাটাগরির লাইসেন্স নেই সেই গাড়ি চালানো যায়।|Vietato.|শাস্তি কড়া।
+1|La patente B abilita alla guida di autoveicoli fino a 3.500 kg di massa con massimo 8 passeggeri più il conducente.|বি-লাইসেন্সে ৩৫০০ কেজি পর্যন্ত গাড়ি ও ৮ জন যাত্রী চালানো যায়।|Art. 116 CdS.|এর বেশি হলে অন্য ক্যাটাগরি।
+1|La patente ha 20 punti iniziali.|লাইসেন্সে শুরুতে ২০ পয়েন্ট।|Art. 126-bis CdS.|ভুলে কাটে।
+0|La patente ha 30 punti iniziali.|লাইসেন্সে শুরুতে ৩০ পয়েন্ট।|20.|২০।
+1|Perdendo tutti i punti si deve ripetere l'esame di revisione.|সব পয়েন্ট গেলে আবার পরীক্ষা দিতে হয়।|Art. 126-bis.|না দিলে লাইসেন্স অকেজো।
+1|I punti possono essere recuperati frequentando corsi di aggiornamento.|আপডেট কোর্সে পয়েন্ট ফিরে পাওয়া যায়।|Art. 126-bis.|নিয়ম আছে।
+0|I punti persi non si possono mai recuperare.|হারানো পয়েন্ট কখনো ফেরত পাওয়া যায় না।|Si possono recuperare.|কোর্স ও ভালো আচরণে।
+1|L'uso del cellulare senza vivavoce alla guida comporta decurtazione di punti.|হাতে ফোন ধরলে পয়েন্ট কাটে।|Art. 173.|জরিমানাও।
+1|La patente può essere sospesa per guida in stato di ebbrezza.|মাতাল হয়ে চালালে লাইসেন্স সাময়িক বন্ধ হতে পারে।|Art. 186 CdS.|শাস্তি কড়া।
+1|Nei primi tre anni il neopatentato ha limiti di velocità e di potenza.|প্রথম ৩ বছর নতুন চালকের গতি ও ইঞ্জিন শক্তির সীমা থাকে।|Art. 117.|১০৫ kW।
+1|La revoca della patente comporta la perdita definitiva del titolo (nuovo esame).|রেভোকা মানে লাইসেন্স বাতিল, নতুন করে পরীক্ষা লাগে।|Art. 219.|স্থায়ী।
+1|La sospensione è un provvedimento temporaneo.|সোসপেনশন সাময়িক ব্যবস্থা।|Art. 218.|সময় শেষে ফেরত।
+0|La revoca della patente dura solo pochi giorni.|রেভোকা মাত্র কয়েক দিনের।|Non è così.|কয়েক বছর পর নতুন করে।
+1|La patente di categoria B si può conseguire a 18 anni.|বি-লাইসেন্স ১৮ বছরে পাওয়া যায়।|Art. 115.|বয়সের শর্ত।
+0|Con la patente B si può guidare un autobus.|বি লাইসেন্সে বাস চালানো যায়।|Serve categoria D.|বাসের আলাদা লাইসেন্স।
+1|Dopo tre anni dal conseguimento le limitazioni per i neopatentati cessano.|৩ বছর পর নতুন চালকের সীমাবদ্ধতা শেষ।|Art. 117.|নিয়ম স্বাভাবিক হয়।
+1|Circolare con la revisione scaduta comporta una sanzione.|রিভিশন মেয়াদ শেষে চালালে জরিমানা।|Art. 80.|কাগজে লেখা থাকে।
+1|Per i neopatentati il tasso alcolemico consentito è zero.|নতুন চালকের জন্য অ্যালকোহল সীমা শূন্য।|Art. 186-bis.|এক ফোঁটাও নয়।
+0|Aprire il finestrino basta per vincere il sonno.|জানালা খুললেই ঘুম কেটে যায়।|Non basta.|থামা ছাড়া উপায় নেই।
+1|Guidare in stato di alterazione psicofisica è sanzionato.|শারীরিক-মানসিক ভারসাম্য নষ্ট অবস্থায় চালানো শাস্তিযোগ্য।|Art. 186-187.|জরিমানা ও লাইসেন্স।
+
 ## 25
-1|Una guida regolare riduce consumi ed emissioni.|মসৃণ চালনা তেল ও ধোঁয়া কমায়।|Art. 141.|পরিবেশ ও টাকা।
-0|Le accelerazioni brusche riducono i consumi.|হঠাৎ গতি বাড়ালে তেল কম লাগে।|Aumentano i consumi.|বেশি লাগে।
-1|Pneumatici sgonfi aumentano i consumi.|কম হাওয়ার টায়ারে তেল বেশি লাগে।|Manutenzione.|চাপ দেখো।
-1|La marmitta catalitica riduce le emissioni nocive.|ক্যাটালিটিক সাইলেন্সার ক্ষতিকর ধোঁয়া কমায়।|Ambiente.|পরিবেশ বন্ধু।
+0|Con pneumatici usurati lo spazio di frenatura diminuisce.|ক্ষয়ে যাওয়া টায়ারে থামার দূরত্ব কমে।|Aumenta.|খাঁজ কম হলে গ্রিপ কমে।
+1|Il livello dell'olio motore si controlla con l'asta, a veicolo in piano.|তেলের লেভেল কাঠি দিয়ে, সমতলে গাড়ি রেখে দেখতে হয়।|Manutenzione.|ঢালে ভুল মাপ আসে।
+0|Il tappo del radiatore si apre con il motore bollente.|ইঞ্জিন গরম থাকতেই রেডিয়েটরের ঢাকনা খোলা যায়।|Pericolo di ustioni.|গরম বাষ্প ঝাপটা মারে।
+1|Il livello del liquido dei freni non deve scendere sotto il minimo.|ব্রেক অয়েল MIN-এর নিচে নামতে দেওয়া যাবে না।|Manutenzione.|কম হলে ব্রেক কাজ করে না।
+1|La manutenzione periodica riduce il rischio di guasti.|নিয়মিত মেরামত করলে নষ্ট হওয়ার ঝুঁকি কমে।|Art. 79 CdS.|নিরাপত্তা বাড়ে।
+0|L'olio del motore non va mai sostituito.|ইঞ্জিনের তেল কখনো বদলাতে হয় না।|Va sostituito.|পুরনো তেলে ইঞ্জিন ক্ষয় হয়।
+1|Le pastiglie dei freni consumate aumentano lo spazio di frenata.|ক্ষয়ে যাওয়া ব্রেক প্যাডে থামার দূরত্ব বাড়ে।|Manutenzione.|ঘষা শব্দ হয়।
+0|I tergicristalli consumati non influiscono sulla sicurezza.|ক্ষয়ে যাওয়া ওয়াইপার নিরাপত্তায় প্রভাব ফেলে না।|Riducono la visibilità.|বৃষ্টিতে দেখা যায় না।
+1|I morsetti della batteria ossidati possono impedire l'avviamento.|ব্যাটারির টার্মিনালে জং থাকলে গাড়ি স্টার্ট নাও নিতে পারে।|Manutenzione.|পরিষ্কার করো।
+1|Se scoppia un pneumatico anteriore devo tenere saldo il volante senza frenare bruscamente.|সামনের টায়ার ফাটলে স্টিয়ারিং শক্ত ধরো, হঠাৎ ব্রেক করো না।|Art. 141.|গাড়ি টানবে।
+1|Se i freni non funzionano devo scalare le marce e usare con cautela il freno a mano.|ব্রেক ফেল করলে গিয়ার নামাও, হ্যান্ড ব্রেক সাবধানে ব্যবহার করো।|Guasti.|ইঞ্জিন ব্রেক।
+1|La profondità minima del battistrada è 1,6 mm.|টায়ারের খাঁজের সর্বনিম্ন গভীরতা ১.৬ মিমি।|Art. 79.|কম হলে বদলাও।
+0|La profondità minima del battistrada è 0,5 mm.|টায়ারের খাঁজ ০.৫ মিমি হলেই চলে।|1,6 mm.|১.৬।
+1|La pressione dei pneumatici va controllata a freddo.|টায়ারের চাপ ঠান্ডা অবস্থায় দেখতে হয়।|Manutenzione.|গরমে মাপ ভুল আসে।
+1|Le sospensioni migliorano aderenza e comfort.|সাসপেনশন গ্রিপ ও আরাম বাড়ায়।|Sospensioni.|চাকা রাস্তা ছাড়ে না।
+1|Ammortizzatori usurati aumentano lo spazio di frenata.|নষ্ট শক অ্যাবজর্বারে থামার দূরত্ব বাড়ে।|Sospensioni.|চাকা লাফায়।
+0|Si possono montare pneumatici di tipo diverso sullo stesso asse.|একই অ্যাক্সেলে ভিন্ন ধরনের টায়ার লাগানো যায়।|Stesso tipo.|ভারসাম্য নষ্ট।
+1|Gli pneumatici invernali migliorano l'aderenza su neve e freddo.|শীতের টায়ার বরফ ও ঠান্ডায় গ্রিপ বাড়ায়।|Art. 6.|নিয়ম অনুযায়ী লাগাও।
+0|Gli pneumatici da neve sono obbligatori ovunque in estate.|গ্রীষ্মে সব জায়গায় স্নো টায়ার বাধ্যতামূলক।|Non è vero.|সাইন ও ঋতু দেখে।
+1|Pneumatici usurati favoriscono l'aquaplaning.|ক্ষয়ে যাওয়া টায়ারে অ্যাকুয়াপ্লেনিং বেশি হয়।|Art. 141.|পানি সরাতে পারে না।
+1|Un'usura irregolare dei pneumatici può indicare problemi di assetto.|টায়ারের অসম ক্ষয় অ্যালাইনমেন্ট সমস্যা বোঝায়।|Manutenzione.|মেকানিকের কাছে যাও।
+0|L'uso di pneumatici lisci è consentito se si va piano.|ধীরে গেলে খাঁজহীন টায়ারে চালানো যায়।|Vietato.|সবসময় নিষেধ।
+1|Il ruotino di scorta rispetta i limiti di velocità indicati.|স্পেয়ার ছোট চাকায় লেখা গতিসীমা মানতে হয়।|Art. 78.|সাধারণত ৮০।
+1|In caso di foratura posso cambiare la ruota se posso farlo in sicurezza.|টায়ার পাংচার হলে নিরাপদ হলে চাকা বদলানো যায়।|Art. 162.|আগে নিরাপদ জায়গা।
+0|Le catene da neve si montano sulle ruote non motrici.|বরফের চেইন চালিত নয় এমন চাকায় লাগাতে হয়।|Motrici.|চালিত চাকায়।
+1|Le catene si montano sulle ruote motrici.|চেইন চালিত চাকায় লাগাতে হয়।|Art. 6.|ইঞ্জিনের চাকায়।
 0|Tenere il motore acceso da fermo non inquina.|দাঁড়িয়ে ইঞ্জিন চালু রাখলে দূষণ হয় না।|Inquina.|বন্ধ করো।
-1|In una sosta prolungata conviene spegnere il motore.|অনেকক্ষণ থামলে ইঞ্জিন বন্ধ করা ভালো।|Ambiente.|তেল ও দূষণ বাঁচে।
-1|Un carico inutile aumenta i consumi.|অপ্রয়োজনীয় মাল তেল বেশি খরচ করায়।|Consumi.|ওজন বাড়ে।
-0|Il portabagagli sul tetto riduce i consumi.|ছাদের বাক্স থাকলে তেল কম লাগে।|Aumenta la resistenza.|বাতাসের বাধা বাড়ে।
-1|Marce alte a regimi bassi riducono i consumi.|কম RPM-এ উঁচু গিয়ারে তেল কম লাগে।|Consumi.|ইঞ্জিন কম খাটে।
-0|Un filtro dell'aria sporco riduce i consumi.|নোংরা এয়ার ফিল্টারে তেল কম লাগে।|Aumenta i consumi.|বেশি লাগে।
-1|La manutenzione regolare riduce l'inquinamento.|নিয়মিত মেরামত দূষণ কমায়।|Ambiente.|ঠিকঠাক ইঞ্জিন।
-1|L'anidride carbonica contribuisce all'effetto serra.|কার্বন ডাই-অক্সাইড গ্রিনহাউস প্রভাব বাড়ায়।|Ambiente.|জলবায়ু।
-0|I motori diesel non emettono particolato.|ডিজেল ইঞ্জিন কণা ধোঁয়া ছাড়ে না।|Lo emettono.|ফিল্টার দরকার।
-1|Un'auto elettrica non emette gas di scarico in marcia.|ইলেকট্রিক গাড়ি চলার সময় ধোঁয়া ছাড়ে না।|Ambiente.|শব্দও কম।
-1|L'olio usato va smaltito nei centri autorizzati.|পুরনো তেল অনুমোদিত কেন্দ্রে ফেলতে হয়।|Ambiente.|মাটিতে নয়।
-0|Il climatizzatore non influisce sui consumi.|এসি তেলের খরচে প্রভাব ফেলে না।|Li aumenta.|কিছুটা বাড়ায়।
-1|Rispettare i limiti di velocità aiuta anche l'ambiente.|গতিসীমা মানলে পরিবেশেরও উপকার।|Ambiente.|কম তেল।
 `;
