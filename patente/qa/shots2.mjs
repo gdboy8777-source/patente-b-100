@@ -32,4 +32,7 @@ await run("18-trappole-stesse", 390, 844, async (pg) => { await pg.evaluate(() =
 await run("19-trappole-desktop", 1366, 768, async (pg) => { await pg.evaluate(() => window.goTo("trappole")); await pg.waitForTimeout(500); });
 await run("15-nuovo", 390, 844, async (pg) => { await pg.evaluate(() => window.goTo("nuovo")); });
 await run("16-trappole-parole", 390, 844, async (pg) => { await pg.evaluate(() => window.goTo("trappole")); await pg.waitForTimeout(500); await pg.evaluate(() => { const b=[...document.querySelectorAll("#v-trappole button")].filter(x=>x.className.includes("rounded-full")); }); });
+await run("20-car-3d", 1366, 768, async (pg) => { await pg.evaluate(() => window.goTo("car")); await pg.waitForTimeout(2200); });
+await run("21-car-3d-390", 390, 844, async (pg) => { await pg.evaluate(() => window.goTo("car")); await pg.waitForTimeout(2200); });
+await run("22-car-guida", 390, 844, async (pg) => { await pg.evaluate(() => window.goTo("car")); await pg.waitForTimeout(1500); await pg.getByRole("button", { name: /Posto di guida/ }).click(); await pg.waitForTimeout(1400); });
 await b.close(); console.log("ok")

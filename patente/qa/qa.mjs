@@ -166,6 +166,32 @@ for (const [w, h] of SIZES) {
     must(/Parole trappola/.test(trapQuiz), "trappole: allenamento filtrato apre il quiz ufficiale");
     must(/\/\s*10|10\b/.test(trapQuiz), "trappole: 10 domande richieste");
 
+    // 8c. veicolo 3D: canvas WebGL vivo, scena popolata, viste multiple
+    await pg.evaluate(() => window.goTo("car"));
+    await pg.waitForTimeout(1600);
+    const car = await pg.evaluate(() => {
+      const sc = window.__car;
+      const c = document.querySelector("#v-car canvas");
+      return {
+        canvas: !!c, w: c?.width || 0, h: c?.height || 0,
+        meshes: sc ? sc.meshes.length : 0,
+        wheels: sc ? sc.wheels.length : 0,
+        env: !!(sc && sc.envMap),
+        views: sc ? sc.constructor.name : "",
+      };
+    });
+    must(car.canvas && car.w > 100 && car.h > 100, `auto 3D: canvas WebGL ${car.w}×${car.h}`);
+    must(car.meshes > 120, `auto 3D: scena popolata (${car.meshes} mesh, ${car.wheels} ruote)`);
+    must(car.env, "auto 3D: ambiente riflettente caricato");
+    for (const [k, label] of [["fronte", "fronte"], ["lato", "lato"], ["guida", "posto di guida"], ["abitacolo", "abitacolo"]]) {
+      await pg.evaluate((x) => window.__car.setView(x), k);
+      await pg.waitForTimeout(900);
+      const cam = await pg.evaluate(() => window.__car.cam.position.toArray().map((n) => +n.toFixed(1)));
+      must(cam.every((n) => Math.abs(n) < 30), `auto 3D vista ${label}: camera in posizione ${cam.join("/")}`);
+    }
+    await pg.evaluate(() => window.__car.setView("esterno"));
+    await pg.waitForTimeout(700);
+
     // 9. export/import progressi
     await pg.evaluate(() => window.goTo("altro"));
     await pg.waitForTimeout(400);

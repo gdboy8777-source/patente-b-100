@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CAR, CAR_CH } from "../data/car";
-import { CarScene, CAM_VIEWS } from "../three/car3d";
+import { CarScene, CAM_VIEWS } from "../three/car3dReal";
 import { sfx } from "../lib/sfx";
 import { update, useStore } from "../lib/store";
 import { Bi, Btn, Card, Chip, Note, Speak } from "../lib/ui";
@@ -18,6 +18,7 @@ export default function Car() {
         const p = CAR.find((x) => x.z === z); if (p) { setSel(p.id); setCh(p.ch); sfx("sfx_tap"); }
       });
     } catch { setErr(true); }
+    (window as any).__car = sc.current;
     return () => { sc.current?.dispose(); sc.current = null; };
   }, []);
   const doView = (k: string) => { setView(k); sc.current?.setView(k); setCut(!!sc.current?.cut); setHood(!!sc.current?.hoodOpen); sfx("sfx_page"); };
