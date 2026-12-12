@@ -14,24 +14,45 @@ export default function Altro({ go }: { go: Go }) {
   const doImport = (f: File) => { const r = new FileReader(); r.onload = () => { try { importJson(String(r.result)); setMsg("Importato · ইমপোর্ট হয়েছে ✓"); sfx("sfx_notify"); } catch { setMsg("File non valido · ফাইল ঠিক নয় ✗"); } }; r.readAsText(f); };
   return (
     <div className="space-y-3">
-      <Card>
-        <Bi big it="Altro" bn="আরও" />
-        <div className="grid grid-cols-1 gap-2 mt-2">
-          <Btn onClick={() => go("car")}>🚗 Il veicolo (3D) · গাড়ি</Btn>
-          <Btn onClick={() => go("sim")}>🎬 Simulazione (3D) · সিমুলেশন</Btn>
-          <Btn onClick={() => go("mind")}>🧠 Mappa mentale · মাইন্ড ম্যাপ</Btn>
-        </div>
-      </Card>
+      <div className="grid grid-cols-1 gap-2.5">
+        {[
+          { v: "car" as const, i: "🚗", it: "Il veicolo", bn: "১০০ যন্ত্রাংশ · ৩D", bg: "from-[#0e5f6b] to-[#0b3d52]" },
+          { v: "sim" as const, i: "🎬", it: "Simulazione", bn: "২০টি পরিস্থিতি · ৩D", bg: "from-[#1f5f3f] to-[#0b3a28]" },
+          { v: "mind" as const, i: "🧠", it: "Mappa mentale", bn: "২৫ টপিকের ম্যাপ", bg: "from-[#3a3f7a] to-[#232450]" },
+        ].map((x) => (
+          <button key={x.v} onClick={() => go(x.v)}
+            className={`press relative overflow-hidden rounded-[20px] grain bg-gradient-to-br ${x.bg} p-4 text-left text-white card-elev`}>
+            <div className="relative flex items-center gap-3">
+              <span className="w-11 h-11 rounded-[14px] bg-white/12 border border-white/15 grid place-items-center text-[20px] shrink-0">{x.i}</span>
+              <span className="flex-1 min-w-0">
+                <span className="block font-[Outfit,ui-sans-serif] text-[16px] font-bold leading-tight">{x.it}</span>
+                <span className="block text-[12px] text-white/70 font-[Hind_Siliguri,ui-sans-serif] leading-tight">{x.bn}</span>
+              </span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="shrink-0 opacity-70"><path d="M9 6l6 6-6 6" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </div>
+          </button>
+        ))}
+      </div>
       <Card>
         <Bi it="Impostazioni suoni" bn="সাউন্ড সেটিংস" />
-        <label className="flex items-center gap-3 min-h-[44px] mt-2"><input type="checkbox" className="w-6 h-6 accent-[#0e7a4e]" checked={s.sfx} onChange={(e) => { setSfx(e.target.checked); if (e.target.checked) sfx("sfx_notify"); }} /> Suoni attivi · সাউন্ড চালু</label>
-        <label className="block text-sm">Volume · ভলিউম <input type="range" min={0} max={1} step={0.05} value={s.sfxVol} onChange={(e) => setSfx(s.sfx, parseFloat(e.target.value))} onPointerUp={() => sfx("sfx_tap")} className="w-full h-10" /></label>
-        <div className="flex flex-wrap gap-1.5 mt-2">{SFX_NAMES.map((n) => <button key={n} onClick={() => sfx(n)} className="text-xs bg-emerald-50 rounded-lg px-2 min-h-[44px]">{n.replace("sfx_", "")}</button>)}</div>
+        <button onClick={() => { const v = !s.sfx; setSfx(v); if (v) sfx("sfx_notify"); }} className={`press mt-2 w-full flex items-center gap-3 min-h-[52px] rounded-[14px] border px-3 ${s.sfx ? "bg-[#eaf7f1] border-[#bfe9d5]" : "bg-[#f6f9f8] border-[#e8f2ee]"}`}>
+          <span className="flex-1 text-left">
+            <span className="block font-[Outfit,ui-sans-serif] text-[13.5px] font-semibold text-[#0b1a24]">Suoni attivi</span>
+            <span className="block text-[12px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif] leading-tight">সাউন্ড চালু</span>
+          </span>
+          <span className={`relative w-[46px] h-[27px] rounded-full transition-colors ${s.sfx ? "bg-[#12a37c]" : "bg-[#cfded8]"}`}>
+            <span className={`absolute top-[3px] w-[21px] h-[21px] rounded-full bg-white shadow transition-all ${s.sfx ? "left-[22px]" : "left-[3px]"}`} />
+          </span>
+        </button>
+        <label className="block text-[12px] font-semibold text-[#6b7f8d] mt-2">Volume · ভলিউম
+          <input type="range" min={0} max={1} step={0.05} value={s.sfxVol} onChange={(e) => setSfx(s.sfx, parseFloat(e.target.value))} onPointerUp={() => sfx("sfx_tap")} className="w-full h-9 accent-[#12a37c]" />
+        </label>
+        <div className="flex flex-wrap gap-1.5 mt-1.5">{SFX_NAMES.map((n) => <button key={n} onClick={() => sfx(n)} className="press text-[11.5px] font-semibold text-[#0b6b52] bg-[#eef6f2] border border-[#dcebe7] rounded-full px-2.5 min-h-[34px]">{n.replace("sfx_", "")}</button>)}</div>
         <div className="text-xs text-slate-500 mt-1">Generati con Web Audio, nessun file mp3. · Web Audio দিয়ে তৈরি, mp3 নেই।</div>
       </Card>
       <Card>
         <Bi it="Dati e progressi" bn="ডেটা ও অগ্রগতি (সব localStorage-এ: patenteB_v1)" />
-        <div className="grid grid-cols-2 gap-2 mt-2"><Btn onClick={doExport}>⬇ Esporta JSON</Btn><Btn kind="sec" onClick={() => fileRef.current?.click()}>⬆ Importa JSON</Btn></div>
+        <div className="grid grid-cols-2 gap-2 mt-2"><Btn kind="sec" onClick={doExport}>⬇ Esporta</Btn><Btn kind="sec" onClick={() => fileRef.current?.click()}>⬆ Importa</Btn></div>
         <input ref={fileRef} type="file" accept="application/json" className="hidden" onChange={(e) => e.target.files?.[0] && doImport(e.target.files[0])} />
         <Btn kind="red" className="mt-2" onClick={() => { if (confirm("Cancellare tutto? · সব মুছবে?")) { resetAll(); setMsg("Azzerato · রিসেট"); } }}>🗑 Azzera tutto · সব মুছো</Btn>
         {msg && <div className="text-sm mt-2 font-semibold">{msg}</div>}

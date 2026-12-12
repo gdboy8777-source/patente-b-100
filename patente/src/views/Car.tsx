@@ -3,7 +3,7 @@ import { CAR, CAR_CH } from "../data/car";
 import { CarScene, CAM_VIEWS } from "../three/car3d";
 import { sfx } from "../lib/sfx";
 import { update, useStore } from "../lib/store";
-import { Bi, Btn, Card, Note, Speak } from "../lib/ui";
+import { Bi, Btn, Card, Chip, Note, Speak } from "../lib/ui";
 
 export default function Car() {
   const s = useStore();
@@ -26,18 +26,41 @@ export default function Car() {
   const same = part ? CAR.filter((p) => p.z === part.z) : [];
   return (
     <div className="space-y-3">
-      <Card className="!p-2">
-        <div className="relative w-full h-[300px] rounded-xl overflow-hidden bg-[#e9f1ee]"><canvas ref={cv} className="w-full h-full block" /></div>
-        {err && <Note>WebGL non disponibile su questo dispositivo. · এই ডিভাইসে 3D চলছে না।</Note>}
-        <div className="grid grid-cols-3 gap-2 mt-2">
-          {CAM_VIEWS.map((v) => <button key={v.k} onClick={() => doView(v.k)} className={`min-h-[44px] px-1 rounded-xl text-[13px] leading-tight font-semibold border ${view === v.k ? "bg-[#0e7a4e] text-white" : "bg-white"}`}>{v.it}<span className="block text-[10px] font-normal leading-none mt-0.5">{v.bn}</span></button>)}
+      <Card className="!p-0 overflow-hidden">
+        <div className="relative mesh grain p-3">
+          <div className="relative rounded-[18px] overflow-hidden bg-white/8 border border-white/15">
+            <div className="w-full h-[290px] sm:h-[360px]"><canvas ref={cv} className="w-full h-full block" /></div>
+            <div className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/25 backdrop-blur px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white/90">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#b7e64a]" /> veicolo 3D
+            </div>
+            <div className="absolute bottom-2.5 right-2.5 flex gap-1.5">
+              {[
+                { on: cut, set: () => { const v = !cut; setCut(v); sc.current?.setCut(v); }, i: "✂️", l: "Interno" },
+                { on: hood, set: () => { const v = !hood; setHood(v); sc.current?.setHood(v); }, i: "🔧", l: "Cofano" },
+                { on: expl, set: () => { const v = !expl; setExpl(v); sc.current?.setExplode(v); }, i: "🧩", l: "Separa" },
+              ].map((b) => (
+                <button key={b.l} onClick={b.set} aria-pressed={b.on} title={b.l}
+                  className={`press w-10 h-10 rounded-[12px] grid place-items-center text-[15px] border backdrop-blur ${b.on ? "bg-[#b7e64a] border-[#b7e64a] text-[#0b2a1f]" : "bg-black/30 border-white/25 text-white"}`}>{b.i}</button>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="grid grid-cols-3 gap-2 mt-2">
-          <Btn kind={cut ? "blue" : "sec"} onClick={() => { const v = !cut; setCut(v); sc.current?.setCut(v); }}>✂️ Interno<div className="text-[10px] font-normal">ভেতর দেখাও</div></Btn>
-          <Btn kind={hood ? "blue" : "sec"} onClick={() => { const v = !hood; setHood(v); sc.current?.setHood(v); }}>🔧 Cofano<div className="text-[10px] font-normal">বোনেট খোলো</div></Btn>
-          <Btn kind={expl ? "blue" : "sec"} onClick={() => { const v = !expl; setExpl(v); sc.current?.setExplode(v); }}>🧩 Separa<div className="text-[10px] font-normal">আলাদা করো</div></Btn>
+        {err && <div className="px-3 pb-3"><Note>WebGL non disponibile su questo dispositivo. · এই ডিভাইসে 3D চলছে না।</Note></div>}
+        <div className="p-3 pt-2.5">
+          <div className="cattabs flex gap-1.5 overflow-x-auto pb-0.5 -mx-1 px-1">
+            {CAM_VIEWS.map((v) => (
+              <button key={v.k} onClick={() => doView(v.k)}
+                className={`press shrink-0 min-h-[38px] px-3 rounded-full text-[12px] font-semibold border whitespace-nowrap ${view === v.k ? "bg-[#0b6b52] text-white border-[#0b6b52]" : "bg-white text-[#24384a] border-[#dcebe7]"}`}>
+                {v.it}<span className="ml-1 font-[Hind_Siliguri,ui-sans-serif] text-[10.5px] opacity-70">{v.bn}</span>
+              </button>
+            ))}
+          </div>
+          <div className="mt-2 flex items-center gap-1.5 text-[11px] text-[#8ba3ad]">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M8 9V5a2 2 0 114 0v4M12 9V4a2 2 0 114 0v5M16 9V6a2 2 0 114 0v8a7 7 0 01-7 7h-2a6 6 0 01-6-6v-3a2 2 0 014 0" stroke="#8ba3ad" strokeWidth="1.8" strokeLinecap="round" /></svg>
+            Trascina per ruotare · pizzica per zoom · tocca un pezzo
+            <span className="font-[Hind_Siliguri,ui-sans-serif]">· টেনে ঘোরাও, অংশে ছোঁও</span>
+          </div>
         </div>
-        <div className="text-xs text-slate-500 mt-1">Trascina per ruotare, pizzica per zoom, tocca un pezzo. · টেনে ঘোরাও, চিমটি দিয়ে জুম, অংশে ছোঁও।</div>
       </Card>
       {part && (
         <Card className="ring-2 ring-[#f2b400]">
@@ -47,15 +70,19 @@ export default function Car() {
           <Btn kind={s.carDone[part.id] ? "pri" : "sec"} className="mt-2" onClick={() => update((x) => { x.carDone[part.id] = !x.carDone[part.id]; })}>{s.carDone[part.id] ? "✅ Riconosciuta · চিনেছি" : "☐ Segna come riconosciuta · চিনেছি চিহ্ন"}</Btn>
         </Card>
       )}
-      <div className="cattabs flex gap-2 overflow-x-auto pb-1">
-        {CAR_CH.map((c) => <button key={c.k} onClick={() => setCh(c.k)} className={`shrink-0 min-h-[44px] px-3 rounded-full text-sm font-semibold border ${ch === c.k ? "bg-[#0e7a4e] text-white" : "bg-white"}`}>{c.it.split(" — ")[0]} · {c.n}<span className="block text-[10px] font-normal leading-none">{c.bn}</span></button>)}
+      <div className="cattabs flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+        {CAR_CH.map((c) => <Chip key={c.k} active={ch === c.k} onClick={() => setCh(c.k)} sub={<>{c.bn} · {c.n}</>}>{c.it.split(" — ")[0]}</Chip>)}
       </div>
       <div className="space-y-1.5">
         {CAR.filter((p) => p.ch === ch).map((p) => (
-          <button key={p.id} onClick={() => pick(p.id)} className={`w-full text-left flex items-center gap-2 rounded-xl border px-3 min-h-[52px] bg-white ${sel === p.id ? "border-[#f2b400] ring-2 ring-[#f2b400]" : "border-slate-200"}`}>
-            <span className="flex-1"><span className="font-semibold">{p.it}</span><span className="block text-sm text-slate-600">{p.bn}</span></span>
-            {p.check && <span title="controllo" className="text-xs bg-emerald-100 rounded px-1">🔍</span>}
-            <span>{s.carDone[p.id] ? "✅" : ""}</span>
+          <button key={p.id} onClick={() => pick(p.id)}
+            className={`press w-full text-left flex items-center gap-2.5 rounded-[14px] border px-3 py-2.5 min-h-[52px] transition-colors ${sel === p.id ? "border-[#12a37c] bg-[#f2faf6] shadow-[0_0_0_3px_rgba(18,163,124,.12)]" : "border-[#e8f2ee] bg-white hover:border-[#bfe0d5]"}`}>
+            <span className="flex-1 min-w-0">
+              <span className="block font-[Outfit,ui-sans-serif] text-[13.5px] font-semibold text-[#0b1a24] leading-tight">{p.it}</span>
+              <span className="block text-[12px] text-[#6b7f8d] leading-tight font-[Hind_Siliguri,ui-sans-serif] truncate">{p.bn}</span>
+            </span>
+            {p.check && <span title="controllo pratico" className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#c98a12] bg-[#fdf3dd] rounded-full px-1.5 py-[2px] shrink-0">check</span>}
+            {s.carDone[p.id] && <span className="w-5 h-5 rounded-full bg-[#12a37c] grid place-items-center shrink-0"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></svg></span>}
           </button>
         ))}
       </div>

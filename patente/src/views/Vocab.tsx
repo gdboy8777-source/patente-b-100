@@ -3,7 +3,7 @@ import { VOCAB, VOCAB_CATS } from "../data/vocab";
 import { nav } from "../lib/nav";
 import { sfx } from "../lib/sfx";
 import { leitnerAnswer, todayStr, update, useStore } from "../lib/store";
-import { Bi, Btn, Card, Modal, Speak } from "../lib/ui";
+import { Btn, Card, Chip, Modal, Speak } from "../lib/ui";
 import type { Go } from "../lib/nav";
 
 export default function Vocab({ go }: { go: Go }) {
@@ -16,34 +16,89 @@ export default function Vocab({ go }: { go: Go }) {
       (!ql || w.it.toLowerCase().includes(ql) || w.bn.includes(q.trim())));
   }, [cat, q, unk, due, s.vocab, s.leitner]);
   const cur = fc !== null ? list[fc] : null;
+  const vocabK = VOCAB.filter((w) => s.vocab[w.id]).length;
   const answer = (ok: boolean) => { if (!cur) return; sfx(ok ? "sfx_correct" : "sfx_wrong"); update((x) => { x.vocab[cur.id] = ok; leitnerAnswer(x, "vocab:" + cur.id, ok); }); setFlip(false); if (fc! < list.length - 1) setFc(fc! + 1); else setFc(null); };
   return (
     <div className="space-y-3">
-      <Card>
-        <Bi big it={`Vocabolario · ${VOCAB.length} parole`} bn={`শব্দভাণ্ডার · ${VOCAB.length}টি শব্দ, ৯ ক্যাটাগরি`} />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca · খোঁজো…" className="mt-2 w-full border rounded-xl px-3 min-h-[44px]" />
-        <div className="flex flex-wrap gap-2 mt-2">
-          <label className="flex items-center gap-2 min-h-[44px] text-sm"><input type="checkbox" className="w-5 h-5" checked={unk} onChange={(e) => setUnk(e.target.checked)} /> Da imparare · শিখিনি</label>
-          <label className="flex items-center gap-2 min-h-[44px] text-sm"><input type="checkbox" className="w-5 h-5" checked={due} onChange={(e) => setDue(e.target.checked)} /> Da ripassare · আজকের</label>
-          <Btn disabled={!list.length} onClick={() => { setFc(0); setFlip(false); }}>▶ Flashcard</Btn>
+      <Card className="!p-0 overflow-hidden">
+        <div className="relative mesh grain px-4 pt-4 pb-3.5 text-white">
+          <div className="relative flex items-start gap-3">
+            <div className="flex-1 min-w-0">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#d9f7e9]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#b7e64a]" /> {VOCAB_CATS.length} categorie
+              </div>
+              <h1 className="mt-2 font-[Outfit,ui-sans-serif] text-[21px] font-extrabold leading-tight tracking-[-0.02em]">Vocabolario</h1>
+              <p className="text-[12px] text-[#a9d6c2] font-[Hind_Siliguri,ui-sans-serif]">{VOCAB.length}টি শব্দ · italiano → বাংলা</p>
+            </div>
+            <div className="text-right shrink-0">
+              <div className="font-[Outfit,ui-sans-serif] text-[19px] font-extrabold leading-none tnum">{vocabK}</div>
+              <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#a9d6c2]">imparate</div>
+              <div className="text-[10px] text-[#8fc4ad] font-[Hind_Siliguri,ui-sans-serif]">শেখা</div>
+            </div>
+          </div>
+          <div className="relative mt-3 flex items-center gap-2">
+            <div className="relative flex-1">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="absolute left-3 top-1/2 -translate-y-1/2">
+                <circle cx="11" cy="11" r="7" stroke="#8fc4ad" strokeWidth="2.2" /><path d="M16.5 16.5L21 21" stroke="#8fc4ad" strokeWidth="2.2" strokeLinecap="round" />
+              </svg>
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca · খোঁজো…"
+                className="w-full min-h-[44px] rounded-[13px] bg-white/95 pl-9 pr-3 text-[14px] text-[#0b1a24] placeholder:text-[#8ba3ad] border border-white/40 outline-none focus:bg-white" />
+            </div>
+            <Btn kind="lime" className="shrink-0" disabled={!list.length} onClick={() => { setFc(0); setFlip(false); }}>Flashcard</Btn>
+          </div>
+        </div>
+        <div className="flex items-center gap-2 px-4 py-2.5 bg-white">
+          {[
+            { on: unk, set: () => setUnk(!unk), l: "Da imparare", b: "শিখিনি" },
+            { on: due, set: () => setDue(!due), l: "Da ripassare", b: "আজকের" },
+          ].map((x) => (
+            <button key={x.l} onClick={x.set} className={`press flex-1 flex items-center justify-center gap-1.5 px-2 min-h-[40px] rounded-[12px] border text-[11.5px] font-semibold min-w-0 truncate transition-colors ${x.on ? "bg-[#eaf7f1] border-[#bfe9d5] text-[#0b6b52]" : "bg-white border-[#e8f2ee] text-[#6b7f8d]"}`}>
+              <span className={`w-4 h-4 rounded-[5px] border-2 grid place-items-center shrink-0 ${x.on ? "bg-[#12a37c] border-[#12a37c]" : "border-[#c3d9d1]"}`}>
+                {x.on ? <svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg> : null}
+              </span>
+              {x.l}
+            </button>
+          ))}
         </div>
       </Card>
-      <div className="cattabs flex gap-2 overflow-x-auto pb-1">
-        <button onClick={() => setCat("all")} className={`shrink-0 min-h-[44px] px-3 rounded-full text-sm font-semibold border ${cat === "all" ? "bg-[#0e7a4e] text-white" : "bg-white"}`}>Tutte · সব ({VOCAB.length})</button>
-        {VOCAB_CATS.map((c) => <button key={c.k} onClick={() => setCat(c.k)} className={`shrink-0 min-h-[44px] px-3 rounded-full text-sm font-semibold border ${cat === c.k ? "bg-[#0e7a4e] text-white" : "bg-white"}`}>{c.it}<span className="block text-[10px] font-normal leading-none">{c.bn} · {VOCAB.filter((w) => w.c === c.k).length}</span></button>)}
-      </div>
-      <div className="space-y-2">
-        {list.map((w, i) => (
-          <div key={w.id} className="bg-white rounded-2xl border border-emerald-900/10 p-3 flex gap-2 items-start">
-            <button className="flex-1 text-left min-h-[44px]" onClick={() => { setFc(i); setFlip(true); }}>
-              <Bi it={w.it} bn={w.bn} />
-              {w.tip && <div className="text-xs text-amber-800 mt-1">💡 {w.tip}</div>}
-            </button>
-            <Speak text={w.it} />
-            <button aria-label="imparata" onClick={() => update((x) => { x.vocab[w.id] = !x.vocab[w.id]; })} className="min-w-[44px] min-h-[44px] rounded-full bg-emerald-50 text-lg">{s.vocab[w.id] ? "✅" : "⬜"}</button>
-          </div>
+
+      <div className="cattabs flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+        <Chip active={cat === "all"} onClick={() => setCat("all")} icon="★" sub={<>সব · {VOCAB.length}</>}>Tutte</Chip>
+        {VOCAB_CATS.map((c) => (
+          <Chip key={c.k} active={cat === c.k} onClick={() => setCat(c.k)} sub={<>{c.bn} · {VOCAB.filter((w) => w.c === c.k).length}</>}>{c.it}</Chip>
         ))}
       </div>
+
+      <div className="grid grid-cols-1 gap-2 stagger">
+        {list.map((w, i) => {
+          const done = !!s.vocab[w.id];
+          return (
+            <div key={w.id} className={`group bg-white rounded-[18px] border card-elev p-3 flex gap-2.5 items-start transition-colors ${done ? "border-[#c8e9db] bg-[#fbfefc]" : "border-[#e4f0ea]"}`}>
+              <button className="flex-1 min-w-0 text-left min-h-[44px]" onClick={() => { setFc(i); setFlip(false); }}>
+                <div className="flex items-baseline gap-2">
+                  <span className="font-[Outfit,ui-sans-serif] text-[15px] font-semibold text-[#0b1a24] leading-tight">{w.it}</span>
+                  {done && <span className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#0b6b52] bg-[#eaf7f1] rounded-full px-1.5 py-[1px] shrink-0">ok</span>}
+                </div>
+                <div className="mt-0.5 font-[Hind_Siliguri,ui-sans-serif] text-[13px] text-[#4a6172] leading-snug">{w.bn}</div>
+                {w.tip && (
+                  <div className="mt-1.5 flex gap-1.5 text-[11.5px] leading-snug text-[#7a5a10] bg-[#fffaf0] border border-[#f6e7bf] rounded-[10px] px-2 py-1.5">
+                    <span className="shrink-0">💡</span><span className="font-[Hind_Siliguri,ui-sans-serif]">{w.tip}</span>
+                  </div>
+                )}
+              </button>
+              <div className="flex flex-col items-center gap-1.5 shrink-0">
+                <Speak text={w.it} />
+                <button aria-label="imparata" aria-pressed={done} onClick={() => update((x) => { x.vocab[w.id] = !x.vocab[w.id]; })}
+                  className={`press w-[42px] h-[42px] rounded-full grid place-items-center border ${done ? "bg-[#12a37c] border-[#12a37c]" : "bg-[#f4f8f6] border-[#e0ece7]"}`}>
+                  {done ? <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    : <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#8ba3ad" strokeWidth="2.4" strokeLinecap="round" /></svg>}
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
       {cur && (
         <Modal onClose={() => setFc(null)}>
           <div className="flex justify-between items-center mb-2"><div className="text-sm text-slate-600">{fc! + 1} / {list.length} · {VOCAB_CATS.find((c) => c.k === cur.c)?.it}</div><Btn kind="ghost" onClick={() => setFc(null)}>✕</Btn></div>

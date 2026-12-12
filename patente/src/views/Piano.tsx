@@ -2,49 +2,126 @@ import { useState } from "react";
 import { PLAN, ROUTINE, topicName } from "../data/core";
 import { SIMS } from "../data/sims";
 import { dayNumber, update, useStore } from "../lib/store";
-import { Bi, Btn, Card } from "../lib/ui";
+import { Bar, Btn, Card, Ring } from "../lib/ui";
 import type { Go } from "../lib/nav";
 
 export default function Piano({ go }: { go: Go }) {
   const s = useStore(); const today = dayNumber(s);
   const [open, setOpen] = useState<number>(today);
+  const totalTasks = PLAN.length * ROUTINE.length;
+  const totalDone = Object.values(s.done).filter(Boolean).length;
   return (
     <div className="space-y-3">
-      <Card>
-        <Bi big it="Piano di 16 giorni" bn="১৬ দিনের পড়ার প্ল্যান" />
-        <div className="text-sm text-slate-600 mt-1">Inizio / শুরু: <input type="date" className="border rounded px-2 min-h-[44px]" value={s.start} onChange={(e) => update((x) => { x.start = e.target.value; })} /></div>
+      <Card className="!p-0 overflow-hidden">
+        <div className="relative mesh grain px-4 py-4 text-white">
+          <div className="relative flex items-center gap-4">
+            <div className="flex-1 min-w-0">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#d9f7e9]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#b7e64a]" /> Piano · প্ল্যান
+              </div>
+              <h1 className="mt-2 font-[Outfit,ui-sans-serif] text-[21px] font-extrabold leading-tight tracking-[-0.02em]">16 giorni</h1>
+              <p className="text-[12px] text-[#a9d6c2] font-[Hind_Siliguri,ui-sans-serif]">দিন {today} · প্রতিদিন পাঁচটি ধাপ</p>
+            </div>
+            <Ring v={totalDone / totalTasks} size={72} stroke={8} color="#b7e64a">
+              <div className="text-center">
+                <div className="font-[Outfit,ui-sans-serif] text-[17px] font-extrabold leading-none tnum">{Math.round((totalDone / totalTasks) * 100)}%</div>
+                <div className="text-[9px] font-bold uppercase tracking-[0.1em] text-[#a9d6c2]">totale</div>
+              </div>
+            </Ring>
+          </div>
+          <div className="relative mt-3 rounded-[14px] bg-white/10 border border-white/15 px-3 py-2 flex items-center gap-2">
+            <span className="text-[11.5px] font-semibold text-[#d9f7e9]">Inizio · শুরু</span>
+            <input type="date" value={s.start} onChange={(e) => update((x) => { x.start = e.target.value; })}
+              className="ml-auto min-h-[34px] rounded-[9px] bg-white/95 px-2 text-[12.5px] font-semibold text-[#0b1a24] border-0 outline-none" />
+          </div>
+        </div>
       </Card>
-      {PLAN.map((d) => {
-        const ids = ROUTINE.map((_, i) => `d${d.n}t${i + 1}`); const dn = ids.filter((i) => s.done[i]).length;
-        return (
-          <Card key={d.n} className={d.n === today ? "ring-2 ring-[#0e7a4e]" : ""}>
-            <button className="w-full text-left min-h-[44px]" onClick={() => setOpen(open === d.n ? 0 : d.n)}>
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-[#0e7a4e] text-white font-bold flex items-center justify-center shrink-0">{d.n}</div>
-                <div className="flex-1"><Bi it={d.it} bn={d.bn} /></div>
-                <div className="text-sm font-bold text-emerald-800">{dn}/{ids.length}</div>
-              </div>
-            </button>
-            {open === d.n && (
-              <div className="mt-3 space-y-2">
-                {d.topics.length > 0 && <div className="text-sm">Topic: {d.topics.map((t) => `${t}. ${topicName(t).it}`).join(" · ")}</div>}
-                {ROUTINE.map((r, i) => (
-                  <label key={i} className="flex gap-3 items-start min-h-[44px]">
-                    <input type="checkbox" className="mt-1 w-6 h-6 accent-[#0e7a4e]" checked={!!s.done[ids[i]]} onChange={(e) => update((x) => { x.done[ids[i]] = e.target.checked; })} />
-                    <div><div className="text-xs text-emerald-800 font-semibold">{r.time}</div><Bi it={r.it} bn={r.bn} /></div>
-                  </label>
-                ))}
-                {d.notes.map((nn, i) => <div key={i} className="bg-emerald-50 rounded-lg p-2 text-sm"><div className="font-medium">{nn.it}</div><div className="text-slate-600">{nn.bn}</div></div>)}
-                {d.sims.length > 0 && <div className="text-sm">Simulazioni: {d.sims.map((id) => SIMS.find((x) => x.id === id)?.it).join(", ")}</div>}
-                <div className="flex flex-wrap gap-2">
-                  <Btn onClick={() => go("quiz", { topic: d.quiz.topic, n: d.quiz.n })}>Quiz {d.quiz.n} · {topicName(d.quiz.topic).it}</Btn>
-                  {d.sims.length > 0 && <Btn kind="sec" onClick={() => go("sim", { id: d.sims[0] })}>Simulazione</Btn>}
+
+      <div className="space-y-2.5">
+        {PLAN.map((d) => {
+          const ids = ROUTINE.map((_, i) => `d${d.n}t${i + 1}`);
+          const dn = ids.filter((i) => s.done[i]).length;
+          const isToday = d.n === today, isPast = d.n < today, full = dn === ids.length;
+          const isOpen = open === d.n;
+          return (
+            <Card key={d.n} className={`!p-0 overflow-hidden ${isToday ? "!border-[#12a37c] shadow-[0_0_0_2px_rgba(18,163,124,.18),0_14px_30px_-22px_rgba(11,107,82,.9)]" : ""}`}>
+              <button className="w-full text-left min-h-[44px] px-3 py-3" onClick={() => setOpen(isOpen ? 0 : d.n)} aria-expanded={isOpen}>
+                <div className="flex items-center gap-3">
+                  <div className={`relative w-[46px] h-[46px] rounded-[15px] grid place-items-center shrink-0 font-[Outfit,ui-sans-serif] font-extrabold text-[17px] tnum ${
+                    full ? "bg-[#12a37c] text-white" : isToday ? "mesh text-white" : isPast ? "bg-[#eef5f2] text-[#8ba3ad]" : "bg-[#f4f8f6] text-[#4a6172]"
+                  }`}>
+                    {full ? <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg> : d.n}
+                    {isToday && !full ? <span className="absolute -bottom-[3px] left-1/2 -translate-x-1/2 h-[3px] w-4 rounded-full bg-[#b7e64a]" /> : null}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      {isToday && <span className="text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#0b6b52] bg-[#eaf7f1] rounded-full px-1.5 py-[1px]">oggi</span>}
+                      {isPast && !full && <span className="text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#c98a12] bg-[#fdf3dd] rounded-full px-1.5 py-[1px]">in ritardo</span>}
+                    </div>
+                    <div className="font-[Outfit,ui-sans-serif] text-[14px] font-semibold leading-tight text-[#0b1a24]">{d.it}</div>
+                    <div className="text-[12px] text-[#6b7f8d] leading-tight font-[Hind_Siliguri,ui-sans-serif] truncate">{d.bn}</div>
+                  </div>
+                  <div className="shrink-0 w-[52px] text-right">
+                    <div className="font-[Outfit,ui-sans-serif] text-[12.5px] font-bold tnum text-[#0b6b52]">{dn}/{ids.length}</div>
+                    <div className="mt-1"><Bar v={dn / ids.length} h={4} /></div>
+                  </div>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className={`shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`}><path d="M6 9l6 6 6-6" stroke="#8ba3ad" strokeWidth="2.4" strokeLinecap="round" /></svg>
                 </div>
-              </div>
-            )}
-          </Card>
-        );
-      })}
+              </button>
+              {isOpen && (
+                <div className="px-3 pb-3 rise">
+                  {d.topics.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mb-2.5">
+                      {d.topics.map((t) => (
+                        <span key={t} className="text-[11.5px] font-semibold text-[#2f6dbd] bg-[#eef4fc] rounded-full px-2 py-[3px]">
+                          {t}. {topicName(t).it}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <div className="space-y-1">
+                    {ROUTINE.map((r, i) => {
+                      const on = !!s.done[ids[i]];
+                      return (
+                        <label key={i} className={`flex gap-2.5 items-start rounded-[13px] px-2 py-2 min-h-[44px] cursor-pointer ${on ? "bg-[#f2faf6]" : "hover:bg-[#f7fbf9]"}`}>
+                          <span className={`mt-[2px] w-[21px] h-[21px] rounded-[7px] border-2 grid place-items-center shrink-0 ${on ? "bg-[#12a37c] border-[#12a37c]" : "border-[#c3d9d1] bg-white"}`}>
+                            {on ? <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></svg> : null}
+                            <input type="checkbox" className="sr-only" checked={on} onChange={(e) => update((x) => { x.done[ids[i]] = e.target.checked; })} />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="font-[Outfit,ui-sans-serif] text-[10px] font-bold uppercase tracking-[0.1em] text-[#12a37c] tnum">{r.time}</span>
+                            <span className="block font-[Outfit,ui-sans-serif] text-[13.5px] font-semibold leading-snug text-[#0b1a24]">{r.it}</span>
+                            <span className="block text-[12px] text-[#6b7f8d] leading-snug font-[Hind_Siliguri,ui-sans-serif]">{r.bn}</span>
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                  {d.notes.length > 0 && (
+                    <div className="mt-2 space-y-1.5">
+                      {d.notes.map((nn, i) => (
+                        <div key={i} className="rounded-[13px] bg-[#f4faf7] border border-[#e2f0e9] px-3 py-2">
+                          <div className="font-[Outfit,ui-sans-serif] text-[12.5px] font-semibold text-[#0b2a1f] leading-snug">{nn.it}</div>
+                          <div className="text-[11.5px] text-[#6b7f8d] leading-snug font-[Hind_Siliguri,ui-sans-serif]">{nn.bn}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {d.sims.length > 0 && (
+                    <div className="mt-2 text-[11.5px] text-[#6b7f8d]">
+                      <b className="text-[#24384a]">Simulazioni:</b> {d.sims.map((id) => SIMS.find((x) => x.id === id)?.it).join(", ")}
+                    </div>
+                  )}
+                  <div className="flex flex-wrap gap-2 mt-2.5">
+                    <Btn onClick={() => go("quiz", { topic: d.quiz.topic, n: d.quiz.n })}>Quiz {d.quiz.n} · {topicName(d.quiz.topic).it}</Btn>
+                    {d.sims.length > 0 && <Btn kind="sec" onClick={() => go("sim", { id: d.sims[0] })}>Simulazione</Btn>}
+                  </div>
+                </div>
+              )}
+            </Card>
+          );
+        })}
+      </div>
     </div>
   );
 }

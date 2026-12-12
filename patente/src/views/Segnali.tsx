@@ -3,7 +3,7 @@ import signsData from "../data/signs.json";
 import { nav } from "../lib/nav";
 import { leitnerAnswer, update, useStore } from "../lib/store";
 import { sfx } from "../lib/sfx";
-import { Bi, Btn, Card, Modal, Note, Speak } from "../lib/ui";
+import { Bi, Btn, Card, Chip, Modal, Note, Speak } from "../lib/ui";
 import type { Go } from "../lib/nav";
 
 type Sign = { id: string; cat: string; it: string; bn: string; figura: string; img: string; tip: string; lic: string; file: string; artist: string; ph?: boolean };
@@ -55,32 +55,87 @@ export default function Segnali({ go }: { go: Go }) {
   const credits = SIGNS.filter((s) => s.lic && s.lic !== "Public domain");
   return (
     <div className="space-y-3">
-      <Card>
-        <Bi big it={`Segnali stradali · ${SIGNS.length}`} bn={`রাস্তার সাইন · মোট ${SIGNS.length}টি (আসল ছবি ${real}টি)`} />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca (italiano / বাংলা / figura)…" className="mt-2 w-full border rounded-xl px-3 min-h-[44px]" />
-        <div className="flex gap-2 mt-2 flex-wrap">
-          <label className="flex items-center gap-2 min-h-[44px] text-sm"><input type="checkbox" className="w-5 h-5" checked={unk} onChange={(e) => setUnk(e.target.checked)} /> Non riconosciuti · না-চেনা</label>
-          <label className="flex items-center gap-2 min-h-[44px] text-sm"><input type="checkbox" className="w-5 h-5" checked={due} onChange={(e) => setDue(e.target.checked)} /> Da ripassare · আজকের</label>
-          <Btn disabled={!list.length} onClick={() => { setFc(0); setFlip(false); sfx("sfx_sign_appear"); }}>▶ Flashcard</Btn>
+      <Card className="!p-0 overflow-hidden">
+        <div className="relative mesh grain px-4 pt-4 pb-3.5 text-white">
+          <div className="relative flex items-start gap-3">
+            <div className="flex-1 min-w-0">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#d9f7e9]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#b7e64a]" /> {real} immagini reali
+              </div>
+              <h1 className="mt-2 font-[Outfit,ui-sans-serif] text-[21px] font-extrabold leading-tight tracking-[-0.02em]">Segnali stradali</h1>
+              <p className="text-[12px] text-[#a9d6c2] font-[Hind_Siliguri,ui-sans-serif]">মোট {SIGNS.length}টি · আসল ছবি {real}টি · DPR 495/1992</p>
+            </div>
+            <div className="text-right shrink-0">
+              <div className="font-[Outfit,ui-sans-serif] text-[19px] font-extrabold leading-none tnum">{Math.round((Object.values(st.signs).filter(Boolean).length / Math.max(1, real)) * 100)}%</div>
+              <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#a9d6c2]">saputi</div>
+              <div className="text-[10px] text-[#8fc4ad] font-[Hind_Siliguri,ui-sans-serif]">চেনা</div>
+            </div>
+          </div>
+          <div className="relative mt-3 flex items-center gap-2">
+            <div className="relative flex-1">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="absolute left-3 top-1/2 -translate-y-1/2">
+                <circle cx="11" cy="11" r="7" stroke="#8fc4ad" strokeWidth="2.2" /><path d="M16.5 16.5L21 21" stroke="#8fc4ad" strokeWidth="2.2" strokeLinecap="round" />
+              </svg>
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca · খোঁজো…"
+                className="w-full min-h-[44px] rounded-[13px] bg-white/95 pl-9 pr-3 text-[14px] text-[#0b1a24] placeholder:text-[#8ba3ad] border border-white/40 outline-none focus:bg-white" />
+            </div>
+            <Btn kind="lime" className="shrink-0" disabled={!list.length} onClick={() => { setFc(0); setFlip(false); sfx("sfx_sign_appear"); }}>Flashcard</Btn>
+          </div>
+        </div>
+        <div className="flex items-center gap-2 px-4 py-2.5 bg-white">
+          {[
+            { on: unk, set: () => setUnk(!unk), l: "Non riconosciuti", b: "না-চেনা" },
+            { on: due, set: () => setDue(!due), l: "Da ripassare", b: "আজকের" },
+          ].map((x) => (
+            <button key={x.l} onClick={x.set} className={`press flex-1 flex items-center justify-center gap-1.5 px-2 min-h-[40px] rounded-[12px] border text-[11.5px] font-semibold min-w-0 truncate transition-colors ${x.on ? "bg-[#eaf7f1] border-[#bfe9d5] text-[#0b6b52]" : "bg-white border-[#e8f2ee] text-[#6b7f8d]"}`}>
+              <span className={`w-4 h-4 rounded-[5px] border-2 grid place-items-center ${x.on ? "bg-[#12a37c] border-[#12a37c]" : "border-[#c3d9d1]"}`}>
+                {x.on ? <svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg> : null}
+              </span>
+              {x.l}<span className="font-normal font-[Hind_Siliguri,ui-sans-serif] opacity-70 hidden xs:inline">· {x.b}</span>
+            </button>
+          ))}
         </div>
       </Card>
-      <div className="cattabs flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" style={{ scrollbarWidth: "thin" }}>
+
+      <div className="cattabs flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
         {SIGN_CATS.map((c) => (
-          <button key={c.k} onClick={() => setCat(c.k)} className={`shrink-0 min-h-[44px] px-3 rounded-full text-sm font-semibold border ${cat === c.k ? "bg-[#0e7a4e] text-white border-[#0e7a4e]" : "bg-white text-slate-700"}`}>{c.icon} {c.it}<span className="block text-[10px] font-normal leading-none">{c.bn}{c.k !== "all" ? ` · ${famImg(c.k)}` : ""}</span></button>
+          <Chip key={c.k} active={cat === c.k} onClick={() => setCat(c.k)} icon={c.icon} sub={<>{c.bn}{c.k !== "all" ? ` · ${famImg(c.k)}` : ""}</>}>
+            {c.it}
+          </Chip>
         ))}
       </div>
-      <div className="text-sm text-slate-600">{list.length} segnali · {list.length}টি সাইন · {list.filter((s) => !s.ph).length} con immagine · {list.filter((s) => s.ph).length} senza · {list.filter((s) => s.figura).length} con figura</div>
-      <div className="grid grid-cols-2 gap-2">
-        {list.map((s, i) => (
-          <button key={s.id} onClick={() => { setFc(i); setFlip(true); }} className="text-left bg-white rounded-2xl border border-emerald-900/10 p-2 shadow-sm min-h-[44px]">
-            <Img s={s} cls="w-full h-24 mb-1" />
-            <div className="text-[13px] font-semibold leading-tight break-words">{s.it}</div>
-            {s.figura && <div className="text-[11px] text-slate-500">figura {normFig(s.figura)}</div>}
-            <div className="text-[12px] text-slate-600 leading-tight">{s.bn}</div>
-            <div className="text-[11px] mt-0.5">{st.signs[s.id] === true ? "✅" : st.signs[s.id] === false ? "❌" : ""}</div>
-          </button>
-        ))}
+
+      <div className="flex items-center gap-2 text-[12px] text-[#6b7f8d]">
+        <span className="font-[Outfit,ui-sans-serif] font-bold text-[#0b1a24] tnum">{list.length}</span> segnali
+        <span className="text-[#c3d9d1]">·</span> {list.filter((s) => !s.ph).length} con immagine
+        <span className="text-[#c3d9d1]">·</span> {list.filter((s) => s.ph).length} senza
       </div>
+
+      <div className="grid grid-cols-2 gap-2.5 stagger">
+        {list.map((s, i) => {
+          const st2 = st.signs[s.id];
+          return (
+            <button key={s.id} onClick={() => { setFc(i); setFlip(true); }}
+              className="press group relative text-left bg-white rounded-[18px] border border-[#e4f0ea] card-elev card-hover p-2.5 overflow-hidden">
+              <div className="relative rounded-[13px] bg-[#f7fbf9] border border-[#eef5f2] flex items-center justify-center overflow-hidden" style={{ height: 88 }}>
+                <Img s={s} cls="max-w-full max-h-full p-1.5" />
+                {st2 !== undefined && (
+                  <span className={`absolute top-1.5 right-1.5 w-5 h-5 rounded-full grid place-items-center ${st2 ? "bg-[#12a37c]" : "bg-[#e0454f]"}`}>
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+                      {st2 ? <path d="M4 12.5l5 5L20 6.5" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+                           : <path d="M6 6l12 12M18 6L6 18" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" />}
+                    </svg>
+                  </span>
+                )}
+              </div>
+              <div className="mt-1.5 font-[Outfit,ui-sans-serif] text-[12.5px] font-semibold leading-[1.25] text-[#0b1a24] break-words line-clamp-2">{s.it}</div>
+              <div className="text-[11.5px] text-[#6b7f8d] leading-[1.3] font-[Hind_Siliguri,ui-sans-serif] break-words line-clamp-2">{s.bn}</div>
+              {s.figura && <div className="mt-1 inline-block text-[9.5px] font-semibold tracking-[0.02em] text-[#8ba3ad] bg-[#f4f8f6] rounded-full px-1.5 py-[1px] tnum">fig. {normFig(s.figura)}</div>}
+            </button>
+          );
+        })}
+      </div>
+
       {cur && (
         <Modal onClose={() => setFc(null)}>
           <div className="flex justify-between items-center mb-2"><div className="text-sm text-slate-600">{fc! + 1} / {list.length}</div><Btn kind="ghost" onClick={() => setFc(null)}>✕ Chiudi · বন্ধ</Btn></div>

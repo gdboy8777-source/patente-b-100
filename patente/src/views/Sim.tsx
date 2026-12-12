@@ -4,7 +4,7 @@ import { SimScene } from "../three/sim3d";
 import { nav } from "../lib/nav";
 import { sfx } from "../lib/sfx";
 import { update, useStore } from "../lib/store";
-import { Bi, Btn, Card, Note, Speak } from "../lib/ui";
+import { Card, Chip, Note, Speak } from "../lib/ui";
 
 export default function SimView() {
   const s = useStore();
@@ -22,48 +22,97 @@ export default function SimView() {
   const list = SIMS.filter((x) => cat === "all" || x.cat === cat);
   return (
     <div className="space-y-3">
-      <Card className="!p-2">
-        <div className="relative w-full h-[260px] rounded-xl overflow-hidden bg-sky-100"><canvas ref={cv} className="w-full h-full block" /></div>
-        {err && <Note>WebGL non disponibile. · 3D চলছে না।</Note>}
-        <div className="flex gap-2 mt-2"><Btn kind="sec" className="flex-1" onClick={() => { sc.current?.restart(); sfx(cur.sfx); }}>↺ Riavvia · আবার</Btn><Btn kind="sec" className="flex-1" onClick={() => sc.current?.resetCam()}>🎥 Camera · ক্যামেরা</Btn></div>
-        <div className="text-xs text-slate-500 mt-1">Trascina col dito per girare. · আঙুল দিয়ে টেনে ঘোরাও।</div>
+      <Card className="!p-0 overflow-hidden">
+        <div className="relative mesh grain p-3">
+          <div className="relative rounded-[18px] overflow-hidden bg-[#dff0e2] border border-white/15">
+            <div className="h-[250px] sm:h-[330px]"><canvas ref={cv} className="w-full h-full block" /></div>
+            <div className="absolute top-2.5 left-2.5 rounded-full bg-black/30 backdrop-blur px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white/90">
+              {cur.id} · 3D
+            </div>
+            <div className="absolute bottom-2.5 right-2.5 flex gap-1.5">
+              <button onClick={() => { sc.current?.restart(); sfx(cur.sfx); }} aria-label="Riavvia" title="Riavvia"
+                className="press w-10 h-10 rounded-[12px] grid place-items-center bg-black/30 border border-white/25 text-white backdrop-blur">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 10a8 8 0 1114 5" stroke="#fff" strokeWidth="2.1" strokeLinecap="round" /><path d="M4 4v6h6" stroke="#fff" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+              <button onClick={() => sc.current?.resetCam()} aria-label="Camera" title="Camera"
+                className="press w-10 h-10 rounded-[12px] grid place-items-center bg-black/30 border border-white/25 text-white backdrop-blur">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M3 8.5A2.5 2.5 0 015.5 6h1.7l1.2-2h6.2l1.2 2h1.7A2.5 2.5 0 0121 8.5v8A2.5 2.5 0 0118.5 19h-13A2.5 2.5 0 013 16.5z" stroke="#fff" strokeWidth="1.9" /><circle cx="12" cy="12.5" r="3.2" stroke="#fff" strokeWidth="1.9" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        {err && <div className="px-3 pb-2"><Note>WebGL non disponibile. · 3D চলছে না।</Note></div>}
+        <div className="px-3 pb-2.5 text-[11px] text-[#8ba3ad]">Trascina col dito per girare · আঙুল দিয়ে টেনে ঘোরাও</div>
       </Card>
+
       <Card>
-        <div className="text-xs text-emerald-800 font-bold">{cur.id.toUpperCase()} · {SIM_CATS.find((c) => c.k === cur.cat)?.it}</div>
-        <Bi big it={cur.it} bn={cur.bn} />
-        <div className="mt-3 font-semibold">{cur.qi}</div><div className="text-slate-700">{cur.qb}</div>
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#0b6b52] bg-[#eaf7f1] rounded-full px-2 py-1">{cur.id}</span>
+          <span className="text-[11.5px] font-semibold text-[#6b7f8d]">{SIM_CATS.find((c) => c.k === cur.cat)?.it}</span>
+          <span className="ml-auto text-[11px] text-[#8ba3ad] font-[Hind_Siliguri,ui-sans-serif]">{SIM_CATS.find((c) => c.k === cur.cat)?.bn}</span>
+        </div>
+        <div className="mt-2 font-[Outfit,ui-sans-serif] text-[17px] font-bold leading-tight tracking-[-0.015em] text-[#0b1a24]">{cur.it}</div>
+        <div className="text-[13px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif] leading-snug">{cur.bn}</div>
+        <div className="mt-3 rounded-[16px] bg-[#f4faf7] border border-[#e2f0e9] p-3">
+          <div className="font-[Outfit,ui-sans-serif] text-[14px] font-semibold leading-snug text-[#0b1a24]">{cur.qi}</div>
+          <div className="mt-1 text-[13px] text-[#4a6172] leading-snug font-[Hind_Siliguri,ui-sans-serif]">{cur.qb}</div>
+        </div>
         <div className="mt-2 space-y-2">
           {cur.opts.map((o, i) => {
-            const shown = pickd !== null; const mine = pickd === i;
+            const shown = pickd !== null; const mine = pickd === i; const ok = !!o[2];
+            const cls = shown
+              ? ok ? "border-[#12a37c] bg-[#f1fbf6]" : mine ? "border-[#e0454f] bg-[#fdf5f5]" : "border-[#e8f2ee] bg-white opacity-60"
+              : "border-[#e4f0ea] bg-white hover:border-[#bfe0d5]";
             return (
-              <button key={i} onClick={() => { if (pickd !== null) return; setPickd(i); sfx(o[2] ? "sfx_correct" : "sfx_wrong"); if (o[2]) update((x) => { x.simDone[cur.id] = true; }); }}
-                className={`w-full text-left rounded-xl border-2 p-3 min-h-[52px] ${shown ? (o[2] ? "border-emerald-600 bg-emerald-50" : mine ? "border-red-500 bg-red-50" : "border-slate-200 bg-white") : "border-slate-200 bg-white"}`}>
-                <div className="font-semibold">{o[0]}</div><div className="text-slate-600 text-sm">{o[1]}</div>
-                {shown && (o[2] || mine) && <div className="text-sm mt-1"><b>{o[2] ? "✓ Giusto · ঠিক:" : "✗ Sbagliato · ভুল:"}</b> {o[3]}</div>}
+              <button key={i} onClick={() => { if (pickd !== null) return; setPickd(i); sfx(ok ? "sfx_correct" : "sfx_wrong"); if (ok) update((x) => { x.simDone[cur.id] = true; }); }}
+                className={`press w-full text-left rounded-[16px] border-2 p-3 min-h-[52px] transition-colors ${cls}`}>
+                <div className="flex items-start gap-2.5">
+                  <span className={`mt-[2px] w-[22px] h-[22px] rounded-full grid place-items-center shrink-0 font-[Outfit,ui-sans-serif] text-[11.5px] font-bold border ${shown && ok ? "bg-[#12a37c] border-[#12a37c] text-white" : shown && mine ? "bg-[#e0454f] border-[#e0454f] text-white" : "border-[#dcebe7] text-[#8ba3ad]"}`}>
+                    {shown && ok ? "✓" : shown && mine ? "✗" : String.fromCharCode(65 + i)}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-[Outfit,ui-sans-serif] text-[14px] font-semibold leading-snug text-[#0b1a24]">{o[0]}</span>
+                    <span className="block text-[12.5px] text-[#6b7f8d] leading-snug font-[Hind_Siliguri,ui-sans-serif]">{o[1]}</span>
+                    {shown && (ok || mine) && <span className="block mt-1.5 text-[12.5px] leading-snug text-[#24384a]"><b className={ok ? "text-[#0b6b52]" : "text-[#c0353f]"}>{ok ? "Giusto · ঠিক:" : "Sbagliato · ভুল:"}</b> {o[3]}</span>}
+                  </span>
+                </div>
               </button>
             );
           })}
         </div>
         {pickd !== null && (
-          <div className="mt-3 space-y-2">
-            <div className="text-sm font-bold">Cosa fare, passo per passo · ধাপে ধাপে করণীয়</div>
-            <ol className="space-y-1">{cur.steps.map((st, i) => <li key={i} className="flex gap-2 text-sm"><span className="w-6 h-6 rounded-full bg-[#0e7a4e] text-white text-xs flex items-center justify-center shrink-0">{i + 1}</span><span>{st[0]}<span className="block text-slate-600">{st[1]}</span></span></li>)}</ol>
-            <div className="bg-blue-50 rounded-xl p-2 text-sm"><b>Norma · ধারা:</b> {cur.rule}</div>
-            <div className="flex flex-wrap gap-1.5">{cur.words.map((w) => <span key={w} className="inline-flex items-center gap-1 bg-emerald-50 rounded-full pl-3 text-sm">{w}<Speak text={w} /></span>)}</div>
+          <div className="mt-3 space-y-2.5 pop">
+            <div className="font-[Outfit,ui-sans-serif] text-[12px] font-bold uppercase tracking-[0.12em] text-[#0b6b52]">Passo per passo · ধাপে ধাপে</div>
+            <ol className="space-y-1.5">
+              {cur.steps.map((st, i) => (
+                <li key={i} className="flex gap-2.5 items-start">
+                  <span className="w-[22px] h-[22px] rounded-full bg-[#0b6b52] text-white text-[11px] font-bold grid place-items-center shrink-0 tnum mt-[1px]">{i + 1}</span>
+                  <span className="text-[13px] leading-snug"><span className="font-[Outfit,ui-sans-serif] font-semibold text-[#0b1a24]">{st[0]}</span><span className="block text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif]">{st[1]}</span></span>
+                </li>
+              ))}
+            </ol>
+            <div className="rounded-[14px] bg-[#eef4fc] border border-[#dbe7f8] px-3 py-2 text-[12.5px] leading-snug text-[#245a9f]"><b>Norma · ধারা:</b> {cur.rule}</div>
+            <div className="flex flex-wrap gap-1.5">{cur.words.map((w) => <span key={w} className="inline-flex items-center gap-1 bg-[#f4faf7] border border-[#e2f0e9] rounded-full pl-3 text-[12.5px]">{w}<Speak text={w} /></span>)}</div>
           </div>
         )}
       </Card>
-      <div className="cattabs flex gap-2 overflow-x-auto pb-1">
-        <button onClick={() => setCat("all")} className={`shrink-0 min-h-[44px] px-3 rounded-full text-sm font-semibold border ${cat === "all" ? "bg-[#0e7a4e] text-white" : "bg-white"}`}>Tutte · সব (20)</button>
-        {SIM_CATS.map((c) => <button key={c.k} onClick={() => setCat(c.k)} className={`shrink-0 min-h-[44px] px-3 rounded-full text-sm font-semibold border ${cat === c.k ? "bg-[#0e7a4e] text-white" : "bg-white"}`}>{c.it}<span className="block text-[10px] font-normal leading-none">{c.bn}</span></button>)}
+
+      <div className="cattabs flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+        <Chip active={cat === "all"} onClick={() => setCat("all")} icon="★" sub={<>সব · {SIMS.length}</>}>Tutte</Chip>
+        {SIM_CATS.map((c) => <Chip key={c.k} active={cat === c.k} onClick={() => setCat(c.k)} sub={<>{c.bn}</>}>{c.it}</Chip>)}
       </div>
-      <div className="space-y-2">
+      <div className="grid grid-cols-1 gap-2 stagger">
         {list.map((x) => (
-          <div key={x.id} className={`bg-white rounded-2xl border p-3 flex items-center gap-2 ${cur.id === x.id ? "border-[#0e7a4e] ring-1 ring-[#0e7a4e]" : "border-emerald-900/10"}`}>
-            <div className="flex-1"><div className="text-xs text-slate-500">{x.id} · {x.rule.split(" — ")[0]}</div><Bi it={x.it} bn={x.bn} /></div>
-            <span>{s.simDone[x.id] ? "✅" : ""}</span>
-            <Btn onClick={() => show(x)}>🎬 3D<div className="text-[10px] font-normal">দেখাও</div></Btn>
-          </div>
+          <button key={x.id} onClick={() => show(x)}
+            className={`press w-full text-left bg-white rounded-[16px] border p-3 flex items-center gap-3 transition-colors ${cur.id === x.id ? "border-[#12a37c] shadow-[0_0_0_3px_rgba(18,163,124,.12)]" : "border-[#e4f0ea] hover:border-[#bfe0d5]"}`}>
+            <span className="w-[38px] h-[38px] rounded-[12px] grid place-items-center shrink-0 font-[Outfit,ui-sans-serif] text-[12px] font-bold bg-[#f2f8f5] text-[#0b6b52] tnum">{x.id.replace("s", "")}</span>
+            <span className="flex-1 min-w-0">
+              <span className="block font-[Outfit,ui-sans-serif] text-[13.5px] font-semibold leading-tight text-[#0b1a24] truncate">{x.it}</span>
+              <span className="block text-[11.5px] text-[#6b7f8d] leading-tight font-[Hind_Siliguri,ui-sans-serif] truncate">{x.bn}</span>
+            </span>
+            {s.simDone[x.id] && <span className="w-5 h-5 rounded-full bg-[#12a37c] grid place-items-center shrink-0"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></svg></span>}
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" className="shrink-0"><path d="M9 6l6 6-6 6" stroke="#8ba3ad" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
         ))}
       </div>
     </div>
