@@ -70,20 +70,20 @@ export const Q4 = `## 4
 1|Il casco è obbligatorio per i motociclisti.|মোটরসাইকেল আরোহীদের হেলমেট বাধ্যতামূলক।|Art. 171.|হেলমেট মোটরসাইকেল চালক ও আরোহীর জন্য বাধ্যতামূলক—মাথার আঘাত থেকে বাঁচার একমাত্র নির্ভরযোগ্য উপায়। সঠিক মাপের, স্ট্র্যাপ আটকানো হেলমেটই কাজে দেয়।
 
 ## 24
-1|Un filtro dell'aria sporco può aumentare i consumi.|নোংরা এয়ার ফিল্টারে তেল বেশি খরচ হয়।|Manutenzione.|ইঞ্জিন দম পায় না।
-1|Una marmitta danneggiata aumenta rumore e inquinamento.|ভাঙা সাইলেন্সারে শব্দ ও দূষণ বাড়ে।|Art. 79.|শাস্তি হতে পারে।
-1|La pressione errata dei pneumatici aumenta consumi e usura.|টায়ারের চাপ ভুল হলে তেল ও ক্ষয় বাড়ে।|Manutenzione.|মাসে একবার দেখো।
-1|Una guida regolare riduce consumi ed emissioni.|মসৃণ চালনা তেল ও ধোঁয়া কমায়।|Art. 141.|পরিবেশ ও টাকা।
-0|Le accelerazioni brusche riducono i consumi.|হঠাৎ গতি বাড়ালে তেল কম লাগে।|Aumentano i consumi.|বেশি লাগে।
-1|Pneumatici sgonfi aumentano i consumi.|কম হাওয়ার টায়ারে তেল বেশি লাগে।|Manutenzione.|চাপ দেখো।
-1|La marmitta catalitica riduce le emissioni nocive.|ক্যাটালিটিক সাইলেন্সার ক্ষতিকর ধোঁয়া কমায়।|Ambiente.|পরিবেশ বন্ধু।
-0|Il portabagagli sul tetto riduce i consumi.|ছাদের বাক্স থাকলে তেল কম লাগে।|Aumenta la resistenza.|বাতাসের বাধা বাড়ে।
-1|Marce alte a regimi bassi riducono i consumi.|কম RPM-এ উঁচু গিয়ারে তেল কম লাগে।|Consumi.|ইঞ্জিন কম খাটে।
-0|Un filtro dell'aria sporco riduce i consumi.|নোংরা এয়ার ফিল্টারে তেল কম লাগে।|Aumenta i consumi.|বেশি লাগে।
-1|La manutenzione regolare riduce l'inquinamento.|নিয়মিত মেরামত দূষণ কমায়।|Ambiente.|ঠিকঠাক ইঞ্জিন।
-1|L'anidride carbonica contribuisce all'effetto serra.|কার্বন ডাই-অক্সাইড গ্রিনহাউস প্রভাব বাড়ায়।|Ambiente.|জলবায়ু।
-0|I motori diesel non emettono particolato.|ডিজেল ইঞ্জিন কণা ধোঁয়া ছাড়ে না।|Lo emettono.|ফিল্টার দরকার।
-1|L'olio usato va smaltito nei centri autorizzati.|পুরনো তেল অনুমোদিত কেন্দ্রে ফেলতে হয়।|Ambiente.|মাটিতে নয়।
-0|Il climatizzatore non influisce sui consumi.|এসি তেলের খরচে প্রভাব ফেলে না।|Li aumenta.|কিছুটা বাড়ায়।
-1|Rispettare i limiti di velocità aiuta anche l'ambiente.|গতিসীমা মানলে পরিবেশেরও উপকার।|Ambiente.|কম তেল।
+1|Un filtro dell'aria sporco può aumentare i consumi.|নোংরা এয়ার ফিল্টারে তেল বেশি খরচ হয়।|Manutenzione.|আটকে যাওয়া এয়ার ফিল্টার ইঞ্জিনে বাতাস কম ঢোকায়—জ্বালানি ঠিকমতো পুড়ে না, ফলে শক্তি কমে ও জ্বালানি বেশি লাগে। নিয়মিত ফিল্টার বদলালে জ্বালানি বাঁচে।
+1|Una marmitta danneggiata aumenta rumore e inquinamento.|ভাঙা সাইলেন্সারে শব্দ ও দূষণ বাড়ে।|Art. 79.|ক্ষতিগ্রস্ত সাইলেন্সার (marmitta) শব্দ কমায় না, বরং বাড়ায় এবং নির্গমন নিয়ন্ত্রণও নষ্ট করে—ফলে দূষণ বাড়ে। এটি পরিদর্শনেও ব্যর্থ হতে পারে, তাই দ্রুত সারাই করাও।
+1|La pressione errata dei pneumatici aumenta consumi e usura.|টায়ারের চাপ ভুল হলে তেল ও ক্ষয় বাড়ে।|Manutenzione.|কম বা বেশি চাপে টায়ার রাস্তার সাথে ঠিকভাবে মিশে না—ঘর্ষণ বাড়ে, তাই জ্বালানি বেশি লাগে এবং টায়ার দ্রুত ক্ষয় হয়। সঠিক চাপে চালালে জ্বালানি বাঁচে ও টায়ার দীর্ঘস্থায়ী হয়।
+1|Una guida regolare riduce consumi ed emissioni.|মসৃণ চালনা তেল ও ধোঁয়া কমায়।|Art. 141.|সমান গতিতে, বিনা তাড়াহুড়োয় ও আগে থেকে গতি কমিয়ে চালালে জ্বালানি ও নির্গমন দুটোই কমে। বারবার জোরে ব্রেক ও জোরে ত্বরণ—এগুলোই জ্বালানি খরচের প্রধান কারণ।
+0|Le accelerazioni brusche riducono i consumi.|হঠাৎ গতি বাড়ালে তেল কম লাগে।|Aumentano i consumi.|হঠাৎ জোরে ত্বরণ (accelerate brusche) জ্বালানি অনেক বেশি খায়—ইঞ্জিনকে বেশি শক্তি দিতে হয়। তাই ধীরে, সমানভাবে গতি বাড়ালে জ্বালানি কম লাগে, কথাটা তাই মিথ্যা।
+1|Pneumatici sgonfi aumentano i consumi.|কম হাওয়ার টায়ারে তেল বেশি লাগে।|Manutenzione.|কম চাপের টায়ার বেশি ঘর্ষণ তৈরি করে—ইঞ্জিনকে বেশি জোর দিতে হয়, ফলে জ্বালানি বাড়ে। মাসে অন্তত একবার চাপ মেপে সঠিক মাত্রায় রাখলে জ্বালানি সাশ্রয় হয়।
+1|La marmitta catalitica riduce le emissioni nocive.|ক্যাটালিটিক সাইলেন্সার ক্ষতিকর ধোঁয়া কমায়।|Ambiente.|ক্যাটালিটিক কনভার্টার (marmitta catalitica) ক্ষতিকর গ্যাস (CO, NOx, হাইড্রোকার্বন) রাসায়নিকভাবে কমিয়ে দেয়—তাই পরিবেশবান্ধব। এটি নষ্ট হলে দূষণ বহুগুণ বেড়ে যায়।
+0|Il portabagagli sul tetto riduce i consumi.|ছাদের বাক্স থাকলে তেল কম লাগে।|Aumenta la resistenza.|ছাদের র‍্যাক (portabagagli) বাতাসের বাধা বাড়ায়—গাড়ি এগোতে বেশি শক্তি লাগে, তাই জ্বালানি বাড়ে। অপ্রয়োজনে ছাদের র‍্যাক খুলে রাখলে জ্বালানি সাশ্রয় হয়, তাই কথাটা মিথ্যা।
+1|Marce alte a regimi bassi riducono i consumi.|কম RPM-এ উঁচু গিয়ারে তেল কম লাগে।|Consumi.|উঁচু গিয়ারে (৪র্থ, ৫ম) কম আরপিএমে চালালে ইঞ্জিন কম ঘোরে, তাই জ্বালানি কম লাগে—যতক্ষণ না ইঞ্জিন কাঁপে বা শক্তি কমে যায়। এটাই অর্থনৈতিক ড্রাইভিংয়ের মূল কৌশল।
+0|Un filtro dell'aria sporco riduce i consumi.|নোংরা এয়ার ফিল্টারে তেল কম লাগে।|Aumenta i consumi.|আটকে যাওয়া এয়ার ফিল্টার জ্বালানি বাড়ায়, কমায় না—ইঞ্জিন পর্যাপ্ত বাতাস পায় না, ফলে অসম্পূর্ণ দহন হয়। তাই কথাটা মিথ্যা; নিয়মিত ফিল্টার পরিষ্কার/বদলাতে হবে।
+1|La manutenzione regolare riduce l'inquinamento.|নিয়মিত মেরামত দূষণ কমায়।|Ambiente.|নিয়মিত সার্ভিসিংয়ে ইঞ্জিন, ফিল্টার, নির্গমন নিয়ন্ত্রণ ঠিক থাকে—ফলে ধোঁয়া ও দূষণ কমে। অবহেলিত গাড়ি বেশি ধোঁয়া ছাড়ে ও বেশি জ্বালানি খায়।
+1|L'anidride carbonica contribuisce all'effetto serra.|কার্বন ডাই-অক্সাইড গ্রিনহাউস প্রভাব বাড়ায়।|Ambiente.|কার্বন ডাই-অক্সাইড (CO₂) গ্রিনহাউস গ্যাস—বায়ুমণ্ডলে জমে তাপ আটকে রেখে জলবায়ু উষ্ণ করে। জ্বালানি পোড়ালেই CO₂ তৈরি হয়, তাই কম জ্বালানি = কম CO₂।
+0|I motori diesel non emettono particolato.|ডিজেল ইঞ্জিন কণা ধোঁয়া ছাড়ে না।|Lo emettono.|ডিজেল ইঞ্জিন পার্টিকুলেট (কালো ধোঁয়া/সূক্ষ্ম কণা) ছাড়ে—এটি ফুসফুসের জন্য ক্ষতিকর এবং ডিজেল গাড়ির প্রধান দূষণ। তাই ‘ছাড়ে না’ বলা স্পষ্ট মিথ্যা; আধুনিক ফিল্টার (DPF) এটি কমায়।
+1|L'olio usato va smaltito nei centri autorizzati.|পুরনো তেল অনুমোদিত কেন্দ্রে ফেলতে হয়।|Ambiente.|ব্যবহৃত ইঞ্জিন-তেল (olio usato) বিষাক্ত ও দূষণকারী—নর্দমা বা মাটিতে ফেলা নিষেধ। অনুমোদিত সংগ্রহ কেন্দ্রে (centro autorizzato) জমা দিলে তা পুনর্ব্যবহার করা যায়।
+0|Il climatizzatore non influisce sui consumi.|এসি তেলের খরচে প্রভাব ফেলে না।|Li aumenta.|এয়ার কন্ডিশনার/হিটার ইঞ্জিনের শক্তি ব্যবহার করে—তাই জ্বালানি বাড়ে (কখনো ১০–২০%)। তাই কথাটা মিথ্যা; দরকার ছাড়া চালু না রাখলে জ্বালানি বাঁচে।
+1|Rispettare i limiti di velocità aiuta anche l'ambiente.|গতিসীমা মানলে পরিবেশেরও উপকার।|Ambiente.|গতি সীমা মেনে চললে জ্বালানি কম লাগে এবং নির্গমনও কমে—গতি বাড়ালে বাতাসের বাধা অনেক বেড়ে যায়, জ্বালানি বেশি লাগে। তাই সীমা মানা পরিবেশের জন্যও ভালো।
 `;

@@ -102,31 +102,31 @@ export const Q5 = `## 5
 1|Nel sorpassare un ciclista devo lasciare almeno 1,5 m di distanza laterale.|সাইকেল ওভারটেকে পাশে কমপক্ষে ১.৫ মিটার ফাঁক রাখতে হয়।|Art. 148.|সাইকেলকে ওভারটেক করার সময় অন্তত ১.৫ মিটার পাশের দূরত্ব রাখতে হবে। কম দূরত্বে গেলে সাইকেল ভারসাম্য হারাতে পারে ও ধাক্কা লাগতে পারে—এটি আইনি বাধ্যবাধকতা।
 
 ## 25
-0|Con pneumatici usurati lo spazio di frenatura diminuisce.|ক্ষয়ে যাওয়া টায়ারে থামার দূরত্ব কমে।|Aumenta.|খাঁজ কম হলে গ্রিপ কমে।
-1|Il livello dell'olio motore si controlla con l'asta, a veicolo in piano.|তেলের লেভেল কাঠি দিয়ে, সমতলে গাড়ি রেখে দেখতে হয়।|Manutenzione.|ঢালে ভুল মাপ আসে।
-0|Il tappo del radiatore si apre con il motore bollente.|ইঞ্জিন গরম থাকতেই রেডিয়েটরের ঢাকনা খোলা যায়।|Pericolo di ustioni.|গরম বাষ্প ঝাপটা মারে।
-1|Il livello del liquido dei freni non deve scendere sotto il minimo.|ব্রেক অয়েল MIN-এর নিচে নামতে দেওয়া যাবে না।|Manutenzione.|কম হলে ব্রেক কাজ করে না।
-1|La manutenzione periodica riduce il rischio di guasti.|নিয়মিত মেরামত করলে নষ্ট হওয়ার ঝুঁকি কমে।|Art. 79 CdS.|নিরাপত্তা বাড়ে।
-0|L'olio del motore non va mai sostituito.|ইঞ্জিনের তেল কখনো বদলাতে হয় না।|Va sostituito.|পুরনো তেলে ইঞ্জিন ক্ষয় হয়।
-1|Le pastiglie dei freni consumate aumentano lo spazio di frenata.|ক্ষয়ে যাওয়া ব্রেক প্যাডে থামার দূরত্ব বাড়ে।|Manutenzione.|ঘষা শব্দ হয়।
-0|I tergicristalli consumati non influiscono sulla sicurezza.|ক্ষয়ে যাওয়া ওয়াইপার নিরাপত্তায় প্রভাব ফেলে না।|Riducono la visibilità.|বৃষ্টিতে দেখা যায় না।
-1|I morsetti della batteria ossidati possono impedire l'avviamento.|ব্যাটারির টার্মিনালে জং থাকলে গাড়ি স্টার্ট নাও নিতে পারে।|Manutenzione.|পরিষ্কার করো।
-1|Se scoppia un pneumatico anteriore devo tenere saldo il volante senza frenare bruscamente.|সামনের টায়ার ফাটলে স্টিয়ারিং শক্ত ধরো, হঠাৎ ব্রেক করো না।|Art. 141.|গাড়ি টানবে।
-1|Se i freni non funzionano devo scalare le marce e usare con cautela il freno a mano.|ব্রেক ফেল করলে গিয়ার নামাও, হ্যান্ড ব্রেক সাবধানে ব্যবহার করো।|Guasti.|ইঞ্জিন ব্রেক।
-1|La profondità minima del battistrada è 1,6 mm.|টায়ারের খাঁজের সর্বনিম্ন গভীরতা ১.৬ মিমি।|Art. 79.|কম হলে বদলাও।
-0|La profondità minima del battistrada è 0,5 mm.|টায়ারের খাঁজ ০.৫ মিমি হলেই চলে।|1,6 mm.|১.৬।
-1|La pressione dei pneumatici va controllata a freddo.|টায়ারের চাপ ঠান্ডা অবস্থায় দেখতে হয়।|Manutenzione.|গরমে মাপ ভুল আসে।
-1|Le sospensioni migliorano aderenza e comfort.|সাসপেনশন গ্রিপ ও আরাম বাড়ায়।|Sospensioni.|চাকা রাস্তা ছাড়ে না।
-1|Ammortizzatori usurati aumentano lo spazio di frenata.|নষ্ট শক অ্যাবজর্বারে থামার দূরত্ব বাড়ে।|Sospensioni.|চাকা লাফায়।
-0|Si possono montare pneumatici di tipo diverso sullo stesso asse.|একই অ্যাক্সেলে ভিন্ন ধরনের টায়ার লাগানো যায়।|Stesso tipo.|ভারসাম্য নষ্ট।
-1|Gli pneumatici invernali migliorano l'aderenza su neve e freddo.|শীতের টায়ার বরফ ও ঠান্ডায় গ্রিপ বাড়ায়।|Art. 6.|নিয়ম অনুযায়ী লাগাও।
-0|Gli pneumatici da neve sono obbligatori ovunque in estate.|গ্রীষ্মে সব জায়গায় স্নো টায়ার বাধ্যতামূলক।|Non è vero.|সাইন ও ঋতু দেখে।
-1|Pneumatici usurati favoriscono l'aquaplaning.|ক্ষয়ে যাওয়া টায়ারে অ্যাকুয়াপ্লেনিং বেশি হয়।|Art. 141.|পানি সরাতে পারে না।
-1|Un'usura irregolare dei pneumatici può indicare problemi di assetto.|টায়ারের অসম ক্ষয় অ্যালাইনমেন্ট সমস্যা বোঝায়।|Manutenzione.|মেকানিকের কাছে যাও।
-0|L'uso di pneumatici lisci è consentito se si va piano.|ধীরে গেলে খাঁজহীন টায়ারে চালানো যায়।|Vietato.|সবসময় নিষেধ।
-1|Il ruotino di scorta rispetta i limiti di velocità indicati.|স্পেয়ার ছোট চাকায় লেখা গতিসীমা মানতে হয়।|Art. 78.|সাধারণত ৮০।
-1|In caso di foratura posso cambiare la ruota se posso farlo in sicurezza.|টায়ার পাংচার হলে নিরাপদ হলে চাকা বদলানো যায়।|Art. 162.|আগে নিরাপদ জায়গা।
-0|Le catene da neve si montano sulle ruote non motrici.|বরফের চেইন চালিত নয় এমন চাকায় লাগাতে হয়।|Motrici.|চালিত চাকায়।
-1|Le catene si montano sulle ruote motrici.|চেইন চালিত চাকায় লাগাতে হয়।|Art. 6.|ইঞ্জিনের চাকায়।
-0|Tenere il motore acceso da fermo non inquina.|দাঁড়িয়ে ইঞ্জিন চালু রাখলে দূষণ হয় না।|Inquina.|বন্ধ করো।
+0|Con pneumatici usurati lo spazio di frenatura diminuisce.|ক্ষয়ে যাওয়া টায়ারে থামার দূরত্ব কমে।|Aumenta.|ক্ষয়প্রাপ্ত টায়ারে পিচের সাথে পাকড় কম—তাই ব্রেকের দূরত্ব বাড়ে, কমে না। টায়ারের খাঁজ কম হলে বৃষ্টিতে জমে থাকা পানিও সরাতে পারে না, ফলে অ্যাকোাপ্লেনিংয়ের ঝুঁকি।
+1|Il livello dell'olio motore si controlla con l'asta, a veicolo in piano.|তেলের লেভেল কাঠি দিয়ে, সমতলে গাড়ি রেখে দেখতে হয়।|Manutenzione.|ইঞ্জিনের তেলের মাত্রা ডিপস্টিক (asta) দিয়ে মাপতে হয়—গাড়ি সমতল জায়গায় রাখো, ইঞ্জিন কিছুক্ষণ বন্ধ রেখে, তারপর মাত্রা দেখো। কম হলে তেল যোগ করাও, বেশি হলে সার্ভিসে যাও।
+0|Il tappo del radiatore si apre con il motore bollente.|ইঞ্জিন গরম থাকতেই রেডিয়েটরের ঢাকনা খোলা যায়।|Pericolo di ustioni.|গরম ইঞ্জিনে রেডিয়েটরের ঢাকনা খোলা নিষেধ—ভেতরে চাপ ও ফুটন্ত পানি থাকে, খুললে গরম পানি মুখে-হাতে ছিটকে গুরুতর পোড়া লাগে। ঠান্ডা হওয়ার পর, কাপড় দিয়ে আস্তে খোলো।
+1|Il livello del liquido dei freni non deve scendere sotto il minimo.|ব্রেক অয়েল MIN-এর নিচে নামতে দেওয়া যাবে না।|Manutenzione.|ব্রেক তেল (liquido dei freni) নির্দিষ্ট মাত্রার নিচে নামলে ব্রেক নরম হয়ে যায় বা কাজ করে না—জীবনঘাতী বিপদ। তাই নিয়মিত দেখো, কম হলে সার্ভিসে গিয়ে বাতাস বের করাও।
+1|La manutenzione periodica riduce il rischio di guasti.|নিয়মিত মেরামত করলে নষ্ট হওয়ার ঝুঁকি কমে।|Art. 79 CdS.|নির্দিষ্ট সময়ে সার্ভিসিং (তেল, ফিল্টার, ব্রেক, বেল্ট) করালে হঠাৎ গাড়ি বিকল হওয়ার ঝুঁকি কমে ও জ্বালানি বাঁচে। মেরামতের খরচের চেয়ে সার্ভিসিংয়ের খরচ অনেক কম।
+0|L'olio del motore non va mai sostituito.|ইঞ্জিনের তেল কখনো বদলাতে হয় না।|Va sostituito.|ইঞ্জিনের তেল (olio motore) কখনো বদলাতে হয় না—একেবারে ভুল। তেল সময়ের সাথে গুণ হারায় ও ময়লা জমায়; না বদলালে ইঞ্জিন ক্ষয়ে যায়। সাধারণত প্রতি ১৫,০০০–২০,০০০ কিমি বা ম্যানুয়াল অনুযায়ী।
+1|Le pastiglie dei freni consumate aumentano lo spazio di frenata.|ক্ষয়ে যাওয়া ব্রেক প্যাডে থামার দূরত্ব বাড়ে।|Manutenzione.|ব্রেক প্যাড (pastiglie dei freni) ক্ষয়ে গেলে ব্রেকের শক্তি কমে ও থামার দূরত্ব বাড়ে—সঙ্গে চিৎকার শব্দ হয়। সময়মতো প্যাড বদলানো নিরাপত্তার জন্য অপরিহার্য।
+0|I tergicristalli consumati non influiscono sulla sicurezza.|ক্ষয়ে যাওয়া ওয়াইপার নিরাপত্তায় প্রভাব ফেলে না।|Riducono la visibilità.|ক্ষয়প্রাপ্ত ওয়াইপার (tergicristalli) কাচ ঠিকমতো পরিষ্কার করে না—বৃষ্টিতে দৃষ্টি ঝাপসা হয়ে যায়, যা বড় দুর্ঘটনার কারণ। তাই নিয়মিত বদলানো জরুরি; ‘প্রভাব নেই’ ভাবা ভুল।
+1|I morsetti della batteria ossidati possono impedire l'avviamento.|ব্যাটারির টার্মিনালে জং থাকলে গাড়ি স্টার্ট নাও নিতে পারে।|Manutenzione.|ব্যাটারির টার্মিনালে সাদা সবুজ ক্ষয় (ossido) জমলে বৈদ্যুতিক যোগাযোগ বিচ্ছিন্ন হয়ে গাড়ি স্টার্ট নাও করতে পারে—লাইটও নিভে যেতে পারে। পরিষ্কার করে গ্রিজ লাগালে সমস্যা কমে।
+1|Se scoppia un pneumatico anteriore devo tenere saldo il volante senza frenare bruscamente.|সামনের টায়ার ফাটলে স্টিয়ারিং শক্ত ধরো, হঠাৎ ব্রেক করো না।|Art. 141.|সামনের টায়ার ফেটে গেলে স্টিয়ারিং শক্ত হয়ে টেনে নেয়—তখন স্টিয়ারিং দুই হাতে শক্ত ধরে, অ্যাক্সিলারেটর ছেড়ে ধীরে গতি কমাও। জোরে ব্রেক করলে গাড়ি ঘুরে যায়।
+1|Se i freni non funzionano devo scalare le marce e usare con cautela il freno a mano.|ব্রেক ফেল করলে গিয়ার নামাও, হ্যান্ড ব্রেক সাবধানে ব্যবহার করো।|Guasti.|ব্রেক সম্পূর্ণ নষ্ট হলে গিয়ার নিচে নামিয়ে (engine braking) ধীরে ধীরে গতি কমাও এবং হ্যান্ডব্রেক আস্তে আস্তে চাপো—একবারে টানলে গাড়ি পিছলে যায়। পাশাপাশি হর্ন ও হ্যাজার্ড লাইটে সতর্ক করো।
+1|La profondità minima del battistrada è 1,6 mm.|টায়ারের খাঁজের সর্বনিম্ন গভীরতা ১.৬ মিমি।|Art. 79.|টায়ারের খাঁজের সর্বনিম্ন গভীরতা ১.৬ মিমি—এর কম হলে টায়ার বদলাতেই হবে, নইলে জরিমানা ও ভেজা রাস্তায় অ্যাকোাপ্লেনিংয়ের ঝুঁকি। টায়ারের গায়ে ‘wear indicator’ চিহ্ন থাকে।
+0|La profondità minima del battistrada è 0,5 mm.|টায়ারের খাঁজ ০.৫ মিমি হলেই চলে।|1,6 mm.|সর্বনিম্ন খাঁজ ০.৫ মিমি নয়, ১.৬ মিমি—এটি আইনি সীমা। কম হলে টায়ার বদলাতে হবে; নইলে জরিমানা ও দুর্ঘটনার ঝুঁকি।
+1|La pressione dei pneumatici va controllata a freddo.|টায়ারের চাপ ঠান্ডা অবস্থায় দেখতে হয়।|Manutenzione.|টায়ারের চাপ ঠান্ডা অবস্থায় (গাড়ি কিছুক্ষণ না চলে) মাপতে হয়—চালানোর পর টায়ার গরম হয়ে চাপ বেড়ে যায়, ফলে ভুল পাঠ আসে। সকালে মাপাই সঠিক।
+1|Le sospensioni migliorano aderenza e comfort.|সাসপেনশন গ্রিপ ও আরাম বাড়ায়।|Sospensioni.|সাসপেনশন (sospensioni) রাস্তার ধাক্কা শোষণ করে—ফলে টায়ার রাস্তার সাথে লেগে থাকে, আরাম বাড়ে ও নিয়ন্ত্রণ সহজ হয়। খারাপ সাসপেনশনে গাড়ি দুলে ও ব্রেকিং দূরত্ব বাড়ে।
+1|Ammortizzatori usurati aumentano lo spazio di frenata.|নষ্ট শক অ্যাবজর্বারে থামার দূরত্ব বাড়ে।|Sospensioni.|ক্ষয়প্রাপ্ত শক-অ্যাবজরবার (ammortizzatori) টায়ারকে রাস্তায় লেগে থাকতে দেয় না—গাড়ি দোলে, তাই ব্রেকিংয়ের দূরত্ব বাড়ে ও বাঁকে নিয়ন্ত্রণ কমে। সময়মতো বদলানো দরকার।
+0|Si possono montare pneumatici di tipo diverso sullo stesso asse.|একই অ্যাক্সেলে ভিন্ন ধরনের টায়ার লাগানো যায়।|Stesso tipo.|একই অক্ষে দুই পাশে ভিন্ন ধরনের/ভিন্ন মাপের টায়ার বসানো নিষেধ—এতে পাকড় ও ব্রেকিং unbalanced হয়, গাড়ি একদিকে টেনে নেয়। চার চাকায় একই ধরনের টায়ার ভালো; অন্তত প্রতি অক্ষে একই।
+1|Gli pneumatici invernali migliorano l'aderenza su neve e freddo.|শীতের টায়ার বরফ ও ঠান্ডায় গ্রিপ বাড়ায়।|Art. 6.|শীতকালীন (M+S) টায়ার নরম মিশ্রণের—তুষার ও ঠান্ডায় বেশি পাকড় দেয়, ব্রেকিং দূরত্ব কমায়। শীতকালে ও পাহাড়ি রাস্তায় এটি বড় নিরাপত্তা।
+0|Gli pneumatici da neve sono obbligatori ovunque in estate.|গ্রীষ্মে সব জায়গায় স্নো টায়ার বাধ্যতামূলক।|Non è vero.|শীতকালীন টায়ার সারা বছর বাধ্যতামূলক নয়—শুধু নির্দিষ্ট সময়ে (ইতালিতে ১৫ নভেম্বর–১৫ এপ্রিল) বা নির্দিষ্ট রাস্তায়। গ্রীষ্মে লাগালে দ্রুত ক্ষয় হয় ও জ্বালানি বাড়ে; তাই কথাটা মিথ্যা।
+1|Pneumatici usurati favoriscono l'aquaplaning.|ক্ষয়ে যাওয়া টায়ারে অ্যাকুয়াপ্লেনিং বেশি হয়।|Art. 141.|ক্ষয়প্রাপ্ত টায়ারের খাঁজ কম থাকে, তাই পানি সরাতে পারে না—ফলে জলের স্তরে টায়ার ভেসে যায় (aquaplaning)। তখন স্টিয়ারিং ও ব্রেক দুটোই নিয়ন্ত্রণের বাইরে চলে যায়।
+1|Un'usura irregolare dei pneumatici può indicare problemi di assetto.|টায়ারের অসম ক্ষয় অ্যালাইনমেন্ট সমস্যা বোঝায়।|Manutenzione.|টায়ারের অসমান ক্ষয় (এক পাশে বেশি) সাধারণত হুইল অ্যালাইনমেন্ট (assetto) বা সাসপেনশনের সমস্যা বোঝায়। সময়মতো অ্যালাইনমেন্ট করালে টায়ার সমান ক্ষয় হয় ও জ্বালানি বাঁচে।
+0|L'uso di pneumatici lisci è consentito se si va piano.|ধীরে গেলে খাঁজহীন টায়ারে চালানো যায়।|Vietato.|মসৃণ (ঘষা-পরীক্ষায় ফেল) টায়ার নিয়ে চালানো নিষেধ—গতি কম হলেও নয়। ভেজা রাস্তায় পাকড় প্রায় থাকে না, ব্রেক করলে গাড়ি পিছলে যায়; জরিমানা ও দুর্ঘটনার ভয়।
+1|Il ruotino di scorta rispetta i limiti di velocità indicati.|স্পেয়ার ছোট চাকায় লেখা গতিসীমা মানতে হয়।|Art. 78.|সরু ‘রুওতিনো’ (spare) চাকার নির্দিষ্ট গতি সীমা (সাধারণত ৮০ কিমি/ঘণ্টা) ও দূরত্ব সীমা থাকে—এর বেশি চালালে চাকা ফেটে যেতে পারে। তাই দ্রুত সার্ভিসে গিয়ে আসল চাকা বসাও।
+1|In caso di foratura posso cambiare la ruota se posso farlo in sicurezza.|টায়ার পাংচার হলে নিরাপদ হলে চাকা বদলানো যায়।|Art. 162.|টায়ার পাংচার হলে নিরাপদ জায়গায় (রাস্তার পাশে, নিরাপদ ফ্ল্যাট জায়গা) থেমে চাকা বদলানো যায়—হ্যাজার্ড লাইট ও ট্রায়াঙ্গল দিয়ে সতর্ক করে। দ্রুতগামী রাস্তায় বা ঝুঁকিপূর্ণ জায়গায় নিজে না করে সার্ভিস ডাকাই ভালো।
+0|Le catene da neve si montano sulle ruote non motrici.|বরফের চেইন চালিত নয় এমন চাকায় লাগাতে হয়।|Motrici.|স্নো-চেইন চালিত চাকা (motrici)-তে বসাতে হয়, অচালিত চাকায় নয়—কারণ চেইন পাকড় বাড়ায়, আর টানাটানি চালিত চাকাতেই দরকার। সামনের চালিত গাড়িতে সামনের চাকায়, পেছনের চালিত গাড়িতে পেছনের চাকায়।
+1|Le catene si montano sulle ruote motrici.|চেইন চালিত চাকায় লাগাতে হয়।|Art. 6.|চেইন চালিত চাকা (ruote motrici)-তে বসাতে হয়—গাড়িকে এগোনোর জন্য ওই চাকাতেই পাকড় দরকার। ভুল চাকায় বসালে চেইন কাজে আসে না ও ক্ষতি হতে পারে।
+0|Tenere il motore acceso da fermo non inquina.|দাঁড়িয়ে ইঞ্জিন চালু রাখলে দূষণ হয় না।|Inquina.|দাঁড়িয়ে থাকা অবস্থায় ইঞ্জিন চালু রাখলে জ্বালানি পোড়ে ও ধোঁয়া ছাড়ে—কোনো কাজ হয় না, শুধু দূষণ। তাই অপেক্ষার সময় ইঞ্জিন বন্ধ রাখলে জ্বালানি ও দূষণ দুটোই কমে; কথাটা মিথ্যা।
 `;
