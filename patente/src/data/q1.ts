@@ -2,14 +2,14 @@
 // Il numero dopo ## è l'argomento UFFICIALE (1–25 del listato ministeriale A-B).
 export const Q1 = `
 ## 1
-1|Il segnale di curva pericolosa a destra avverte di una curva a destra e impone di ridurre la velocità prima di entrarvi.|ডান বাঁকের সাইন বাঁকের আগে থেকেই গতি কমাতে বলে।|Triangolo con bordo rosso = pericolo (Reg. art. 103).|ত্রিভুজ সাইন সামনের বিপদের আগাম খবর দেয়, তাই আগে থেকে ধীর হও।
-1|Il segnale di strada sdrucciolevole invita a evitare frenate e sterzate brusche.|পিচ্ছিল রাস্তার সাইনে হঠাৎ ব্রেক বা স্টিয়ারিং ঘোরানো এড়াতে হয়।|Art. 141 CdS: velocità adeguata.|পিচ্ছিল রাস্তায় হঠাৎ কিছু করলে চাকা স্লিপ করে।
-0|I ciclisti devono sempre usare il marciapiede.|সাইকেলওয়ালারা সবসময় ফুটপাথে চলবে।|Vietato.|রাস্তা বা সাইকেল লেন।
-1|Davanti a un pedone non vedente con bastone bianco devo fermarmi.|সাদা লাঠিওয়ালা অন্ধ পথচারীর সামনে থামতে হয়।|Art. 191.|অগ্রাধিকার।
-1|Anziani e persone con disabilità possono avere tempi di attraversamento più lunghi.|বয়স্ক ও প্রতিবন্ধীদের রাস্তা পার হতে বেশি সময় লাগে।|Art. 191.|ধৈর্য ধরো।
-1|Di notte i ciclisti devono avere luci accese.|রাতে সাইকেলে বাতি জ্বালাতে হয়।|Art. 182.|দেখা যাওয়ার জন্য।
-1|Ciclisti e motociclisti possono trovarsi nell'angolo cieco.|সাইকেল ও মোটরবাইক চালক ব্লাইন্ড স্পটে থাকতে পারে।|Sicurezza.|আয়না ও ঘাড় ঘুরিয়ে দেখো।
-1|Nelle aree pedonali il transito dei veicoli è vietato salvo autorizzazione.|পথচারী এলাকায় অনুমতি ছাড়া গাড়ি নিষেধ।|Art. 7 CdS.|ZTL-এর মতো।
+1|Il segnale di curva pericolosa a destra avverte di una curva a destra e impone di ridurre la velocità prima di entrarvi.|ডান বাঁকের সাইন বাঁকের আগে থেকেই গতি কমাতে বলে।|Triangolo con bordo rosso = pericolo (Reg. art. 103).|বাঁকের সাইন আগেই জানিয়ে দেয় সামনে ডানে বাঁক। সাইন পেরোনোর আগেই গতি কমাও, নইলে বাঁকে গাড়ি বাইরে ছিটকে যেতে পারে। বাঁকের ভেতরে ব্রেক করলে স্কিড হওয়ার ভয় থাকে, তাই ব্রেক বাঁকের আগে।
+1|Il segnale di strada sdrucciolevole invita a evitare frenate e sterzate brusche.|পিচ্ছিল রাস্তার সাইনে হঠাৎ ব্রেক বা স্টিয়ারিং ঘোরানো এড়াতে হয়।|Art. 141 CdS: velocità adeguata.|পিচ্ছিল রাস্তায় টায়ারের পাকড় কম থাকে। হঠাৎ ব্রেক বা হঠাৎ স্টিয়ারিং ঘোরালে চাকা স্লিপ করে গাড়ি নিয়ন্ত্রণের বাইরে চলে যেতে পারে। তাই গতি কমিয়ে আলতো করে ব্রেক, আলতো করে স্টিয়ারিং।
+0|I ciclisti devono sempre usare il marciapiede.|সাইকেলওয়ালারা সবসময় ফুটপাথে চলবে।|Vietato.|সাইকেল সাইকেল-লেনে বা রাস্তার ডান পাশে চলে, ফুটপাথে নয়। ফুটপাথে পথচারীর জায়গা, সেখানে সাইকেল উঠলে পথচারীর বিপদ। তাই এই কথাটা মিথ্যা।
+1|Davanti a un pedone non vedente con bastone bianco devo fermarmi.|সাদা লাঠিওয়ালা অন্ধ পথচারীর সামনে থামতে হয়।|Art. 191.|সাদা লাঠি মানে দৃষ্টিপ্রতিবন্ধী পথচারী, তিনি রাস্তা দেখতে পান না। তাঁর সামনে সব সময় থামতে হবে ও পথ ছেড়ে দিতে হবে; এই নিয়ম না মানলে দুর্ঘটনা ঘটে।
+1|Anziani e persone con disabilità possono avere tempi di attraversamento più lunghi.|বয়স্ক ও প্রতিবন্ধীদের রাস্তা পার হতে বেশি সময় লাগে।|Art. 191.|বয়স্ক ও প্রতিবন্ধী মানুষ রাস্তা পার হতে বেশি সময় নেন। ধৈর্য ধরে অপেক্ষা করো, হর্ন দিয়ে তাড়া দিলে তাঁরা আতঙ্কে হোঁচট খেতে পারেন। ধীরে পার হওয়া পর্যন্ত অপেক্ষা করা কর্তব্য।
+1|Di notte i ciclisti devono avere luci accese.|রাতে সাইকেলে বাতি জ্বালাতে হয়।|Art. 182.|রাতে সাইকেলকে দেখা যায় এমন আলো ও রিফ্লেক্টর থাকতে হবে। লাইট না থাকলে গাড়িচালক সাইকেলটি দেখতে পান না, ফলে সামনে থেকে বা পেছন থেকে ধাক্কা লাগার ভয় থাকে।
+1|Ciclisti e motociclisti possono trovarsi nell'angolo cieco.|সাইকেল ও মোটরবাইক চালক ব্লাইন্ড স্পটে থাকতে পারে।|Sicurezza.|বড় গাড়ির পাশে-পেছনে অন্ধ কোণ (আয়নায় যেটা দেখা যায় না) থাকে। সাইকেল বা বাইক সেখানে থাকলে দেখা যায় না, তাই মোড় ঘোরার আগে আয়না দেখো এবং ঘাড় ঘুরিয়ে দেখো।
+1|Nelle aree pedonali il transito dei veicoli è vietato salvo autorizzazione.|পথচারী এলাকায় অনুমতি ছাড়া গাড়ি নিষেধ।|Art. 7 CdS.|পায়ে চলার এলাকায় (area pedonale) গাড়ি ঢোকা নিষেধ; শুধু অনুমতি নিয়ে নির্দিষ্ট সময়ে ঢোকা যায়। অনুমতি ছাড়া ঢুকলে জরিমানা হয় এবং পথচারীর নিরাপত্তা নষ্ট হয়।
 
 ## 6
 1|Con luce rossa devo fermarmi prima della striscia di arresto.|লাল বাতিতে থামার দাগের আগে থামতে হয়।|Art. 41 CdS.|দাগ না থাকলে বাতির সামনে।

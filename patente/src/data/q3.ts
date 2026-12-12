@@ -2,18 +2,18 @@
 // Il numero dopo ## è l'argomento UFFICIALE (1–25 del listato ministeriale A-B).
 export const Q3 = `
 ## 3
-0|Il divieto di fermata consente di fermarsi per far scendere un passeggero.|থামা নিষেধ সাইন থাকলে যাত্রী নামাতেও থামা যায়।|Fermata vietata = non ci si può fermare neanche brevemente.|fermata নিষেধ মানে অল্প সময়ের জন্যও থামা যাবে না।
-1|Il divieto di sosta vieta di lasciare il veicolo fermo a lungo, ma consente la fermata breve.|পার্কিং নিষেধে অনেকক্ষণ গাড়ি রাখা যায় না, তবে অল্প থামা যায়।|Art. 157 CdS.|যদি চালক গাড়িতে থাকে এবং দ্রুত চলে যায়, সেটা fermata।
-1|Il segnale di senso vietato impedisce l'ingresso da quella parte.|সেন্সো ভিয়েতাতো সাইন সেই দিক থেকে ঢুকতে দেয় না।|Divieto di accesso.|উল্টো দিক থেকে ঢুকলে সামনাসামনি সংঘর্ষ হবে।
-0|Il limite di velocità di 50 km/h indicato da un cartello vale solo in città.|৫০ কিমির সাইন শুধু শহরে প্রযোজ্য।|Il limite vale ovunque sia posto, fino al segnale di fine.|সাইন যেখানে, সেখানেই মানতে হয়, শহরে বা বাইরে।
-1|Il limite di velocità del cartello vale finché non è modificato o annullato da un altro segnale.|গতিসীমার সাইন যতক্ষণ না অন্য সাইন বদলায় বা শেষ করে, ততক্ষণ চলে।|Reg. art. 116.|শেষ সাইন পর্যন্ত গতি মেনে চলো।
-1|Non devo mai superare il limite di velocità indicato da un segnale.|সাইনের গতিসীমা কখনোই ছাড়ানো যায় না।|Art. 142 CdS.|সীমা ছাড়ালে জরিমানা ও পয়েন্ট কাটে।
-0|Il divieto di transito ai ciclomotori vieta anche il transito delle biciclette.|ছোট মোটরবাইক নিষেধ সাইন থাকলে সাইকেলও নিষেধ।|Sono veicoli diversi.|সাইকেল আলাদা সাইনে নিষেধ হয়।
-1|Il segnale di senso vietato vale per tutti i veicoli.|ঢোকা নিষেধ সব গাড়ির জন্যই।|Divieto di accesso.|কোনো ব্যতিক্রম লেখা না থাকলে সবার জন্য প্রযোজ্য।
-1|Il segnale di divieto di transito agli autocarri vieta ai camion il passaggio.|ট্রাক নিষেধ সাইনে ট্রাক যেতে পারে না।|Segnali di divieto.|যে যানের ছবি, সেটাই নিষিদ্ধ।
-1|Nella zona a velocità limitata si deve rispettare il limite indicato.|সীমিত গতির এলাকায় সাইনের গতিসীমা মানতে হয়।|Reg. art. 135.|পুরো এলাকায় এই সীমা প্রযোজ্য।
-0|Il divieto di segnalazioni acustiche vieta l'uso degli abbaglianti.|হর্ন নিষেধ সাইন হাই-বিম নিষেধ করে।|Vieta il clacson.|এটা শুধু হর্নের জন্য।
-1|Il segnale di transito vietato ai pedoni vieta ai pedoni di percorrere quel tratto.|পথচারীর নিষেধ সাইনে পথচারী সেই রাস্তায় যেতে পারে না।|Segnali di divieto.|পথচারীদের জন্যও নিষেধ থাকে।
+0|Il divieto di fermata consente di fermarsi per far scendere un passeggero.|থামা নিষেধ সাইন থাকলে যাত্রী নামাতেও থামা যায়।|Fermata vietata = non ci si può fermare neanche brevemente.|‘নিষেধ থামা’ (divieto di fermata) মানে ওই জায়গায় থামাই নিষেধ—যাত্রী নামানো বা ওঠানোর জন্যও নয়। শুধু ট্রাফিকের কারণে বাধ্য হয়ে থামা ভিন্ন ব্যাপার। তাই ‘যাত্রী নামাতে পারব’ বলা ভুল।
+1|Il divieto di sosta vieta di lasciare il veicolo fermo a lungo, ma consente la fermata breve.|পার্কিং নিষেধে অনেকক্ষণ গাড়ি রাখা যায় না, তবে অল্প থামা যায়।|Art. 157 CdS.|‘নিষেধ পার্কিং’ (divieto di sosta) মানে গাড়ি রেখে যাওয়া নিষেধ, কিন্তু কয়েক মিনিটের জন্য থেমে যাত্রী ওঠানো-নামানো (fermata) করা যায়। তাই এই কথাটা সত্য।
+1|Il segnale di senso vietato impedisce l'ingresso da quella parte.|সেন্সো ভিয়েতাতো সাইন সেই দিক থেকে ঢুকতে দেয় না।|Divieto di accesso.|‘একমুখী নিষেধ’ (senso vietato) সাইন মানে ওই দিক দিয়ে ঢোকা সম্পূর্ণ নিষেধ। উল্টো দিক থেকে আসা গাড়ি সামনে পাবেন না, আর ঢুকলে মুখোমুখি সংঘর্ষের ঝুঁকি।
+0|Il limite di velocità di 50 km/h indicato da un cartello vale solo in città.|৫০ কিমির সাইন শুধু শহরে প্রযোজ্য।|Il limite vale ovunque sia posto, fino al segnale di fine.|কার্টেলে লেখা গতি সীমা (যেমন 50) শুধু শহরের জন্য নয়—যেখানে সাইন বসানো, সেই পুরো অংশে সেটি প্রযোজ্য। শহরে হলে সাধারণ 50-এর বদলে কার্টেলের সংখ্যাই মানতে হবে।
+1|Il limite di velocità del cartello vale finché non è modificato o annullato da un altro segnale.|গতিসীমার সাইন যতক্ষণ না অন্য সাইন বদলায় বা শেষ করে, ততক্ষণ চলে।|Reg. art. 116.|গতি সীমার কার্টেল পরের কোনো সাইন (নতুন সীমা, ‘সব নিষেধ শেষ’, শহর শেষ ইত্যাদি) না আসা পর্যন্ত বলবৎ থাকে। তাই একবার পেরিয়ে গেলেই সীমা শেষ—এমন ভাবা ভুল।
+1|Non devo mai superare il limite di velocità indicato da un segnale.|সাইনের গতিসীমা কখনোই ছাড়ানো যায় না।|Art. 142 CdS.|সাইনে যে গতি সীমা লেখা, তা কখনোই অতিক্রম করা যাবে না; বৃষ্টি, কুয়াশা বা রাস্তার অবস্থা খারাপ হলে সীমার কমেও চালাতে হবে। সীমা মানে সর্বোচ্চ, লক্ষ্য নয়।
+0|Il divieto di transito ai ciclomotori vieta anche il transito delle biciclette.|ছোট মোটরবাইক নিষেধ সাইন থাকলে সাইকেলও নিষেধ।|Sono veicoli diversi.|‘সাইক্লোমোটর নিষেধ’ (যেমন 50cc মোপেড) মানে শুধু সেই ধরনের যান নিষেধ; সাইকেল আলাদা শ্রেণি, সাধারণত সাইকেল চলতে পারে (আলাদা সাইন না থাকলে)। তাই কথাটা মিথ্যা।
+1|Il segnale di senso vietato vale per tutti i veicoli.|ঢোকা নিষেধ সব গাড়ির জন্যই।|Divieto di accesso.|‘একমুখী নিষেধ’ সাইন সব ধরনের যানেই প্রযোজ্য—গাড়ি, বাইক, সাইকেল, এমনকি মোপেড। আলাদা ব্যতিক্রম সাইনে লেখা থাকলে তবেই ছাড়। তাই ‘সব যানের জন্য’ কথাটা সত্য।
+1|Il segnale di divieto di transito agli autocarri vieta ai camion il passaggio.|ট্রাক নিষেধ সাইনে ট্রাক যেতে পারে না।|Segnali di divieto.|ট্রাক-নিষেধ সাইন (autocarri) মানে নির্দিষ্ট ওজনের বেশি ট্রাক ওই রাস্তায় ঢুকতে পারবে না—সাধারণত বসতি এলাকা রক্ষার জন্য। ছোট গাড়ি ও বাইকের জন্য সীমা নয়।
+1|Nella zona a velocità limitata si deve rispettare il limite indicato.|সীমিত গতির এলাকায় সাইনের গতিসীমা মানতে হয়।|Reg. art. 135.|zona a velocità limitata মানে পুরো এলাকায় একটি নির্দিষ্ট সর্বোচ্চ গতি, যা এলাকা শেষ হওয়ার সাইন পর্যন্ত বলবৎ। তাই ভেতরে ঢুকলে সেই সীমা মানতেই হবে, নইলে জরিমানা।
+0|Il divieto di segnalazioni acustiche vieta l'uso degli abbaglianti.|হর্ন নিষেধ সাইন হাই-বিম নিষেধ করে।|Vieta il clacson.|‘হর্ন নিষেধ’ সাইন শুধু হর্ন/শব্দ নিয়ে; হেডলাইট (abbaglianti) নিয়ে নয়। হেডলাইট ব্যবহারের নিয়ম আলাদা আইনে থাকে। তাই ‘হেডলাইটও নিষেধ’ বলা ভুল।
+1|Il segnale di transito vietato ai pedoni vieta ai pedoni di percorrere quel tratto.|পথচারীর নিষেধ সাইনে পথচারী সেই রাস্তায় যেতে পারে না।|Segnali di divieto.|পথচারী-নিষেধ সাইন মানে ওই অংশ দিয়ে পথচারীর হাঁটা নিষেধ—যেমন টানেল বা মোটরওয়ের মতো জায়গা যেখানে পথচারীর নিরাপত্তা নেই। তাই এই কথাটা সত্য।
 
 ## 8
 1|Le strade extraurbane principali sono contrassegnate da segnali con fondo blu.|দ্রুতগামী রাস্তার সাইন নীল জমির।|Segnali di indicazione.|সবুজ = অটোস্ট্রাডা।
