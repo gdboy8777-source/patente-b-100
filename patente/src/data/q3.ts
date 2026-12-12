@@ -1,7 +1,6 @@
 // Domande — formato: V (1=vero, 0=falso) | italiano | bengali | riferimento italiano | perché in bengalese
 // Il numero dopo ## è l'argomento UFFICIALE (1–25 del listato ministeriale A-B).
-export const Q3 = `
-## 3
+export const Q3 = `## 3
 0|Il divieto di fermata consente di fermarsi per far scendere un passeggero.|থামা নিষেধ সাইন থাকলে যাত্রী নামাতেও থামা যায়।|Fermata vietata = non ci si può fermare neanche brevemente.|‘নিষেধ থামা’ (divieto di fermata) মানে ওই জায়গায় থামাই নিষেধ—যাত্রী নামানো বা ওঠানোর জন্যও নয়। শুধু ট্রাফিকের কারণে বাধ্য হয়ে থামা ভিন্ন ব্যাপার। তাই ‘যাত্রী নামাতে পারব’ বলা ভুল।
 1|Il divieto di sosta vieta di lasciare il veicolo fermo a lungo, ma consente la fermata breve.|পার্কিং নিষেধে অনেকক্ষণ গাড়ি রাখা যায় না, তবে অল্প থামা যায়।|Art. 157 CdS.|‘নিষেধ পার্কিং’ (divieto di sosta) মানে গাড়ি রেখে যাওয়া নিষেধ, কিন্তু কয়েক মিনিটের জন্য থেমে যাত্রী ওঠানো-নামানো (fermata) করা যায়। তাই এই কথাটা সত্য।
 1|Il segnale di senso vietato impedisce l'ingresso da quella parte.|সেন্সো ভিয়েতাতো সাইন সেই দিক থেকে ঢুকতে দেয় না।|Divieto di accesso.|‘একমুখী নিষেধ’ (senso vietato) সাইন মানে ওই দিক দিয়ে ঢোকা সম্পূর্ণ নিষেধ। উল্টো দিক থেকে আসা গাড়ি সামনে পাবেন না, আর ঢুকলে মুখোমুখি সংঘর্ষের ঝুঁকি।

@@ -1,7 +1,6 @@
 // Domande — formato: V (1=vero, 0=falso) | italiano | bengali | riferimento italiano | perché in bengalese
 // Il numero dopo ## è l'argomento UFFICIALE (1–25 del listato ministeriale A-B).
-export const Q1 = `
-## 1
+export const Q1 = `## 1
 1|Il segnale di curva pericolosa a destra avverte di una curva a destra e impone di ridurre la velocità prima di entrarvi.|ডান বাঁকের সাইন বাঁকের আগে থেকেই গতি কমাতে বলে।|Triangolo con bordo rosso = pericolo (Reg. art. 103).|বাঁকের সাইন আগেই জানিয়ে দেয় সামনে ডানে বাঁক। সাইন পেরোনোর আগেই গতি কমাও, নইলে বাঁকে গাড়ি বাইরে ছিটকে যেতে পারে। বাঁকের ভেতরে ব্রেক করলে স্কিড হওয়ার ভয় থাকে, তাই ব্রেক বাঁকের আগে।
 1|Il segnale di strada sdrucciolevole invita a evitare frenate e sterzate brusche.|পিচ্ছিল রাস্তার সাইনে হঠাৎ ব্রেক বা স্টিয়ারিং ঘোরানো এড়াতে হয়।|Art. 141 CdS: velocità adeguata.|পিচ্ছিল রাস্তায় টায়ারের পাকড় কম থাকে। হঠাৎ ব্রেক বা হঠাৎ স্টিয়ারিং ঘোরালে চাকা স্লিপ করে গাড়ি নিয়ন্ত্রণের বাইরে চলে যেতে পারে। তাই গতি কমিয়ে আলতো করে ব্রেক, আলতো করে স্টিয়ারিং।
 0|I ciclisti devono sempre usare il marciapiede.|সাইকেলওয়ালারা সবসময় ফুটপাথে চলবে।|Vietato.|সাইকেল সাইকেল-লেনে বা রাস্তার ডান পাশে চলে, ফুটপাথে নয়। ফুটপাথে পথচারীর জায়গা, সেখানে সাইকেল উঠলে পথচারীর বিপদ। তাই এই কথাটা মিথ্যা।
@@ -12,12 +11,14 @@ export const Q1 = `
 1|Nelle aree pedonali il transito dei veicoli è vietato salvo autorizzazione.|পথচারী এলাকায় অনুমতি ছাড়া গাড়ি নিষেধ।|Art. 7 CdS.|পায়ে চলার এলাকায় (area pedonale) গাড়ি ঢোকা নিষেধ; শুধু অনুমতি নিয়ে নির্দিষ্ট সময়ে ঢোকা যায়। অনুমতি ছাড়া ঢুকলে জরিমানা হয় এবং পথচারীর নিরাপত্তা নষ্ট হয়।
 
 ## 6
-1|Con luce rossa devo fermarmi prima della striscia di arresto.|লাল বাতিতে থামার দাগের আগে থামতে হয়।|Art. 41 CdS.|দাগ না থাকলে বাতির সামনে।
-1|Due strisce continue affiancate vietano di superarle.|দুটো পাশাপাশি অবিচ্ছিন্ন দাগ পার হওয়া নিষেধ।|Art. 148.|দুই দিকেই নিষেধ।
-1|Sulle strisce pedonali i pedoni hanno la precedenza.|জেব্রা ক্রসিংয়ে পথচারী আগে যায়।|Art. 191 CdS.|পথচারী থাকলে থামো।
-0|Davanti alle strisce pedonali devo fermarmi sempre.|জেব্রার সামনে সবসময় থামতে হয়।|Solo se ci sono pedoni.|ফাঁকা থাকলে ধীরে যাওয়া যায়।
-1|Le frecce sull'asfalto indicano la direzione da seguire nella corsia.|রাস্তার ওপর তীর বলে এই লেনে কোন দিকে যেতে হবে।|Segnaletica orizzontale.|তীর মেনে চলো।
-0|La segnaletica orizzontale ha valore soltanto indicativo.|রাস্তার দাগ শুধু ইঙ্গিত।|Ha valore normativo.|এটা আইনি নির্দেশ।
+1|Con luce rossa devo fermarmi prima della striscia di arresto.|লাল বাতিতে থামার দাগের আগে থামতে হয়।|Art. 41 CdS.|লাল বাতিতে থামতে হবে সাদা ‘থামার রেখা’ (striscia di arresto) বা পথচারী পারাপারের আগে—রেখা পেরিয়ে নয়। রেখা পেরিয়ে থামলে পথচারী ও পার্শ্ববর্তী রাস্তার গাড়ির পথ আটকে যায়।
+1|Due strisce continue affiancate vietano di superarle.|দুটো পাশাপাশি অবিচ্ছিন্ন দাগ পার হওয়া নিষেধ।|Art. 148.|পাশাপাশি দুটি অবিচ্ছিন্ন দাগ মানে দুই দিক থেকেই দাগ পেরোনো নিষেধ—ওভারটেক, ইউ-টার্ন বা বাঁয়ে ঘোরা কোনোটাই নয়। ভাঙা দাগ থাকলে তবেই পার হওয়া যায়, তাই দুই অবিচ্ছিন্ন দাগ কখনো নয়।
+1|Sulle strisce pedonali i pedoni hanno la precedenza.|জেব্রা ক্রসিংয়ে পথচারী আগে যায়।|Art. 191 CdS.|জেব্রা ক্রসিংয়ে পথচারীর অগ্রাধিকার আইনগতভাবে নির্ধারিত। তারা পার হচ্ছেন বা পার হতে যাচ্ছেন—তখন গাড়ি থামিয়ে পথ ছাড়তে হবে। না দিলে জরিমানা ও পয়েন্ট কাটা যায়।
+0|Davanti alle strisce pedonali devo fermarmi sempre.|জেব্রার সামনে সবসময় থামতে হয়।|Solo se ci sono pedoni.|জেব্রা ক্রসিংয়ের সামনে ‘সব সময়’ থামা বাধ্যতামূলক নয়—শুধু পথচারী পার হলে বা পার হতে যাচ্ছেন তখন থামতে হবে। কেউ না থাকলে ধীরে যাওয়া যায়, তবে সতর্ক থাকতে হবে।
+1|Le frecce sull'asfalto indicano la direzione da seguire nella corsia.|রাস্তার ওপর তীর বলে এই লেনে কোন দিকে যেতে হবে।|Segnaletica orizzontale.|লেনের ভেতরে আঁকা তীর (dritto, destra, sinistra) দেখায় ওই লেন থেকে কোন দিকে যাওয়া যাবে। ভুল লেনে ঢুকে তীরের উল্টো দিকে গেলে জরিমানা ও দুর্ঘটনার ঝুঁকি।
+0|La segnaletica orizzontale ha valore soltanto indicativo.|রাস্তার দাগ শুধু ইঙ্গিত।|Ha valore normativo.|রাস্তার দাগও (semafori-র মতোই) বাধ্যতামূলক সংকেত—শুধু ‘পরামর্শ’ নয়। অবিচ্ছিন্ন দাগ পেরোনো, পার্কিং নিষেধ লঙ্ঘন ইত্যাদি সবই শাস্তিযোগ্য অপরাধ।
+
+## 10
 1|I pannelli integrativi hanno generalmente forma rettangolare.|সহায়ক প্যানেল সাধারণত আয়তক্ষেত্রাকার।|Pannelli integrativi.|বিপদ/নিষেধ সাইনের নিচে থাকে।
 0|I pannelli integrativi possono essere collocati senza segnale principale.|সহায়ক প্যানেল মূল সাইন ছাড়া থাকতে পারে।|Sempre abbinati.|ছাড়া থাকে না।
 0|Le prescrizioni dei pannelli integrativi non sono obbligatorie.|প্যানেলের নির্দেশ মানা বাধ্যতামূলক নয়।|Sono obbligatorie.|মূল সাইনের মতোই।

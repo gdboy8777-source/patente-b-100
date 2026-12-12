@@ -1,7 +1,6 @@
 // Domande — formato: V (1=vero, 0=falso) | italiano | bengali | riferimento italiano | perché in bengalese
 // Il numero dopo ## è l'argomento UFFICIALE (1–25 del listato ministeriale A-B).
-export const Q4 = `
-## 4
+export const Q4 = `## 4
 1|I segnali di obbligo hanno forma circolare con fondo blu.|বাধ্যতামূলক সাইন গোল, নীল জমি।|Reg. art. 104.|বাধ্যতামূলক সাইন গোল আকৃতির, নীল পটভূমি, সাদা প্রতীক। গোল-নীল দেখলেই বুঝবে এটি ‘এটা করতেই হবে’ ধরনের নির্দেশ। লাল বর্ডার থাকলে সেটি নিষেধ, নীল গোল মানে বাধ্যতামূলক।
 0|I segnali di obbligo hanno forma triangolare con fondo blu.|বাধ্যতামূলক সাইন নীল ত্রিভুজ।|Sono circolari.|বাধ্যতামূলক সাইনের আকৃতি গোল, ত্রিভুজ নয়—ত্রিভুজ হলো বিপদ সংকেত। তাই ‘ত্রিভুজাকার নীল’ বলা ভুল; আকৃতি গুলিয়ে ফেললে পরীক্ষায় এমন প্রশ্নেই ফাঁদ থাকে।
 1|Il segnale di direzione obbligatoria a destra obbliga a svoltare a destra.|ডানে যাওয়া বাধ্যতামূলক সাইনে ডানে ঘুরতেই হবে।|Segnali di obbligo.|‘ডানে যাওয়ার বাধ্যতামূলক দিক’ সাইন মানে ওই মোড়ে ডানে ঘোরার ছাড়া উপায় নেই। বাঁয়ে বা সোজা যাওয়া নিষেধ, ভুল দিকে গেলে জরিমানা ও দুর্ঘটনার ঝুঁকি।
@@ -50,7 +49,6 @@ export const Q4 = `
 1|Chi esce da un passo carrabile deve dare la precedenza.|বাড়ির গেট থেকে বের হওয়া গাড়ি রাস্তার গাড়িকে আগে দেবে।|Art. 145.|সে রাস্তার বাইরে।
 0|Chi svolta a destra ha sempre la precedenza su chi va dritto.|যে ডানে ঘোরে সে সবসময় সোজা যাওয়া গাড়ির আগে।|Non è vero.|ডানের নিয়ম ছাড়া নয়।
 0|Chi ha la precedenza può passare senza rallentare in ogni caso.|যার অগ্রাধিকার আছে সে গতি না কমিয়েই যেতে পারে।|Prudenza.|মোড়ে সবসময় সাবধান।
-1|Quando svolto devo dare la precedenza ai pedoni che attraversano.|ঘোরার সময় পারাপারকারী পথচারীকে আগে দিতে হয়।|Art. 191.|সব মোড়ে।
 
 ## 19
 1|La cintura è obbligatoria per tutti gli occupanti, anche sui sedili posteriori.|সিটবেল্ট সবার জন্য বাধ্যতামূলক, পেছনের সিটেও।|Art. 172.|যাত্রী ছিটকে পড়ে।

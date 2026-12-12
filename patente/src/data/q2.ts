@@ -1,7 +1,6 @@
 // Domande — formato: V (1=vero, 0=falso) | italiano | bengali | riferimento italiano | perché in bengalese
 // Il numero dopo ## è l'argomento UFFICIALE (1–25 del listato ministeriale A-B).
-export const Q2 = `
-## 2
+export const Q2 = `## 2
 0|I segnali di pericolo hanno forma circolare con bordo rosso.|বিপদ সংকেতের আকার গোল, লাল বর্ডার।|I segnali di pericolo sono triangolari.|বিপদ সংকেত ত্রিভুজাকার, লাল বর্ডার, সাদা পটভূমি। গোল আকৃতি ও লাল বর্ডার হলো নিষেধাজ্ঞার সাইন। আকৃতি ও রঙ দেখেই বুঝতে হবে কোন ধরনের সাইন—তাই এই কথাটা মিথ্যা।
 1|Il segnale di dosso avvisa di un rialzo della strada: devo ridurre la velocità.|ঢিবির সাইন দেখলে গতি কমাতে হয়।|Segnali di pericolo.|ডসো মানে রাস্তায় উঁচু ঢিবি বা স্পিড-ব্রেকার। উঁচু গতিতে গেলে গাড়ি লাফিয়ে উঠে, চাকা রাস্তা ছেড়ে যায় ও নিয়ন্ত্রণ হারাতে পারে। তাই ঢিবির আগে গতি কমাও।
 0|Il segnale di pericolo di attraversamento pedonale impone di fermarsi sempre, anche senza pedoni.|পথচারী পারাপারের বিপদ সাইনে পথচারী না থাকলেও সবসময় থামতে হয়।|Il segnale avverte, non impone l'arresto.|পথচারী পারাপারের সাইন শুধু সতর্ক করে—সামনে পথচারী পারাপার আছে। কেউ পার হচ্ছে না মানে বাধ্যতামূলক থামা নয়; তবে পথচারী থাকলে অবশ্যই জায়গা দিতে হবে।
@@ -23,17 +22,17 @@ export const Q2 = `
 0|Se vedo bambini sul bordo strada posso mantenere la velocità.|রাস্তার ধারে বাচ্চা দেখলে গতি একই রাখা যায়।|Rallentare.|রাস্তার কিনারায় শিশু দেখলে গতি কমানো বাধ্যতামূলক। শিশু হঠাৎ দৌড়ে রাস্তায় আসতে পারে, আর গতি বেশি থাকলে থামার দূরত্ব অনেক বেড়ে যায়। তাই একই গতিতে চালানো বিপজ্জনক।
 
 ## 7
-1|Se semaforo e segnale di precedenza sono in contrasto, vale il semaforo.|বাতি ও সাইনের কথা না মিললে বাতির কথা মানতে হয়।|Art. 43 CdS: gerarchia.|পুলিশ > বাতি > সাইন > সাধারণ নিয়ম।
-0|Con la luce gialla fissa devo sempre passare.|হলুদ বাতিতে সবসময় যেতে হয়।|Si ferma, salvo impossibilità.|নিরাপদে থামা না গেলে তবে যাওয়া যায়।
-1|La luce gialla lampeggiante impone prudenza e rispetto delle precedenze.|হলুদ ঝলক মানে সাবধান, নিয়ম মেনে চলো।|Art. 41 CdS.|বাতি নষ্ট বা রাতে এটা থাকে।
-1|Una freccia verde consente di muoversi solo nella direzione indicata.|সবুজ তীর শুধু তীরের দিকে যেতে দেয়।|Art. 41.|অন্য দিকে নয়।
-0|Il giallo lampeggiante del semaforo significa che l'impianto è spento.|হলুদ ঝলক মানে বাতি বন্ধ।|Significa attenzione.|বাতি চালু আছে, সাবধানে যেতে বলছে।
-0|Con luce verde si può passare senza controllare.|সবুজ বাতিতে না দেখেই যাওয়া যায়।|Serve prudenza.|সবুজ হলেও অন্য কেউ আটকে থাকতে পারে।
-1|Il semaforo rosso per una corsia vale per i veicoli di quella corsia.|লেনের লাল বাতি সেই লেনের সব গাড়ির জন্য।|Art. 41.|লেন-ভিত্তিক বাতি।
-1|Se l'agente e il semaforo danno indicazioni diverse, vale l'agente.|পুলিশ ও বাতির নির্দেশ ভিন্ন হলে পুলিশেরটা মানতে হয়।|Art. 43 CdS.|পুলিশ সবার ওপরে।
-1|Con il semaforo spento valgono i segnali di precedenza o la precedenza a destra.|বাতি নষ্ট হলে আগে-যাওয়ার সাইন বা ডান দিকের নিয়ম চলে।|Art. 145.|সাইন না থাকলে ডানের নিয়ম।
-0|Passare con il semaforo rosso non comporta decurtazione di punti.|লাল বাতিতে গেলে পয়েন্ট কাটে না।|Comporta punti.|কাটে।
-0|Le biciclette non devono rispettare il semaforo.|সাইকেলকে ট্রাফিক বাতি মানতে হয় না।|Devono rispettarlo.|সবার জন্য।
+1|Se semaforo e segnale di precedenza sono in contrasto, vale il semaforo.|বাতি ও সাইনের কথা না মিললে বাতির কথা মানতে হয়।|Art. 43 CdS: gerarchia.|আলো, সাইন ও পুলিশের নির্দেশ যখন বিপরীত হয়, তখন ক্রম: পুলিশের ইশারা → ট্রাফিক লাইট → সাইন → রাস্তার দাগ → ডান-অগ্রাধিকার নিয়ম। তাই সেমাফোর থাকলে সাইন নয়, সেমাফোরই মানতে হবে।
+0|Con la luce gialla fissa devo sempre passare.|হলুদ বাতিতে সবসময় যেতে হয়।|Si ferma, salvo impossibilità.|স্থির হলুদ বাতি মানে ‘থামার প্রস্তুতি নাও’—নিরাপদে থামা সম্ভব হলে থামতে হবে। জোরে ব্রেক করে থামা না গেলে তবেই পার হবে; ‘সবসময় যাব’ ভাবা বিপজ্জনক।
+1|La luce gialla lampeggiante impone prudenza e rispetto delle precedenze.|হলুদ ঝলক মানে সাবধান, নিয়ম মেনে চলো।|Art. 41 CdS.|ঝলকানি হলুদ বাতি মানে সिगনাল বন্ধ/সাবধানতা—গতি কমিয়ে সাইন ও ডান-অগ্রাধিকার নিয়ম মেনে এগোবে। এটি ‘সব বন্ধ, যা খুশি করো’ নয়, বরং বেশি সতর্কতার নির্দেশ।
+1|Una freccia verde consente di muoversi solo nella direzione indicata.|সবুজ তীর শুধু তীরের দিকে যেতে দেয়।|Art. 41.|সবুজ তীর মানে শুধু তীরের দেখানো দিকেই যাওয়া যাবে—সোজা বা অন্য দিকে নয়। তীর ছাড়া সবুজ বাতিতে সাধারণত সব দিকেই যাওয়া যায়, তবে পথচারী ও অন্য গাড়ি দেখে।
+0|Il giallo lampeggiante del semaforo significa che l'impianto è spento.|হলুদ ঝলক মানে বাতি বন্ধ।|Significa attenzione.|হলুদ ঝলকানি মানে ‘সতর্ক থাকো, সাইন/অগ্রাধিকার মেনে চলো’—অনেক সময় রাতের বেলা সেমাফোর চালু থাকে না বলেই ঝলকায়। বাতি একেবারে নষ্ট হলে সাধারণত অন্ধকার থাকে, তাই এই কথাটা মিথ্যা।
+0|Con luce verde si può passare senza controllare.|সবুজ বাতিতে না দেখেই যাওয়া যায়।|Serve prudenza.|সবুজ মানে ‘যাওয়ার অনুমতি’, কিন্তু ‘নিরাপদ’ নিশ্চয়তা নয়—পথচারী পার হতে পারে, সামনে গাড়ি জ্যামে দাঁড়িয়ে থাকতে পারে, উল্টো দিক থেকে কেউ আসতে পারে। তাই দেখে-শুনে এগোবে।
+1|Il semaforo rosso per una corsia vale per i veicoli di quella corsia.|লেনের লাল বাতি সেই লেনের সব গাড়ির জন্য।|Art. 41.|প্রতিটি লেনের জন্য আলাদা সেমাফোর (semaforo di corsia) থাকলে সেই লেনের গাড়িই সেই আলো মানবে। এক লাল, অন্য লেন সবুজ—এমনও হতে পারে; তাই নিজের লেনের আলো দেখো।
+1|Se l'agente e il semaforo danno indicazioni diverse, vale l'agente.|পুলিশ ও বাতির নির্দেশ ভিন্ন হলে পুলিশেরটা মানতে হয়।|Art. 43 CdS.|পুলিশ (agente del traffico) সেমাফোর ও সাইনের উপরে—তাঁর হাতের ইশারাই চূড়ান্ত। সেমাফোর সবুজ হলেও পুলিশ থামতে বললে থামতে হবে, নইলে নির্দেশ অমান্য।
+1|Con il semaforo spento valgono i segnali di precedenza o la precedenza a destra.|বাতি নষ্ট হলে আগে-যাওয়ার সাইন বা ডান দিকের নিয়ম চলে।|Art. 145.|সেমাফোর বন্ধ/নষ্ট থাকলে সাইন (STOP, অগ্রাধিকার) প্রযোজ্য; সাইনও না থাকলে ডান দিকের গাড়িকে অগ্রাধিকার দিতে হবে। তাই ‘বাতি নেই মানে নিয়ম নেই’ ভাবা ভুল।
+0|Passare con il semaforo rosso non comporta decurtazione di punti.|লাল বাতিতে গেলে পয়েন্ট কাটে না।|Comporta punti.|লাল বাতিতে পার হওয়া গুরুতর অপরাধ—জরিমানা হয় এবং ড্রাইভিং পয়েন্টও কাটা যায়। এছাড়া দুর্ঘটনা ঘটলে দায় ও বীমার সমস্যা হয়। তাই ‘পয়েন্ট কাটে না’ কথাটা মিথ্যা।
+0|Le biciclette non devono rispettare il semaforo.|সাইকেলকে ট্রাফিক বাতি মানতে হয় না।|Devono rispettarlo.|সাইকেলও যানবাহন, তাই সেমাফোর ও সাইনের নিয়ম সাইকেলের ক্ষেত্রেও প্রযোজ্য (আলাদা সাইকেল-সেমাফোর থাকলে সেটি)। ‘সাইকেল মানবে না’ ভাবা বিপজ্জনক ও ভুল।
 
 ## 12
 1|La distanza di sicurezza deve consentire di evitare collisioni se il veicolo che precede frena.|নিরাপদ দূরত্ব এমন হতে হবে যাতে সামনের গাড়ি ব্রেক করলে ধাক্কা না লাগে।|Art. 149 CdS.|দুই সেকেন্ড নিয়ম।
