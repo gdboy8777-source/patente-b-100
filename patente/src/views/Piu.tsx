@@ -7,6 +7,7 @@ import type { Go } from "../lib/nav";
 export default function Piu({ go }: { go: Go }) {
   const s = useStore();
   const items: { v: any; i: string; it: string; bn: string }[] = [
+    { v: "maestro", i: "🎧", it: "Il maestro — audio in bangla", bn: "মাস্টারের কণ্ঠ: ৪টা অডিও পাঠ" },
     { v: "trappole", i: "🪤", it: "Corso parole trappola", bn: "ফাঁদ-শব্দ কোর্স: sempre / mai / solo / salvo" },
     { v: "piano", i: "🗓", it: "Piano 16 giorni", bn: "১৬ দিনের প্ল্যান (পুরনো রুটিন)" },
     { v: "lezioni", i: "🎬", it: "Lezioni · Maestro Pizza", bn: "পিৎজা-শিক্ষকের ভিডিও লেসন" },

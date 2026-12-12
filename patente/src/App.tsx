@@ -19,6 +19,7 @@ import Altro from "./views/Altro";
 import Lezioni from "./views/Lezioni";
 import Nuovo2024 from "./views/Nuovo2024";
 import Trappole from "./views/Trappole";
+import Maestro, { MaestroBar } from "./views/Maestro";
 import Coach from "./components/Coach";
 import Tour from "./components/Tour";
 
@@ -40,6 +41,7 @@ const TITLES: Record<ViewId, [string, string]> = {
   piu: ["আরও", "Altro"],
   nuovo: ["Nuovo listato 2024 (non in uso)", "২০২৪-এর নতুন তালিকা"],
   trappole: ["Parole trappola", "ফাঁদ-শব্দ কোর্স"],
+  maestro: ["Il maestro", "মাস্টার — অডিও পাঠ"],
   piano: ["Piano 16 giorni", "১৬ দিনের প্ল্যান"],
   quiz: ["Pratica (vecchia banca)", "Domande scritte dall'app"],
   vocab: ["Vocabolario", "শব্দভাণ্ডার"],
@@ -129,6 +131,7 @@ export default function App() {
           {view === "piu" && <Piu {...props} />}
           {view === "nuovo" && <Nuovo2024 {...props} />}
           {view === "trappole" && <Trappole {...props} />}
+          {view === "maestro" && <Maestro {...props} />}
           {view === "piano" && <Piano {...props} />}
           {view === "quiz" && <QuizLegacy {...props} />}
           {view === "vocab" && <Vocab {...props} />}
@@ -142,6 +145,8 @@ export default function App() {
           <div className="mt-3.5"><Coach where={view} go={go} compact /></div>
         )}
       </main>
+
+      {view !== "maestro" && <MaestroBar />}
 
       <nav className="fixed bottom-0 inset-x-0 z-40 px-2.5 pb-2.5" style={{ paddingBottom: "calc(0.625rem + env(safe-area-inset-bottom))" }} aria-label="navigazione">
         <div className="max-w-2xl mx-auto">

@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const URL_ = process.env.QA_URL || pathToFileURL(path.resolve(here, "../dist/index.html")).href;
 const PRIMARY = ["oggi", "impara", "segnali", "gov", "pratica", "piu"];
-const ALL = [...PRIMARY, "piano", "quiz", "vocab", "lezioni", "car", "sim", "mind", "altro", "nuovo", "trappole"];
+const ALL = [...PRIMARY, "piano", "quiz", "vocab", "lezioni", "car", "sim", "mind", "altro", "nuovo", "trappole", "maestro"];
 const SIZES = [[1366, 768], [1280, 720], [390, 844], [360, 800]];
 
 const fails = [];
@@ -191,6 +191,38 @@ for (const [w, h] of SIZES) {
     }
     await pg.evaluate(() => window.__car.setView("esterno"));
     await pg.waitForTimeout(700);
+
+    // 8d. voce del maestro: 4 capitoli audio veri, bangla, offline
+    await pg.evaluate(() => window.goTo("maestro"));
+    await pg.waitForTimeout(800);
+    const ma = await pg.evaluate(() => {
+      const el = document.querySelector("#v-maestro");
+      const t = el?.textContent || "";
+      return { txt: t, buttons: el?.querySelectorAll("button").length || 0 };
+    });
+    must(/4 capitoli/i.test(ma.txt), "maestro: 4 capitoli dichiarati");
+    must((ma.txt.match(/(0:48|0:42|0:35|0:34)/g) || []).length >= 3, "maestro: durate reali mostrate");
+    must(/obbligo/.test(ma.txt) && /precedenza/.test(ma.txt) && /limite di velocità/.test(ma.txt), "maestro: parole italiane chiave presenti");
+    const audio = await pg.evaluate(() => {
+      const els = [...document.querySelectorAll("#v-maestro audio")];
+      return { n: els.length, allData: els.every((a) => a.src.startsWith("data:audio/mpeg")) };
+    });
+    must(audio.n === 4 && audio.allData, `maestro: 4 audio incorporati come data URI (${audio.n})`);
+    const ok = await pg.evaluate(() => new Promise((res) => {
+      const a = document.querySelector("#v-maestro audio");
+      if (!a) return res({ ok: false, why: "nessun elemento audio" });
+      if (a.readyState >= 1 && a.duration) return res({ ok: true, dur: Math.round(a.duration) });
+      a.onloadedmetadata = () => res({ ok: true, dur: Math.round(a.duration) });
+      a.onerror = () => res({ ok: false, why: "errore di decodifica", code: a.error && a.error.code });
+      a.load();
+      setTimeout(() => res({ ok: false, why: "timeout, readyState " + a.readyState, dur: Math.round(a.duration || 0) }), 8000);
+    }));
+    must(ok.ok && ok.dur > 25, `maestro: audio decodificato (${ok.ok ? ok.dur + " s" : "errore: " + ok.why})`);
+    // barra persistente su un'altra schermata
+    await pg.evaluate(() => window.goTo("impara"));
+    await pg.waitForTimeout(500);
+    const bar = await pg.evaluate(() => !!document.body.textContent.includes("মাস্টার"));
+    must(bar, "maestro: barra «in riproduzione» visibile sulle altre schermate");
 
     // 9. export/import progressi
     await pg.evaluate(() => window.goTo("altro"));
