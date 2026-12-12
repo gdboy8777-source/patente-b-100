@@ -10,6 +10,7 @@ export default function Piu({ go }: { go: Go }) {
     { v: "piano", i: "🗓", it: "Piano 16 giorni", bn: "১৬ দিনের প্ল্যান (পুরনো রুটিন)" },
     { v: "lezioni", i: "🎬", it: "Lezioni · Maestro Pizza", bn: "পিৎজা-শিক্ষকের ভিডিও লেসন" },
     { v: "vocab", i: "📖", it: "Vocabolario", bn: "শব্দভাণ্ডার (পুরনো তালিকা)" },
+    { v: "quiz", i: "🗂", it: "Pratica (vecchia banca)", bn: "পুরনো প্র্যাকটিস — অ্যাপের লেখা প্রশ্ন, সরকারি নয়" },
     { v: "mind", i: "🧠", it: "Mappa mentale", bn: "২৫ টপিকের মাইন্ড ম্যাপ" },
     { v: "nuovo", i: "📄", it: "Nuovo listato 2024", bn: "২০২৪-এর নতুন তালিকা (এখনো পরীক্ষায় নেই)" },
     { v: "car", i: "🚙", it: "Il veicolo 3D", bn: "গাড়ির যন্ত্রাংশ 3D" },

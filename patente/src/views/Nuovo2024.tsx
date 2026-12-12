@@ -51,6 +51,9 @@ export default function Nuovo2024({ go }: { go: Go }) {
         </div>
       </Card>
       <div className="text-[12px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif]">{list.length} উক্তি · {list.filter((r) => r.a).length} VERO</div>
+      <Note>
+        {N24_META.conFigura} affermazioni di questo listato citano una figura, ma il MIT non ha pubblicato le immagini di questa versione: qui sono mostrate <b>senza figura</b>, non con una figura presa da un altro listato. · এই তালিকার ছবি মন্ত্রণালয় প্রকাশ করেনি, তাই ছবি ছাড়াই দেখানো হচ্ছে।
+      </Note>
       <div className="space-y-1">
         {list.slice(0, 300).map((r, i) => (
           <div key={r.g + i} className="rounded-[11px] border border-[#eef5f2] bg-white px-2.5 py-1.5">
