@@ -1,0 +1,13 @@
+import { chromium } from "playwright";
+import { pathToFileURL } from "node:url";
+const b = await chromium.launch({ args:["--no-sandbox"] });
+const ctx = await b.newContext({ viewport:{width:390,height:844} });
+const pg = await ctx.newPage();
+await pg.goto(pathToFileURL("/tmp/repo/patente/dist/index.html").href);
+await pg.waitForTimeout(900);
+await pg.evaluate(()=>{ document.querySelectorAll("button").forEach(x=>{ if(/বাদ দাও/.test(x.textContent||"")) x.click(); }); });
+await pg.evaluate(()=>window.goTo("maestro")); await pg.waitForTimeout(500);
+await pg.evaluate(()=>{ const b=[...document.querySelectorAll("#v-maestro button")].find(x=>/নিয়ম/.test(x.textContent||"")&&x.className.includes("rounded-full")); b&&b.click(); });
+await pg.waitForTimeout(500);
+await pg.screenshot({ path:"/home/user/qa-shots/30-regole-18.png" });
+await b.close(); console.log("ok");

@@ -201,7 +201,7 @@ for (const [w, h] of SIZES) {
       return { txt: t, buttons: el?.querySelectorAll("button").length || 0 };
     });
     must(/10 capitoli/i.test(ma.txt), "maestro: 10 capitoli dichiarati");
-    must(/10 regole/i.test(ma.txt), "maestro: 10 regole dichiarate (una per regola)");
+    must(/18 regole/i.test(ma.txt), "maestro: 18 regole dichiarate (una per regola)");
     must((ma.txt.match(/\d:\d\d/g) || []).length >= 10, "maestro: 10 durate reali mostrate");
     must(/obbligo/.test(ma.txt) && /precedenza/.test(ma.txt) && /limite di velocità/.test(ma.txt), "maestro: parole italiane chiave presenti");
     const audio = await pg.evaluate(() => {
@@ -241,8 +241,8 @@ for (const [w, h] of SIZES) {
       const t = el?.textContent || "";
       return { txt: t, n: el?.querySelectorAll('button[aria-label="Ascolta il capitolo"]').length || 0 };
     });
-    must(rl.n === 10, `regole: 10 righe con play (${rl.n})`);
-    must(/precedenza a destra/.test(rl.txt) && /tasso alcolemico/.test(rl.txt) && /seggiolino/.test(rl.txt), "regole: parole italiane chiave presenti");
+    must(rl.n === 18, `regole: 18 righe con play (${rl.n})`);
+    must(/precedenza a destra/.test(rl.txt) && /tasso alcolemico/.test(rl.txt) && /seggiolino/.test(rl.txt) && /libretto di circolazione/.test(rl.txt) && /battistrada/.test(rl.txt), "regole: parole italiane chiave presenti (anche documenti e pneumatici)");
 
     // UN SOLO AUDIO ALLA VOLTA: due play di fila → suona solo il secondo
     const solo = await pg.evaluate(async () => {
