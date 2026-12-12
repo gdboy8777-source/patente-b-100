@@ -26,30 +26,30 @@ export const Q3 = `## 3
 0|In autostrada i veicoli lenti devono circolare sulla corsia di sinistra.|অটোস্ট্রাডায় ধীর গাড়ি বাম লেনে চলবে।|Destra.|ধীর গাড়ি বাম লেনে চললে পুরো ট্রাফিক আটকে যায় ও পেছন থেকে জোরে ধাক্কার ঝুঁকি তৈরি হয়। তাই ধীর যান ডান লেনে, বাম লেন শুধু ওভারটেকের জন্য।
 
 ## 18
-0|Se svolto a destra non devo usare la freccia.|ডানে ঘুরলে ইন্ডিকেটর লাগে না।|Obbligatoria.|ইশারা না দিলে জরিমানা।
-1|Devo segnalare con la freccia in tempo utile prima di svoltare.|ঘোরার আগে যথেষ্ট আগে ইন্ডিকেটর দিতে হয়।|Art. 154.|সময় দাও।
-0|Con la nebbia in autostrada è corretto usare gli abbaglianti.|কুয়াশায় অটোস্ট্রাডায় হাই-বিম ব্যবহার করা ঠিক।|No.|আলো ফিরে চোখে লাগে।
-1|Con la nebbia accendo gli anabbaglianti e i fendinebbia.|কুয়াশায় লো-বিম ও ফগ লাইট জ্বালাতে হয়।|Art. 153.|দৃশ্যমানতার জন্য।
-0|Se si accende la spia dell'olio posso proseguire fino a destinazione.|তেলের বাতি জ্বললেও গন্তব্য পর্যন্ত চালিয়ে যাওয়া যায়।|Fermarsi.|ইঞ্জিন নষ্ট হয়ে যেতে পারে।
-1|Se si accende la spia della temperatura devo fermarmi e spegnere il motore.|তাপমাত্রার বাতি জ্বললে থেমে ইঞ্জিন বন্ধ করতে হয়।|Manutenzione.|ইঞ্জিন গলে যাওয়ার ভয়।
-0|Aumentare molto la pressione aumenta sempre l'aderenza.|চাপ অনেক বাড়ালে গ্রিপ সবসময় বাড়ে।|Riduce l'aderenza.|কম জায়গা মাটি ছোঁয়।
-1|In galleria devo accendere gli anabbaglianti.|টানেলে লো-বিম জ্বালাতে হয়।|Art. 152 CdS.|দৃশ্যমানতা।
-1|Fuori dai centri abitati le luci vanno accese anche di giorno.|শহরের বাইরে দিনেও বাতি জ্বালাতে হয়।|Art. 152.|দৃশ্যমান হওয়ার জন্য।
-1|Nei centri abitati di giorno non è obbligatorio accendere le luci.|শহরে দিনের বেলা বাতি জ্বালানো বাধ্যতামূলক নয়।|Art. 152.|রাতে লাগে।
-1|Gli abbaglianti vanno spenti quando si incrocia un altro veicolo.|উল্টো গাড়ির মুখোমুখি হলে হাই-বিম নিভিয়ে দিতে হয়।|Art. 153.|অন্য চালক অন্ধ হয়ে যায়।
-0|Gli abbaglianti si usano nei centri abitati illuminati.|আলোকিত শহরে হাই-বিম জ্বালানো যায়।|Vietato.|শহরে লো-বিম।
-1|Il retronebbia si usa solo con nebbia fitta o neve intensa.|ফগ লাইট শুধু ঘন কুয়াশা বা ভারী বরফে ব্যবহার হয়।|Art. 153.|অন্য সময় চোখ ধাঁধায়।
-0|Il retronebbia può restare acceso con buona visibilità.|ভালো দেখা গেলেও পেছনের ফগ লাইট জ্বালিয়ে রাখা যায়।|Vietato.|পেছনের চালক বিরক্ত।
-1|I fendinebbia anteriori si usano con nebbia, neve o pioggia intensa.|সামনের ফগ লাইট কুয়াশা, বরফ বা ভারী বৃষ্টিতে ব্যবহার হয়।|Art. 153.|কম দেখার সময়।
-1|Le luci di emergenza segnalano un pericolo.|হ্যাজার্ড বিপদ জানায়।|Art. 153.|বিপদে।
-1|Le luci di stop si accendono quando si frena.|ব্রেক চাপলে ব্রেক লাইট জ্বলে।|Art. 153.|পেছনকে সতর্ক।
-0|Di notte su strada non illuminata bastano le luci di posizione.|অন্ধকার রাস্তায় রাতে পার্কিং লাইটই যথেষ্ট।|Servono anabbaglianti.|রাস্তা দেখা যায় না।
-1|Le luci di posizione rendono il veicolo visibile ma non illuminano la strada.|পার্কিং লাইট গাড়িকে দৃশ্যমান করে, রাস্তা আলো করে না।|Art. 153.|দেখা যায় শুধু।
-1|L'incidente va segnalato con triangolo e luci di emergenza.|দুর্ঘটনা ত্রিভুজ ও হ্যাজার্ড দিয়ে জানাতে হয়।|Art. 162.|অন্যরা সামলে নেয়।
-0|Posso suonare il clacson ai pedoni per farli sbrigare.|পথচারীদের তাড়া দিতে হর্ন বাজানো যায়।|Vietato.|হর্ন বিপদের জন্য।
-1|Con la nebbia accendo gli anabbaglianti e i fendinebbia e riduco la velocità.|কুয়াশায় লো-বিম ও ফগ লাইট জ্বালাই, গতি কমাই।|Art. 153.|দৃশ্যমান হও।
-0|Con la pioggia si spengono le luci.|বৃষ্টিতে বাতি নিভিয়ে দিতে হয়।|Si tengono accese.|দৃশ্যমান থাকো।
-1|Con il parabrezza appannato devo usare lo sbrinatore.|কাচ ঝাপসা হলে ডিফগার ব্যবহার করতে হয়।|Sicurezza.|সামনে স্পষ্ট দেখো।
+0|Se svolto a destra non devo usare la freccia.|ডানে ঘুরলে ইন্ডিকেটর লাগে না।|Obbligatoria.|মোড়ে ঘোরার আগে অবশ্যই সংকেত (freccia) দিতে হবে—ডানে ঘুরলেও। সংকেত না দিলে পেছনের গাড়ি বা পথচারী বুঝতে পারে না তুমি ঘুরবে, ফলে ধাক্কা লাগার ঝুঁকি।
+1|Devo segnalare con la freccia in tempo utile prima di svoltare.|ঘোরার আগে যথেষ্ট আগে ইন্ডিকেটর দিতে হয়।|Art. 154.|ঘোরার যথেষ্ট আগে (সাধারণত ৩০ মিটার আগে) সংকেত দিতে হবে—শেষ মুহূর্তে নয়। তাতে পেছনের ও পাশের গাড়ি প্রস্তুত হতে পারে; সংকেত দিয়ে ঘোরার পর সেটি বন্ধ করতে হয়।
+0|Con la nebbia in autostrada è corretto usare gli abbaglianti.|কুয়াশায় অটোস্ট্রাডায় হাই-বিম ব্যবহার করা ঠিক।|No.|কুয়াশায় হেডলাইট (abbaglianti) দিলে আলো কুয়াশায় প্রতিফলিত হয়ে সাদা পর্দার মতো হয়—দেখা আরও কমে যায়। তাই abbaglianti নয়, anabbaglianti ও ফগ-লাইট ব্যবহার করো।
+1|Con la nebbia accendo gli anabbaglianti e i fendinebbia.|কুয়াশায় লো-বিম ও ফগ লাইট জ্বালাতে হয়।|Art. 153.|কুয়াশায় anabbaglianti (কম মরীচি) ও fendinebbia (কুয়াশার আলো) জ্বালাতে হয় এবং গতি কমাতে হয়। এতে রাস্তা দেখা যায় ও অন্যরা তোমাকে দেখতে পায়; abbaglianti একেবারেই নয়।
+0|Se si accende la spia dell'olio posso proseguire fino a destinazione.|তেলের বাতি জ্বললেও গন্তব্য পর্যন্ত চালিয়ে যাওয়া যায়।|Fermarsi.|তেলের চাপের বাতি (spia dell'olio) জ্বললে ইঞ্জিনে তেল ঠিকমতো যাচ্ছে না—চালিয়ে গেলে ইঞ্জিন সিজ হয়ে নষ্ট হবে। তাই নিরাপদে থামো, তেল দেখো, দরকার হলে সার্ভিস ডাকো।
+1|Se si accende la spia della temperatura devo fermarmi e spegnere il motore.|তাপমাত্রার বাতি জ্বললে থেমে ইঞ্জিন বন্ধ করতে হয়।|Manutenzione.|তাপমাত্রার বাতি (spia temperatura) জ্বললে ইঞ্জিন অতিরিক্ত গরম—তখনই থামিয়ে ইঞ্জিন বন্ধ করতে হবে, নইলে হেড গ্যাসকেট বা ইঞ্জিন পুড়ে যাবে। ঠান্ডা হওয়ার আগে রেডিয়েটরের ঢাকনা খুলো না।
+0|Aumentare molto la pressione aumenta sempre l'aderenza.|চাপ অনেক বাড়ালে গ্রিপ সবসময় বাড়ে।|Riduce l'aderenza.|টায়ারের চাপ বেশি বাড়ালে রাস্তার সাথে সংস্পর্শের অংশ কমে যায়—ফলে পাকড় বাড়ে না, বরং কমে যায় এবং মাঝখানটা দ্রুত ক্ষয় হয়। সঠিক চাপ হলো গাড়ির ম্যানুয়ালে লেখা নির্দিষ্ট চাপ।
+1|In galleria devo accendere gli anabbaglianti.|টানেলে লো-বিম জ্বালাতে হয়।|Art. 152 CdS.|টানেলের ভেতরে দিনের বেলাতেও হেডলাইট (anabbaglianti) জ্বালাতে হবে—ভেতরে অন্ধকার ও বাতি কম। আলো না দিলে অন্য গাড়ি তোমাকে দেখতে পাবে না; টানেলের নিয়ম প্রায়ই সাইনেও লেখা থাকে।
+1|Fuori dai centri abitati le luci vanno accese anche di giorno.|শহরের বাইরে দিনেও বাতি জ্বালাতে হয়।|Art. 152.|শহরের বাইরে (extraurbano) দিনের বেলাতেও হেডলাইট জ্বালানো বাধ্যতামূলক—যাতে দূর থেকে গাড়ি দেখা যায়। না জ্বালালে জরিমানা হয়; অটোস্ট্রাডায় তো সব সময়ই লাগে।
+1|Nei centri abitati di giorno non è obbligatorio accendere le luci.|শহরে দিনের বেলা বাতি জ্বালানো বাধ্যতামূলক নয়।|Art. 152.|শহরের ভেতরে দিনের বেলায় সাধারণত লাইট বাধ্যতামূলক নয় (টানেল ও খারাপ আবহাওয়া ছাড়া)। তবে দিনের বেলাতেও লাইট জ্বালিয়ে চললে নিরাপত্তা বাড়ে—এটি নিষেধ নয়।
+1|Gli abbaglianti vanno spenti quando si incrocia un altro veicolo.|উল্টো গাড়ির মুখোমুখি হলে হাই-বিম নিভিয়ে দিতে হয়।|Art. 153.|বিপরীত দিক থেকে গাড়ি এলে abbaglianti (উচ্চ মরীচি) নামিয়ে anabbaglianti করতে হবে—নইলে সামনের চালকের চোখ ধাঁধিয়ে যায়, সে কিছু দেখতে পায় না এবং সংঘর্ষের ঝুঁকি তৈরি হয়।
+0|Gli abbaglianti si usano nei centri abitati illuminati.|আলোকিত শহরে হাই-বিম জ্বালানো যায়।|Vietato.|আলোকিত শহরের রাস্তায় abbaglianti ব্যবহার নিষেধ—এতে পথচারী ও অন্য চালকের চোখ ধাঁধিয়ে যায়। শহরে anabbaglianti-ই যথেষ্ট; abbaglianti শুধু অন্ধকার নির্জন রাস্তায়।
+1|Il retronebbia si usa solo con nebbia fitta o neve intensa.|ফগ লাইট শুধু ঘন কুয়াশা বা ভারী বরফে ব্যবহার হয়।|Art. 153.|রিয়ার ফগ-লাইট (retronebbia) শুধু ঘন কুয়াশা বা ভারী তুষারপাতে ব্যবহার করতে হয়—যখন দেখা ৫০ মিটারের কম। এতে পেছনের গাড়ি তোমাকে দূর থেকে দেখতে পায়।
+0|Il retronebbia può restare acceso con buona visibilità.|ভালো দেখা গেলেও পেছনের ফগ লাইট জ্বালিয়ে রাখা যায়।|Vietato.|ভালো দৃশ্যমানতায় রিয়ার ফগ-লাইট জ্বালিয়ে রাখা নিষেধ—খুব উজ্জ্বল লাল আলো পেছনের চালকের চোখ ধাঁধায় ও ব্রেক-লাইটের সাথে গুলিয়ে যায়, ফলে দুর্ঘটনার ঝুঁকি বাড়ে।
+1|I fendinebbia anteriori si usano con nebbia, neve o pioggia intensa.|সামনের ফগ লাইট কুয়াশা, বরফ বা ভারী বৃষ্টিতে ব্যবহার হয়।|Art. 153.|সামনের ফগ-লাইট (fendinebbia anteriori) কুয়াশা, ভারী বৃষ্টি বা তুষারপাতের সময় ব্যবহার করা যায়—এগুলো কম নিচে আলো ফেলে, তাই কুয়াশায় রাস্তা ভালো দেখা যায়। পরিষ্কার আবহাওয়ায় নয়।
+1|Le luci di emergenza segnalano un pericolo.|হ্যাজার্ড বিপদ জানায়।|Art. 153.|হ্যাজার্ড লাইট (চারদিকের ঝলকানি) বিপদ সংকেত—গাড়ি বিকল, দুর্ঘটনা বা জরুরি অবস্থা বোঝায়। এর অর্থ ‘আমি বিপদে, দূরে থাকো’, পার্কিংয়ের অনুমতি নয়।
+1|Le luci di stop si accendono quando si frena.|ব্রেক চাপলে ব্রেক লাইট জ্বলে।|Art. 153.|ব্রেক চাপলে পেছনের লাল স্টপ-লাইট জ্বলে ওঠে—এতে পেছনের গাড়ি বুঝতে পারে তুমি গতি কমাচ্ছ। এই লাইট নষ্ট থাকলে পেছন থেকে ধাক্কা লাগার ঝুঁকি অনেক বাড়ে।
+0|Di notte su strada non illuminata bastano le luci di posizione.|অন্ধকার রাস্তায় রাতে পার্কিং লাইটই যথেষ্ট।|Servono anabbaglianti.|অন্ধকার রাস্তায় শুধু পজিশন-লাইট (luci di posizione) যথেষ্ট নয়—তারা গাড়িকে দেখায়, কিন্তু রাস্তা আলোকিত করে না। রাস্তা দেখার জন্য anabbaglianti লাগতেই হবে; নইলে পথচারী বা বাধা দেখা যাবে না।
+1|Le luci di posizione rendono il veicolo visibile ma non illuminano la strada.|পার্কিং লাইট গাড়িকে দৃশ্যমান করে, রাস্তা আলো করে না।|Art. 153.|পজিশন-লাইট (ছোট বাতি) গাড়িকে অন্যরা দেখতে পায়, কিন্তু সামনের রাস্তা আলোকিত করে না। তাই অন্ধকারে চালানোর জন্য anabbaglianti লাগে; পজিশন লাইট শুধু পার্ক করা বা সাহায্যকারী আলো।
+1|L'incidente va segnalato con triangolo e luci di emergenza.|দুর্ঘটনা ত্রিভুজ ও হ্যাজার্ড দিয়ে জানাতে হয়।|Art. 162.|দুর্ঘটনা বা বিকল গাড়ির ক্ষেত্রে হ্যাজার্ড লাইট ও ট্রায়াঙ্গল দিয়ে পেছন থেকে আসা গাড়িকে সতর্ক করতে হয়। শহরের বাইরে ৫০ মিটার, অটোস্ট্রাডায় ১০০ মিটার দূরে ট্রায়াঙ্গল বসাও।
+0|Posso suonare il clacson ai pedoni per farli sbrigare.|পথচারীদের তাড়া দিতে হর্ন বাজানো যায়।|Vietato.|পথচারীকে হর্ন দিয়ে তাড়া দেওয়া নিষেধ—এতে তারা আতঙ্কে হোঁচট খেয়ে পড়ে যেতে পারেন। হর্ন শুধু আসন্ন বিপদ জানাতে ব্যবহার করো, কাউকে ‘সরতে’ বাধ্য করতে নয়।
+1|Con la nebbia accendo gli anabbaglianti e i fendinebbia e riduco la velocità.|কুয়াশায় লো-বিম ও ফগ লাইট জ্বালাই, গতি কমাই।|Art. 153.|কুয়াশায় anabbaglianti, ফগ-লাইট ও গতি কমানো—এই তিনটি একসাথে করতে হয়। একটির অভাবে অন্যটি যথেষ্ট নয়: আলো ছাড়া দেখা যায় না, গতি না কমালে থামা যায় না।
+0|Con la pioggia si spengono le luci.|বৃষ্টিতে বাতি নিভিয়ে দিতে হয়।|Si tengono accese.|বৃষ্টিতে লাইট নেভানো একেবারেই ভুল—বৃষ্টিতে দেখা কমে, তাই anabbaglianti জ্বালাও (কিছু ক্ষেত্রে ফগ-লাইটও)। লাইট ছাড়া চললে অন্য গাড়ি তোমাকে দেখতে পায় না।
+1|Con il parabrezza appannato devo usare lo sbrinatore.|কাচ ঝাপসা হলে ডিফগার ব্যবহার করতে হয়।|Sicurezza.|কাচে কুয়াশা/বাষ্প জমলে ডিফ্রস্টার (sbrinatore) ও এসি চালিয়ে পরিষ্কার করতে হবে—নইলে রাস্তা দেখা যায় না। হাত দিয়ে মুছলে সাময়িক উপকার হয়, বিপদ থেকে যায়।
 
 ## 23
 1|L'assicurazione RCA è obbligatoria per circolare.|RCA বিমা ছাড়া গাড়ি চালানো যায় না।|Art. 193 CdS.|RCA (বাধ্যতামূলক দায়বীমা) ছাড়া রাস্তায় নামাই যায় না—এটি আইন। বীমা না থাকলে জরিমানা, গাড়ি আটকানো এবং দুর্ঘটনায় ক্ষতিপূরণের বিশাল দায় নিজের কাঁধে।
