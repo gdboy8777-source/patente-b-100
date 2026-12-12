@@ -18,12 +18,12 @@ export const Q3 = `## 3
 1|Le strade extraurbane principali sono contrassegnate da segnali con fondo blu.|দ্রুতগামী রাস্তার সাইন নীল জমির।|Segnali di indicazione.|ইতালিতে রাস্তার ধরন রঙ দিয়েই চেনা যায়: নীল পট = extraurbana principale (ও শহরের বাইরের সাধারণ বড় রাস্তা), সবুজ = অটোস্ট্রাডা, সাদা = শহরের ভেতরের রাস্তা। রঙ দেখেই বুঝবে তুমি কোন শ্রেণির রাস্তায় আছ।
 
 ## 13
-1|La linea di margine continua indica il limite della carreggiata.|কিনারার অবিচ্ছিন্ন দাগ রাস্তার সীমা বোঝায়।|Segnaletica orizzontale.|এর বাইরে চলার জায়গা নয়।
-0|In prossimità di un incrocio posso sostare a 2 metri dal bordo della strada trasversale.|মোড়ের ২ মিটারের মধ্যেই পার্ক করা যায়।|Minimo 5 m.|কমপক্ষে ৫ মিটার ছাড়তে হয়।
-1|In autostrada si percorre normalmente la corsia libera più a destra.|অটোস্ট্রাডায় সাধারণত ডান দিকের ফাঁকা লেন ব্যবহার করতে হয়।|Art. 143.|বামে শুধু ওভারটেক।
-0|La corsia di sinistra può essere occupata liberamente.|বাম লেন সবসময় ব্যবহার করা যায়।|Solo per sorpassare.|ওভারটেকের পর ডানে ফিরো।
-1|Prima di uscire dall'autostrada mi porto sulla corsia di destra e segnalo.|বের হওয়ার আগে ডান লেনে আসি ও ইশারা দিই।|Art. 176.|আগে থেকে।
-0|In autostrada i veicoli lenti devono circolare sulla corsia di sinistra.|অটোস্ট্রাডায় ধীর গাড়ি বাম লেনে চলবে।|Destra.|ধীর গাড়ি ডানে।
+1|La linea di margine continua indica il limite della carreggiata.|কিনারার অবিচ্ছিন্ন দাগ রাস্তার সীমা বোঝায়।|Segnaletica orizzontale.|ক্যারেজিয়ার কিনারায় টানা সাদা দাগ (linea di margine continua) ক্যারেজিয়ার সীমা দেখায়। এই দাগ সাধারণত পার হওয়া যায় না—বিশেষ করে বাঁয়ে ঘোরার সময় নয়; এতে অন্য লেনে ঢুকে ধাক্কার ঝুঁকি।
+0|In prossimità di un incrocio posso sostare a 2 metri dal bordo della strada trasversale.|মোড়ের ২ মিটারের মধ্যেই পার্ক করা যায়।|Minimo 5 m.|চৌরাস্তার কাছে পার্ক করলে মোড় ঘোরার গাড়ির পথ আটকে যায় ও দেখা কমে। তাই ক্রসিং থেকে অন্তত ৫ মিটার দূরে পার্ক করতে হয়; ২ মিটার একেবারেই কম।
+1|In autostrada si percorre normalmente la corsia libera più a destra.|অটোস্ট্রাডায় সাধারণত ডান দিকের ফাঁকা লেন ব্যবহার করতে হয়।|Art. 143.|অটোস্ট্রাডায় ডান দিকের ফাঁকা লেন ধরে চলাই নিয়ম। বাম লেন শুধু ওভারটেক বা বাঁয়ে বেরোনোর জন্য; ডান লেন ফাঁকা রেখে বামে চললে ট্রাফিক আটকে যায় ও জরিমানা হয়।
+0|La corsia di sinistra può essere occupata liberamente.|বাম লেন সবসময় ব্যবহার করা যায়।|Solo per sorpassare.|বাম লেন (corsia di sorpasso) ওভারটেক শেষ হলে খালি করতে হয়—সেখানে দীর্ঘক্ষণ চলা নিষেধ। ‘যেমন খুশি দখল করা যায়’ ভাবলে অটোস্ট্রাডায় জরিমানা ও দুর্ঘটনার ঝুঁকি।
+1|Prima di uscire dall'autostrada mi porto sulla corsia di destra e segnalo.|বের হওয়ার আগে ডান লেনে আসি ও ইশারা দিই।|Art. 176.|অটোস্ট্রাডা থেকে বেরোনোর আগে ডান লেনে এসে দিক-সংকেত (freccia) দিয়ে বেরোনোর পথ ধরতে হবে। দেরি করে শেষ মুহূর্তে কাটলে পেছনের গাড়ির সাথে ধাক্কা লাগতে পারে।
+0|In autostrada i veicoli lenti devono circolare sulla corsia di sinistra.|অটোস্ট্রাডায় ধীর গাড়ি বাম লেনে চলবে।|Destra.|ধীর গাড়ি বাম লেনে চললে পুরো ট্রাফিক আটকে যায় ও পেছন থেকে জোরে ধাক্কার ঝুঁকি তৈরি হয়। তাই ধীর যান ডান লেনে, বাম লেন শুধু ওভারটেকের জন্য।
 
 ## 18
 0|Se svolto a destra non devo usare la freccia.|ডানে ঘুরলে ইন্ডিকেটর লাগে না।|Obbligatoria.|ইশারা না দিলে জরিমানা।

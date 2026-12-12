@@ -35,16 +35,16 @@ export const Q2 = `## 2
 0|Le biciclette non devono rispettare il semaforo.|সাইকেলকে ট্রাফিক বাতি মানতে হয় না।|Devono rispettarlo.|সাইকেলও যানবাহন, তাই সেমাফোর ও সাইনের নিয়ম সাইকেলের ক্ষেত্রেও প্রযোজ্য (আলাদা সাইকেল-সেমাফোর থাকলে সেটি)। ‘সাইকেল মানবে না’ ভাবা বিপজ্জনক ও ভুল।
 
 ## 12
-1|La distanza di sicurezza deve consentire di evitare collisioni se il veicolo che precede frena.|নিরাপদ দূরত্ব এমন হতে হবে যাতে সামনের গাড়ি ব্রেক করলে ধাক্কা না লাগে।|Art. 149 CdS.|দুই সেকেন্ড নিয়ম।
-0|La distanza di sicurezza dipende solo dalla velocità.|নিরাপদ দূরত্ব শুধু গতির ওপর নির্ভর করে।|Dipende anche da fondo, carico, reazione.|আবহাওয়া, রাস্তা, ক্লান্তি—সবই।
-1|Aumentando la velocità aumenta lo spazio di frenatura.|গতি বাড়লে ব্রেকে থামার দূরত্ব বাড়ে।|Fisica della frenata.|সামান্য বাড়লেও অনেক বেশি।
-0|Raddoppiando la velocità lo spazio di frenatura raddoppia.|গতি দ্বিগুণ হলে ব্রেক দূরত্বও দ্বিগুণ।|Quadruplica.|গতির বর্গের সমান বাড়ে, অর্থাৎ ৪ গুণ।
-1|Lo spazio di arresto comprende lo spazio percorso durante il tempo di reazione.|থামার দূরত্বে প্রতিক্রিয়ার সময়ে যাওয়া পথও ধরা হয়।|Spazio di arresto.|ভাবতে ভাবতে গাড়ি এগিয়ে যায়।
-0|La stanchezza non influisce sul tempo di reazione.|ক্লান্তি প্রতিক্রিয়ার সময় বাড়ায় না।|Lo aumenta.|ক্লান্ত চালক দেরিতে ব্রেক করে।
-1|Su strada bagnata lo spazio di frenatura aumenta.|ভেজা রাস্তায় ব্রেক করে থামতে বেশি দূরত্ব লাগে।|Art. 141.|দূরত্ব বাড়াও।
-0|La distanza di sicurezza non influisce sul rischio di incidenti.|নিরাপদ দূরত্ব দুর্ঘটনার ঝুঁকিতে প্রভাব ফেলে না।|Influisce.|অনেক ধাক্কা এতে হয়।
-1|Il tamponamento è spesso causato da una distanza di sicurezza insufficiente.|পেছন থেকে ধাক্কা প্রায়ই কম দূরত্বের কারণে।|Art. 149.|২ সেকেন্ড।
-1|Con la pioggia lo spazio di frenatura aumenta.|বৃষ্টিতে থামার দূরত্ব বাড়ে।|Art. 141.|দূরত্ব বাড়াও।
+1|La distanza di sicurezza deve consentire di evitare collisioni se il veicolo che precede frena.|নিরাপদ দূরত্ব এমন হতে হবে যাতে সামনের গাড়ি ব্রেক করলে ধাক্কা না লাগে।|Art. 149 CdS.|নিরাপদ দূরত্ব এমন হতে হবে যাতে সামনের গাড়ি হঠাৎ ব্রেক করলে ধাক্কা না লাগিয়ে থামা যায়। হিসাব: নিজের প্রতিক্রিয়ার দূরত্ব + ব্রেকের দূরত্ব, আর জায়গা বেশি রাখাই ভালো।
+0|La distanza di sicurezza dipende solo dalla velocità.|নিরাপদ দূরত্ব শুধু গতির ওপর নির্ভর করে।|Dipende anche da fondo, carico, reazione.|নিরাপদ দূরত্ব শুধু গতির উপর নির্ভর করে না—রাস্তার পাকড় (ভেজা/বরফ), টায়ারের অবস্থা, দৃশ্যমানতা, চালকের মনোযোগ, গাড়ির ওজন ও ব্রেকের শক্তি সবই প্রভাব ফেলে। তাই ‘শুধু গতি’ ভুল।
+1|Aumentando la velocità aumenta lo spazio di frenatura.|গতি বাড়লে ব্রেকে থামার দূরত্ব বাড়ে।|Fisica della frenata.|গতি বাড়লে ব্রেক করার দূরত্ব দ্রুত বাড়ে—কারণ ব্রেকের সময় গাড়ি প্রতি সেকেন্ডে বেশি পথ পেরোয় এবং ব্রেকের প্রভাবও কম কাজ করে। তাই গতি দ্বিগুণ হলে থামার দূরত্ব বহুগুণ।
+0|Raddoppiando la velocità lo spazio di frenatura raddoppia.|গতি দ্বিগুণ হলে ব্রেক দূরত্বও দ্বিগুণ।|Quadruplica.|গতি দ্বিগুণ হলে ব্রেকের দূরত্ব চার গুণ হয় (গতির বর্গের সমানুপাতিক), কেবল দ্বিগুণ নয়। এই কারণেই শহরে গতি কমানো এত গুরুত্বপূর্ণ—একটু বেশি গতিতেই থামার দূরত্ব অনেক বেড়ে যায়।
+1|Lo spazio di arresto comprende lo spazio percorso durante il tempo di reazione.|থামার দূরত্বে প্রতিক্রিয়ার সময়ে যাওয়া পথও ধরা হয়।|Spazio di arresto.|থামার মোট দূরত্ব (spazio di arresto) = প্রতিক্রিয়ার সময়ে যাওয়া পথ + ব্রেক লাগার পর যাওয়া পথ। প্রতিক্রিয়ার সময় (প্রায় ১ সেকেন্ড) কেটে ফেলা যায় না, তাই মোট দূরত্ব বেশি হয়।
+0|La stanchezza non influisce sul tempo di reazione.|ক্লান্তি প্রতিক্রিয়ার সময় বাড়ায় না।|Lo aumenta.|ক্লান্তি, ঘুমের অভাব ও ক্লান্ত চোখ প্রতিক্রিয়ার সময় অনেক বাড়িয়ে দেয়—কয়েক গুণ পর্যন্ত। তাই দীর্ঘ যাত্রায় প্রতি ২ ঘণ্টায় বিরতি নিতে হয়; ‘প্রভাব নেই’ ভাবা বিপজ্জনক মিথ্যা।
+1|Su strada bagnata lo spazio di frenatura aumenta.|ভেজা রাস্তায় ব্রেক করে থামতে বেশি দূরত্ব লাগে।|Art. 141.|ভেজা রাস্তায় টায়ার ও পিচের মধ্যে পানি এসে পাকড় কমে, তাই ব্রেক করার দূরত্ব বেড়ে যায়—মোটামুটি দ্বিগুণ পর্যন্ত। তাই বৃষ্টিতে গতি কমাও ও দূরত্ব বাড়াও।
+0|La distanza di sicurezza non influisce sul rischio di incidenti.|নিরাপদ দূরত্ব দুর্ঘটনার ঝুঁকিতে প্রভাব ফেলে না।|Influisce.|নিরাপদ দূরত্ব কম হলে পেছনের ধাক্কার (tamponamento) ঝুঁকি বহুগুণ বাড়ে—এটি দুর্ঘটনার সবচেয়ে সাধারণ কারণগুলোর একটি। তাই ‘প্রভাব নেই’ কথাটা স্পষ্ট মিথ্যা।
+1|Il tamponamento è spesso causato da una distanza di sicurezza insufficiente.|পেছন থেকে ধাক্কা প্রায়ই কম দূরত্বের কারণে।|Art. 149.|সামনের গাড়ি হঠাৎ ব্রেক করলে দূরত্ব কম থাকলে ব্রেক করেও থামা যায় না—তখনই পেছন থেকে ধাক্কা লাগে। তাই দূরত্ব রাখাই পেছনের ধাক্কা এড়ানোর প্রধান উপায়।
+1|Con la pioggia lo spazio di frenatura aumenta.|বৃষ্টিতে থামার দূরত্ব বাড়ে।|Art. 141.|বৃষ্টিতে রাস্তা পিচ্ছিল ও দেখা কম, ফলে ব্রেকের দূরত্ব বাড়ে এবং প্রতিক্রিয়ার সময়ও বাড়তে পারে। তাই বৃষ্টিতে গতি কমাও, দূরত্ব বাড়াও, হেডলাইট জ্বালাও।
 
 ## 17
 1|In autostrada il limite generale per le autovetture è di 130 km/h.|অটোস্ট্রাডায় গাড়ির সীমা ১৩০।|Art. 142.|সবুজ সাইন।

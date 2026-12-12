@@ -13,7 +13,7 @@ export const Q6 = `## 8
 0|Il segnale di pronto soccorso è un segnale di divieto.|প্রাথমিক চিকিৎসার সাইন নিষেধাজ্ঞার সাইন নয়।|DPR 495/1992 · segnali di indicazione|প্রাথমিক চিকিৎসার (pronto soccorso) সাইন তথ্য সাইন—নীল/সাদা পটে চিকিৎসার প্রতীক। নিষেধ সাইন গোল আকৃতির ও লাল বর্ডারের হয়। তাই এটি নিষেধ সাইন নয়, কথাটা মিথ্যা।
 
 ## 13
-1|Devo circolare il più vicino possibile al margine destro della carreggiata.|ক্যারেজিয়ার ডান কিনারার কাছ দিয়ে চলতে হবে।|Art. 143 CdS|ডান কিনারা ধরে চললে দুর্ঘটনার ঝুঁকি কম।
-0|Posso viaggiare al centro della carreggiata se la strada è libera.|রাস্তা ফাঁকা থাকলেও ক্যারেজিয়ার মাঝখান দিয়ে চালানো যায় না।|Art. 143 CdS|মাঝখানে চললে পেছনের গাড়ি চেপে যেতে পারে।
-1|Su una strada con più corsie per senso di marcia devo usare la corsia libera più a destra.|এক পাশে একাধিক লেন থাকলে ডানের ফাঁকা লেন ব্যবহার করবে।|Art. 143 CdS|বাম লেন শুধু ওভারটেক বা বাঁয়ে মোড়ের জন্য।
+1|Devo circolare il più vicino possibile al margine destro della carreggiata.|ক্যারেজিয়ার ডান কিনারার কাছ দিয়ে চলতে হবে।|Art. 143 CdS|ক্যারেজিয়ার ডান কিনারার কাছ দিয়ে চলাই নিয়ম (আইন ১৪৩)। ফলে বিপরীত দিকের গাড়ি ও ওভারটেক করা গাড়ির জন্য জায়গা থাকে, আর দুর্ঘটনার ঝুঁকি কমে।
+0|Posso viaggiare al centro della carreggiata se la strada è libera.|রাস্তা ফাঁকা থাকলেও ক্যারেজিয়ার মাঝখান দিয়ে চালানো যায় না।|Art. 143 CdS|রাস্তা ফাঁকা থাকলেও ক্যারেজিয়ারের মাঝখান দিয়ে চলা নিয়মবিরোধী—এতে পেছনের গাড়ি কোন দিক দিয়ে পাশ কাটবে বুঝতে পারে না, আর মোড়ে বিপরীত গাড়ির সাথে সংঘর্ষের ঝুঁকি বাড়ে।
+1|Su una strada con più corsie per senso di marcia devo usare la corsia libera più a destra.|এক পাশে একাধিক লেন থাকলে ডানের ফাঁকা লেন ব্যবহার করবে।|Art. 143 CdS|এক পাশে একাধিক লেন থাকলে যে লেনই ফাঁকা, তার মধ্যে সবচেয়ে ডান দিকের লেন ব্যবহার করতে হবে। বাম লেন শুধু ওভারটেক বা নির্দিষ্ট বাঁয়ে মোড়ের জন্য রাখতে হয়।
 `;
