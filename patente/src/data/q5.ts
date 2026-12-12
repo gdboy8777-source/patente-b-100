@@ -59,37 +59,37 @@ export const Q5 = `## 5
 0|In salita posso sorpassare con minore attenzione.|চড়াইয়ে কম সতর্কতায় ওভারটেক করা যায়।|Più attenzione.|চড়াইয়ে ওভারটেক আরও বেশি সতর্কতার কাজ—গাড়ি ধীরে ওঠে, দেখা কম এবং সামনের গাড়িও ধীর হতে পারে। ‘কম মনোযোগ’ ভাবা বিপজ্জনক।
 
 ## 20
-1|Durante la guida devo avere con me la patente.|গাড়ি চালানোর সময় সঙ্গে লাইসেন্স রাখতে হয়।|Art. 180 CdS.|না থাকলে জরিমানা।
-1|Devo avere con me la carta di circolazione del veicolo.|সঙ্গে গাড়ির রেজিস্ট্রেশন কাগজ রাখতে হয়।|Art. 180.|পুলিশ চাইতে পারে।
-1|Se fermato dalle forze dell'ordine devo esibire patente e carta di circolazione.|পুলিশ থামালে লাইসেন্স ও গাড়ির কাগজ দেখাতে হয়।|Art. 180.|না দেখালে জরিমানা।
-0|Se l'auto è di mio padre non serve la carta di circolazione.|গাড়ি বাবার হলে কাগজ লাগে না।|Serve sempre.|যে চালায় সে নেয়।
-0|Posso usare il telefono in mano alla guida se vado piano.|আস্তে চালালে হাতে ফোন ধরা যায়।|Vietato.|সবসময় নিষেধ।
-1|È consentito usare il telefono solo con vivavoce o auricolare.|ফোন শুধু স্পিকার বা ইয়ারফোনে ব্যবহার করা যায়।|Art. 173 CdS.|দুই হাত স্টিয়ারিংয়ে।
-1|Non è consentito guidare con cuffie collegate ad apparecchi audio.|গান শোনার হেডফোন পরে গাড়ি চালানো নিষেধ।|Art. 173.|শব্দ শোনা জরুরি।
-1|Alla scadenza la patente deve essere rinnovata.|মেয়াদ শেষ হলে লাইসেন্স নবায়ন করতে হয়।|Art. 126 CdS.|নইলে বৈধ নয়।
-1|In caso di smarrimento della patente devo denunciare e richiedere il duplicato.|লাইসেন্স হারালে অভিযোগ করে ডুপ্লিকেট নিতে হয়।|Art. 126.|পুলিশে জানাও।
-0|Posso guidare con patente scaduta se ho già fatto la domanda di rinnovo.|রিনিউয়ের আবেদন করলেও মেয়াদ শেষ লাইসেন্সে চালানো যায়।|Vietato.|নতুন কার্ড হাতে আসা পর্যন্ত নয়।
-1|Le targhe devono essere ben visibili e leggibili.|নম্বর প্লেট পরিষ্কার ও পড়ার মতো থাকতে হবে।|Art. 100 CdS.|ময়লা ঢাকা নয়।
-0|Posso guidare un veicolo per il quale non ho la categoria di patente.|যে ক্যাটাগরির লাইসেন্স নেই সেই গাড়ি চালানো যায়।|Vietato.|শাস্তি কড়া।
-1|La patente B abilita alla guida di autoveicoli fino a 3.500 kg di massa con massimo 8 passeggeri più il conducente.|বি-লাইসেন্সে ৩৫০০ কেজি পর্যন্ত গাড়ি ও ৮ জন যাত্রী চালানো যায়।|Art. 116 CdS.|এর বেশি হলে অন্য ক্যাটাগরি।
-1|La patente ha 20 punti iniziali.|লাইসেন্সে শুরুতে ২০ পয়েন্ট।|Art. 126-bis CdS.|ভুলে কাটে।
-0|La patente ha 30 punti iniziali.|লাইসেন্সে শুরুতে ৩০ পয়েন্ট।|20.|২০।
-1|Perdendo tutti i punti si deve ripetere l'esame di revisione.|সব পয়েন্ট গেলে আবার পরীক্ষা দিতে হয়।|Art. 126-bis.|না দিলে লাইসেন্স অকেজো।
-1|I punti possono essere recuperati frequentando corsi di aggiornamento.|আপডেট কোর্সে পয়েন্ট ফিরে পাওয়া যায়।|Art. 126-bis.|নিয়ম আছে।
-0|I punti persi non si possono mai recuperare.|হারানো পয়েন্ট কখনো ফেরত পাওয়া যায় না।|Si possono recuperare.|কোর্স ও ভালো আচরণে।
-1|L'uso del cellulare senza vivavoce alla guida comporta decurtazione di punti.|হাতে ফোন ধরলে পয়েন্ট কাটে।|Art. 173.|জরিমানাও।
-1|La patente può essere sospesa per guida in stato di ebbrezza.|মাতাল হয়ে চালালে লাইসেন্স সাময়িক বন্ধ হতে পারে।|Art. 186 CdS.|শাস্তি কড়া।
-1|Nei primi tre anni il neopatentato ha limiti di velocità e di potenza.|প্রথম ৩ বছর নতুন চালকের গতি ও ইঞ্জিন শক্তির সীমা থাকে।|Art. 117.|১০৫ kW।
-1|La revoca della patente comporta la perdita definitiva del titolo (nuovo esame).|রেভোকা মানে লাইসেন্স বাতিল, নতুন করে পরীক্ষা লাগে।|Art. 219.|স্থায়ী।
-1|La sospensione è un provvedimento temporaneo.|সোসপেনশন সাময়িক ব্যবস্থা।|Art. 218.|সময় শেষে ফেরত।
-0|La revoca della patente dura solo pochi giorni.|রেভোকা মাত্র কয়েক দিনের।|Non è così.|কয়েক বছর পর নতুন করে।
-1|La patente di categoria B si può conseguire a 18 anni.|বি-লাইসেন্স ১৮ বছরে পাওয়া যায়।|Art. 115.|বয়সের শর্ত।
-0|Con la patente B si può guidare un autobus.|বি লাইসেন্সে বাস চালানো যায়।|Serve categoria D.|বাসের আলাদা লাইসেন্স।
-1|Dopo tre anni dal conseguimento le limitazioni per i neopatentati cessano.|৩ বছর পর নতুন চালকের সীমাবদ্ধতা শেষ।|Art. 117.|নিয়ম স্বাভাবিক হয়।
-1|Circolare con la revisione scaduta comporta una sanzione.|রিভিশন মেয়াদ শেষে চালালে জরিমানা।|Art. 80.|কাগজে লেখা থাকে।
-1|Per i neopatentati il tasso alcolemico consentito è zero.|নতুন চালকের জন্য অ্যালকোহল সীমা শূন্য।|Art. 186-bis.|এক ফোঁটাও নয়।
-0|Aprire il finestrino basta per vincere il sonno.|জানালা খুললেই ঘুম কেটে যায়।|Non basta.|থামা ছাড়া উপায় নেই।
-1|Guidare in stato di alterazione psicofisica è sanzionato.|শারীরিক-মানসিক ভারসাম্য নষ্ট অবস্থায় চালানো শাস্তিযোগ্য।|Art. 186-187.|জরিমানা ও লাইসেন্স।
+1|Durante la guida devo avere con me la patente.|গাড়ি চালানোর সময় সঙ্গে লাইসেন্স রাখতে হয়।|Art. 180 CdS.|গাড়ি চালানোর সময় লাইসেন্স সাথে রাখা বাধ্যতামূলক—পুলিশ চাইলে দেখাতে হবে। লাইসেন্স ছাড়া চালালে জরিমানা ও গাড়ি আটক হতে পারে; এখন ডিজিটাল কপিও গ্রহণযোগ্য।
+1|Devo avere con me la carta di circolazione del veicolo.|সঙ্গে গাড়ির রেজিস্ট্রেশন কাগজ রাখতে হয়।|Art. 180.|গাড়ির নিবন্ধনপত্র (carta di circolazione) সব সময় গাড়িতে রাখতে হয়—এতে মালিক, মডেল, ওজন ও অনুমোদিত যাত্রীর তথ্য থাকে। পুলিশ চাইলে দেখাতে না পারলে জরিমানা।
+1|Se fermato dalle forze dell'ordine devo esibire patente e carta di circolazione.|পুলিশ থামালে লাইসেন্স ও গাড়ির কাগজ দেখাতে হয়।|Art. 180.|পুলিশ থামালে লাইসেন্স ও নিবন্ধনপত্র—দুটোই দেখাতে হবে। না দেখাতে পারলে জরিমানা হয়; নকল বা মেয়াদোত্তীর্ণ কাগজ হলে আরও বড় শাস্তি।
+0|Se l'auto è di mio padre non serve la carta di circolazione.|গাড়ি বাবার হলে কাগজ লাগে না।|Serve sempre.|গাড়ি বাবার বা ভাড়া করা হলেও নিবন্ধনপত্র গাড়ির সাথেই থাকতে হবে—মালিকানা বদলালেও কাগজের বাধ্যবাধকতা একই। পুলিশ চাইলে দেখাতে না পারলে জরিমানা।
+0|Posso usare il telefono in mano alla guida se vado piano.|আস্তে চালালে হাতে ফোন ধরা যায়।|Vietato.|হাতে ফোন নিয়ে চালানো সম্পূর্ণ নিষেধ—গতি ধীর হলেও নয়। ফোন হাতে নিলে মনোযোগ দুই ভাগ হয়, প্রতিক্রিয়ার সময় বাড়ে; জরিমানা ও পয়েন্ট কাটা ছাড়াও দুর্ঘটনার বড় ঝুঁকি।
+1|È consentito usare il telefono solo con vivavoce o auricolare.|ফোন শুধু স্পিকার বা ইয়ারফোনে ব্যবহার করা যায়।|Art. 173 CdS.|ফোন ব্যবহার করা যাবে শুধু হ্যান্ডস-ফ্রি (ব্লুটুথ, স্পিকার) বা এক কানে ইয়ারফোন দিয়ে।即便如此 হাতে ফোন ধরে কথা বলা বা টাইপ করা নিষেধ; স্ক্রিন দেখা যাবে না।
+1|Non è consentito guidare con cuffie collegate ad apparecchi audio.|গান শোনার হেডফোন পরে গাড়ি চালানো নিষেধ।|Art. 173.|দুই কানে হেডফোন লাগিয়ে গাড়ি চালানো নিষেধ—বাইরের শব্দ (অ্যাম্বুলেন্সের সাইরেন, হর্ন, ট্রেন) শোনা যায় না, ফলে জরুরি সংকেতে সাড়া দেওয়া যায় না।
+1|Alla scadenza la patente deve essere rinnovata.|মেয়াদ শেষ হলে লাইসেন্স নবায়ন করতে হয়।|Art. 126 CdS.|লাইসেন্সের মেয়াদ শেষ হলে নবায়ন করতে হবে—মেয়াদোত্তীর্ণ লাইসেন্সে চালানো নিষেধ ও জরিমানাযোগ্য। মেয়াদ শেষের আগেই নবায়নের আবেদন করাই ভালো।
+1|In caso di smarrimento della patente devo denunciare e richiedere il duplicato.|লাইসেন্স হারালে অভিযোগ করে ডুপ্লিকেট নিতে হয়।|Art. 126.|লাইসেন্স হারালে বা চুরি হলে থানায় অভিযোগ (denuncia) দিয়ে ডুপ্লিকেটের আবেদন করতে হয়। ডুপ্লিকেট পাওয়ার আগে পুরনো কপি দিয়ে চালানো যাবে না।
+0|Posso guidare con patente scaduta se ho già fatto la domanda di rinnovo.|রিনিউয়ের আবেদন করলেও মেয়াদ শেষ লাইসেন্সে চালানো যায়।|Vietato.|নবায়নের আবেদন করলেও মেয়াদোত্তীর্ণ লাইসেন্সে চালানো যাবে না—নতুন কার্ড হাতে পাওয়ার আগে চালানো নিষেধ। এই সময়ে চালালে জরিমানা ও গাড়ি আটক হতে পারে।
+1|Le targhe devono essere ben visibili e leggibili.|নম্বর প্লেট পরিষ্কার ও পড়ার মতো থাকতে হবে।|Art. 100 CdS.|নম্বর প্লেট পরিষ্কার, স্পষ্ট ও সম্পূর্ণ দৃশ্যমান থাকতে হবে—কাদা, ধুলো বা ভাঙা প্লেট নিষেধ। অস্পষ্ট প্লেটে জরিমানা হয়, কারণ ক্যামেরা ও পুলিশ গাড়ি চিনতে পারে না।
+0|Posso guidare un veicolo per il quale non ho la categoria di patente.|যে ক্যাটাগরির লাইসেন্স নেই সেই গাড়ি চালানো যায়।|Vietato.|যে শ্রেণির লাইসেন্স নেই সেই গাড়ি চালানো গুরুতর অপরাধ—যেমন B লাইসেন্স নিয়ে ট্রাক বা বাস চালানো। জরিমানা, লাইসেন্স সাসপেন্ড এবং দুর্ঘটনায় বীমাও ক্ষতি বহন করে না।
+1|La patente B abilita alla guida di autoveicoli fino a 3.500 kg di massa con massimo 8 passeggeri più il conducente.|বি-লাইসেন্সে ৩৫০০ কেজি পর্যন্ত গাড়ি ও ৮ জন যাত্রী চালানো যায়।|Art. 116 CdS.|B লাইসেন্সে ৩,৫০০ কেজি পর্যন্ত ওজন ও চালকসহ সর্বোচ্চ ৯ আসনের গাড়ি চালানো যায়। এর বেশি ভারী বা বেশি যাত্রীর গাড়ির জন্য আলাদা শ্রেণির লাইসেন্স লাগে।
+1|La patente ha 20 punti iniziali.|লাইসেন্সে শুরুতে ২০ পয়েন্ট।|Art. 126-bis CdS.|লাইসেন্সে শুরুতেই ২০ পয়েন্ট থাকে; নিয়ম ভাঙলে পয়েন্ট কাটা যায়। সব পয়েন্ট হারালে আবার পরীক্ষা দিতে হয়—তাই পয়েন্ট হিসাব রাখা নিজের দায়িত্ব।
+0|La patente ha 30 punti iniziali.|লাইসেন্সে শুরুতে ৩০ পয়েন্ট।|20.|শুরুর পয়েন্ট ৩০ নয়, ২০। এই সংখ্যা মনে রাখো: ২০ পয়েন্ট, সব হারালে পরীক্ষা নতুন করে। ভুল সংখ্যা মনে রাখলে পরীক্ষার প্রশ্নে ফাঁদে পড়বে।
+1|Perdendo tutti i punti si deve ripetere l'esame di revisione.|সব পয়েন্ট গেলে আবার পরীক্ষা দিতে হয়।|Art. 126-bis.|সব পয়েন্ট হারালে (০ পয়েন্ট) লাইসেন্স বাতিল হয়ে নতুন করে পরীক্ষা দিতে হয়—তত্ত্ব ও প্র্যাকটিক্যাল দুটোই। তাই পয়েন্ট কাটা এড়াতে নিয়ম মানা জরুরি।
+1|I punti possono essere recuperati frequentando corsi di aggiornamento.|আপডেট কোর্সে পয়েন্ট ফিরে পাওয়া যায়।|Art. 126-bis.|পয়েন্ট ফেরত পাওয়া যায়—কোর্স (corsi di aggiornamento) করে বা নির্দিষ্ট সময় নিয়ম না ভেঙে থাকলে। কোর্সে পয়েন্ট ফিরে আসে; এতে লাইসেন্সও সচল থাকে।
+0|I punti persi non si possono mai recuperare.|হারানো পয়েন্ট কখনো ফেরত পাওয়া যায় না।|Si possono recuperare.|হারানো পয়েন্ট ফেরানো যায়—কোর্স করে বা নির্দিষ্ট সময় নিয়ম মেনে চললে। তাই ‘কখনো ফেরে না’ ভাবা ভুল; তবে সব পয়েন্ট হারালে পরীক্ষা দিতে হয়।
+1|L'uso del cellulare senza vivavoce alla guida comporta decurtazione di punti.|হাতে ফোন ধরলে পয়েন্ট কাটে।|Art. 173.|হ্যান্ডস-ফ্রি ছাড়া ফোন ব্যবহারে জরিমানা ও পয়েন্ট কাটা—শুধু টাকা নয়, লাইসেন্সের পয়েন্টও কমে। বারবার ধরা পড়লে সাসপেনশনও হতে পারে।
+1|La patente può essere sospesa per guida in stato di ebbrezza.|মাতাল হয়ে চালালে লাইসেন্স সাময়িক বন্ধ হতে পারে।|Art. 186 CdS.|মদ্যপ অবস্থায় গাড়ি চালালে লাইসেন্স সাসপেন্ড হয়—মাত্রা বেশি হলে বাজেয়াপ্তি ও ফৌজদারি মামলা। রক্তে অ্যালকোহলের মাত্রা ০.৫ গ্রাম/লিটারের বেশি হলে শাস্তি, নিওপ্যাটেন্টাতোদের জন্য ০।
+1|Nei primi tre anni il neopatentato ha limiti di velocità e di potenza.|প্রথম ৩ বছর নতুন চালকের গতি ও ইঞ্জিন শক্তির সীমা থাকে।|Art. 117.|প্রথম ৩ বছরে নিওপ্যাটেন্টাতোদের জন্য কড়া নিয়ম: অটোস্ট্রাডায় ১০০ কিমি/ঘণ্টা, বড় রাস্তায় ৯০, এবং শক্তিশালী গাড়ি (নির্দিষ্ট kW সীমা) চালানোর নিষেধ। ৩ বছর পর এই সীমা উঠে যায়।
+1|La revoca della patente comporta la perdita definitiva del titolo (nuovo esame).|রেভোকা মানে লাইসেন্স বাতিল, নতুন করে পরীক্ষা লাগে।|Art. 219.|লাইসেন্স বাতিল (revoca) মানে ড্রাইভিং অধিকার পুরোপুরি হারানো—আবার পরীক্ষা দিয়ে নতুন করে নিতে হয়। এটি কয়েক দিনের নয়; তাই সাসপেনশনের সাথে গুলিয়ে ফেলো না।
+1|La sospensione è un provvedimento temporaneo.|সোসপেনশন সাময়িক ব্যবস্থা।|Art. 218.|সাসপেনশন (sospensione) সাময়িক—নির্দিষ্ট সময়ের জন্য ড্রাইভিং অধিকার বন্ধ থাকে, পরে ফিরে আসে। মদ্যপান, মোবাইল, অতিরিক্ত গতি ইত্যাদি কারণে সাসপেনশন হতে পারে।
+0|La revoca della patente dura solo pochi giorni.|রেভোকা মাত্র কয়েক দিনের।|Non è così.|লাইসেন্স বাতিল (revoca) কয়েক দিনের নয়—এটি দীর্ঘমেয়াদি, নতুন করে পরীক্ষা দিতে হয়। তাই ‘কয়েক দিন পর ফিরে আসবে’ ভাবা ভুল; সাসপেনশন আর বাতিল আলাদা।
+1|La patente di categoria B si può conseguire a 18 anni.|বি-লাইসেন্স ১৮ বছরে পাওয়া যায়।|Art. 115.|B শ্রেণির লাইসেন্স ১৮ বছর বয়সে পাওয়া যায়। এর আগে চালানো নিষেধ; ১৮-এর কম বয়সে চালালে জরিমানা ও লাইসেন্স পাওয়ার সমস্যা।
+0|Con la patente B si può guidare un autobus.|বি লাইসেন্সে বাস চালানো যায়।|Serve categoria D.|B লাইসেন্স দিয়ে বাস চালানো যায় না—বাসের জন্য D শ্রেণি লাগে, আর ট্রাকের জন্য C। ভুল শ্রেণির গাড়ি চালালে গুরুতর শাস্তি ও বীমা সমস্যা।
+1|Dopo tre anni dal conseguimento le limitazioni per i neopatentati cessano.|৩ বছর পর নতুন চালকের সীমাবদ্ধতা শেষ।|Art. 117.|নিওপ্যাটেন্টাতোর বিশেষ সীমা (গতি ও গাড়ির শক্তি) লাইসেন্স পাওয়ার ৩ বছর পর শেষ হয়। এরপর সাধারণ নিয়ম প্রযোজ্য; ৪ বছর নয়—৩ বছর মনে রাখো।
+1|Circolare con la revisione scaduta comporta una sanzione.|রিভিশন মেয়াদ শেষে চালালে জরিমানা।|Art. 80.|মেয়াদোত্তীর্ণ পরিদর্শন (revisione) নিয়ে চালালে জরিমানা হয় এবং গাড়ি চালানো নিষেধ। বীমাও ক্ষতি দিতে অস্বীকার করতে পারে—তাই সময়মতো পরিদর্শন করাও।
+1|Per i neopatentati il tasso alcolemico consentito è zero.|নতুন চালকের জন্য অ্যালকোহল সীমা শূন্য।|Art. 186-bis.|নিওপ্যাটেন্টাতোদের জন্য অ্যালকোহলের অনুমোদিত মাত্রা শূন্য—একটু মদও নিষেধ। রক্তে অ্যালকোহল থাকলে জরিমানা, সাসপেনশন সহ কঠোর শাস্তি হয়।
+0|Aprire il finestrino basta per vincere il sonno.|জানালা খুললেই ঘুম কেটে যায়।|Non basta.|জানালা খোলা বা গান বাজানো ক্লান্তি দূর করে না—এটি শুধু কয়েক মিনিটের জন্য জাগায়, ঝুঁকি থেকে যায়। একমাত্র সমাধান: থামা, বিশ্রাম বা ঘুম।
+1|Guidare in stato di alterazione psicofisica è sanzionato.|শারীরিক-মানসিক ভারসাম্য নষ্ট অবস্থায় চালানো শাস্তিযোগ্য।|Art. 186-187.|মদ, মাদক, নির্দিষ্ট ওষুধ বা ক্লান্তি—যে কারণে শারীরিক/মানসিক অবস্থা স্বাভাবিক নয়, সে অবস্থায় গাড়ি চালানো শাস্তিযোগ্য। এই অবস্থায় দুর্ঘটনার ঝুঁকি বহুগুণ বাড়ে।
 
 ## 23
 0|La RCA copre i danni al proprio veicolo.|RCA নিজের গাড়ির ক্ষতিও পূরণ করে।|Copre i terzi.|RCA শুধু ‘অন্যের’ (তৃতীয় পক্ষের) ক্ষতি পূরণ করে—নিজের গাড়ির ক্ষতি নয়। নিজের গাড়ির জন্য আলাদা কাস্কো বীমা লাগে। তাই এই কথাটা মিথ্যা।

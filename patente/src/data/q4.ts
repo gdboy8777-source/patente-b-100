@@ -51,23 +51,23 @@ export const Q4 = `## 4
 0|Chi ha la precedenza può passare senza rallentare in ogni caso.|যার অগ্রাধিকার আছে সে গতি না কমিয়েই যেতে পারে।|Prudenza.|অগ্রাধিকার পেলেও মোড়ে গতি কমিয়ে দেখে যেতে হবে—এমনকি অগ্রাধিকারের পথেও কেউ ভুল করলে সংঘর্ষ হতে পারে। তাই ‘না কমিয়ে যাওয়া’ বাস্তবতায় বিপজ্জনক।
 
 ## 19
-1|La cintura è obbligatoria per tutti gli occupanti, anche sui sedili posteriori.|সিটবেল্ট সবার জন্য বাধ্যতামূলক, পেছনের সিটেও।|Art. 172.|যাত্রী ছিটকে পড়ে।
-0|Posso trasportare un bambino piccolo in braccio sul sedile anteriore.|ছোট বাচ্চাকে কোলে নিয়ে সামনে বসা যায়।|Vietato.|কোলের বাচ্চা সবচেয়ে বিপদে।
-1|Il triangolo di emergenza e il giubbotto retroriflettente sono obbligatori a bordo.|ত্রিভুজ ও রিফ্লেক্টিভ জ্যাকেট গাড়িতে রাখা বাধ্যতামূলক।|Art. 162 CdS.|জরুরি দরকারে।
-1|Guidare senza cintura comporta decurtazione di punti.|সিটবেল্ট ছাড়া চালালে পয়েন্ট কাটে।|Art. 172.|জরিমানাসহ।
-1|Le cinture di sicurezza fanno parte dei sistemi di sicurezza passiva.|সিটবেল্ট নিষ্ক্রিয় নিরাপত্তার অংশ।|Sicurezza passiva.|দুর্ঘটনার পর আঘাত কমায়।
-1|L'airbag integra la cintura di sicurezza, non la sostituisce.|এয়ারব্যাগ সিটবেল্টের সঙ্গে কাজ করে, বদলায় না।|Art. 172.|বেল্ট ছাড়া বিপদ।
-0|Con l'airbag la cintura non è necessaria.|এয়ারব্যাগ থাকলে বেল্ট না বাঁধলেও চলে।|Sempre necessaria.|বেল্ট ছাড়া এয়ারব্যাগ ক্ষতিও করে।
-1|Il poggiatesta riduce il rischio di danni al collo (colpo di frusta).|হেডরেস্ট ঘাড়ের চোটের ঝুঁকি কমায়।|Sicurezza passiva.|ঠিক উচ্চতায় রাখো।
-0|Il poggiatesta va regolato all'altezza del mento.|হেডরেস্ট থুতনির সমান উচ্চতায় রাখতে হয়।|Altezza della sommità del capo.|মাথার পেছনে, ওপরের দিকে।
-1|Le frecce vanno azionate prima di iniziare la manovra.|ম্যানুভারের আগে ইন্ডিকেটর দিতে হয়।|Art. 154.|পরে নয়।
-1|Se sono abbagliato riduco la velocità e guardo il margine destro.|চোখ ধাঁধালে গতি কমাই আর ডান কিনারার দিকে তাকাই।|Sicurezza.|সোজা লেন ধরে।
-0|Con un faro guasto posso proseguire tranquillamente di notte.|একটা হেডলাইট নষ্ট হলেও রাতে নিশ্চিন্তে চালানো যায়।|Va riparato.|দূর থেকে মোটরসাইকেল মনে হয়।
-1|Un faro non funzionante deve essere riparato subito.|নষ্ট হেডলাইট দ্রুত সারাতে হয়।|Art. 79.|অন্যকে বিপদে ফেলে।
-0|Il casco di un motociclista ferito va tolto subito.|আহত মোটরসাইকেল চালকের হেলমেট সঙ্গে সঙ্গে খুলতে হয়।|Non va tolto.|ঘাড়ের ক্ষতি হতে পারে।
-1|Prima di scendere dal veicolo devo indossare il giubbotto retroriflettente.|নামার আগে রিফ্লেক্টিভ জ্যাকেট পরতে হয়।|Art. 162.|দৃশ্যমান হও।
-0|In città il motociclista può non indossare il casco.|শহরে মোটরসাইকেল চালক হেলমেট না পরলেও চলে।|Obbligatorio.|সবসময় বাধ্যতামূলক।
-1|Il casco è obbligatorio per i motociclisti.|মোটরসাইকেল আরোহীদের হেলমেট বাধ্যতামূলক।|Art. 171.|মাথা বাঁচায়।
+1|La cintura è obbligatoria per tutti gli occupanti, anche sui sedili posteriori.|সিটবেল্ট সবার জন্য বাধ্যতামূলক, পেছনের সিটেও।|Art. 172.|গাড়িতে যতজনই থাকুন—আগের সিট, পেছনের সিট, শিশু-বড় সবাইকে সিটবেল্ট পরতে হবে। পেছনের যাত্রীরাও বেল্ট না পরলে ধাক্কায় সামনে ছিটকে এসে গুরুতর আহত হয়।
+0|Posso trasportare un bambino piccolo in braccio sul sedile anteriore.|ছোট বাচ্চাকে কোলে নিয়ে সামনে বসা যায়।|Vietato.|ছোট শিশুকে কোলে নিয়ে সামনের সিটে বসানো নিষেধ—ব্রেক বা ধাক্কায় শিশুকে সামনে ঠেলে দেওয়া যায় না, এমনকি ৩০ কিমি/ঘণ্টার ধাক্কাতেও। বয়স ও উচ্চতা অনুযায়ী চাইল্ড-সিট লাগাতেই হবে।
+1|Il triangolo di emergenza e il giubbotto retroriflettente sono obbligatori a bordo.|ত্রিভুজ ও রিফ্লেক্টিভ জ্যাকেট গাড়িতে রাখা বাধ্যতামূলক।|Art. 162 CdS.|গাড়িতে ট্রায়াঙ্গল (বিপদ সংকেত) ও রিফ্লেক্টিভ ভেস্ট রাখা বাধ্যতামূলক—বিকল হলে ট্রায়াঙ্গল বসাতে ও ভেস্ট পরে নামতে হয়। না থাকলে জরিমানা, আর বিপদে নিজের ক্ষতি।
+1|Guidare senza cintura comporta decurtazione di punti.|সিটবেল্ট ছাড়া চালালে পয়েন্ট কাটে।|Art. 172.|বেল্ট ছাড়া চালালে বা বেল্ট না পরা যাত্রী বহন করলে জরিমানা হয় এবং ড্রাইভিং পয়েন্টও কাটা যায়। বিমাও ক্ষতিপূরণ দিতে অস্বীকার করতে পারে—তাই বেল্ট সবসময়।
+1|Le cinture di sicurezza fanno parte dei sistemi di sicurezza passiva.|সিটবেল্ট নিষ্ক্রিয় নিরাপত্তার অংশ।|Sicurezza passiva.|সিটবেল্ট ‘প্যাসিভ সেফটি’—দুর্ঘটনা ঘটার পর তোমাকে ধরে রাখে, আর ABS/ESP ‘অ্যাকটিভ সেফটি’—দুর্ঘটনা এড়াতে কাজ করে। বেল্ট না থাকলে এয়ারব্যাগও কাজে আসে না।
+1|L'airbag integra la cintura di sicurezza, non la sostituisce.|এয়ারব্যাগ সিটবেল্টের সঙ্গে কাজ করে, বদলায় না।|Art. 172.|এয়ারব্যাগ বেল্টের পরিপূরক—'বেল্টের বদলে' নয়। বেল্ট না পরলে ধাক্কায় শরীর সামনে গিয়ে এয়ারব্যাগের সাথে ভয়াবহ আঘাত পায়; তাই দুটি একসাথে কাজ করে।
+0|Con l'airbag la cintura non è necessaria.|এয়ারব্যাগ থাকলে বেল্ট না বাঁধলেও চলে।|Sempre necessaria.|এয়ারব্যাগ থাকলেও বেল্ট লাগবে—এয়ারব্যাগ শুধু বুক-মাথা সামনের ধাক্কা থেকে বাঁচায়, কিন্তু শরীর ছিটকে যাওয়া, পেছনের যাত্রী ও গাড়ি থেকে ছিটকে পড়া ঠেকায় না। তাই ‘বেল্ট লাগবে না’ মিথ্যা।
+1|Il poggiatesta riduce il rischio di danni al collo (colpo di frusta).|হেডরেস্ট ঘাড়ের চোটের ঝুঁকি কমায়।|Sicurezza passiva.|হেডরেস্ট (মাথার পেছনের অংশ) পেছন থেকে ধাক্কা লাগলে মাথা-ঘাড় ঝাঁকুনি (colpo di frusta) থেকে বাঁচায়। সঠিক উচ্চতায় না থাকলে ঘাড়ের আঘাতের ঝুঁকি অনেক বাড়ে।
+0|Il poggiatesta va regolato all'altezza del mento.|হেডরেস্ট থুতনির সমান উচ্চতায় রাখতে হয়।|Altezza della sommità del capo.|হেডরেস্টের উপরের অংশ মাথার চূড়ার সমান বা সামান্য উপরে থাকতে হবে—চিবুকের উচ্চতায় নয়। চিবুকের উচ্চতায় থাকলে ধাক্কার সময় মাথা পেছনে বাঁক খেয়ে ঘাড়ে আঘাত লাগে।
+1|Le frecce vanno azionate prima di iniziare la manovra.|ম্যানুভারের আগে ইন্ডিকেটর দিতে হয়।|Art. 154.|সংকেত (freccia) সবসময় চাল Maneuver শুরু করার আগে দিতে হয়—পরে নয়। আগে সংকেত দিলে আশপাশের গাড়ি ও পথচারী প্রস্তুত হতে পারে; পরে দিলে অর্থহীন।
+1|Se sono abbagliato riduco la velocità e guardo il margine destro.|চোখ ধাঁধালে গতি কমাই আর ডান কিনারার দিকে তাকাই।|Sicurezza.|সামনের গাড়ির হেডলাইটে চোখ ধাঁধিয়ে গেলে গতি কমাও এবং রাস্তার ডান কিনারার দিকে তাকাও—সোজা লাইটের দিকে তাকিয়ে থাকলেিক্ষণিক অন্ধত্ব হয়। কখনো hightlight ফ্ল্যাশ করে জবাব দিও না।
+0|Con un faro guasto posso proseguire tranquillamente di notte.|একটা হেডলাইট নষ্ট হলেও রাতে নিশ্চিন্তে চালানো যায়।|Va riparato.|একটি হেডলাইট নষ্ট অবস্থায় রাতে চালানো বিপজ্জনক ও নিষেধ—গাড়ি অর্ধেক দেখা যায়, অন্যরা দূরত্ব বুঝতে ভুল করে। বিকল বাতি নিয়ে চললে জরিমানা হয় এবং দুর্ঘটনার ঝুঁকি।
+1|Un faro non funzionante deve essere riparato subito.|নষ্ট হেডলাইট দ্রুত সারাতে হয়।|Art. 79.|নষ্ট হেডলাইট দ্রুত সারাই করতে হবে—রাতে অথবা খারাপ আবহাওয়ায় এটি নিরাপত্তার প্রধান উপায়। সারাই না করে চালালে জরিমানা, আর পরিদর্শনেও গাড়ি পাস করবে না।
+0|Il casco di un motociclista ferito va tolto subito.|আহত মোটরসাইকেল চালকের হেলমেট সঙ্গে সঙ্গে খুলতে হয়।|Non va tolto.|আহত মোটরসাইকেল আরোহীর হেলমেট হঠাৎ খোলা নিষেধ—ঘাড় বা মেরুদণ্ডে আঘাত থাকলে হেলমেট খুলতে গিয়ে পক্ষাঘাত পর্যন্ত হতে পারে। জরুরি সেবা (112) আসা পর্যন্ত অপেক্ষা করো, শ্বাস না পেলে তবেই বিশেষভাবে খোলো।
+1|Prima di scendere dal veicolo devo indossare il giubbotto retroriflettente.|নামার আগে রিফ্লেক্টিভ জ্যাকেট পরতে হয়।|Art. 162.|গাড়ি থেকে নামার আগে রিফ্লেক্টিভ ভেস্ট পরতে হবে (বিশেষত শহরের বাইরে/অটোস্ট্রাডায়)—যাতে দ্রুতগামী গাড়ি তোমাকে দূর থেকেই দেখতে পায়। না পরলে পেছন থেকে ধাক্কার ঝুঁকি।
+0|In città il motociclista può non indossare il casco.|শহরে মোটরসাইকেল চালক হেলমেট না পরলেও চলে।|Obbligatorio.|শহরে হোক বা বাইরে—মোটরসাইকেল চালক ও আরোহী দুজনকেই হেলমেট পরতে হবে, এতে ব্যতিক্রম নেই। হেলমেট না পরলে জরিমানা, পয়েন্ট কাটা এবং মাথায় আঘাতের মৃত্যুঝুঁকি।
+1|Il casco è obbligatorio per i motociclisti.|মোটরসাইকেল আরোহীদের হেলমেট বাধ্যতামূলক।|Art. 171.|হেলমেট মোটরসাইকেল চালক ও আরোহীর জন্য বাধ্যতামূলক—মাথার আঘাত থেকে বাঁচার একমাত্র নির্ভরযোগ্য উপায়। সঠিক মাপের, স্ট্র্যাপ আটকানো হেলমেটই কাজে দেয়।
 
 ## 24
 1|Un filtro dell'aria sporco può aumentare i consumi.|নোংরা এয়ার ফিল্টারে তেল বেশি খরচ হয়।|Manutenzione.|ইঞ্জিন দম পায় না।
