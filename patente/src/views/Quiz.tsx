@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { TOPICS, topicName, EXAM, EXAM_DOUBLE } from "../data/core";
-import { buildMock, buildSmart, QUESTIONS, shuffle, type Question } from "../lib/questions";
+import { buildMock, buildSmart, buildTraps, QUESTIONS, shuffle, trapCount, type Question } from "../lib/questions";
 import { nav } from "../lib/nav";
 import { sfx } from "../lib/sfx";
 import { leitnerAnswer, todayStr, topicRate, update, useStore } from "../lib/store";
-import { Bi, Btn, Card, Label, Note, Ring, rateColor } from "../lib/ui";
+import { Bi, Btn, Card, Label, Modal, Note, Ring, rateColor } from "../lib/ui";
 import type { Go } from "../lib/nav";
 
 type Run = { qs: Question[]; mock: boolean; title: string; id?: number };
@@ -99,6 +99,18 @@ export default function Quiz({ go }: { go: Go }) {
         <Btn kind="red" full className="mt-3" disabled={!s.wrong.length} onClick={startDrill}>
           Ripasso errori · {s.wrong.length} ভুল
         </Btn>
+        <div className="mt-2.5 rounded-[14px] border border-[#f2e0ab] bg-[#fff8e6] px-3 py-2.5">
+          <div className="flex items-center gap-2">
+            <span className="text-[15px]">🪤</span>
+            <div className="flex-1 min-w-0">
+              <div className="font-[Outfit,ui-sans-serif] text-[13px] font-bold text-[#7a5a10]">Modalità trappole · ফাঁদ</div>
+              <div className="text-[11.5px] text-[#8a7332] leading-tight font-[Hind_Siliguri,ui-sans-serif]">
+                {trapCount()} domande con «sempre / mai / solo / nessun» · {trapCount()}টি ফাঁদ-প্রশ্ন
+              </div>
+            </div>
+            <Btn kind="sec" className="!min-h-[36px] !px-3 !text-[12px] shrink-0" onClick={() => start({ qs: buildTraps(20), mock: false, title: "Trappole · ফাঁদ" })}>20</Btn>
+          </div>
+        </div>
       </Card>
 
       {/* ---- pratica per argomento ---- */}
@@ -142,6 +154,7 @@ export default function Quiz({ go }: { go: Go }) {
 
 function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo: (qs: Question[]) => void }) {
   const { qs, mock } = run; const N = qs.length;
+  const [ask, setAsk] = useState<null | "exit" | "finish">(null);
   const [ans, setAns] = useState<(boolean | null)[]>(() => Array(N).fill(null));
   const [i, setI] = useState(0); const [left, setLeft] = useState(20 * 60); const [fin, setFin] = useState(false);
   const [t0] = useState(Date.now()); const [spent, setSpent] = useState(0);
@@ -271,7 +284,7 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
     <div className="space-y-3">
       {/* barra di stato */}
       <div className="flex items-center gap-2.5">
-        <button onClick={() => { if (confirm("Uscire? · বের হবে?")) onExit(); }} aria-label="Esci"
+        <button onClick={() => setAsk("exit")} aria-label="Esci"
           className="press w-10 h-10 rounded-[13px] bg-white border border-[#dcebe7] grid place-items-center shrink-0">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#24384a" strokeWidth="2.2" strokeLinecap="round" /></svg>
         </button>
@@ -362,10 +375,32 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
         })}
       </div>
 
+      {ask && (
+        <Modal onClose={() => setAsk(null)}>
+          <div className="font-[Outfit,ui-sans-serif] text-[17px] font-bold text-[#0b1a24]">
+            {ask === "exit" ? "Uscire dal quiz?" : "Finire adesso?"}
+          </div>
+          <div className="mt-1 text-[13px] text-[#4a6172] leading-snug">
+            {ask === "exit"
+              ? "Le risposte già date restano salvate nel progresso."
+              : `${N - done} domande senza risposta: in esame sarebbero errori.`}
+          </div>
+          <div className="mt-1 text-[12.5px] text-[#6b7f8d] leading-snug font-[Hind_Siliguri,ui-sans-serif]">
+            {ask === "exit" ? "যা উত্তর দিয়েছ, সেগুলো সেভ থাকবে।" : `${N - done}টি প্রশ্নের উত্তর নেই — পরীক্ষায় এগুলো ভুল ধরা হতো।`}
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Btn kind="sec" onClick={() => setAsk(null)}>No, resto</Btn>
+            <Btn kind="red" onClick={() => { const a = ask; setAsk(null); a === "exit" ? onExit() : finish(); }}>
+              {ask === "exit" ? "Esci" : "Finisci"}
+            </Btn>
+          </div>
+        </Modal>
+      )}
+
       <div className="grid grid-cols-3 gap-2">
         <Btn kind="sec" disabled={i === 0} onClick={() => setI(i - 1)}>‹ Prec.</Btn>
         <Btn kind="sec" disabled={i === N - 1} onClick={() => setI(i + 1)}>Succ. ›</Btn>
-        <Btn kind="red" onClick={() => { if (done < N && !confirm(`${N - done} senza risposta (= errori). Finire? · ${N - done}টির উত্তর নেই (ভুল ধরা হবে)। শেষ করবে?`)) return; finish(); }}>Fine ({done}/{N})</Btn>
+        <Btn kind="red" onClick={() => (done < N ? setAsk("finish") : finish())}>Fine ({done}/{N})</Btn>
       </div>
     </div>
   );

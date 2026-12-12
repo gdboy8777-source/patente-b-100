@@ -36,6 +36,12 @@ for (const [w, h] of SIZES) {
     must(over <= 0, `vista ${v}: nessuno scroll orizzontale (${over}px)`);
   }
 
+  // Font self-hosted: nessuna richiesta esterna
+  const ext = await pg.evaluate(() => [...document.querySelectorAll('link[href],script[src]')].map((e) => (e.getAttribute('href') || e.getAttribute('src')) || '').filter((u) => /^https?:/.test(u)));
+  must(ext.length === 0, `nessuna risorsa esterna nel build (${ext.length})`);
+  const fontsOk = await pg.evaluate(() => document.fonts && document.fonts.check('700 16px Outfit'));
+  soft(fontsOk, "font Outfit caricato dal file (offline)");
+
   // Segnali: immagini reali
   await pg.evaluate(() => window.goTo("segnali"));
   await pg.waitForTimeout(500);

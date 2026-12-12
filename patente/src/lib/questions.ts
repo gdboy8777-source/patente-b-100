@@ -22,12 +22,14 @@ import { Q20 } from "../data/q20";
 import { Q21 } from "../data/q21";
 import { Q22 } from "../data/q22";
 import { Q23 } from "../data/q23";
+import { Q24 } from "../data/q24";
+import { Q25 } from "../data/q25";
 
 export type Question = { id: string; t: number; q: string; bn: string; a: boolean; ref: string; why: string; bnWhy: string };
 
 export const QUESTIONS: Question[] = (() => {
   const out: Question[] = []; let t = 0; let n = 1;
-  for (const raw of [Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Q23].join("\n").split("\n")) {
+  for (const raw of [Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Q23, Q24, Q25].join("\n").split("\n")) {
     const l = raw.trim(); if (!l) continue;
     if (l.startsWith("## ")) { t = parseInt(l.slice(3), 10); continue; }
     const p = l.split("|"); if (p.length < 5) continue;
@@ -39,6 +41,15 @@ export const QUESTIONS: Question[] = (() => {
 
 const shuffle = <T,>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 export { shuffle };
+
+// Domande-trappola: contengono sempre / mai / solo / nessuno (le più temute all'esame)
+export const TRAP_RE = /\b(sempre|mai|nessun[oa]?|soltanto|solo)\b/i;
+export function buildTraps(n = 20): Question[] {
+  const pool = shuffle(QUESTIONS.filter((q) => TRAP_RE.test(q.q)));
+  const rest = shuffle(QUESTIONS.filter((q) => !TRAP_RE.test(q.q)));
+  return [...pool, ...rest].slice(0, n);
+}
+export const trapCount = () => QUESTIONS.filter((q) => TRAP_RE.test(q.q)).length;
 
 // Mock: 30 domande — 2 da ciascun topic 5,12,13,17,22 e 1 dagli altri 20 topic
 export function buildMock(): Question[] {
