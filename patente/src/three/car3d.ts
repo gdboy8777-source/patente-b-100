@@ -6,10 +6,10 @@ export const CAM_VIEWS = [
   { k: "fronte", it: "Fronte", bn: "সামনে", p: [5.6, 1.3, 0.01], t: [0, 0.8, 0] },
   { k: "lato", it: "Lato", bn: "পাশ", p: [0, 1.2, 5.6], t: [0, 0.8, 0] },
   { k: "retro", it: "Retro", bn: "পিছন", p: [-5.6, 1.4, 0.01], t: [0, 0.8, 0] },
-  { k: "alto", it: "Dall'alto", bn: "উপর থেকে", p: [0.01, 7.5, 0.02], t: [0, 0, 0] },
-  { k: "guida", it: "Posto di guida", bn: "চালকের চোখে", p: [-0.1, 1.2, -0.42], t: [3, 1.0, -0.42], cut: true },
-  { k: "passeggero", it: "Passeggero", bn: "পাশের আসন", p: [-0.1, 1.2, 0.42], t: [3, 1.0, 0.42], cut: true },
-  { k: "abitacolo", it: "Abitacolo (cutaway)", bn: "কেবিন (কাটা)", p: [2.4, 2.4, 3.4], t: [-0.3, 0.8, 0], cut: true },
+  { k: "alto", it: "Dall'alto", bn: "উপর থেকে", p: [0.03, 7.6, 0.03], t: [0, 0.75, 0] },
+  { k: "guida", it: "Posto di guida", bn: "চালকের চোখে", p: [-0.55, 1.30, -0.40], t: [4.5, 1.02, -0.40], cut: false, fov: 70 },
+  { k: "passeggero", it: "Passeggero", bn: "পাশের আসন", p: [-0.55, 1.30, 0.40], t: [4.5, 1.02, 0.40], cut: false, fov: 70 },
+  { k: "abitacolo", it: "Abitacolo (cutaway)", bn: "কেবিন (কাটা)", p: [2.9, 2.6, 3.6], t: [-0.4, 0.95, 0], cut: true, fov: 52 },
   { k: "motore", it: "Vano motore", bn: "ইঞ্জিন রুম", p: [4.2, 2.6, 2.2], t: [1.5, 0.8, 0], hood: true },
   { k: "sotto", it: "Sotto", bn: "নিচ থেকে", p: [0.5, -2.2, 3.6], t: [0, 0.3, 0], under: true },
 ];
@@ -45,7 +45,7 @@ export class CarScene {
     m.userData.zone = zone; m.castShadow = true;
     if (o.pos) m.position.set(...o.pos); if (o.rot) m.rotation.set(...o.rot);
     (o.parent || this.car).add(m); this.meshes.push(m);
-    if (o.shell) this.shell.push(m); if (o.pillar) this.pillars.push(m);
+    if (o.shell) this.shell.push(m); if (o.pillar) this.pillars.push(m); if (o.roof) { this.roof = this.roof || []; this.roof.push(m); }
     return m;
   }
   extrude(pts, w, bevel = 0.04) {
@@ -62,8 +62,8 @@ export class CarScene {
     this.hood = new THREE.Group(); this.hood.position.set(0.8, 0.86, 0); car.add(this.hood);
     this.add(this.extrude([[0, 0], [1.28, -0.03], [1.28, 0.05], [0, 0.14]], 1.55, 0.02), PAINT, "hood", { parent: this.hood, shell: true, m: { metalness: 0.4, roughness: 0.35 } });
     // Tetto (profilo)
-    this.add(this.extrude([[-1.25, 1.5], [0.15, 1.5], [0.2, 1.56], [-1.2, 1.56]], 1.5, 0.02), PAINT, "roof", { shell: true });
-    this.add(new THREE.CylinderGeometry(0.02, 0.02, 0.35), DARK, "roof", { pos: [-1.1, 1.75, 0.3], rot: [0, 0, 0.3] });
+    this.add(this.extrude([[-1.25, 1.5], [0.15, 1.5], [0.2, 1.56], [-1.2, 1.56]], 1.5, 0.02), PAINT, "roof", { shell: true, roof: true });
+    this.add(new THREE.CylinderGeometry(0.02, 0.02, 0.35), DARK, "roof", { pos: [-1.1, 1.75, 0.3], rot: [0, 0, 0.3], roof: true });
     // Montanti A, B, C (separati)
     const pil = (x1, y1, x2, y2, z, name) => {
       const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
@@ -111,7 +111,7 @@ export class CarScene {
     [-0.42, 0.42].forEach((z) => {
       this.add(new THREE.BoxGeometry(0.5, 0.12, 0.5), 0x555a5e, "seat", { pos: [-0.35, 0.72, z] });
       this.add(new THREE.BoxGeometry(0.12, 0.6, 0.5), 0x555a5e, "seat", { pos: [-0.62, 1.0, z], rot: [0, 0, -0.15] });
-      this.add(new THREE.BoxGeometry(0.1, 0.2, 0.3), 0x444a4e, "seat", { pos: [-0.68, 1.4, z], rot: [0, 0, -0.15] });
+      this.add(new THREE.BoxGeometry(0.1, 0.16, 0.26), 0x444a4e, "seat", { pos: [-0.70, 1.34, z], rot: [0, 0, -0.15] });
       this.add(new THREE.BoxGeometry(0.02, 0.75, 0.07), 0xdd7700, "belt", { pos: [-0.57, 1.05, z + 0.12], rot: [0, 0, 0.55 - 0.15] });
     });
     this.add(new THREE.BoxGeometry(0.6, 0.55, 1.4), 0x555a5e, "seatR", { pos: [-1.2, 0.85, 0] });
@@ -146,9 +146,13 @@ export class CarScene {
   }
   applyCut() {
     const a = this.cut ? 0.16 : 1;
-    this.shell.forEach((m) => { const isP = this.pillars.includes(m); m.material.transparent = this.cut || m.userData.tr0; m.material.opacity = this.cut ? (isP ? 0.22 : a) : m.userData.mat0; m.material.depthWrite = !this.cut; });
+    this.shell.forEach((m) => { const isP = this.pillars.includes(m); m.material.transparent = this.cut || m.userData.tr0; m.material.opacity = this.cut ? (isP ? 0.12 : a) : m.userData.mat0; m.material.depthWrite = !this.cut; }); this.applyRoof();
   }
   setCut(v) { this.cut = v; this.applyCut(); }
+  applyRoof() {
+    const hide = this.cut || this.roofHidden;
+    (this.roof || []).forEach((m) => { m.visible = !hide; });
+  }
   setHood(v) { this.hoodOpen = v; this.hoodTarget = v ? 1.05 : 0; }
   setExplode(v) { this.explode = v; }
   setView(k, instant) {
@@ -156,6 +160,7 @@ export class CarScene {
     this.viewKey = k;
     if (v.cut !== undefined) this.setCut(!!v.cut); else if (["esterno", "fronte", "lato", "retro", "alto"].includes(k)) this.setCut(false);
     this.setHood(!!v.hood); this.ground.visible = !v.under;
+    this.cam.fov = v.fov || 42; this.cam.updateProjectionMatrix();
     const p = new THREE.Vector3(...v.p), t = new THREE.Vector3(...v.t), d = p.clone().sub(t);
     const rad = d.length(); const target = { th: Math.atan2(d.z, d.x), ph: Math.acos(d.y / rad), rad, t };
     if (instant) { Object.assign(this.sph, target); this.sph.t = t; this.fp = null; this.fpView = v.p.slice(0, 3); }

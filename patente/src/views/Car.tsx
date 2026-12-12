@@ -29,8 +29,8 @@ export default function Car() {
       <Card className="!p-2">
         <div className="relative w-full h-[300px] rounded-xl overflow-hidden bg-[#e9f1ee]"><canvas ref={cv} className="w-full h-full block" /></div>
         {err && <Note>WebGL non disponibile su questo dispositivo. · এই ডিভাইসে 3D চলছে না।</Note>}
-        <div className="cattabs flex gap-2 overflow-x-auto mt-2 pb-1">
-          {CAM_VIEWS.map((v) => <button key={v.k} onClick={() => doView(v.k)} className={`shrink-0 min-h-[44px] px-3 rounded-full text-sm font-semibold border ${view === v.k ? "bg-[#0e7a4e] text-white" : "bg-white"}`}>{v.it}<span className="block text-[10px] font-normal leading-none">{v.bn}</span></button>)}
+        <div className="grid grid-cols-3 gap-2 mt-2">
+          {CAM_VIEWS.map((v) => <button key={v.k} onClick={() => doView(v.k)} className={`min-h-[44px] px-1 rounded-xl text-[13px] leading-tight font-semibold border ${view === v.k ? "bg-[#0e7a4e] text-white" : "bg-white"}`}>{v.it}<span className="block text-[10px] font-normal leading-none mt-0.5">{v.bn}</span></button>)}
         </div>
         <div className="grid grid-cols-3 gap-2 mt-2">
           <Btn kind={cut ? "blue" : "sec"} onClick={() => { const v = !cut; setCut(v); sc.current?.setCut(v); }}>✂️ Interno<div className="text-[10px] font-normal">ভেতর দেখাও</div></Btn>
