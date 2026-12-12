@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { PLAN, ROUTINE, topicName } from "../data/core";
 import { SIMS } from "../data/sims";
+import { LESSONS } from "../data/lessons";
+import { MAESTRO, MAESTRO_RULES } from "../data/voiceMaestro";
+import { player, usePlayer } from "../lib/player";
 import { dayNumber, update, useStore } from "../lib/store";
 import { Bar, Btn, Card, Ring } from "../lib/ui";
 import type { Go } from "../lib/nav";
@@ -9,6 +12,14 @@ export default function Piano({ go }: { go: Go }) {
   const s = useStore(); const today = dayNumber(s);
   const [open, setOpen] = useState<number>(today);
   const totalTasks = PLAN.length * ROUTINE.length;
+  const pl = usePlayer();
+  // audio del giorno: il capitolo della lezione + una regola (rotazione sulle 18)
+  const dayCaps = (dn: number) => {
+    const L = LESSONS.find((l) => l.n === dn);
+    const cap = MAESTRO.find((c) => L && c.id === L.audio);
+    const rule = MAESTRO_RULES[(dn - 1) % MAESTRO_RULES.length];
+    return [cap, rule].filter(Boolean) as { src: string; bn: string; it: string; dur: string; id?: string }[];
+  };
   const totalDone = Object.values(s.done).filter(Boolean).length;
   return (
     <div className="space-y-3">
@@ -70,6 +81,37 @@ export default function Piano({ go }: { go: Go }) {
               </button>
               {isOpen && (
                 <div className="px-3 pb-3 rise">
+                  {(() => {
+                    const caps = dayCaps(d.n);
+                    if (!caps.length) return null;
+                    const total = caps.reduce((a, c) => a + (Number(String(c.dur).split(":")[0]) * 60 + Number(String(c.dur).split(":")[1]) || 0), 0);
+                    const cur = pl.track && caps.some((c) => c.src === pl.track!.src) && pl.playing;
+                    return (
+                      <div className="mb-2.5 rounded-[13px] border border-[#bfe0d5] bg-[#f4fbf7] p-2.5">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#12a37c]">মাস্টার · দিন {d.n}</span>
+                          <span className="ml-auto text-[10px] text-[#8ba3ad] tnum">{caps.length} ট্র্যাক · {Math.round(total / 60)} মিনিট</span>
+                        </div>
+                        <div className="mt-1 space-y-1">
+                          {caps.map((c) => (
+                            <button key={c.src.slice(-24)} onClick={() => player.play(c.src, c.bn, c.it, "capitolo")}
+                              className="press w-full flex items-center gap-2 text-left rounded-[9px] bg-white border border-[#e2eee8] px-2 py-1.5">
+                              <span className={`w-6 h-6 shrink-0 rounded-full grid place-items-center text-[9px] ${cur && pl.track?.src === c.src ? "bg-[#b7e64a] text-[#0b2a1f]" : "bg-[#0b6b52] text-white"}`}>▶</span>
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-[11.5px] font-[Hind_Siliguri,ui-sans-serif] font-semibold text-[#0b1a24] truncate">{c.bn}</span>
+                                <span className="block text-[10px] text-[#8ba3ad] truncate">{c.it}</span>
+                              </span>
+                              <span className="text-[10px] text-[#8ba3ad] tnum shrink-0">{c.dur}</span>
+                            </button>
+                          ))}
+                        </div>
+                        <button onClick={() => player.playAll(caps.map((c) => ({ src: c.src, title: c.bn, sub: c.it, kind: "capitolo" as const })))}
+                          className="press mt-1.5 w-full min-h-[34px] rounded-[9px] bg-[#0b6b52] text-white text-[11.5px] font-bold">
+                          ▶ দিনের সব অডিও একসাথে
+                        </button>
+                      </div>
+                    );
+                  })()}
                   {d.topics.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mb-2.5">
                       {d.topics.map((t) => (

@@ -5,6 +5,7 @@ import { MAESTRO, MAESTRO_META, MAESTRO_RULES, RULE_META, type MaestroCap, type 
 import { player, usePlayer } from "../lib/player";
 import { speak } from "../lib/sfx";
 import { Bi, Btn, Card, Label, Note } from "../lib/ui";
+import { topicName } from "../data/core";
 import type { Go } from "../lib/nav";
 
 const mmss = (s: number) => {
@@ -96,7 +97,7 @@ export function MaestroBar() {
 }
 
 /* ------------------------------------------------------- vista «Maestro» */
-function CapRow({ c, onPlay, playing }: { c: MaestroCap | MaestroRule; onPlay: () => void; playing: boolean }) {
+function CapRow({ c, onPlay, playing, go }: { c: MaestroCap | MaestroRule; onPlay: () => void; playing: boolean; go?: Go }) {
   return (
     <Card className="!p-2.5">
       <div className="flex items-start gap-2.5">
@@ -122,6 +123,16 @@ function CapRow({ c, onPlay, playing }: { c: MaestroCap | MaestroRule; onPlay: (
             ))}
           </div>
           <div className="mt-1 text-[11px] leading-[1.5] text-[#4a6172] font-[Hind_Siliguri,ui-sans-serif]">{c.txt}</div>
+          {go && c.topics && c.topics.length > 0 && (
+            <div className="mt-1.5 flex flex-wrap gap-1">
+              {c.topics.slice(0, 2).map((t) => (
+                <button key={t} onClick={() => go("gov", { topic: t, n: 10 })}
+                  className="press text-[10.5px] font-bold rounded-full bg-[#eaf7f1] border border-[#bfe0d5] text-[#0b6b52] px-2 py-[3px]">
+                  ▶ {t}. {topicName(t).bn} · ১০ প্রশ্ন
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </Card>
@@ -162,14 +173,14 @@ export default function Maestro({ go }: { go: Go }) {
         onClick={() => player.playAll(list.map((c) => ({ src: c.src, title: c.bn, sub: c.it, kind: tab === "capitoli" ? "capitolo" : "regola" })))}
         className="press w-full min-h-[46px] rounded-[14px] bg-[#0b6b52] text-white text-[13px] font-bold flex items-center justify-center gap-2">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg>
-        প্লে অল — {tab === "capitoli" ? "সব ১০ অধ্যায়" : "সব ১৮ নিয়ম"} একটার পর একটা
+        প্লে অল — {tab === "capitoli" ? `সব ${MAESTRO.length} অধ্যায়` : `সব ${MAESTRO_RULES.length} নিয়ম`} · {Math.round(list.reduce((a, c) => a + c.sec, 0) / 60)} মিনিট
       </button>
       <Label it={tab === "capitoli" ? "Capitoli" : "Regole"} bn={tab === "capitoli" ? "অধ্যায়" : "নিয়ম"}
         right={<span className="text-[11px] text-[#8ba3ad] tnum">{Math.round((tab === "capitoli" ? MAESTRO_META.totSec : RULE_META.totSec) / 60)} min</span>} />
       <div className="space-y-2">
         {list.map((c) => (
           <div key={c.id}>
-            <CapRow c={c} playing={isPlaying(c)} onPlay={() => play(c)} />
+            <CapRow c={c} playing={isPlaying(c)} onPlay={() => play(c)} go={go} />
             <audio src={c.src} preload="none" className="hidden" />
           </div>
         ))}

@@ -281,6 +281,46 @@ for (const [w, h] of SIZES) {
     must(qa.queue >= 9, `play-all: coda pronta con le tracce successive (${qa.queue})`);
     await pg.evaluate(() => window.__player.stop());
 
+    // ogni regola porta al quiz ufficiale del suo argomento
+    const toGov = await pg.evaluate(async () => {
+      window.__player.stop();
+      await new Promise((r) => setTimeout(r, 150));
+      const btn = [...document.querySelectorAll("#v-maestro button")].find((b) => /১০ প্রশ্ন/.test(b.textContent || ""));
+      if (!btn) return { ok: false };
+      btn.click();
+      await new Promise((r) => setTimeout(r, 700));
+      const t = document.querySelector("#v-gov")?.textContent || "";
+      return { ok: true, quiz: /Parole trappola|Domanda|VERO/.test(t) || /\d+\s*\/\s*10/.test(t) };
+    });
+    must(toGov.ok && toGov.quiz, "regole: il pulsante «১০ প্রশ্ন» apre il quiz ufficiale dell'argomento");
+    await pg.evaluate(() => window.goTo("maestro"));
+    await pg.waitForTimeout(400);
+
+    // piano 16 giorni: audio del giorno con play-all (clic reale sul giorno 1)
+    await pg.evaluate(() => window.goTo("piano"));
+    await pg.waitForTimeout(700);
+    await pg.evaluate(() => {
+      const b = [...document.querySelectorAll("#v-piano button")].find((x) => x.getAttribute("aria-expanded") !== null);
+      b && b.click();
+    });
+    await pg.waitForTimeout(700);
+    let plan = await pg.evaluate(() => {
+      const t = document.querySelector("#v-piano")?.textContent || "";
+      return { hasAudio: /মাস্টার · দিন/.test(t), hasAll: /দিনের সব অডিও/.test(t), len: t.length };
+    });
+    if (!plan.hasAudio) {
+      await pg.evaluate(() => {
+        const all = [...document.querySelectorAll("#v-piano button")].filter((x) => x.getAttribute("aria-expanded") !== null);
+        all[1] && all[1].click();
+      });
+      await pg.waitForTimeout(700);
+      plan = await pg.evaluate(() => {
+        const t = document.querySelector("#v-piano")?.textContent || "";
+        return { hasAudio: /মাস্টার · দিন/.test(t), hasAll: /দিনের সব অডিও/.test(t), len: t.length };
+      });
+    }
+    must(plan.hasAudio && plan.hasAll, `piano: ogni giorno mostra il suo audio (${plan.len} byte)`);
+
     // barra persistente su un'altra schermata
     await pg.evaluate(() => window.goTo("impara"));
     await pg.waitForTimeout(500);

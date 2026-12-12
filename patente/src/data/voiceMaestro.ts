@@ -2,13 +2,14 @@
 // Non sono contenuti ufficiali del MIT: servono solo a spiegare in bangla.
 // MP3 mono 24 kHz / 32 kbps, incorporati come data URI: funziona anche da file://.
 
-export type MaestroCap = { id: string; it: string; bn: string; tag: string; tagBn: string; dur: string; sec: number; words: string[]; txt: string; src: string };
+export type MaestroCap = { id: string; topics?: number[]; it: string; bn: string; tag: string; tagBn: string; dur: string; sec: number; words: string[]; txt: string; src: string };
 
 export const MAESTRO_META = { n: 10, totSec: 376, kbps: 32, voce: "bangla · voce di sintesi dell'app" };
 
 export const MAESTRO: MaestroCap[] = [
   {
     id: "c1",
+    topics: [5, 4],
     it: "Lezione 1 — I tre segnali da non confondere",
     bn: "পাঠ ১ — যে তিনটা সাইন গুলিয়ে ফেলা যায় না",
     tag: "সাইন ও ছবি",
@@ -21,6 +22,7 @@ export const MAESTRO: MaestroCap[] = [
   },
   {
     id: "c2",
+    topics: [11],
     it: "Lezione 2 — Limiti di velocità e le parole sempre / mai",
     bn: "পাঠ ২ — গতিসীমা, আর sempre / mai ফাঁদ",
     tag: "Limiti",
@@ -33,6 +35,7 @@ export const MAESTRO: MaestroCap[] = [
   },
   {
     id: "c3",
+    topics: [2, 8],
     it: "Lezione 3 — Guardare la figura prima della frase",
     bn: "পাঠ ৩ — বাক্যের আগে ছবি দেখো",
     tag: "Figure",
@@ -45,6 +48,7 @@ export const MAESTRO: MaestroCap[] = [
   },
   {
     id: "c4",
+    topics: [],
     it: "Lezione 4 — Il giorno dell'esame: 30 domande, 20 minuti",
     bn: "পাঠ ৪ — পরীক্ষার দিন: ৩০ প্রশ্ন, ২০ মিনিট",
     tag: "Esame",
@@ -57,6 +61,7 @@ export const MAESTRO: MaestroCap[] = [
   },
   {
     id: "c5",
+    topics: [14],
     it: "Lezione 5 — Incroci e rotatorie: chi passa per primo",
     bn: "পাঠ ৫ — ক্রসরোড ও গোলচত্বর: আগে কে যাবে",
     tag: "Precedenze",
@@ -69,6 +74,7 @@ export const MAESTRO: MaestroCap[] = [
   },
   {
     id: "c6",
+    topics: [16],
     it: "Lezione 6 — Fermata e sosta: due parole, due divieti",
     bn: "পাঠ ৬ — fermata আর sosta: দুটো শব্দ, দুটো নিষেধ",
     tag: "Sosta",
@@ -81,6 +87,7 @@ export const MAESTRO: MaestroCap[] = [
   },
   {
     id: "c7",
+    topics: [15],
     it: "Lezione 7 — Sorpasso: dove non si può",
     bn: "পাঠ ৭ — sorpasso: কোথায় ওভারটেক নিষিদ্ধ",
     tag: "Sorpasso",
@@ -93,6 +100,7 @@ export const MAESTRO: MaestroCap[] = [
   },
   {
     id: "c8",
+    topics: [12],
     it: "Lezione 8 — Distanza di sicurezza",
     bn: "পাঠ ৮ — নিরাপদ দূরত্ব (distanza di sicurezza)",
     tag: "Sicurezza",
@@ -105,6 +113,7 @@ export const MAESTRO: MaestroCap[] = [
   },
   {
     id: "c9",
+    topics: [18],
     it: "Lezione 9 — Luci: anabbaglianti, abbaglianti, retronebbia",
     bn: "পাঠ ৯ — আলো: anabbaglianti / abbaglianti / retronebbia",
     tag: "Luci",
@@ -117,6 +126,7 @@ export const MAESTRO: MaestroCap[] = [
   },
   {
     id: "c10",
+    topics: [],
     it: "Lezione 10 — Metodo d'esame in tre passi",
     bn: "পাঠ ১০ — পরীক্ষার তিন ধাপের কৌশল",
     tag: "Esame",
@@ -130,13 +140,14 @@ export const MAESTRO: MaestroCap[] = [
 ];
 
 // REGOLE — un audio per ogni regola, testi dell'app (non ufficiali).
-export type MaestroRule = { id: string; it: string; bn: string; tag: string; tagBn: string; dur: string; sec: number; words: string[]; txt: string; src: string };
+export type MaestroRule = { id: string; topics?: number[]; it: string; bn: string; tag: string; tagBn: string; dur: string; sec: number; words: string[]; txt: string; src: string };
 
 export const RULE_META = { n: 18, totSec: 413 };
 
 export const MAESTRO_RULES: MaestroRule[] = [
   {
     id: "r1",
+    topics: [14],
     it: "Precedenza agli incroci: regola della destra",
     bn: "নিয়ম ১ — মোড়ে আগে যাওয়ার অধিকার",
     tag: "Precedenze",
@@ -149,6 +160,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r2",
+    topics: [5, 14],
     it: "STOP e dare precedenza",
     bn: "নিয়ম ২ — STOP আর dare precedenza",
     tag: "Segnali",
@@ -161,6 +173,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r3",
+    topics: [14],
     it: "Rotatorie",
     bn: "নিয়ম ৩ — গোলচত্বর (rotatoria)",
     tag: "Precedenze",
@@ -173,6 +186,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r4",
+    topics: [7],
     it: "Semafori e agente del traffico",
     bn: "নিয়ম ৪ — ট্রাফিক বাতি ও পুলিশ",
     tag: "Semafori",
@@ -185,6 +199,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r5",
+    topics: [11],
     it: "Limiti di velocità",
     bn: "নিয়ম ৫ — গতিসীমা",
     tag: "Limiti",
@@ -197,6 +212,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r6",
+    topics: [12],
     it: "Distanza di sicurezza: regola dei 2 secondi",
     bn: "নিয়ম ৬ — নিরাপদ দূরত্ব (২ সেকেন্ড)",
     tag: "Sicurezza",
@@ -209,6 +225,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r7",
+    topics: [15],
     it: "Sorpasso",
     bn: "নিয়ম ৭ — ওভারটেক (sorpasso)",
     tag: "Sorpasso",
@@ -221,6 +238,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r8",
+    topics: [16],
     it: "Fermata, sosta, arresto",
     bn: "নিয়ম ৮ — fermata / sosta / arresto",
     tag: "Sosta",
@@ -233,6 +251,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r9",
+    topics: [19],
     it: "Cinture e seggiolini per bambini",
     bn: "নিয়ম ৯ — সিটবেল্ট ও শিশু-সিট",
     tag: "Sicurezza",
@@ -245,6 +264,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r10",
+    topics: [22],
     it: "Tasso alcolemico",
     bn: "নিয়ম ১০ — মদ ও রক্তে মাত্রা",
     tag: "Alcol",
@@ -257,6 +277,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r11",
+    topics: [20],
     it: "Documenti obbligatori",
     bn: "নিয়ম ১১ — কাগজপত্র (documenti obbligatori)",
     tag: "Documenti",
@@ -269,6 +290,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r12",
+    topics: [20],
     it: "Punti della patente e neopatentati",
     bn: "নিয়ম ১২ — পয়েন্ট ও নতুন চালক (punti)",
     tag: "Punti",
@@ -281,6 +303,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r13",
+    topics: [23],
     it: "Assicurazione RC auto",
     bn: "নিয়ম ১৩ — বিমা (RC auto)",
     tag: "Assicurazione",
@@ -293,6 +316,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r14",
+    topics: [17],
     it: "Autostrada: ingresso, corsia di emergenza, divieti",
     bn: "নিয়ম ১৪ — autostrada ও জরুরি লেন",
     tag: "Autostrada",
@@ -305,6 +329,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r15",
+    topics: [16],
     it: "Parcheggio: dove non si può",
     bn: "নিয়ম ১৫ — পার্কিং (parcheggio)",
     tag: "Parcheggio",
@@ -317,6 +342,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r16",
+    topics: [21],
     it: "Incidente: cosa fare subito",
     bn: "নিয়ম ১৬ — দুর্ঘটনা (incidente)",
     tag: "Incidente",
@@ -329,6 +355,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r17",
+    topics: [25],
     it: "Pneumatici e battistrada",
     bn: "নিয়ম ১৭ — টায়ার (pneumatici)",
     tag: "Pneumatici",
@@ -341,6 +368,7 @@ export const MAESTRO_RULES: MaestroRule[] = [
   },
   {
     id: "r18",
+    topics: [24],
     it: "Ambiente e guida ecologica",
     bn: "নিয়ম ১৮ — পরিবেশ (ambiente)",
     tag: "Ambiente",

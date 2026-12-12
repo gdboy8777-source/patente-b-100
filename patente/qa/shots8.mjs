@@ -1,0 +1,15 @@
+import { chromium } from "playwright";
+import { pathToFileURL } from "node:url";
+const b = await chromium.launch({ args:["--no-sandbox"] });
+const mk = async (w,h) => { const c = await b.newContext({viewport:{width:w,height:h}}); const pg = await c.newPage();
+  await pg.goto(pathToFileURL("/tmp/repo/patente/dist/index.html").href); await pg.waitForTimeout(900);
+  await pg.evaluate(()=>{ document.querySelectorAll("button").forEach(x=>{ if(/বাদ দাও/.test(x.textContent||"")) x.click(); }); });
+  await pg.waitForTimeout(200); return pg; };
+let pg = await mk(390,844);
+await pg.evaluate(()=>window.goTo("maestro")); await pg.waitForTimeout(500);
+await pg.evaluate(()=>{ const b=[...document.querySelectorAll("#v-maestro button")].find(x=>/নিয়ম/.test(x.textContent||"")&&x.className.includes("rounded-full")); b&&b.click(); });
+await pg.waitForTimeout(600);
+await pg.screenshot({ path:"/home/user/qa-shots/32-regola-quiz.png" });
+await pg.evaluate(()=>window.goTo("piano")); await pg.waitForTimeout(800);
+await pg.screenshot({ path:"/home/user/qa-shots/33-piano-audio.png" });
+await b.close(); console.log("ok");
