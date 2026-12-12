@@ -14,11 +14,13 @@ export type Lesson = {
   exceptions: string[];      // eccezioni verificate (vuoto = nessuna)
   traps: string[];           // trappole d'esame
   remember: string;          // aiuto memoria
+  audio?: string;            // capitolo del maestro da ascoltare PRIMA di leggere (id in voiceMaestro.ts)
 };
 
 export const LESSONS: Lesson[] = [
   {
     n: 1, it: "Come funziona la patente B", bn: "১. Patente B কীভাবে হয়",
+    audio: "c1",
     topics: [1],
     goal: "পরীক্ষার পুরো প্রক্রিয়া আর রাস্তার অংশগুলোর নাম বুঝবে।",
     words: ["strada", "carreggiata", "corsia", "banchina", "marciapiede", "incrocio", "precedenza", "intersezione", "spartitraffico", "pista ciclabile", "arresto", "sosta", "fermata"],
@@ -35,6 +37,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     n: 2, it: "Segnali di pericolo", bn: "২. বিপদ সংকেত (ত্রিভুজ)",
+    audio: "c1",
     topics: [2],
     goal: "লাল বর্ডারের সব ত্রিভুজ সাইন চিনবে আর কী করতে হবে বলতে পারবে।",
     words: ["segnali", "pericolo", "curve", "dosso", "cunetta", "strettoia", "attraversamento", "banchina", "ponte", "galleria", "nebbia", "ghiaccio"],
@@ -50,6 +53,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     n: 3, it: "Segnali di divieto", bn: "৩. নিষেধ সংকেত (লাল গোল)",
+    audio: "c2",
     topics: [3],
     goal: "কী নিষেধ, কার জন্য নিষেধ, কোথায় শেষ — তিনটাই বলতে পারবে।",
     words: ["divieto", "divieto di sosta", "divieto di fermata", "sorpasso", "velocità"],
@@ -65,6 +69,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     n: 4, it: "Segnali di obbligo e precedenza", bn: "৪. বাধ্যতামূলক ও আগে যাওয়ার সাইন",
+    audio: "c1",
     topics: [4, 5],
     goal: "নীল গোল সাইনের নির্দেশ আর STOP/দাও precedenza-র পার্থক্য বুঝবে।",
     words: ["obbligo", "precedenza", "stop", "dare precedenza", "rotatoria", "divieto", "sorpasso"],
@@ -81,6 +86,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     n: 5, it: "Segnali di indicazione", bn: "৫. তথ্য সাইন (নীল/সবুজ/সাদা)",
+    audio: "c3",
     topics: [8],
     goal: "দিক, শহরের নাম, সার্ভিস আর ZTL সাইন পড়তে পারবে।",
     words: ["indicazione", "centro abitato", "zona", "senso unico", "area pedonale", "autostrada", "extraurbana", "urbana"],
@@ -96,6 +102,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     n: 6, it: "Segnaletica orizzontale, semafori, agenti", bn: "৬. রাস্তার দাগ, ট্রাফিক বাতি, পুলিশ",
+    audio: "c9",
     topics: [6, 7, 9, 10],
     goal: "দাগ, বাতি, পুলিশ আর অস্থায়ী সাইনের নির্দেশের ক্রম জানবে।",
     words: ["segnaletica", "striscia", "continua", "discontinua", "semaforo", "agente", "pannello"],
@@ -112,6 +119,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     n: 7, it: "Incroci e precedenza in pratica", bn: "৭. মোড়ে কে আগে যাবে",
+    audio: "c5",
     topics: [14, 5],
     goal: "ছবির মোড়ে A/B/C/D কার আগে যাওয়ার অধিকার আছে, হিসাব করতে পারবে।",
     words: ["incrocio", "precedenza a destra", "dare la precedenza", "svolta"],
@@ -127,6 +135,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     n: 8, it: "Velocità, distanza, frenata", bn: "৮. গতি, দূরত্ব, ব্রেক",
+    audio: "c8",
     topics: [11, 12],
     goal: "গতিসীমা আর নিরাপদ দূরত্বের হিসাব বুঝবে।",
     words: ["velocità", "limite", "distanza di sicurezza", "reazione", "frenata"],
@@ -142,6 +151,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     n: 9, it: "Posizione, corsie, sorpasso", bn: "৯. লেন, পজিশন, ওভারটেক",
+    audio: "c7",
     topics: [13, 15],
     goal: "কোন লেনে চলবে আর কখন ওভারটেক নিষেধ — দুটোই জানবে।",
     words: ["corsia", "sorpasso", "svolta", "inversione", "retromarcia"],
@@ -157,6 +167,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     n: 10, it: "Fermata, sosta, autostrada", bn: "১০. থামা, পার্কিং, অটোস্ট্রাডা",
+    audio: "c6",
     topics: [16, 17],
     goal: "পার্কিংয়ের নিয়ম আর autostrada-য় ঢোকা/বেরোনো বুঝবে।",
     words: ["fermata", "sosta", "arresto", "autostrada", "corsia di accelerazione", "corsia di emergenza"],
@@ -172,6 +183,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     n: 11, it: "Il veicolo e i comandi", bn: "১১. গাড়ি ও কন্ট্রোল",
+    audio: "c6",
     topics: [25],
     goal: "গাড়ির যন্ত্রাংশ আর ড্যাশবোর্ডের বাতি চিনবে।",
     words: ["motore", "frizione", "cambio", "freno", "sterzo", "pneumatici", "battistrada"],
@@ -187,6 +199,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     n: 12, it: "Sicurezza e dispositivi", bn: "১২. সিটবেল্ট, এয়ারব্যাগ, নিরাপত্তা",
+    audio: "c10",
     topics: [19, 25],
     goal: "নিরাপত্তা ব্যবস্থা কীভাবে বাঁচায় জানবে।",
     words: ["cinture", "airbag", "poggiatesta", "casco", "carico"],
@@ -202,6 +215,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     n: 13, it: "Patente, documenti, punti, RC auto", bn: "১৩. লাইসেন্স, কাগজ, পয়েন্ট, বিমা",
+    audio: "c10",
     topics: [20, 23],
     goal: "কাগজপত্র, পয়েন্ট, বিমা আর নতুন চালকের নিয়ম জানবে।",
     words: ["patente", "documenti", "assicurazione", "revisione", "punti", "neopatentato", "responsabilità", "sanzioni"],
@@ -217,6 +231,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     n: 14, it: "Alcol, droga, incidenti, ambiente", bn: "১৪. মদ, মাদক, দুর্ঘটনা, পরিবেশ",
+    audio: "c10",
     topics: [22, 21, 24],
     goal: "শরীর-মদ-দুর্ঘটনা আর পরিবেশের নিয়ম বুঝবে।",
     words: ["alcool", "tasso", "incidente", "pronto soccorso", "inquinamento", "consumi", "soccorso", "ambiente"],
@@ -233,6 +248,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     n: 15, it: "Ripasso completo + simulazioni", bn: "১৫. পুরো সিলেবাস রিভিশন + মক",
+    audio: "c10",
     topics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
     goal: "পুরো সিলেবাসের সরকারি প্রশ্নে দিন, দুর্বল টপিক বের করবে।",
     words: ["sorpasso", "precedenza", "distanza di sicurezza", "divieto"],
@@ -247,6 +263,7 @@ export const LESSONS: Lesson[] = [
   },
   {
     n: 16, it: "Preparazione finale e readiness", bn: "১৬. শেষ প্রস্তুতি ও প্রস্তুতির যাচাই",
+    audio: "c4",
     topics: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
     goal: "নিজের প্রস্তুতি সৎভাবে মাপবে, তারপর প্র্যাকটিক্যাল শুরু করবে।",
     words: ["precedenza", "autostrada", "neopatentato"],

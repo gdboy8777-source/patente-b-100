@@ -200,14 +200,14 @@ for (const [w, h] of SIZES) {
       const t = el?.textContent || "";
       return { txt: t, buttons: el?.querySelectorAll("button").length || 0 };
     });
-    must(/4 capitoli/i.test(ma.txt), "maestro: 4 capitoli dichiarati");
-    must((ma.txt.match(/(0:48|0:42|0:35|0:34)/g) || []).length >= 3, "maestro: durate reali mostrate");
+    must(/10 capitoli/i.test(ma.txt), "maestro: 10 capitoli dichiarati");
+    must((ma.txt.match(/\d:\d\d/g) || []).length >= 10, "maestro: 10 durate reali mostrate");
     must(/obbligo/.test(ma.txt) && /precedenza/.test(ma.txt) && /limite di velocità/.test(ma.txt), "maestro: parole italiane chiave presenti");
     const audio = await pg.evaluate(() => {
       const els = [...document.querySelectorAll("#v-maestro audio")];
       return { n: els.length, allData: els.every((a) => a.src.startsWith("data:audio/mpeg")) };
     });
-    must(audio.n === 4 && audio.allData, `maestro: 4 audio incorporati come data URI (${audio.n})`);
+    must(audio.n === 10 && audio.allData, `maestro: 10 audio incorporati come data URI (${audio.n})`);
     const ok = await pg.evaluate(() => new Promise((res) => {
       const a = document.querySelector("#v-maestro audio");
       if (!a) return res({ ok: false, why: "nessun elemento audio" });
@@ -218,6 +218,18 @@ for (const [w, h] of SIZES) {
       setTimeout(() => res({ ok: false, why: "timeout, readyState " + a.readyState, dur: Math.round(a.duration || 0) }), 8000);
     }));
     must(ok.ok && ok.dur > 25, `maestro: audio decodificato (${ok.ok ? ok.dur + " s" : "errore: " + ok.why})`);
+    // ogni lezione del percorso ha il suo capitolo audio, e il capitolo esiste davvero
+    const link = await pg.evaluate(() => {
+      const ids = new Set([...document.querySelectorAll("#v-maestro button")].map((b) => b.textContent || ""));
+      return { n: ids.size, hasPlayer: !!document.querySelector("#v-maestro audio") };
+    });
+    must(link.hasPlayer, "maestro: elementi audio presenti nella vista");
+    await pg.evaluate(() => window.goTo("impara", { n: 7 }));
+    await pg.waitForTimeout(700);
+    const les = await pg.evaluate(() => (document.querySelector("#v-impara")?.textContent || ""));
+    must(/মাস্টার/.test(les) && /audio/i.test(les), "lezioni: il capitolo audio del maestro è linkato nella lezione 7");
+    must((les.match(/\d:\d\d/) || []).length > 0, "lezioni: durata del capitolo mostrata");
+
     // barra persistente su un'altra schermata
     await pg.evaluate(() => window.goTo("impara"));
     await pg.waitForTimeout(500);

@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { LESSONS } from "../data/lessons";
+import { MAESTRO } from "../data/voiceMaestro";
+import { speak } from "../lib/sfx";
 import { official, figSrc, OFFICIAL_META } from "../lib/official";
 import { shuffle } from "../lib/bank";
 import { lessonDone, update, useStore } from "../lib/store";
@@ -99,6 +101,40 @@ export default function Impara({ go }: { go: Go }) {
           ))}
         </div>
       </Card>
+
+      {(() => {
+        const cap = MAESTRO.find((c) => c.id === L.audio);
+        if (!cap) return null;
+        return (
+          <Card className="!p-3 ring-1 ring-[#12a37c]/25 bg-[#f6fcf9]">
+            <div className="flex items-start gap-2.5">
+              <button aria-label="Ascolta il maestro"
+                onClick={() => {
+                  const a = new Audio(cap.src);
+                  a.playbackRate = 0.95;
+                  a.play().catch(() => { });
+                }}
+                className="press w-11 h-11 shrink-0 rounded-full bg-[#0b6b52] text-white grid place-items-center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg>
+              </button>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#12a37c]">মাস্টার · audio</span>
+                  <span className="ml-auto text-[10px] text-[#8ba3ad] tnum">{cap.dur}</span>
+                </div>
+                <div className="text-[12.5px] font-[Hind_Siliguri,ui-sans-serif] font-semibold text-[#0b1a24] leading-snug">{cap.bn}</div>
+                <div className="text-[11px] text-[#6b7f8d] leading-snug">{cap.it}</div>
+                <div className="mt-1 flex flex-wrap gap-1">
+                  {cap.words.slice(0, 4).map((w) => (
+                    <button key={w} onClick={() => speak(w, "it-IT")} className="press text-[10.5px] rounded-full bg-white border border-[#dcece6] text-[#0b6b52] px-1.5 py-[1px]">🔊 {w}</button>
+                  ))}
+                  <button onClick={() => go("maestro")} className="press ml-auto text-[10.5px] font-bold text-[#0b6b52] underline underline-offset-2">সব অধ্যায়</button>
+                </div>
+              </div>
+            </div>
+          </Card>
+        );
+      })()}
 
       <Card>
         <Label it="1 · Parole nuove" bn="১ · নতুন ইতালিয়ান শব্দ" />
