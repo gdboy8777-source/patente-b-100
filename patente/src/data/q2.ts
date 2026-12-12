@@ -47,34 +47,34 @@ export const Q2 = `## 2
 1|Con la pioggia lo spazio di frenatura aumenta.|বৃষ্টিতে থামার দূরত্ব বাড়ে।|Art. 141.|বৃষ্টিতে রাস্তা পিচ্ছিল ও দেখা কম, ফলে ব্রেকের দূরত্ব বাড়ে এবং প্রতিক্রিয়ার সময়ও বাড়তে পারে। তাই বৃষ্টিতে গতি কমাও, দূরত্ব বাড়াও, হেডলাইট জ্বালাও।
 
 ## 17
-1|In autostrada il limite generale per le autovetture è di 130 km/h.|অটোস্ট্রাডায় গাড়ির সীমা ১৩০।|Art. 142.|সবুজ সাইন।
-1|In caso di pioggia il limite in autostrada è di 110 km/h.|বৃষ্টিতে অটোস্ট্রাডায় সীমা ১১০।|Art. 142.|ভেজা রাস্তায় ব্রেক দেরিতে কাজ করে।
-1|I neopatentati non possono superare i 100 km/h in autostrada.|নতুন চালক অটোস্ট্রাডায় ১০০-এর বেশি চালাতে পারবে না।|Art. 117 CdS.|প্রথম ৩ বছর।
-1|In autostrada è vietata l'inversione di marcia.|অটোস্ট্রাডায় ইউ-টার্ন নিষেধ।|Art. 176 CdS.|উল্টো পথ ভয়ানক।
-1|In autostrada è vietata la retromarcia.|অটোস্ট্রাডায় উল্টো গিয়ার নিষেধ।|Art. 176.|সবার গতি বেশি।
-0|In autostrada possono circolare i ciclomotori.|অটোস্ট্রাডায় ছোট ইঞ্জিনের বাইক চলতে পারে।|Vietato.|কম গতির যান নিষেধ।
-1|La corsia di emergenza è riservata ai soli casi di emergenza.|জরুরি লেন শুধু জরুরি অবস্থার জন্য।|Art. 176.|ফোন বা বিশ্রাম নয়।
-0|In autostrada posso fermarmi sulla corsia di emergenza per telefonare.|ফোনের জন্য জরুরি লেনে থামা যায়।|Solo emergenza.|এটা নিষেধ।
-1|In autostrada è vietato il transito dei pedoni.|অটোস্ট্রাডায় পথচারী নিষেধ।|Art. 175 CdS.|বিপজ্জনক।
-1|Per entrare in autostrada devo usare la corsia di accelerazione.|অটোস্ট্রাডায় ঢুকতে অ্যাক্সিলারেশন লেন ব্যবহার করতে হয়।|Art. 176.|গতি তুলে ঢোকো।
-0|In caso di emergenza posso attraversare lo spartitraffico a piedi.|জরুরি অবস্থায় ডিভাইডার পার হওয়া যায়।|Vietato.|খুব বিপজ্জনক।
-1|In autostrada posso sostare nelle aree di servizio e nelle piazzole.|অটোস্ট্রাডায় সার্ভিস এরিয়া ও নির্ধারিত জায়গায় থামা যায়।|Art. 176.|বাকি জায়গায় নয়।
-1|In autostrada non possono transitare veicoli che non raggiungono velocità minime adeguate (80 km/h).|যে গাড়ি অন্তত ৮০ কিমি গতি তুলতে পারে না তা অটোস্ট্রাডায় যেতে পারে না।|Art. 175.|ধীর গাড়ি বিপজ্জনক।
-1|Un veicolo fermo su strada pubblica deve comunque essere assicurato.|রাস্তায় দাঁড়ানো গাড়িরও বিমা থাকতে হয়।|Art. 193.|পার্কিংয়েও।
-1|La revisione controlla anche le emissioni dei gas di scarico.|রিভিশনে ধোঁয়ার দূষণও মাপা হয়।|Art. 80.|পরিবেশ রক্ষা।
-1|L'ABS evita il bloccaggio delle ruote in frenata.|ABS ব্রেকে চাকা লক হওয়া ঠেকায়।|Sicurezza attiva.|স্টিয়ারিং কাজ করে।
-1|L'ESP aiuta a evitare sbandamenti.|ESP গাড়ি স্লিপ করা ঠেকায়।|Sicurezza attiva.|বাঁকে সাহায্য করে।
-0|L'ABS riduce sempre lo spazio di frenata su qualunque fondo.|ABS যেকোনো রাস্তায় সবসময় থামার দূরত্ব কমায়।|Non sempre.|ঢিলা পাথর বা বরফে কখনো বাড়েও।
-1|Con l'ABS in frenata di emergenza devo premere a fondo il pedale e non rilasciarlo.|ABS থাকলে জরুরি ব্রেকে পেডাল পুরো চেপে ধরে রাখতে হয়।|Sicurezza attiva.|কাঁপুনি স্বাভাবিক।
-0|In caso di guasto in autostrada posso camminare sulla carreggiata.|অটোস্ট্রাডায় গাড়ি নষ্ট হলে পিচের ওপর হাঁটা যায়।|Vietato.|গার্ড রেলের বাইরে যাও।
-1|In caso di guasto devo usare le luci di emergenza e il triangolo.|গাড়ি নষ্ট হলে হ্যাজার্ড ও ত্রিভুজ ব্যবহার করতে হয়।|Art. 162.|অন্যকে সতর্ক করতে।
-0|Il triangolo va posto a 5 metri dal veicolo.|ত্রিভুজ গাড়ি থেকে ৫ মিটারে বসাতে হয়।|Almeno 50 m.|কমপক্ষে ৫০ মিটার।
-1|Fuori dai centri abitati devo indossare il giubbotto retroriflettente scendendo dal veicolo fermo per emergenza.|শহরের বাইরে জরুরি থেমে নামলে রিফ্লেক্টিভ জ্যাকেট পরতে হয়।|Art. 162.|দূর থেকে দেখা যায়।
-1|Un carico mal sistemato può compromettere la stabilità del veicolo.|ঠিকমতো না রাখা মাল গাড়ি অস্থির করে দিতে পারে।|Art. 164 CdS.|বাঁকে বিপদ।
-0|Il carico può sporgere liberamente dalla sagoma del veicolo.|মাল গাড়ির আকারের বাইরে যত খুশি বেরিয়ে থাকতে পারে।|Limiti precisi.|সীমা মানতে হয়।
-1|In autostrada dopo un incidente mi porto oltre il guard rail.|অটোস্ট্রাডায় দুর্ঘটনার পর গার্ড রেলের পেছনে যেতে হয়।|Art. 176.|নিরাপদ জায়গা।
-1|Un carico inutile aumenta i consumi.|অপ্রয়োজনীয় মাল তেল বেশি খরচ করায়।|Consumi.|ওজন বাড়ে।
-1|Un'auto elettrica non emette gas di scarico in marcia.|ইলেকট্রিক গাড়ি চলার সময় ধোঁয়া ছাড়ে না।|Ambiente.|শব্দও কম।
+1|In autostrada il limite generale per le autovetture è di 130 km/h.|অটোস্ট্রাডায় গাড়ির সীমা ১৩০।|Art. 142.|অটোস্ট্রাডায় গাড়ির সাধারণ সর্বোচ্চ গতি 130 কিমি/ঘণ্টা—আলাদা সাইন না থাকলে। বৃষ্টি বা খারাপ আবহাওয়ায় এই সীমা কমে 110-তে, আর গাড়ির অবস্থা খারাপ হলে আরও কমাতে হবে।
+1|In caso di pioggia il limite in autostrada è di 110 km/h.|বৃষ্টিতে অটোস্ট্রাডায় সীমা ১১০।|Art. 142.|বৃষ্টিতে অটোস্ট্রাডার গতি সীমা 130 থেকে কমে 110 কিমি/ঘণ্টা হয়—রাস্তা পিচ্ছিল ও দেখা কম বলে। এই সীমা না মানলে জরিমানা হবে; আরও খারাপ আবহাওয়ায় আরও ধীরে চলো।
+1|I neopatentati non possono superare i 100 km/h in autostrada.|নতুন চালক অটোস্ট্রাডায় ১০০-এর বেশি চালাতে পারবে না।|Art. 117 CdS.|নতুন চালক (প্রথম বছরের নিওপ্যাটেন্টাতো) অটোস্ট্রাডায় সর্বোচ্চ 100 কিমি/ঘণ্টা চালাতে পারে—এবং শহরের বাইরের প্রধান রাস্তায় 90। এই সীমা তাঁর অভিজ্ঞতা কম হওয়ার কারণে আরও কড়া।
+1|In autostrada è vietata l'inversione di marcia.|অটোস্ট্রাডায় ইউ-টার্ন নিষেধ।|Art. 176 CdS.|অটোস্ট্রাডায় ইউ-টার্ন (inversione di marcia) সম্পূর্ণ নিষেধ—গতি বেশি ও লেন একমুখী, তাই উল্টো ঘুরলে মুখোমুখি সংঘর্ষ অনিবার্য। ভুল পথে গেলে পরের এক্সিট পর্যন্ত যেতে হবে।
+1|In autostrada è vietata la retromarcia.|অটোস্ট্রাডায় উল্টো গিয়ার নিষেধ।|Art. 176.|অটোস্ট্রাডায় রিভার্স (পেছনে চালানো) নিষেধ—এক্সিট মিস করলে পেছনে না ফিরে পরের এক্সিট ধরতে হবে। রিভার্স করলে পেছন থেকে আসা গাড়ির সাথে ভয়াবহ সংঘর্ষ হয়।
+0|In autostrada possono circolare i ciclomotori.|অটোস্ট্রাডায় ছোট ইঞ্জিনের বাইক চলতে পারে।|Vietato.|সাইক্লোমোটর (মোপেড, 50cc) অটোস্ট্রাডায় চলতে পারে না—কারণ তাদের সর্বোচ্চ গতি কম ও গতি-প্রবাহের সাথে তাল মেলাতে পারে না। এতে দুর্ঘটনার বড় ঝুঁকি তৈরি হয়।
+1|La corsia di emergenza è riservata ai soli casi di emergenza.|জরুরি লেন শুধু জরুরি অবস্থার জন্য।|Art. 176.|জরুরি লেন (corsia di emergenza) শুধু বিকল গাড়ি, অ্যাম্বুলেন্স ও জরুরি কাজের জন্য—সাধারণ চলাচল, ওভারটেক বা ফোন করার জন্য নয়। ভুল ব্যবহারে জরিমানা ও পয়েন্ট কাটা।
+0|In autostrada posso fermarmi sulla corsia di emergenza per telefonare.|ফোনের জন্য জরুরি লেনে থামা যায়।|Solo emergenza.|ফোন করতে জরুরি লেনে থামা নিষেধ—সেখানে থামলে অ্যাম্বুলেন্সের পথ আটকায়, পেছন থেকে ধাক্কার ভয়ও থাকে। ফোন করতে হলে সার্ভিস এরিয়া বা প্লাজায় যাও।
+1|In autostrada è vietato il transito dei pedoni.|অটোস্ট্রাডায় পথচারী নিষেধ।|Art. 175 CdS.|অটোস্ট্রাডায় পথচারী চলাচল সম্পূর্ণ নিষেধ (জরুরি কর্মী ছাড়া)—গাড়ির গতি 130 কিমি/ঘণ্টা, পথচারী দেখতে পাওয়া ও থামা প্রায় অসম্ভব।
+1|Per entrare in autostrada devo usare la corsia di accelerazione.|অটোস্ট্রাডায় ঢুকতে অ্যাক্সিলারেশন লেন ব্যবহার করতে হয়।|Art. 176.|অটোস্ট্রাডায় ঢোকার জন্য ত্বরণ লেন (corsia di accelerazione) ব্যবহার করে গতি বাড়িয়ে প্রবাহের সাথে মিলতে হয়। সোজা ঢুকে ধীরে চললে পেছনের গাড়ির সাথে সংঘর্ষের ভয়।
+0|In caso di emergenza posso attraversare lo spartitraffico a piedi.|জরুরি অবস্থায় ডিভাইডার পার হওয়া যায়।|Vietato.|জরুরি অবস্থায়ও মিডিয়ান (spartitraffico) পার হয়ে হাঁটা নিষেধ—উল্টো দিকের গাড়ি তোমাকে দেখতে পাবে না। নিরাপদ জায়গা হলো গার্ডরেলের পেছনে, জরুরি ফোন বা কলাম ব্যবহার করে সাহায্য ডাকা।
+1|In autostrada posso sostare nelle aree di servizio e nelle piazzole.|অটোস্ট্রাডায় সার্ভিস এরিয়া ও নির্ধারিত জায়গায় থামা যায়।|Art. 176.|অটোস্ট্রাডায় থামা/পার্ক করা যায় শুধু সার্ভিস এরিয়া (areas di servizio), পার্কিং ও জরুরি প্লাজায় (piazzole)—অন্য জায়গায় নয়। অন্যথায় জরিমানা ও বড় ঝুঁকি।
+1|In autostrada non possono transitare veicoli che non raggiungono velocità minime adeguate (80 km/h).|যে গাড়ি অন্তত ৮০ কিমি গতি তুলতে পারে না তা অটোস্ট্রাডায় যেতে পারে না।|Art. 175.|যে যান 80 কিমি/ঘণ্টার নিচে চলে (যেমন ছোট ইঞ্জিনের গাড়ি, কিছু ট্রাক) তারা অটোস্ট্রাডায় ঢুকতে পারে না—ধীর গাড়ি গতিপ্রবাহ ভেঙে দুর্ঘটনা ঘটায়।
+1|Un veicolo fermo su strada pubblica deve comunque essere assicurato.|রাস্তায় দাঁড়ানো গাড়িরও বিমা থাকতে হয়।|Art. 193.|পাবলিক রাস্তায় গাড়ি দাঁড় করিয়ে রাখলেও বীমা থাকতে হবে—বীমা ‘গাড়ির’ সাথে যুক্ত, চালানোর সাথে নয়। বীমা ছাড়া দাঁড়ানো গাড়িও জরিমানাযোগ্য, আর কেউ ধাক্কা দিলে ক্ষতিপূরণের দায় মালিকের।
+1|La revisione controlla anche le emissioni dei gas di scarico.|রিভিশনে ধোঁয়ার দূষণও মাপা হয়।|Art. 80.|পরিদর্শন (revisione) শুধু ব্রেক-লাইট নয়, গ্যাসের নির্গমনও (emissioni) মাপে—নির্দিষ্ট সীমার বেশি ধোঁয়া হলে গাড়ি পাস করে না, আগে সারাই করাতে হয়।
+1|L'ABS evita il bloccaggio delle ruote in frenata.|ABS ব্রেকে চাকা লক হওয়া ঠেকায়।|Sicurezza attiva.|ABS (অ্যান্টি-লক ব্রেকিং সিস্টেম) জোরে ব্রেক করলে চাকা লক হওয়া রোধ করে—তাই স্টিয়ারিং নিয়ন্ত্রণে থাকে ও গাড়ি সোজা দিক ধরে থামে। পিচ্ছিল রাস্তায় এটি বিশেষ কাজে লাগে।
+1|L'ESP aiuta a evitare sbandamenti.|ESP গাড়ি স্লিপ করা ঠেকায়।|Sicurezza attiva.|ESP (ইলেকট্রনিক স্ট্যাবিলিটি প্রোগ্রাম) গাড়ি পিছলে যাওয়া (sbandamento) ঠেকাতে চাকা আলাদা করে ব্রেক করে ও ইঞ্জিনের শক্তি কমায়। বাঁকে বা পিচ্ছিল রাস্তায় নিয়ন্ত্রণ ধরে রাখতে সাহায্য করে।
+0|L'ABS riduce sempre lo spazio di frenata su qualunque fondo.|ABS যেকোনো রাস্তায় সবসময় থামার দূরত্ব কমায়।|Non sempre.|ABS সব অবস্থায় ব্রেকের দূরত্ব কমায় না—বালি, নুড়ি বা বরফে দূরত্ব কিছুটা বাড়তেও পারে। ABS-এর মূল উপকারিতা হলো চাকা না লক হয়ে স্টিয়ারিং নিয়ন্ত্রণে থাকা।
+1|Con l'ABS in frenata di emergenza devo premere a fondo il pedale e non rilasciarlo.|ABS থাকলে জরুরি ব্রেকে পেডাল পুরো চেপে ধরে রাখতে হয়।|Sicurezza attiva.|ABS থাকলে জরুরি ব্রেকিংয়ে পেডেল শেষ পর্যন্ত জোরে চেপে ধরে রাখতে হয়—পেডেল কাঁপলে ভয় পেয়ে ছেড়ে দিও না। ছেড়ে দিলে ব্রেকের শক্তি কমে যায় ও গাড়ি থামতে দেরি হয়।
+0|In caso di guasto in autostrada posso camminare sulla carreggiata.|অটোস্ট্রাডায় গাড়ি নষ্ট হলে পিচের ওপর হাঁটা যায়।|Vietato.|অটোস্ট্রাডায় গাড়ি বিকল হলে ক্যারেজিয়ার (চলার লেন) উপর দিয়ে হাঁটা নিষেধ—গাড়ির গতি 130 কিমি/ঘণ্টা, দেখা কম। গার্ডরেলের পেছনে সরে জরুরি ফোন (কলাম) বা 112-এ কল দাও।
+1|In caso di guasto devo usare le luci di emergenza e il triangolo.|গাড়ি নষ্ট হলে হ্যাজার্ড ও ত্রিভুজ ব্যবহার করতে হয়।|Art. 162.|গাড়ি বিকল হলে হ্যাজার্ড লাইট জ্বালাও, ট্রায়াঙ্গল বসাও এবং হাই-ভিজ ভেস্ট পরো—তবেই পেছন থেকে আসা গাড়ি বুঝতে পারে সামনে বিপদ আছে। এই তিনটি জিনিসই জীবন বাঁচায়।
+0|Il triangolo va posto a 5 metri dal veicolo.|ত্রিভুজ গাড়ি থেকে ৫ মিটারে বসাতে হয়।|Almeno 50 m.|ট্রায়াঙ্গল ৫ মিটারে নয়—শহরের বাইরে ৫০ মিটার, অটোস্ট্রাডায় ১০০ মিটার দূরে বসাতে হয়। বেশি দূরে বসালে পেছনের গাড়ি সময়মতো বুঝতে পারে ও ব্রেক করতে পারে।
+1|Fuori dai centri abitati devo indossare il giubbotto retroriflettente scendendo dal veicolo fermo per emergenza.|শহরের বাইরে জরুরি থেমে নামলে রিফ্লেক্টিভ জ্যাকেট পরতে হয়।|Art. 162.|শহরের বাইরে/অটোস্ট্রাডায় গাড়ি থেকে নামার সময় রিফ্লেক্টিভ ভেস্ট (giubbotto retroriflettente) পরা বাধ্যতামূলক—যাতে 130 গতির গাড়ি তোমাকে দূর থেকেই দেখতে পায়। না পরলে মৃত্যুঝুঁকি।
+1|Un carico mal sistemato può compromettere la stabilità del veicolo.|ঠিকমতো না রাখা মাল গাড়ি অস্থির করে দিতে পারে।|Art. 164 CdS.|বাড়তি বা খারাপভাবে সাজানো মাল (carico) গাড়ির ভারসাম্য ও ব্রেকিং নষ্ট করে—বিশেষত ছাদের উপর ও পেছনে ভারী জিনিস। বাঁকে গাড়ি উল্টে যাওয়ার ঝুঁকি তৈরি হয়।
+0|Il carico può sporgere liberamente dalla sagoma del veicolo.|মাল গাড়ির আকারের বাইরে যত খুশি বেরিয়ে থাকতে পারে।|Limiti precisi.|মাল গাড়ির নির্দিষ্ট মাপের বাইরে বের হতে পারে না—বেরোলে নির্দিষ্ট নিয়ম (চিহ্ন, রাতের বাতি, অনুমতি) মানতে হয়। অনুমতি ছাড়া বেরোলে জরিমানা ও অন্য যানের জন্য বিপদ।
+1|In autostrada dopo un incidente mi porto oltre il guard rail.|অটোস্ট্রাডায় দুর্ঘটনার পর গার্ড রেলের পেছনে যেতে হয়।|Art. 176.|দুর্ঘটনার পর অটোস্ট্রাডায় থাকা সবচেয়ে বিপজ্জনক—তাই গার্ডরেলের বাইরে (guard rail) সরে দাঁড়াতে হবে এবং ফ্ল্যাশিং ভেস্ট পরে। গার্ডরেলের ভেতরে দাঁড়ালে পেছনের গাড়ি ধাক্কা দিতে পারে।
+1|Un carico inutile aumenta i consumi.|অপ্রয়োজনীয় মাল তেল বেশি খরচ করায়।|Consumi.|অপ্রয়োজনীয় ভারী মাল নিয়ে চালালে জ্বালানি বাড়ে—গাড়ি প্রতিবার ত্বরণে বেশি শক্তি লাগে ও ব্রেকিং দূরত্বও বাড়ে। তাই দরকারি জিনিস ছাড়া বাকি মাল নামিয়ে রাখো।
+1|Un'auto elettrica non emette gas di scarico in marcia.|ইলেকট্রিক গাড়ি চলার সময় ধোঁয়া ছাড়ে না।|Ambiente.|বৈদ্যুতিক গাড়ি চলার সময় কোনো ধোঁয়া বা গ্যাস নির্গত করে না—তাই ধোঁয়া-মুক্ত। তবে চার্জ যে বিদ্যুৎ থেকে আসে, সেই উৎপাদনের নির্গমন আলাদা বিষয় (well-to-wheel)।
 
 ## 22
 0|Per i neopatentati il tasso alcolemico consentito è 0,5 g/l.|নতুন চালকের জন্য অ্যালকোহল সীমা ০.৫ গ্রাম/লিটার।|È zero.|শূন্য।
