@@ -37,18 +37,18 @@ export const Q4 = `## 4
 0|Il limite di velocità del cantiere vale solo per i camion.|কাজের এলাকার গতিসীমা শুধু ট্রাকের জন্য।|Vale per tutti.|কাজের এলাকায় বসানো গতি সীমা সব ধরনের যানের জন্য—গাড়ি, বাইক, ট্রাক সবাইকে মানতে হবে। ‘শুধু ট্রাকের জন্য’ বলা ভুল।
 
 ## 14
-1|Il segnale di intersezione con precedenza a destra avverte che i veicoli da destra hanno la precedenza.|ডানের নিয়মের সাইন বলছে ডানের গাড়ি আগে।|Art. 145.|সামনের মোড়ে সাবধান।
-1|I segnali di precedenza sono posti prima dell'intersezione.|আগে-যাওয়ার সাইন মোড়ের আগে বসানো হয়।|Reg. art. 106.|এতে সময় পাওয়া যায়।
-1|In un incrocio senza segnali ha la precedenza chi viene da destra.|সাইনহীন মোড়ে ডান দিকের গাড়ি আগে।|Art. 145.|মূল নিয়ম।
-0|In un incrocio senza segnali ha la precedenza chi viene da sinistra.|সাইনহীন মোড়ে বাম দিকের গাড়ি আগে।|Precedenza a destra.|ডান দিক আগে।
-1|Nelle rotatorie ha la precedenza chi è già all'interno.|রাউন্ডঅ্যাবাউটে যে আগেই ভেতরে আছে সে আগে।|Art. 145.|ঢোকার আগে আগে যেতে দাও।
-1|Il tram ha la precedenza sugli altri veicoli.|ট্রাম অন্য গাড়ির আগে যায়।|Art. 145.|ট্রাম থামতে পারে না।
-1|Quando svolto devo dare la precedenza ai pedoni che attraversano.|ঘোরার সময় রাস্তা পারাপার করা পথচারীকে আগে যেতে দিতে হয়।|Art. 191.|সে আগে।
-1|Non devo impegnare un incrocio se rischio di bloccarlo.|মোড় আটকে যাবে এমন হলে ঢুকতে নেই।|Art. 154 CdS.|পেছনের জ্যাম হলেও।
-0|Chi ha la precedenza può non osservare alcuna cautela.|যার আগে যাওয়ার অধিকার, তাকে কোনো সাবধানতা মানতে হয় না।|Prudenza sempre.|অন্যের ভুল হতে পারে।
-1|Chi esce da un passo carrabile deve dare la precedenza.|বাড়ির গেট থেকে বের হওয়া গাড়ি রাস্তার গাড়িকে আগে দেবে।|Art. 145.|সে রাস্তার বাইরে।
-0|Chi svolta a destra ha sempre la precedenza su chi va dritto.|যে ডানে ঘোরে সে সবসময় সোজা যাওয়া গাড়ির আগে।|Non è vero.|ডানের নিয়ম ছাড়া নয়।
-0|Chi ha la precedenza può passare senza rallentare in ogni caso.|যার অগ্রাধিকার আছে সে গতি না কমিয়েই যেতে পারে।|Prudenza.|মোড়ে সবসময় সাবধান।
+1|Il segnale di intersezione con precedenza a destra avverte che i veicoli da destra hanno la precedenza.|ডানের নিয়মের সাইন বলছে ডানের গাড়ি আগে।|Art. 145.|চৌরাস্তা বা মোড়ের আগে এই সাইন (আগে থেকে দেখা যায়) জানায়—এই মোড়ে কোনো সাইন বা বাতি নেই, তাই ডান দিক থেকে আসা গাড়িকে অগ্রাধিকার দিতে হবে। সাইন দেখেই গতি কমানো উচিত।
+1|I segnali di precedenza sono posti prima dell'intersezione.|আগে-যাওয়ার সাইন মোড়ের আগে বসানো হয়।|Reg. art. 106.|অগ্রাধিকার সংকেত মোড়ের ‘আগে’ বসানো হয়—যাতে চালক মোড়ে ঢোকার আগেই নিয়ম বুঝে গতি কমাতে পারেন। মোড়ের ভেতরে বা পরে সাইন বসালে অর্থহীন।
+1|In un incrocio senza segnali ha la precedenza chi viene da destra.|সাইনহীন মোড়ে ডান দিকের গাড়ি আগে।|Art. 145.|সাইন-বাতি ছাড়া মোড়ে নিয়ম: ডান দিক থেকে আসা গাড়িকে পথ ছাড়তে হবে (precedenza a destra)। এই নিয়ম ইতালিতে ডিফল্ট; না মানলে সংঘর্ষের দায় নিজের।
+0|In un incrocio senza segnali ha la precedenza chi viene da sinistra.|সাইনহীন মোড়ে বাম দিকের গাড়ি আগে।|Precedenza a destra.|সাইনহীন মোড়ে বাম দিকের গাড়িকে অগ্রাধিকার দেওয়ার নিয়ম নেই—অগ্রাধিকার ডান দিকের। তাই বাম থেকে আসা গাড়িকে জোর করে ছেড়ে দেওয়া বা দাবি করা—দুটোই ভুল।
+1|Nelle rotatorie ha la precedenza chi è già all'interno.|রাউন্ডঅ্যাবাউটে যে আগেই ভেতরে আছে সে আগে।|Art. 145.|গোলচত্বর (rotatoria) এর ভেতরে ইতিমধ্যে ঘুরতে থাকা গাড়ির অগ্রাধিকার—তুমি বাইরে থেকে ঢুকছ, তাই অপেক্ষা করতে হবে। ঢুকে গিয়ে ভেতরের গাড়িকে চাপ দিলে সংঘর্ষ অনিবার্য।
+1|Il tram ha la precedenza sugli altri veicoli.|ট্রাম অন্য গাড়ির আগে যায়।|Art. 145.|ট্রাম (tram) সব ধরনের গাড়ির উপরে অগ্রাধিকার পায়—ভারী, রেলের উপর চলা, সহজে থামানো বা দিক পরিবর্তন করা যায় না। তাই ট্রাম দেখলে অপেক্ষা করো, চাপ দিও না।
+1|Quando svolto devo dare la precedenza ai pedoni che attraversano.|ঘোরার সময় রাস্তা পারাপার করা পথচারীকে আগে যেতে দিতে হয়।|Art. 191.|বাঁয়ে বা ডানে ঘোরার সময় উভয় পাশের পথচারী পারাপার ফাঁকা কিনা দেখতে হবে—পথচারীর অগ্রাধিকার। ঘোরার সময়ই সবচেয়ে বেশি পথচারীতে ধাক্কা লাগে, তাই ধীরে ও দেখে ঘুরো।
+1|Non devo impegnare un incrocio se rischio di bloccarlo.|মোড় আটকে যাবে এমন হলে ঢুকতে নেই।|Art. 154 CdS.|মোড়ে ঢুকবে না যদি ওপাশে বেরোনোর জায়গা না থাকে—নইলে মোড় আটকে যায়, মোড়ের ভেতরে দাঁড়িয়ে থাকলে অন্য সবার ট্রাফিক বন্ধ এবং জরিমানাও可能有।
+0|Chi ha la precedenza può non osservare alcuna cautela.|যার আগে যাওয়ার অধিকার, তাকে কোনো সাবধানতা মানতে হয় না।|Prudenza sempre.|অগ্রাধিকার মানে ‘বেপরোয়াভাবে যাওয়ার অনুমতি’ নয়—তুমি অগ্রাধিকার পেলে শুধু পথ ছাড়ার বাধ্যবাধকতা থেকে মুক্তি পাচ্ছ, তবু গতি কমিয়ে, দেখে চালাতে হবে। ‘কোনো সতর্কতা লাগে না’ ভাবা ভুল।
+1|Chi esce da un passo carrabile deve dare la precedenza.|বাড়ির গেট থেকে বের হওয়া গাড়ি রাস্তার গাড়িকে আগে দেবে।|Art. 145.|ফুটপাত/বিল্ডিং থেকে (passo carrabile) রাস্তায় ঢোকা গাড়ি সবাইকে পথ ছাড়বে—কারণ সে নতুন করে ট্রাফিকের সাথে যুক্ত হচ্ছে। সাইকেল, পথচারী ও সামনের গাড়ি—সবাই আগে।
+0|Chi svolta a destra ha sempre la precedenza su chi va dritto.|যে ডানে ঘোরে সে সবসময় সোজা যাওয়া গাড়ির আগে।|Non è vero.|ডানে ঘোরার সময়ও অগ্রাধিকার নির্ভর করে অবস্থার উপর—পথচারী পার হলে, সামনে সাইকেল থাকলে, কিংবা ডান থেকে আসা গাড়ি থাকলে তাকে পথ দিতে হবে। ‘সবসময় অগ্রাধিকার’ ভুল।
+0|Chi ha la precedenza può passare senza rallentare in ogni caso.|যার অগ্রাধিকার আছে সে গতি না কমিয়েই যেতে পারে।|Prudenza.|অগ্রাধিকার পেলেও মোড়ে গতি কমিয়ে দেখে যেতে হবে—এমনকি অগ্রাধিকারের পথেও কেউ ভুল করলে সংঘর্ষ হতে পারে। তাই ‘না কমিয়ে যাওয়া’ বাস্তবতায় বিপজ্জনক।
 
 ## 19
 1|La cintura è obbligatoria per tutti gli occupanti, anche sui sedili posteriori.|সিটবেল্ট সবার জন্য বাধ্যতামূলক, পেছনের সিটেও।|Art. 172.|যাত্রী ছিটকে পড়ে।
