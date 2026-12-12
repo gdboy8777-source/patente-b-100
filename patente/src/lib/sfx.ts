@@ -42,5 +42,11 @@ export function sfx(name: string) {
 }
 export function setSfx(on: boolean, vol?: number) { update((s) => { s.sfx = on; if (vol !== undefined) s.sfxVol = vol; }); }
 export function speak(text: string, lang = "it-IT") {
-  try { const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch { /* ignore */ }
+  // IMPORTANTE: prima ferma l'audio del maestro (capitoli/regole) — mai due voci insieme.
+  try { import("./player").then((m) => m.player.stopForSpeech()); } catch { /* ignore */ }
+  try {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang; u.rate = 0.9;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch { /* ignore */ }
 }

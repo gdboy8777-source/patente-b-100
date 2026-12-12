@@ -2,6 +2,7 @@ import { useState } from "react";
 import { LESSONS } from "../data/lessons";
 import { MAESTRO } from "../data/voiceMaestro";
 import { speak } from "../lib/sfx";
+import { player } from "../lib/player";
 import { official, figSrc, OFFICIAL_META } from "../lib/official";
 import { shuffle } from "../lib/bank";
 import { lessonDone, update, useStore } from "../lib/store";
@@ -109,11 +110,7 @@ export default function Impara({ go }: { go: Go }) {
           <Card className="!p-3 ring-1 ring-[#12a37c]/25 bg-[#f6fcf9]">
             <div className="flex items-start gap-2.5">
               <button aria-label="Ascolta il maestro"
-                onClick={() => {
-                  const a = new Audio(cap.src);
-                  a.playbackRate = 0.95;
-                  a.play().catch(() => { });
-                }}
+                onClick={() => player.play(cap.src, cap.bn, cap.it, "capitolo")}
                 className="press w-11 h-11 shrink-0 rounded-full bg-[#0b6b52] text-white grid place-items-center">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg>
               </button>

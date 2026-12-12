@@ -201,13 +201,14 @@ for (const [w, h] of SIZES) {
       return { txt: t, buttons: el?.querySelectorAll("button").length || 0 };
     });
     must(/10 capitoli/i.test(ma.txt), "maestro: 10 capitoli dichiarati");
+    must(/10 regole/i.test(ma.txt), "maestro: 10 regole dichiarate (una per regola)");
     must((ma.txt.match(/\d:\d\d/g) || []).length >= 10, "maestro: 10 durate reali mostrate");
     must(/obbligo/.test(ma.txt) && /precedenza/.test(ma.txt) && /limite di velocità/.test(ma.txt), "maestro: parole italiane chiave presenti");
     const audio = await pg.evaluate(() => {
       const els = [...document.querySelectorAll("#v-maestro audio")];
       return { n: els.length, allData: els.every((a) => a.src.startsWith("data:audio/mpeg")) };
     });
-    must(audio.n === 10 && audio.allData, `maestro: 10 audio incorporati come data URI (${audio.n})`);
+    must(audio.n >= 10 && audio.allData, `maestro: audio incorporati come data URI (${audio.n})`);
     const ok = await pg.evaluate(() => new Promise((res) => {
       const a = document.querySelector("#v-maestro audio");
       if (!a) return res({ ok: false, why: "nessun elemento audio" });
@@ -229,6 +230,42 @@ for (const [w, h] of SIZES) {
     const les = await pg.evaluate(() => (document.querySelector("#v-impara")?.textContent || ""));
     must(/মাস্টার/.test(les) && /audio/i.test(les), "lezioni: il capitolo audio del maestro è linkato nella lezione 7");
     must((les.match(/\d:\d\d/) || []).length > 0, "lezioni: durata del capitolo mostrata");
+
+    // scheda «নিয়ম»: 10 regole, ognuna con il suo audio
+    await pg.evaluate(() => window.goTo("maestro"));
+    await pg.waitForTimeout(500);
+    await pg.evaluate(() => { const b = [...document.querySelectorAll("#v-maestro button")].find((x) => /নিয়ম/.test(x.textContent || "") && x.className.includes("rounded-full")); b && b.click(); });
+    await pg.waitForTimeout(400);
+    const rl = await pg.evaluate(() => {
+      const el = document.querySelector("#v-maestro");
+      const t = el?.textContent || "";
+      return { txt: t, n: el?.querySelectorAll('button[aria-label="Ascolta il capitolo"]').length || 0 };
+    });
+    must(rl.n === 10, `regole: 10 righe con play (${rl.n})`);
+    must(/precedenza a destra/.test(rl.txt) && /tasso alcolemico/.test(rl.txt) && /seggiolino/.test(rl.txt), "regole: parole italiane chiave presenti");
+
+    // UN SOLO AUDIO ALLA VOLTA: due play di fila → suona solo il secondo
+    const solo = await pg.evaluate(async () => {
+      const btns = [...document.querySelectorAll('#v-maestro button[aria-label="Ascolta il capitolo"]')];
+      btns[0]?.click();
+      await new Promise((r) => setTimeout(r, 700));
+      btns[1]?.click();
+      await new Promise((r) => setTimeout(r, 900));
+      const p = window.__player;
+      const d = p ? p.debug() : { sounding: -1, elements: -1, created: -1 };
+      return { playing: d.sounding, track: p ? p.get().track?.kind : null, title: (p ? p.get().track?.title : "") || "", created: d.created };
+    });
+    must(solo.playing === 1 && solo.created === 1, `audio: dopo due play di fila suona solo 1 traccia, 1 solo elemento audio (${solo.playing}/${solo.created})`);
+    must(solo.track === "regola", `audio: la traccia attiva è la seconda scelta (${solo.track})`);
+    // la voce di sintesi (parola italiana) ferma l'audio grande
+    const spoke = await pg.evaluate(async () => {
+      const chip = [...document.querySelectorAll("#v-maestro button")].find((b) => /obbligo|precedenza a destra|STOP/.test(b.textContent || ""));
+      chip && chip.click();
+      await new Promise((r) => setTimeout(r, 600));
+      return window.__player ? window.__player.debug().sounding : -1;
+    });
+    must(spoke === 0, `audio: la parola italiana mette in pausa il capitolo (${spoke} attivi)`);
+    await pg.evaluate(() => window.__player && window.__player.stop());
 
     // barra persistente su un'altra schermata
     await pg.evaluate(() => window.goTo("impara"));

@@ -1,72 +1,45 @@
 // Voce del maestro: 4 capitoli audio (registrati per questa app) + voce di sistema per le parole.
 // Tutto offline: gli MP3 sono data URI dentro il file HTML.
-import { useEffect, useRef, useState } from "react";
-import { MAESTRO, MAESTRO_META, type MaestroCap } from "../data/voiceMaestro";
+import { useState } from "react";
+import { MAESTRO, MAESTRO_META, MAESTRO_RULES, RULE_META, type MaestroCap, type MaestroRule } from "../data/voiceMaestro";
+import { player, usePlayer } from "../lib/player";
 import { speak } from "../lib/sfx";
 import { Bi, Btn, Card, Label, Note } from "../lib/ui";
 import type { Go } from "../lib/nav";
 
-/* ---------------------------------------------------------------- util */
 const mmss = (s: number) => {
   if (!isFinite(s) || s < 0) s = 0;
   const m = Math.floor(s / 60);
   return m + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 };
 
+type Entry = { id: string; src: string; bn: string; it: string; dur: string; sec: number; words: string[]; txt: string; tag: string };
+const ALL: Entry[] = [...MAESTRO.map((c) => ({ ...c })), ...MAESTRO_RULES.map((r) => ({ ...r }))];
+if (typeof window !== "undefined") (window as any).__player = player;
+const labelOf = (e: Entry) => e.bn;
+
 /* ------------------------------------------------ barra «in riproduzione» */
 export function MaestroBar() {
+  const s = usePlayer();
   const [open, setOpen] = useState(false);
-  const [idx, setIdx] = useState(0);
-  const [play, setPlay] = useState(false);
-  const [t, setT] = useState(0);
-  const [dur, setDur] = useState(0);
-  const [rate, setRate] = useState(1);
-  const a = useRef<HTMLAudioElement | null>(null);
+  const e = s.track ? ALL.find((x) => x.src === s.track!.src) : null;
+  const idx = e ? ALL.indexOf(e) : -1;
 
-  useEffect(() => {
-    const el = new Audio();
-    el.preload = "metadata";
-    a.current = el;
-    const onT = () => setT(el.currentTime);
-    const onD = () => setDur(el.duration || 0);
-    const onEnd = () => {
-      if (idx < MAESTRO.length - 1) { setIdx(idx + 1); }
-      else setPlay(false);
-    };
-    el.addEventListener("timeupdate", onT);
-    el.addEventListener("loadedmetadata", onD);
-    el.addEventListener("ended", onEnd);
-    return () => {
-      el.pause();
-      el.removeEventListener("timeupdate", onT);
-      el.removeEventListener("loadedmetadata", onD);
-      el.removeEventListener("ended", onEnd);
-    };
-  }, [idx]);
-
-  useEffect(() => {
-    const el = a.current; if (!el) return;
-    const c = MAESTRO[idx];
-    el.src = c.src; el.playbackRate = rate;
-    setT(0); setDur(c.sec);
-    if (play) el.play().catch(() => setPlay(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [idx]);
-
-  const toggle = () => {
-    const el = a.current; if (!el) return;
-    if (play) { el.pause(); setPlay(false); }
-    else { el.playbackRate = rate; el.play().then(() => setPlay(true)).catch(() => setPlay(false)); }
+  const next = (d: number) => {
+    if (!ALL.length) return;
+    const i = (idx + d + ALL.length) % ALL.length;
+    const n = ALL[i];
+    player.play(n.src, n.bn, n.it, "capitolo");
   };
-  const cap = MAESTRO[idx];
 
+  if (!s.track) return null;
   return (
     <div className="fixed left-0 right-0 z-40 px-2 pointer-events-none" style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 74px)" }}>
       <div className="pointer-events-auto mx-auto max-w-[560px] rounded-[16px] border border-[#0b6b52]/25 bg-white/97 backdrop-blur shadow-[0_10px_30px_-12px_rgba(8,40,32,.45)]">
         <div className="flex items-center gap-2 px-2.5 py-2">
-          <button onClick={toggle} aria-label={play ? "Pausa" : "Ascolta"}
+          <button onClick={() => (s.playing ? player.pause() : player.resume())} aria-label={s.playing ? "Pausa" : "Ascolta"}
             className="press w-10 h-10 shrink-0 rounded-full bg-[#0b6b52] text-white grid place-items-center">
-            {play ? (
+            {s.playing ? (
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
             ) : (
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg>
@@ -74,29 +47,32 @@ export function MaestroBar() {
           </button>
           <button onClick={() => setOpen(!open)} className="min-w-0 flex-1 text-left">
             <div className="flex items-center gap-1.5">
-              <span className="text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#12a37c]">মাস্টার</span>
-              <span className="text-[9.5px] text-[#8ba3ad] tnum">{idx + 1}/{MAESTRO.length}</span>
+              <span className="text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#12a37c]">
+                {s.track.kind === "regola" ? "নিয়ম" : "মাস্টার"}
+              </span>
+              <span className="text-[9.5px] text-[#8ba3ad] tnum">{idx >= 0 ? `${idx + 1}/${ALL.length}` : ""}</span>
+              <span className="ml-auto text-[9px] text-[#b6c8cf]">একসাথে একটাই চলে</span>
             </div>
-            <div className="text-[12px] font-[Hind_Siliguri,ui-sans-serif] font-semibold text-[#0b1a24] truncate">{cap.bn}</div>
+            <div className="text-[12px] font-[Hind_Siliguri,ui-sans-serif] font-semibold text-[#0b1a24] truncate">{labelOf(e as Entry) ?? s.track.title}</div>
             <div className="mt-1 flex items-center gap-2">
-              <span className="text-[10px] text-[#8ba3ad] tnum">{mmss(t)}</span>
-              <div className="flex-1 h-[3px] rounded-full bg-[#e8f3ee] overflow-hidden">
-                <div className="h-full rounded-full bg-[#12a37c]" style={{ width: `${dur ? Math.min(100, (t / dur) * 100) : 0}%` }} />
-              </div>
-              <span className="text-[10px] text-[#8ba3ad] tnum">{mmss(dur)}</span>
+              <span className="text-[10px] text-[#8ba3ad] tnum">{mmss(s.t)}</span>
+              <input type="range" min={0} max={Math.max(1, Math.round(s.dur))} value={Math.round(s.t)}
+                onChange={(ev) => player.seek(Number(ev.target.value))} aria-label="posizione"
+                className="flex-1 h-[3px] accent-[#12a37c]" />
+              <span className="text-[10px] text-[#8ba3ad] tnum">{mmss(s.dur)}</span>
             </div>
           </button>
-          <button onClick={() => setOpen(!open)} aria-label="Elenco capitoli"
-            className={`press w-9 h-9 shrink-0 rounded-full grid place-items-center border ${open ? "bg-[#eaf7f1] border-[#bfe0d5] text-[#0b6b52]" : "bg-white border-[#e8f2ee] text-[#6b7f8d]"}`}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
-          </button>
+          <div className="flex flex-col gap-1 shrink-0">
+            <button onClick={() => next(-1)} aria-label="Capitolo precedente" className="press w-8 h-8 rounded-full bg-white border border-[#e8f2ee] text-[#0b6b52] grid place-items-center text-[11px] font-bold">⏮</button>
+            <button onClick={() => next(1)} aria-label="Capitolo successivo" className="press w-8 h-8 rounded-full bg-white border border-[#e8f2ee] text-[#0b6b52] grid place-items-center text-[11px] font-bold">⏭</button>
+          </div>
         </div>
         {open && (
           <div className="border-t border-[#eef5f2] max-h-[46vh] overflow-y-auto p-1.5">
-            {MAESTRO.map((c, i) => (
-              <button key={c.id} onClick={() => { setIdx(i); setPlay(true); setTimeout(() => a.current?.play().catch(() => { }), 60); }}
-                className={`press w-full text-left rounded-[11px] px-2 py-1.5 flex items-center gap-2 ${i === idx ? "bg-[#f2faf6]" : "hover:bg-[#f7fbf9]"}`}>
-                <span className={`w-6 h-6 rounded-full grid place-items-center text-[10px] font-bold shrink-0 ${i === idx ? "bg-[#0b6b52] text-white" : "bg-[#eef6f2] text-[#0b6b52]"}`}>{i + 1}</span>
+            {ALL.map((c, i) => (
+              <button key={c.id + i} onClick={() => player.play(c.src, c.bn, c.it, i < MAESTRO.length ? "capitolo" : "regola")}
+                className={`press w-full text-left rounded-[11px] px-2 py-1.5 flex items-center gap-2 ${e && c.src === e.src ? "bg-[#f2faf6]" : "hover:bg-[#f7fbf9]"}`}>
+                <span className={`w-6 h-6 rounded-full grid place-items-center text-[10px] font-bold shrink-0 ${e && c.src === e.src ? "bg-[#0b6b52] text-white" : "bg-[#eef6f2] text-[#0b6b52]"}`}>{i + 1}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[11.5px] font-[Hind_Siliguri,ui-sans-serif] font-semibold text-[#0b1a24] truncate">{c.bn}</span>
                   <span className="block text-[10px] text-[#8ba3ad] truncate">{c.it}</span>
@@ -107,9 +83,10 @@ export function MaestroBar() {
             <div className="flex items-center gap-1.5 px-1.5 py-1.5">
               <span className="text-[10px] text-[#8ba3ad]">গতি</span>
               {[0.75, 1, 1.25].map((r) => (
-                <button key={r} onClick={() => { setRate(r); if (a.current) a.current.playbackRate = r; }}
-                  className={`press rounded-full px-2 min-h-[26px] text-[10.5px] font-bold border ${rate === r ? "bg-[#0b6b52] text-white border-[#0b6b52]" : "bg-white text-[#4a6172] border-[#e2eeea]"}`}>{r}×</button>
+                <button key={r} onClick={() => player.rate(r)}
+                  className={`press rounded-full px-2 min-h-[26px] text-[10.5px] font-bold border ${s.rate === r ? "bg-[#0b6b52] text-white border-[#0b6b52]" : "bg-white text-[#4a6172] border-[#e2eeea]"}`}>{r}×</button>
               ))}
+              <button onClick={() => player.stop()} className="press ml-auto text-[10.5px] font-semibold text-[#c0353f]">থামাও ✕</button>
             </div>
           </div>
         )}
@@ -119,7 +96,7 @@ export function MaestroBar() {
 }
 
 /* ------------------------------------------------------- vista «Maestro» */
-function CapRow({ c, onPlay, playing }: { c: MaestroCap; onPlay: () => void; playing: boolean }) {
+function CapRow({ c, onPlay, playing }: { c: MaestroCap | MaestroRule; onPlay: () => void; playing: boolean }) {
   return (
     <Card className="!p-2.5">
       <div className="flex items-start gap-2.5">
@@ -152,50 +129,51 @@ function CapRow({ c, onPlay, playing }: { c: MaestroCap; onPlay: () => void; pla
 }
 
 export default function Maestro({ go }: { go: Go }) {
-  const [playing, setPlaying] = useState<number | null>(null);
-  const a = useRef<HTMLAudioElement | null>(null);
-  useEffect(() => () => { a.current?.pause(); }, []);
-  const play = (i: number) => {
-    if (!a.current) a.current = new Audio();
-    const el = a.current;
-    if (playing === i) { el.pause(); setPlaying(null); return; }
-    el.src = MAESTRO[i].src;
-    el.play().then(() => setPlaying(i)).catch(() => setPlaying(null));
-    el.onended = () => setPlaying(null);
-  };
+  const st = usePlayer();
+  const [tab, setTab] = useState<"capitoli" | "regole">("capitoli");
+  const list: (MaestroCap | MaestroRule)[] = tab === "capitoli" ? MAESTRO : MAESTRO_RULES;
+  const isPlaying = (c: MaestroCap | MaestroRule) => !!st.track && st.track.src === c.src && st.playing;
+  const play = (c: MaestroCap | MaestroRule) => player.play(c.src, c.bn, c.it, tab === "capitoli" ? "capitolo" : "regola");
   return (
     <div className="space-y-3">
       <Btn kind="sec" onClick={() => go("piu")}>‹ আরও</Btn>
       <Card className="!p-0 overflow-hidden">
         <div className="relative mesh grain px-4 pt-4 pb-3.5 text-white">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#d9f7e9]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#b7e64a]" /> {MAESTRO_META.n} capitoli · bangla
+            <span className="w-1.5 h-1.5 rounded-full bg-[#b7e64a]" /> {MAESTRO_META.n} capitoli · {RULE_META.n} regole · bangla
           </div>
           <h1 className="mt-2 font-[Outfit,ui-sans-serif] text-[21px] font-extrabold leading-tight tracking-[-0.02em]">Il maestro</h1>
           <p className="text-[12px] text-[#a9d6c2] font-[Hind_Siliguri,ui-sans-serif]">
-            ইতালিয়ান শব্দগুলো ইতালিয়ান উচ্চারণে শোনো, গতি কমিয়ে, বারবার
+            একসাথে একটাই audio চলে — নতুনটা চাপলে আগেরটা নিজেই থেমে যায়
           </p>
+        </div>
+        <div className="flex gap-1.5 p-2">
+          {([["capitoli", `অধ্যায় ${MAESTRO.length}`], ["regole", `নিয়ম ${MAESTRO_RULES.length}`]] as ["capitoli" | "regole", string][]).map(([k, l]) => (
+            <button key={k} onClick={() => setTab(k)}
+              className={`press flex-1 rounded-full min-h-[36px] text-[12px] font-bold border font-[Hind_Siliguri,ui-sans-serif] ${tab === k ? "bg-[#0b6b52] text-white border-[#0b6b52]" : "bg-white text-[#24384a] border-[#dcebe7]"}`}>{l}</button>
+          ))}
         </div>
       </Card>
       <Note>
-        এই অডিওগুলো অ্যাপের জন্য তৈরি করা — সরকারি নয়। কিন্তু প্রতিটা ইতালিয়ান শব্দ (obbligo, precedenza, limite di velocità)
+        এই অডিওগুলো অ্যাপের জন্য তৈরি করা — <b>সরকারি নয়</b>। কিন্তু প্রতিটা ইতালিয়ান শব্দ (obbligo, precedenza, rotatoria)
         আসল উচ্চারণেই বলা হয়েছে। লেখাগুলো অ্যাপের নিজের ভাষায়।
       </Note>
-      <Label it="Capitoli" bn="অধ্যায়" right={<span className="text-[11px] text-[#8ba3ad] tnum">{Math.round(MAESTRO_META.totSec / 60)} min</span>} />
+      <Label it={tab === "capitoli" ? "Capitoli" : "Regole"} bn={tab === "capitoli" ? "অধ্যায়" : "নিয়ম"}
+        right={<span className="text-[11px] text-[#8ba3ad] tnum">{Math.round((tab === "capitoli" ? MAESTRO_META.totSec : RULE_META.totSec) / 60)} min</span>} />
       <div className="space-y-2">
-        {MAESTRO.map((c, i) => (
+        {list.map((c) => (
           <div key={c.id}>
-            <CapRow c={c} playing={playing === i} onPlay={() => play(i)} />
-            <audio src={c.src} preload="metadata" className="hidden" />
+            <CapRow c={c} playing={isPlaying(c)} onPlay={() => play(c)} />
+            <audio src={c.src} preload="none" className="hidden" />
           </div>
         ))}
       </div>
       <Card>
         <Bi it="Come usarlo" bn="কীভাবে ব্যবহার করবে" />
         <div className="mt-1.5 text-[12.5px] leading-[1.6] text-[#4a6172] font-[Hind_Siliguri,ui-sans-serif]">
-          ১. রোজ একটা অধ্যায় শোনো — মাত্র ৩৫–৪৮ সেকেন্ড।<br />
+          ১. রোজ একটা অধ্যায় আর দুইটা নিয়ম শোনো — প্রতিটা ২০–৪৮ সেকেন্ড।<br />
           ২. গতি <b>০.৭৫×</b> করে আবার শোনো, তারপর <b>১×</b>।<br />
-          ৩. শব্দের চিপে চাপ দিলে শুধু ইতালিয়ান শব্দটা আলাদা করে শোনাবে।<br />
+          ৩. শব্দের চিপে চাপ দিলে শুধু ইতালিয়ান শব্দটা শোনাবে — আর তখন বড় অডিও নিজেই থেমে যাবে।<br />
           ৪. শোনার পর «সরকারি Quiz»-এ ওই টপিকের ১০টা প্রশ্ন দাও।
         </div>
       </Card>
