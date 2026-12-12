@@ -1,0 +1,23 @@
+{
+  "name": "patente-video",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Remotion: clip 3D deterministici per le simulazioni Patente B (renderizzati su GitHub Actions)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "bundle": "remotion bundle src/index.ts --out-dir=build",
+    "render": "remotion render src/index.ts",
+    "render:all": "for c in S3-Incrocio S3-Stop S3-Semaforo S3-Rotatoria S3-Sorpasso S3-Ciclista S3-Pioggia S3-Incidente S3-Highway; do remotion render src/index.ts $c out/$c.mp4 || exit 1; done"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "remotion": "4.0.549",
+    "three": "0.150.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}

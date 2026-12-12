@@ -1,0 +1,808 @@
+﻿🚗 ULTRA PROMPT — "Patente B 100/100" — শূন্য থেকে শেষ পর্যন্ত পুরো অ্যাপ
+এই ফাইলটা কপি করে তোমার AI agent-কে দাও। নিচের §১৫-এ একটা এক-প্যারাগ্রাফ কপি-ব্লক আছে — সেটাই সবচেয়ে দ্রুত পথ। বাকি সব সেকশন ওই agent-এর জন্য spec — ওকে বলো: "প্রতিটা সেকশন পড়ো, কিছু বাদ দিও না, কিছু বাড়াবাড়ি কোরো না।"
+এই prompt-এর সব লিংক ও সংখ্যা বাস্তবে যাচাই করা (১১ ডিসেম্বর ২০২৬)। কোনো লিংক 404 হলে agent নিজে যাচাই করবে, অনুমান করবে না।
+________________
+
+
+§০ — ভূমিকা (agent-কে যা বলতে হবে)
+তুমি একজন senior front-end engineer + ইতালিয়ান ড্রাইভিং-লাইসেন্স (Patente B) প্রশিক্ষক + instructional designer। তোমার কাজ একটা একটাই HTML ফাইল বানানো, যা:
+1. সম্পূর্ণ অফলাইনে চলে — ইন্টারনেট, CDN, npm, সার্ভার কিছুই লাগবে না, শুধু ফাইলটা ডাবল-ক্লিক।
+2. Patente B তত্ত্ব পরীক্ষায় ৩০/৩০ (শূন্য ভুল) পেতে সাহায্য করে — মুখস্থ নয়, নিয়ম বোঝার মাধ্যমে।
+3. প্রতিটি ইতালিয়ান শব্দ, সাইন, প্রশ্ন অফিসিয়াল সরকারি সূত্র থেকে আসে — নিজের বানানো সাইন বা ভুল অনুবাদ নয়।
+4. দ্বিভাষিক: italiano কখনো মুছবে না, তার নিচে সহজ গ্রাম্য বাংলা।
+5. গেম নয় — সিমুলেশন: প্রতিটি পরিস্থিতি 3D-তে ধাপে ধাপে।
+6. ব্যবহারকারী: ইতালিতে থাকা একজন বাংলাদেশি, দিনে ৮–১০ ঘণ্টা পড়তে পারবেন, ১৬ দিন সময়, প্রযুক্তি-বন্ধু নয় (ফোনেই পড়বে)।
+সফলতার সংজ্ঞা: ব্যবহারকারী ৪১০+ প্রশ্নের মক টেস্টে টানা ৫ দিন ≤২ ভুল করে, এবং যেকোনো পরিস্থিতিতে থেমে না ভেবে বলতে পারে "এখন আমার কী করা উচিত, কারণ...".
+________________
+
+
+§১ — অলঙ্ঘনীয় নিয়ম (violate করলে কাজ বাতিল)
+#
+	নিয়ম
+	বাস্তবায়ন
+	১
+	italiano কখনো মুছবে না
+	প্রতিটি লেবেল/প্রশ্ন/ব্যাখ্যায় italiano আগে, বাংলা পরে। কোনো UI state-এ italiano লুকাবে না।
+	২
+	বাংলা = সহজ গ্রাম্য
+	"পূর্ববর্তীতা" নয় → "আগে যাওয়ার অধিকার"। প্রতি ব্যাখ্যা ৩–৫ লাইন, শব্দ সহজ, উদাহরণ গ্রামের রাস্তা থেকে।
+	৩
+	গেম নয়
+	কোনো স্কোর-পপআপ, কয়েন, লিডারবোর্ড, streak-আগুন, "XP" নয়। শুধু অগ্রগতি + দুর্বল জায়গা।
+	৪
+	সাইন নিজে আঁকবে না
+	শুধু অফিসিয়াল/PD আর্টওয়ার্ক (§৩)। কোনো সাইন হাতে বানানো নিষেধ।
+	৫
+	সব কিছু থাকবে
+	সিলেবাস ছোট করবে না, "গুরুত্বপূর্ণ ৫০টি সাইন" বলে বাদ দেবে না। পুরোটা।
+	৬
+	একটাই ফাইল
+	ইনলাইন CSS/JS/ভেক্টর/ছবি। কোনো external <script src>, @import, Google Fonts নয়। ফন্ট = system stack।
+	৭
+	ফোন-ফার্স্ট
+	৩৬০ px প্রস্থে কিছু ভাঙবে না, horizontal scroll = 0, টাচ টার্গেট ≥ ৪৪ px।
+	৮
+	অফলাইন টেক্সট-টু-স্পিচ
+	উচ্চারণ শুধু speechSynthesis (ব্রাউজারে থাকে)। কোনো mp3 ডাউনলোড নয়।
+	৯
+	সৎ থাকা
+	যেটা জানো না / পাওনি, সেটা কোডে TODO + UI-তে ছোট নোট হিসেবে দেখাবে। বানানো তথ্য নয়।
+	১০
+	ডেটা সেভ
+	সব অগ্রগতি localStorage-এ এক key-তে; JSON export/import থাকবে।
+	________________
+
+
+§২ — ডেলিভারেবল (ঠিক এই রকম)
+/home/user/
+├─ patente-B-100.html          ← ← ← মূল ডেলিভারেবল (একটাই ফাইল)
+├─ patente-B-master-plan.md    ← সিলেবাস + ২২৮ শব্দ + ১০০ অংশ + ২০ পরিস্থিতি + সূত্র
+├─ README.md                   ← কী কী আছে, কীভাবে খুলবে, কী বাকি
+├─ driving/                    ← সোর্স (বিল্ড করার জন্য)
+│  ├─ build.py                 ← template + src/*.js → একটাই html
+│  ├─ template.html            ← শুধু কাঠামো + `/*__XXX__*/` প্লেসহোল্ডার
+│  ├─ src/style.css
+│  ├─ src/plan.js              ← ১৬ দিনের প্ল্যান
+│  ├─ src/signs.js             ← সাইন ক্যাটালগ (figure নম্বর সহ)
+│  ├─ src/real-icons.js        ← নামানো আসল SVG/PNG → data URI
+│  ├─ src/questions.js         ← ৪১০+ প্রশ্ন
+│  ├─ src/data-vocab.js        ← ২২৮ শব্দ
+│  ├─ src/data-car.js          ← ১০০ অংশ
+│  ├─ src/data-sims.js         ← ২০ পরিস্থিতি
+│  ├─ src/app.js               ← মূল UI লজিক
+│  ├─ src/app-v3.js            ← নতুন ভিউ + SFX + Leitner
+│  ├─ src/car3d.js             ← Three.js গাড়ি
+│  ├─ src/sim3d.js             ← Three.js সিমুলেশন
+│  ├─ node_modules/three/…     ← শুধু বিল্ডের সময়
+│  └─ make_icons.py            ← Commons → data URI (নিচে §৩.৪-এ পুরো কোড)
+└─ patente-video/              ← Remotion (ঐচ্ছিক, কিন্তু চাই)
+   ├─ src/{Root,Sim3D,Simulazione,MindMap}.jsx
+   └─ out/*.mp4
+আকার লক্ষ্য: HTML ≤ ৪ MB (Three.js ~৬২০ KB + সাইন ~৪০০ KB + বাকি সব)। ৬ MB-এর বেশি হলে ছবি WebP-তে নামাও।
+________________
+
+
+§৩ — বাস্তব সূত্র ও আসল সাইন (সবচেয়ে গুরুত্বপূর্ণ অংশ)
+§৩.১ — অফিসিয়াল সরকারি লিংক (সব ২০০ OK, যাচাই করা)
+কী
+	URL
+	কী কাজে
+	পোর্টাল অটোমোবিলিস্টা — কুইজ
+	https://www.ilportaledellautomobilista.it/it/quiz-patente
+	অফিসিয়াল কুইজ সিস্টেম, প্রশ্নের ধরন
+	প্যাটেন্টে ডি গুইডা
+	https://www.ilportaledellautomobilista.it/it/patente-di-guida
+	ক্যাটাগরি B-র শর্ত, বয়স, প্রক্রিয়া
+	ফোগলিও রোজা
+	https://www.ilportaledellautomobilista.it/it/fogli-rosa
+	প্র্যাকটিক্যালের নিয়ম
+	Codice della Strada (L. 285/1992)
+	https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-04-30;285
+	সব নিয়মের মূল আইন (art. 41, 43, 140, 141, 142, 145, 148, 153, 162, 175, 176, 189 …)
+	Regolamento (DPR 495/1992)
+	https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1992-12-16;495
+	সাইনের ছবি ও নাম (Tavola I & II, figura II xxx) — এটাই সাইনের একমাত্র সত্যিকারের সূত্র
+	MIT
+	https://www.mit.gov.it
+	মন্ত্রণালয়ের খবর/সার্কুলার
+	ACI
+	https://www.aci.it
+	ব্যবহারিক পরীক্ষা, গাড়ির নিয়ম
+	Gazzetta Ufficiale
+	https://www.gazzettaufficiale.it
+	নতুন ডিক্রি/সার্কুলার
+	Polizia di Stato
+	https://www.poliziadistato.it
+	দুর্ঘটনা ও প্রাথমিক সহায়তা
+	Ministero della Salute
+	https://www.salute.gov.it
+	প্রাথমিক চিকিৎসা (118/112)
+	⚠️ mit.gov.it-এর ভেতরের গভীর লিংক অনুমান করে বানাবে না — 404 হয়। শুধু homepage। গভীর লিংক চাইলে Normattiva-র URN ব্যবহার করো।
+§৩.২ — সাইনের আসল ছবি কোথা থেকে (যাচাই করা পথ)
+Wikimedia Commons-এ ইতালিয়ান রাস্তার সাইনের একটা বড়, অফিসিয়াল-সদৃশ সেট আছে। নামের ধরন:
+File:Italian traffic signs - <italiano নাম>.svg
+File:Italian traffic signs - <italiano নাম> (figura II 347).svg     ← figure নম্বর = DPR 495/1992
+১১ ডিসেম্বর ২০২৬-এ যাচাই করা সংখ্যা:
+বিষয়
+	সংখ্যা
+	apprefix=Italian traffic signs মোট ফাইল
+	৮৪৬
+	metadata পাওয়া গেছে
+	৬৯৬
+	Public domain
+	৩৯২
+	CC BY-SA 3.0
+	২০৪
+	CC BY-SA 4.0
+	৮৬
+	CC BY 3.0
+	৯
+	CC0
+	৫
+	(figura II xxx) নম্বরসহ
+	১৪৭
+	নিয়ম: শুধু Public domain + CC0 ছবি ইনলাইন করো (৩৯৭টি) — লাইসেন্স-টানাহীন, নিরাপদ। CC BY-SA লাগলে নিচে attribution রাখো (একটা #credits সেকশন), নাহলে বাদ দাও।
+§৩.৩ — ডাউনলোডের সঠিক কোড (curl + MediaWiki API)
+UA="PatenteBStudyApp/1.0 (https://arena.ai; study-app@arena.ai)"
+# ১) সব শিরোনামের তালিকা
+curl -s -A "$UA" "https://commons.wikimedia.org/w/api.php?action=query&list=allpages&apprefix=Italian%20traffic%20signs&aplimit=500&apnamespace=6&apfilterredir=nonredirects&format=json"
+# ২) ৫০টা করে URL + লাইসেন্স + সাইজ
+curl -s -A "$UA" "https://commons.wikimedia.org/w/api.php?action=query&titles=File:A|File:B&prop=imageinfo&iiprop=url|extmetadata|size&format=json"
+সোনার নিয়ম (এগুলো না মানলে কাজ নষ্ট হবে):
+1. User-Agent অবশ্যই দাও, নাহলে Wikimedia ব্লক করে।
+2. পরপর কলের মাঝে ≥ ০.৫ সেকেন্ড বিরতি।
+3. ছবি নামাও upload.wikimedia.org-এর সরাসরি URL থেকে (MD5 path), Special:FilePath নয়।
+4. ৩০০ বাইটের ছোট ফাইল = ভাঙা, বাদ দাও।
+5. SVG-তে <?xml + <svg আছে কিনা দেখো; রাস্টারাইজ লাগলে cairosvg/rsvg-convert।
+6. নামের ভেতরে (figura II 347) থেকে figure নম্বর তুলে নিয়ে ডেটাতে রাখো — এটাই অফিসিয়াল রেফারেন্স, UI-তে দেখাও।
+§৩.৪ — make_icons.py (প্রায় পুরোটা — agent এটাই ব্যবহার করবে)
+import json, os, re, time, urllib.parse, urllib.request, base64, hashlib
+
+
+UA = "PatenteBStudyApp/1.0 (https://arena.ai; study-app@arena.ai)"
+API = "https://commons.wikimedia.org/w/api.php?"
+PREFIX = "Italian traffic signs"
+OK_LIC = ("public domain", "cc0")
+
+
+def api(**kw):
+    kw["format"] = "json"
+    url = API + urllib.parse.urlencode(kw)
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return json.loads(r.read().decode())
+
+
+def all_titles():
+    out, cont = [], None
+    while True:
+        kw = dict(action="query", list="allpages", apprefix=PREFIX, aplimit=500,
+                  apnamespace=6, apfilterredir="nonredirects")
+        if cont: kw["apcontinue"] = cont
+        d = api(**kw)
+        out += [m["title"] for m in d["query"]["allpages"]]
+        cont = d.get("continue", {}).get("apcontinue")
+        if not cont: break
+        time.sleep(0.6)
+    return out
+
+
+def meta(titles):
+    res = {}
+    for i in range(0, len(titles), 50):
+        d = api(action="query", titles="|".join(titles[i:i+50]),
+                prop="imageinfo", iiprop="url|extmetadata|size")
+        for p in d.get("query", {}).get("pages", {}).values():
+            ii = p.get("imageinfo")
+            if not ii: continue
+            ii = ii[0]; md = ii.get("extmetadata", {})
+            res[p["title"]] = {
+                "url": ii["url"].split("?")[0],
+                "lic": md.get("LicenseShortName", {}).get("value", "").lower(),
+                "artist": re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", "")),
+                "size": ii.get("size", 0), "w": ii.get("width"), "h": ii.get("height"),
+            }
+        time.sleep(0.6)
+    return res
+
+
+def figure_number(title):
+    m = re.search(r"figura\s+([IVX]+)\s*(\d+)", title, re.I)
+    return f"{m.group(1)} {m.group(2)}" if m else None
+
+
+def main():
+    titles = all_titles()
+    m = meta(titles)
+    icons = {}
+    for t, v in m.items():
+        if v["lic"] not in OK_LIC:        # শুধু PD / CC0
+            continue
+        if v["size"] < 300:               # ভাঙা ফাইল
+            continue
+        req = urllib.request.Request(v["url"], headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            raw = r.read()
+        mime = "image/svg+xml" if v["url"].lower().endswith(".svg") else "image/png"
+        name = t.replace("File:Italian traffic signs - ", "").rsplit(".", 1)[0]
+        icons[name] = {
+            "figura": figure_number(t),
+            "mime": mime,
+            "b64": base64.b64encode(raw).decode(),
+        }
+        time.sleep(0.6)
+    with open("src/real-icons.js", "w", encoding="utf-8") as f:
+        f.write("window.REAL_ICONS = " + json.dumps(icons, ensure_ascii=False) + ";\n")
+    print("icons:", len(icons))
+
+
+if __name__ == "__main__":
+    main()
+§৩.৫ — যদি কিছু সাইন Commons-এ না পাও
+ক্রম (এই ক্রমে চেষ্টা করো, নিচেরটা আগে নয়):
+1. DPR 495/1992 Tavola I/II-এর PDF (Normattiva) থেকে পেজ → ছবি ক্রপ।
+2. তোমার নিজের Google Drive-এর অফিসিয়াল PDF (signs_official.pdf, signs_booklet.pdf) — ব্যবহারকারীর কাছে আছে।
+3. পোর্টালের কুইজ ছবি — শুধু স্ক্রিনশট করে ব্যবহার, বাণিজ্যিক নয়।
+4. কিছুই না পেলে: সাইনটা বাদ দিও না — থাম্বনেইলে ⚠ + নাম + "figura II xxx" লিখে রাখো, আর README-তে "X টি ছবি বাকি" লিখে দাও। কখনো নিজে সাইন আঁকবে না।
+________________
+
+
+§৪ — পরীক্ষার তথ্য (এটাই অ্যাপের ভিত্তি)
+§৪.১ — পরীক্ষার কাঠামো (যাচাই করা)
+* ৩০টি vero/falso প্রশ্ন, ২০ মিনিট, সর্বোচ্চ ৩ ভুল = পাশ।
+* উত্তর না দিলে সেটাও ভুল (কনফার্মড)। ভুলের সংখ্যা ৪ হলেই ফেল।
+* ২৫টি টপিক (DM 27 ott 2021, কার্যকর 20 dic 2021)।
+* কিছু টপিক থেকে প্রতি পরীক্ষায় ২টি প্রশ্ন আসে: ৫, ১২, ১৩, ১৭, ২২।
+* ৬ মাসে ২ বার পরীক্ষা দেওয়া যায়, দুইবারের মাঝে ≥ ৩০ দিন।
+* Foglio rosa: ১২ মাস বৈধ; প্র্যাকটিক্যাল ১১ মাসে ৩ বার।
+* DSA/অক্ষমতা: +১০ মিনিট বা অডিও প্রশ্ন।
+* Listato (প্রশ্নের ব্যাংক): চালু ৭,০২০ স্টেটমেন্ট / ৭১৫ কুইজেসিটি; নতুন ৭,১৮৫ (circolare MIT 19281, 5 lug 2024) এখনো পুরোপুরি বলবৎ নয়; ২১ সেপ্টেম্বর ২০২৬-এ ৮৬টি প্রশ্ন বাদ। → প্রশ্ন মুখস্থ করা অর্থহীন; নিয়ম শেখাতে হবে।
+§৪.২ — মুখস্থ করার সংখ্যা (NUMERI টেবিল বানাও, অ্যাপের মাইন্ড ম্যাপে দেখাও)
+বিষয়
+	সংখ্যা
+	italiano
+	শহরে গতি
+	৫০ km/h
+	centro abitato
+	অন্য রাস্তা
+	৯০ km/h
+	strada extraurbana secondaria
+	দ্রুতগামী রাস্তা
+	১১০ km/h
+	strada extraurbana principale
+	অটোস্ট্রাডা
+	১৩০ km/h
+	autostrada
+	বৃষ্টিতে autostrada
+	১১০ km/h (নিয়ম বদলায়)
+	pioggia
+	নতুন চালক (≤৩ বছর)
+	১০০ km/h autostrada, ০ g/l
+	neopatentato
+	নতুন চালকের গাড়ি
+	১০৫ kW, ৭৫ kW/t
+	limiti neopatentati
+	অ্যালকোহল
+	০,৫ g/l (নতুন চালক ০)
+	tasso alcolemico
+	টায়ারের খাঁজ
+	১,৬ mm
+	battistrada
+	পয়েন্ট
+	২০
+	punti patente
+	জরুরি নম্বর
+	১১২ (পুরনো ১১৮)
+	numero unico emergenza
+	নিরাপত্তা দূরত্ব
+	≥ ২ সেকেন্ড
+	distanza di sicurezza
+	সাইকেল ওভারটেক
+	≥ ১,৫ m
+	sorpasso ciclisti
+	ত্রিভুজ (বাইরে/autostrada)
+	৫০ m / ১০০ m
+	triangolo
+	মোটরওয়ে ঢোকার সর্বনিম্ন
+	৮০ km/h (নতুন চালক ১০০)
+	corsia accelerazione
+	§৪.৩ — ২৫ টপিক (কুইজের ট্যাগ হিসেবে ব্যবহার করো)
+1. Segnali di pericolo · 2. Segnali di divieto · 3. Segnali di obbligo · 4. Segnali di precedenza · 5. Segnaletica orizzontale e semafori · 6. Pannelli integrativi · 7. Segnali temporanei e cantieri · 8. Limiti di velocità e distanza · 9. Precedenza e incroci · 10. Sorpasso · 11. Sosta e fermata · 12. Autostrade e strade extraurbane · 13. Documenti e obblighi · 14. Patente e punti · 15. Assicurazione RCA · 16. Revisione e manutenzione · 17. Guasti e sicurezza passiva · 18. Pneumatici e sospensioni · 19. Luci e dispositivi · 20. Alcol, droghe, farmaci · 21. Prima assistenza e 112 · 22. Comportamento in incidente · 23. Utenti deboli (pedoni, ciclisti) · 24. Condizioni atmosferiche · 25. Efficienza del veicolo e ambiente
+________________
+
+
+§৫ — কনটেন্ট স্পেসিফিকেশন (সব সংখ্যা বাধ্যতামূলক)
+§৫.১ — সাইন লাইব্রেরি
+* সব সাইন, পরিবার অনুযায়ী: Pericolo · Divieto · Obbligo · Precedenza · Indicazione · Pannelli integrativi · Orizzontale · Semafori · Temporanei/cantieri · Delineatori.
+* প্রতিটির ডেটা (schema §৯.২): italiano নাম, figura II xxx (থাকলে), বাংলা অর্থ, পরীক্ষার টিপ, ছবি (data URI), ট্যাগ।
+* কমপক্ষে ১৬০টি সাইন, তার মধ্যে ≥১৩০টি আসল ছবি। একই সাইন দুই নামে এলে ডুপ্লিকেট বাদ।
+* UI: ক্যাটাগরি ট্যাব + সার্চ (italiano/বাংলা) + Flashcard (দেখে বলো, তারপর উল্টাও) + "না-চেনা" ফিল্টার + 🔊 italiano উচ্চারণ।
+§৫.২ — শব্দভাণ্ডার — ঠিক ২২৮ শব্দ, ৯ ক্যাটাগরি
+ক্যাটাগরি (italiano)
+	বাংলা
+	সংখ্যা
+	Esame e patente
+	পরীক্ষা ও লাইসেন্স
+	১৬
+	Strada e carreggiata
+	রাস্তা ও গঠন
+	৩৯
+	Veicolo
+	গাড়ি ও যানবাহন
+	৪০
+	Circolazione e manovre
+	চলাচল ও ম্যানুভার
+	৩৩
+	Segnali e semafori
+	সাইন ও সিগন্যাল
+	২৭
+	Documenti, luci, sanzioni
+	কাগজ, লাইট, শাস্তি
+	২৫
+	Alcol e primo soccorso
+	মদ, স্বাস্থ্য, প্রাথমিক চিকিৎসা
+	১৯
+	Parole trappola
+	ফাঁদ-শব্দ (sempre/mai/solo/anche/ovvero)
+	১৭
+	Coppie da non confondere
+	একইরকম শব্দের জোড়া
+	১২
+	প্রতি শব্দে: it (italiano) + bn (সহজ গ্রাম্য) + tip (পরীক্ষায় কীভাবে ফাঁদ হয়)। ২২৮-এর কম হবে না, বেশি হলে ডকুমেন্টে লেখো।
+§৫.৩ — গাড়ি — ১০০টি অংশ, ৪ ধাপে
+ধাপ
+	italiano
+	অংশ
+	১
+	Carrozzeria — parte esterna (বাইরের)
+	৩০
+	২
+	Abitacolo e comandi (ভেতরে ও কন্ট্রোল)
+	৩৫
+	৩
+	Vano motore (ইঞ্জিন রুম)
+	২৫
+	৪
+	Parti sotto il veicolo (নিচে)
+	১০
+	* ২৩টি ব্যবহারিক চেক (হাত দিয়ে কী দেখবে) — যেমন cofano → খুলে দেখো: তেল, ব্রেক অয়েল, কুল্যান্ট, ওয়াশার পানি।
+* প্র্যাকটিক্যালের ৩ ধাপ: Controlli → Manovre → Circolazione (প্রতিটিতে ৪টি কাজ)।
+* ৭টি ইনস্ট্যান্ট ফেল: চাকা/স্টিয়ারিং ধরায়, লাল বাতি, STOP না থামা, পরীক্ষকের হস্তক্ষেপ, … (ACI অনুযায়ী)।
+§৫.৪ — সিমুলেশন — ২০টি পরিস্থিতি, ৮ ক্যাটাগরি
+#
+	পরিস্থিতি
+	ধারা
+	s01
+	Incrocio senza segnali
+	art. 145
+	s02
+	Incrocio con precedenza a destra
+	art. 145
+	s03
+	Incrocio con STOP
+	art. 145
+	s04
+	Semaforo rosso
+	art. 41
+	s05
+	Semaforo giallo
+	art. 41
+	s06
+	Agente con braccio alzato
+	art. 43
+	s07
+	Rotatoria a una corsia
+	art. 145
+	s08
+	Rotatoria a due corsie
+	art. 145
+	s09
+	Sorpasso di un ciclista
+	art. 148
+	s10
+	Divieto di sorpasso
+	art. 148
+	s11
+	Sorpasso in autostrada
+	art. 148 / 176
+	s12
+	Ingresso in autostrada
+	art. 176
+	s13
+	Corsia di emergenza
+	art. 176
+	s14
+	Passaggio a livello
+	art. 147
+	s15
+	Galleria
+	art. 153
+	s16
+	Strada bagnata / aquaplaning
+	art. 141
+	s17
+	Neve e catene
+	art. 141
+	s18
+	Cantiere stradale
+	art. 41 / 30
+	s19
+	Veicolo fermo in panne
+	art. 162 / 189
+	s20
+	Incidente con feriti
+	art. 189
+	প্রতিটির ডেটা (schema §৯.৪): q + opts[{t, ok, why}] + steps[] + rule (ধারা সহ) + words[] + 3D দৃশ্যের kind।
+________________
+
+
+§৬ — 3D স্পেসিফিকেশন (এটাই ব্যবহারকারীর মূল দাবি)
+§৬.১ — 3D গাড়ি (car3d.js)
+* Three.js r150 (three.min.js, UMD) — ইনলাইন করতে হবে <script>/*__THREE__*/</script>। ES module নয় (file://-এ কাজ করে না)।
+* renderer.outputEncoding = THREE.sRGBEncoding অবশ্যই — নাহলে সব রং ধোয়া-হলদে দেখাবে (এটা আমরা হাতে দেখেছি)।
+* টোন ম্যাপিং = NoToneMapping। ACES দিলে গাঢ় সবুজ সোনালি হয়ে যায়।
+* গাড়ি = extrude করা প্রোফাইল (বক্সের স্তূপ নয়): নিচের বডি + কেবিন (A/B/C পিলার আলাদা) + ছাদ। কেবিনে আসল ফাঁক রাখো যাতে কাচ দেখা যায়।
+* কাচ = MeshPhongMaterial({transparent:true, opacity:.14, depthWrite:false}) — MeshPhysicalMaterial + transmission দিলে swiftshader/মোবাইলে কালো হয়ে যায়।
+* ১০টি ক্যামেরা প্রিসেট: esterno (৩/৪), fronte, lato, retro, alto, guida (চালকের চোখে), passeggero, abitacolo (বাইরে থেকে ভেতরে, cutaway), motore (বোনেট খোলা), sotto (নিচে)।
+* টুলস: ✂️ ভেতর দেখাও (বডি opacity ০.১৬), 🔧 বোনেট খোলো (হুড rotation.z = −১.০৫), 🧩 আলাদা করো (ইঞ্জিন +০.৯৫, নিচের অংশ −০.৫৫)।
+* ক্লিক → অংশ চেনা: Raycaster → userData.part → হলুদ emissive → নাম+বাংলা+চেক দেখাও। শুরুতে কোনো অংশ সিলেক্ট থাকবে না (select(-1)), নাহলে পুরো গাড়ি সোনালি দেখাবে।
+* ভেতরের ভিউতে পিলার opacity 0.22 করো, নাহলে ক্যামেরা পিলারের ভেতরে ঢুকে কালো পর্দা দেখাবে।
+* পারফরম্যান্স: setPixelRatio(min(dpr,2)), shadow map ১০২৪, dpr>2 ফোনে ছায়া বন্ধ।
+§৬.২ — 3D সিমুলেশন (sim3d.js)
+* একটাই WebGL canvas (একাধিক canvas = ফোনে context limit, ক্র্যাশ)। কার্ডে শুধু "🎬 3D-তে দেখাও" বাটন, দৃশ্য উপরের স্টেজে লোড হয়।
+* প্রতিটি দৃশ্যে আসল 3D: রাস্তা (cross/round/highway/straight), গাড়ি, সাইন (stop/pericolo/divieto/obbligo), সেমাফোর (লাল→হলুদ→সবুজ সাইকেল), রোটারি দ্বীপ, মানুষ, সাইকেল, রেলগেট, বৃষ্টি (LineSegments), তুষার (Points), কন, বাধা।
+* অ্যানিমেশন: গাড়ি এগোয় → ব্রেক লাইট জ্বলে → থামে → ইন্ডিকেটর দেয়। প্রতিটি দৃশ্যে kind অনুযায়ী টাইমলাইন।
+* ক্যামেরা: ধীরে ঘোরে (±০.৫ rad), আঙুল দিয়ে ঘোরানো যায় (pointer events), 🎥 ক্যামেরা বাটনে রিসেট।
+* ভিউ বদলালে SIM3D.stop() ডাকো (rAF বন্ধ) — নাহলে ব্যাটারি খায়।
+§৬.৩ — Three.js ইনলাইন করার নিয়ম
+# build.py
+.replace("/*__THREE__*/", rd("node_modules/three/build/three.min.js"))
+
+npm i three@0.150.1     # r150-এ UMD build আছে; r160+ নেই
+three.min.js ~৬২০ KB — এটাই সবচেয়ে বড় অংশ। বাজেটে রাখো।
+________________
+
+
+§৭ — SFX (১৩টি সাউন্ড, ফাইল ছাড়া)
+AudioContext + OscillatorNode + filtered noise দিয়ে বানাও। কোনো mp3 নয়।
+নাম
+	কখন
+	শব্দ
+	sfx_tap
+	যেকোনো চাপ
+	৮৮০ Hz, ৬০ ms
+	sfx_correct
+	সঠিক উত্তর
+	৬৬০→৯৯০ দুই নোট
+	sfx_wrong
+	ভুল উত্তর
+	২২০→১৫০ square
+	sfx_page
+	ভিউ বদল
+	noise + ৫২০ Hz
+	sfx_sign_appear
+	সাইন আসে
+	৫২৩→৭৮৪
+	sfx_tick
+	টাইমারের শেষ
+	১০০০ Hz, ২০ ms
+	sfx_timeup
+	সময় শেষ
+	৪৯৪→৪৪০→৩৯২
+	sfx_pass
+	মক পাস
+	৫২৩/৬৫৯/৭৮৪/১০৪৬ আরপেজিও
+	sfx_click_indicator
+	ইন্ডিকেটর
+	১২০০ Hz ×২
+	sfx_engine_start
+	ইঞ্জিন
+	sawtooth ৬০→১২০
+	sfx_brake
+	ব্রেক
+	highpass noise
+	sfx_horn
+	হর্ন
+	৪০০ Hz square ×২
+	sfx_notify
+	সেটিংস
+	১০৪৬ Hz ×২
+	নিয়ম: প্রথম ইন্টার‌অ্যাকশনে ctx.resume(); সেটিংসে on/off + ভলিউম, localStorage-এ সেভ; prefers-reduced-motion মানো।
+________________
+
+
+§৮ — Remotion ভিডিও (ঐচ্ছিক কিন্তু চাই)
+* 3D ক্লিপ: Sim3D.jsx — প্রতি ফ্রেমে buildScene(kind, frame, fps) কল করে দৃশ্য বানাও (deterministic, Math.random() নয় — সিডেড বা ফ্রেম-নির্ভর)।
+* ৯টি কম্পোজিশন: S3-Incrocio, S3-Stop, S3-Semaforo, S3-Rotatoria, S3-Sorpasso, S3-Ciclista, S3-Pioggia, S3-Incidente, S3-Highway (১৯২০×১০৮০, ১৫০–১৮০ ফ্রেম)।
+* নিয়ম: CSS animation/transition নয়; <Sequence from={sec*fps} durationInFrames={sec*fps}>; useCurrentFrame() + interpolate() + spring(); <Audio> শুধু @remotion/media থেকে।
+* রেন্ডার: npx remotion render S3-Stop out/S3-Stop.mp4
+* সতর্কতা: একসাথে ৯টা রেন্ডার চালাবে না — একটা একটা করে (for লুপে && দিয়ে), নাহলে bundler-এর ফাইললক ভাঙতে পারে।
+________________
+
+
+§৯ — ডেটা স্কিমা (ঠিক এই আকৃতি, নাহলে UI ভাঙবে)
+§৯.১ — প্ল্যান
+window.PLAN = { days: [ { n:1, it:"…", bn:"…", topics:["pericolo","…"],
+  notes:[{it:"…", bn:"…"}], tasks:[{id:"d1t1", it:"…", bn:"…"}], quiz:{topic:"…", n:15} } ] }
+§৯.২ — সাইন
+window.SIGNS = [ { id:"pericolo-001", cat:"pericolo", it:"Curva pericolosa a destra",
+  bn:"ডান দিকে বিপজ্জনক বাঁক", figura:"II 4", img:"data:image/svg+xml;base64,…",
+  tip:"ভিতরের দিকের গতি কমানো, ওভারটেক নয়", tags:["curva","pericolo"] } ];
+window.SIGN_CATS = [ {k:"pericolo", it:"Segnali di pericolo", bn:"বিপদ সংকেত", icon:"⚠"} ];
+§৯.৩ — প্রশ্ন
+window.QUESTIONS = [ { id:"q0001", t:"precedenza", q:"In un incrocio senza segnaletica…",
+  bn:"সাইন ছাড়া চৌরাস্তায়…", a:true, s:"pericolo-004",          // s = সাইনের ছবি (ঐচ্ছিক)
+  why:{ it:"Art. 145 CdS: si dà la precedenza a destra.", bn:"ডান দিকের গাড়িকে আগে যেতে দাও।" } } ];
+§৯.৪ — সিমুলেশন
+window.SIMS = [ { id:"s01", cat:"precedenza", it:"Incrocio senza segnali", bn:"সাইন ছাড়া চৌরাস্তা",
+  scene:"incrocio-semplice", kind3d:"incrocio",
+  q:"সাইন নেই, ডান দিক থেকে গাড়ি আসছে — কে আগে যাবে?",
+  opts:[{t:"সোজা যাব", ok:false, why:"ডান দিকের গাড়ির অগ্রাধিকার আছে।"},
+        {t:"থামবো, ডান দিকের গাড়িকে যেতে দেবো", ok:true, why:"Art. 145: precedenza a destra."}],
+  steps:["গতি কমানো","ডান দিক দেখা","প্রয়োজনে থামা","তারপর যাওয়া"],
+  rule:"art. 145 Codice della Strada — incroci", words:["precedenza","incrocio","dare precedenza"],
+  sfx:"sfx_brake", anim:"brake" } ];
+§৯.৫ — গাড়ির অংশ / শব্দ
+window.CAR = [ { ch:"carrozzeria", it:"cofano", bn:"সামনের ঢাকনা (বোনেট)",
+  check:"খুলে দেখো — তেল, ব্রেক অয়েল, কুল্যান্ট, ওয়াশার পানি" } ];
+window.VOCAB = [ { c:"manovra", it:"sorpasso", bn:"ওভারটেক", tip:"ডান দিক দিয়ে কখনো নয়" } ];
+§৯.৬ — localStorage (এক key)
+KEY = "patenteB_v1"
+{ start:"2026-12-11", done:{ d1t1:true }, signs:{ "pericolo-001":true },
+  topic:{ precedenza:{ c:18, n:20 } }, leitner:{ "sign:pericolo-001":{ box:2, due:"2026-12-14" } },
+  vocab:{ i1:true }, simDone:{ s01:true }, carDone:{ 12:true }, sfx:true, sfxVol:0.5,
+  wrong:["q0042"], mock:[{ date:"…", score:28, errors:2 }] }
+Leitner: BOX_DAYS = [0,1,3,7,16] — সঠিক হলে বক্স +১, ভুল হলে বক্স ১। "আজ যা পড়তে হবে" = due <= today।
+________________
+
+
+§১০ — UI স্পেসিফিকেশন
+§১০.১ — ৮টি ভিউ + নেভিগেশন
+#
+	ভিউ
+	id
+	কী থাকে
+	১
+	আজ (Oggi)
+	v-oggi
+	আজকের কাজ, অগ্রগতি, দুর্বল টপিক, দ্রুত শুরু
+	২
+	প্ল্যান (Piano)
+	v-piano
+	১৬ দিনের টেবিল + প্রতিদিনের টাস্ক
+	৩
+	সাইন (Segnali)
+	v-segnali
+	সব সাইন + ফ্ল্যাশকার্ড + সার্চ
+	৪
+	কুইজ (Quiz)
+	v-quiz
+	মক ৩০/২০ মিনিট, টপিক প্র্যাকটিস, ভুলের ড্রিল
+	৫
+	শব্দ (Vocabolario)
+	v-vocab
+	২২৮ শব্দ, সার্চ, 🔊, ফ্ল্যাশকার্ড
+	৬
+	গাড়ি (Il veicolo)
+	v-car
+	3D গাড়ি + ১০০ অংশ + চেক
+	৭
+	সিমুলেশন (Simulazione)
+	v-sim
+	3D স্টেজ + ২০ পরিস্থিতি
+	৮
+	মাইন্ড ম্যাপ (Mappa mentale)
+	v-mind
+	৩৩ নোড, সবুজ/হলুদ/লাল, Leitner
+	নেভ: ৬টি বাটন (আজ · প্ল্যান · সাইন · কুইজ · শব্দ · আরও) — "আরও"-এ গাড়ি/সিমুলেশন/মাইন্ড ম্যাপ/সেটিংস।
+§১০.২ — ডিজাইন টোকেন
+* সবুজ #0e7a4e (primary), নীল #0b57a4, লাল #d0263a, হলুদ #f2b400।
+* কার্ড radius ১৪–১৬, shadow হালকা, বডি bg #f4f8f6।
+* ফন্ট: system-ui, "Noto Sans Bengali", sans-serif — Google Fonts নয় (অফলাইন)।
+* @media (prefers-reduced-motion: reduce) — সব animation বন্ধ।
+* html,body{max-width:100%;overflow-x:hidden} — অবশ্যই, নাহলে কার্ডের বাইরে বেরিয়ে যায়।
+§১০.৩ — কুইজের নিয়ম (পরীক্ষার হুবহু অনুকরণ)
+* মক: ৩০ প্রশ্ন, ২০:০০ টাইমার, উত্তর না দিলে ভুল হিসেবে গণনা, ৪র্থ ভুলেই ফেল দেখাও কিন্তু বাকিগুলো দেখতে দাও।
+* VERO / FALSO দুই বড় বাটন, নিচে ডট-প্রগ্রেস, ‹ আগের, পরের ›, পরীক্ষা শেষ করো (x/30)।
+* ফল: স্কোর, ভুলের সংখ্যা, ভুল প্রশ্নের রিভিউ (প্রতি প্রশ্নে italiano + বাংলা + কেন)।
+________________
+
+
+§১১ — বিল্ড পাইপলাইন
+§১১.১ — template.html (শুধু কাঠামো)
+<!doctype html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Patente B — ১০০/১০০</title>
+<style>/*__CSS__*/</style></head><body>
+<header class="top">…</header>
+<section id="v-oggi" class="view"></section>
+<section id="v-piano" class="view"></section>
+<section id="v-segnali" class="view"></section>
+<section id="v-quiz" class="view"></section>
+<section id="v-vocab" class="view"></section>
+<section id="v-car" class="view"></section>
+<section id="v-sim" class="view"></section>
+<section id="v-mind" class="view"></section>
+<nav class="nav"><div class="inner">…</div></nav>
+<div class="modal" id="sheet"></div>
+<script>/*__PLAN__*/</script>
+<script>/*__SIGNLIB__*/</script>
+<script>/*__REALICONS__*/</script>
+<script>/*__SIGNS__*/</script>
+<script>/*__THREE__*/</script>
+<script>/*__CAR3D__*/</script>
+<script>/*__SIM3D__*/</script>
+<script>/*__VOCAB__*/</script>
+<script>/*__CAR__*/</script>
+<script>/*__SIMS__*/</script>
+<script>/*__QUESTIONS__*/</script>
+<script>/*__APP__*/</script>
+<script>/*__APPV3__*/</script>
+</body></html>
+§১১.২ — build.py
+def rd(p): return open(p, encoding="utf-8").read()
+tpl = rd("template.html")
+out = (tpl.replace("/*__CSS__*/", rd("src/style.css"))
+          .replace("/*__PLAN__*/", rd("src/plan.js"))
+          .replace("/*__SIGNLIB__*/", rd("src/signs-lib.js"))
+          .replace("/*__REALICONS__*/", rd("src/real-icons.js"))
+          .replace("/*__SIGNS__*/", rd("src/signs.js"))
+          .replace("/*__THREE__*/", rd("node_modules/three/build/three.min.js"))
+          .replace("/*__CAR3D__*/", rd("src/car3d.js"))
+          .replace("/*__SIM3D__*/", rd("src/sim3d.js"))
+          .replace("/*__VOCAB__*/", rd("src/data-vocab.js"))
+          .replace("/*__CAR__*/", rd("src/data-car.js"))
+          .replace("/*__SIMS__*/", rd("src/data-sims.js"))
+          .replace("/*__QUESTIONS__*/", rd("src/questions.js"))
+          .replace("/*__APP__*/", rd("src/app.js"))
+          .replace("/*__APPV3__*/", rd("src/app-v3.js")))
+open("/home/user/patente-B-100.html","w",encoding="utf-8").write(out)
+print("bytes:", len(out.encode()))
+§১১.৩ — বিল্ডের আগে সবসময়
+node --check src/app.js && node --check src/app-v3.js && node --check src/car3d.js && node --check src/sim3d.js
+python3 build.py
+বাংলার দাঁড়ি (।) double-quoted JS স্ট্রিংয়ের ভেতরে গেলে parse ভাঙে — তাই প্রতিবার node --check।
+________________
+
+
+§১২ — QA (এটাই "perfect" এর প্রমাণ)
+§১২.১ — অটো টেস্ট (qa.py)
+from playwright.sync_api import sync_playwright
+URL = "file:///home/user/patente-B-100.html"
+VIEWS = ["oggi","piano","segnali","quiz","vocab","car","sim","mind"]
+
+
+with sync_playwright() as p:
+    b = p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader"])
+    for w,h in [(390,844),(1280,900)]:
+        pg = b.new_page(viewport={"width":w,"height":h})
+        errs=[]; pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.on("console", lambda m: errs.append(m.text) if m.type=="error" else None)
+        pg.goto(URL); pg.wait_for_timeout(900)
+        for v in VIEWS:
+            pg.evaluate(f"goTo('{v}')"); pg.wait_for_timeout(500)
+            assert pg.evaluate(f"()=>document.querySelector('#v-{v}').innerHTML.length") > 200, v
+        assert pg.evaluate("()=>document.documentElement.scrollWidth-window.innerWidth") == 0, "overflow"
+        assert not errs, errs
+        print(w, "OK")
+    b.close()
+§১২.২ — ম্যানুয়াল চেকলিস্ট (agent নিজে করে দেখাবে)
+* ৮টি ভিউ খোলে, ০ কনসোল এরর (৩৯০ + ১২৮০)।
+* মক টেস্ট: ৩০ প্রশ্ন, টাইমার ২০:০০, উত্তর না দিলে ভুল, স্কোর ঠিক।
+* 3D গাড়ি: ১০টি ভিউ + ৩টি টুল (কাট/হুড/এক্সপ্লোড) + অংশে ক্লিক = হলুদ + নাম।
+* 3D সিমুলেশন: ২০টি দৃশ্য লোড হয়, গাড়ি চলে, ব্রেক জ্বলে।
+* ফ্ল্যাশকার্ড: সাইন/শব্দ দুই জায়গায় খোলে, উল্টায়।
+* export → import → অগ্রগতি অটুট।
+* file:// থেকে খুলে সব কাজ করে (কোনো CORS এরর নেই)।
+* ফাইল < ৪ MB।
+* সাইন সংখ্যা ও ছবি: document.querySelectorAll('#v-segnali img, #v-segnali svg').length ≥ ১৬০।
+* সব italiano লেখায় বাংলা অনুবাদ আছে (script দিয়ে যাচাই: প্রতিটি it এর bn খালি নয়)।
+________________
+
+
+§১৩ — যেসব ভুল আমরা নিজে করেছি — এগুলো করো না
+❌ ভুল
+	✅ সমাধান
+	renderV3 দুইবার অ্যাসাইন হয়ে কার্যকর ফাংশন মুছে গেল
+	স্ক্রিপ্টের শেষে শুধু একবার window.renderV3 = …
+	8 views-এর সেকশন ছিল কিন্তু render called না
+	go()-এ ["vocab","car","sim","mind"].includes(v) চেক
+	গাড়ি সোনালি-হলদে দেখাচ্ছিল
+	outputEncoding = sRGBEncoding + NoToneMapping (ডাবল-গামা হয়ে রং ধোয়া)
+	পুরো গাড়ি সোনালি জ্বলছিল
+	শুরুতে select(-1), if(i<0) i=-999
+	HOOD variable TDZ-তে ReferenceError
+	let HOOD=null ফাংশনের উপরে ডিক্লেয়ার
+	Glass-এ transmission দিলে কালো
+	MeshPhongMaterial + opacity .14 + depthWrite:false
+	ক্যামেরা পিলারের ভেতরে ঢুকে কালো পর্দা
+	pillar opacity .22 ভেতরের ভিউতে, ক্যামেরা সামান্য পেছনে
+	২০টি WebGL canvas = ফোনে ক্র্যাশ
+	একটাই canvas, বাটন দিয়ে দৃশ্য বদল
+	WebGL চালু রেখে ভিউ বদল = ব্যাটারি শেষ
+	CAR3D.stop() / SIM3D.stop() ভিউ বদলে
+	Math.random() Remotion-এ = প্রতি ফ্রেমে ভিন্ন দৃশ্য
+	ফ্রেম-নির্ভর/সিডেড র‍্যান্ডম
+	৯টা Remotion রেন্ডার একসাথে = ওয়ার্কস্পেস ফাইললক ভাঙা
+	একটা একটা করে, for লুপে
+	.cattabs{overflow-x:auto} + html{overflow-x:hidden} না দিলে পেজ ডানে বাড়ে
+	দুটোই দাও
+	node --check না করে বিল্ড = সাদা পর্দা
+	প্রতিবার চেক
+	হাতে আঁকা সাইন
+	শুধু Commons/DPR থেকে (§৩)
+	________________
+
+
+§১৪ — ১৬ দিনের পড়ার রুটিন (অ্যাপের "আজ" ভিউ-তে দেখাবে)
+সময়
+	কাজ
+	কেন
+	০৯:০০–১০:৩০
+	নতুন টপিক + ৩০টি শব্দ
+	ঠান্ডা মাথা, মুখস্থ ভালো হয়
+	১১:০০–১২:০০
+	৪০টি সাইন ফ্ল্যাশকার্ড
+	চোখ ছবিতে অভ্যস্ত হয়
+	১৬:০০–১৭:০০
+	৩টি 3D সিমুলেশন
+	মুখস্থ নয়, বোঝা
+	২০:০০–২০:৩০
+	মক ৩০ (২০ মিনিট + চেক)
+	পরীক্ষার অভ্যাস
+	২০:৩০–২১:০০
+	মাইন্ড ম্যাপে লাল টপিক আবার
+	দুর্বল জায়গা বন্ধ
+	শর্ত: টানা ৫ দিন মক-এ ≤২ ভুল = প্রস্তুত। ৭+ ভুল = পরীক্ষা পেছাও (সৎ পরামর্শ, অ্যাপেও লেখো)।
+________________
+
+
+§১৫ — কপি-পেস্ট ব্লক (এটাই agent-কে দাও)
+তুমি একজন senior front-end engineer, ইতালিয়ান Patente B প্রশিক্ষক এবং instructional designer।
+আমার জন্য একটা একক HTML ফাইল বানাও: /home/user/patente-B-100.html — সম্পূর্ণ অফলাইন, একটা ফাইলে, ইন্টারনেট/CDN ছাড়াই চলে।
+
+
+লক্ষ্য: Patente B তত্ত্ব পরীক্ষায় ৩০/৩০ (শূন্য ভুল)। ব্যবহারকারী বাংলাদেশি, ইতালিতে থাকেন, ফোনেই পড়বেন, ১৬ দিন সময়।
+
+
+যা বানাবে (সব বাধ্যতামূলক, কিছু বাদ দেবে না):
+১) ৮টি ভিউ: আজ(Oggi) · ১৬ দিনের প্ল্যান(Piano) · সাইন(Segnali) · কুইজ(Quiz) · শব্দ(Vocabolario) · গাড়ি(Il veicolo, 3D) · সিমুলেশন(Simulazione, 3D) · মাইন্ড ম্যাপ(Mappa mentale)।
+২) সাইন: কমপক্ষে ১৬০টি, সব পরিবার (pericolo/divieto/obbligo/precedenza/indicazione/pannelli/orizzontale/semafori/cantieri), প্রতিটিতে italiano নাম + figura II xxx (থাকলে) + বাংলা অর্থ + পরীক্ষার টিপ + আসল ছবি। ছবি Wikimedia Commons থেকে: API https://commons.wikimedia.org/w/api.php?action=query&list=allpages&apprefix=Italian%20traffic%20signs&aplimit=500&apnamespace=6&format=json → then imageinfo (url|extmetadata|size); User-Agent দাও, ≥০.৫s বিরতি, শুধু Public domain/CC0 (৩৯২+৫টি আছে), ৩০০ বাইটের কম বাদ, ডেটাতে base64 data URI হিসেবে রাখো। ছবি না পেলে সাইন বাদ দেবে না, ⚠ প্লেসহোল্ডার + নাম রাখবে আর README-তে লিখবে। নিজে কোনো সাইন আঁকবে না।
+৩) ২২৮টি শব্দ ৯ ক্যাটাগরিতে (Esame ১৬, Strada ৩৯, Veicolo ৪০, Manovre ৩৩, Segnali ২৭, Documenti ২৫, Salute ১৯, Trappole ১৭, Coppie ১২) — italiano + সহজ গ্রাম্য বাংলা + টিপ + ব্রাউজার speechSynthesis দিয়ে উচ্চারণ।
+৪) গাড়ির ১০০টি অংশ ৪ ধাপে (Carrozzeria ৩০, Abitacolo ৩৫, Vano motore ২৫, Sotto ১০) — Three.js r150 (three.min.js ইনলাইন) দিয়ে আসল 3D গাড়ি: ১০টি ক্যামেরা (বাইরে ৩/৪, সামনে, পাশ, পিছন, উপর, চালকের চোখে, পাশের আসন, কেবিন cutaway, ইঞ্জিন রুম, নিচে), কাট-অ্যাওয়ে টুল, বোনেট খোলা, এক্সপ্লোড, অংশে ক্লিক করলে হলুদ হাইলাইট + নাম। গাড়ি extrude প্রোফাইল দিয়ে, বক্স নয়। outputEncoding=sRGBEncoding + NoToneMapping। কাচ MeshPhongMaterial opacity .14।
+৫) ২০টি সিমুলেশন ৮ ক্যাটাগরিতে — Three.js দিয়ে 3D দৃশ্য (একটাই canvas, উপরে): চৌরাস্তা, STOP, সেমাফোর (লাল→হলুদ→সবুজ সাইকেল), রোটারি, sorpasso, ciclista, autostrada, বৃষ্টি, তুষার, রেলগেট, ক্যান্টিয়ার, দুর্ঘটনা, প্যানে। গাড়ি চলে, ব্রেক লাইট জ্বলে, ইন্ডিকেটর দেয়, আঙুল দিয়ে ঘোরানো যায়। প্রতিটিতে: প্রশ্ন + অপশন + কেন সঠিক/ভুল + ধাপে ধাপে করণীয় + আইনের ধারা (Codice della Strada)।
+৬) কুইজ: ৪১০+ vero/falso প্রশ্ন ২৫ টপিকে; মক = ৩০ প্রশ্ন, ২০ মিনিট, উত্ত না দিলে ভুল, ৪র্থ ভুলে ফেল কিন্তু বাকিটা দেখতে দেবে; ভুলের রিভিউ।
+৭) মাইন্ড ম্যাপ: ৩৩ নোড, সবুজ/হলুদ/লাল (সঠিক উত্তরের হার অনুযায়ী ≥৮০% / ৫৫–৮০% / <৫৫%), দুর্বল টপিকের তালিকা, Leitner বক্স [০,১,৩,৭,১৬ দিন] "আজ যা পড়তে হবে"।
+৮) ১৩টি SFX Web Audio দিয়ে (mp3 নয়), সেটিংসে on/off; প্রগ্রেস localStorage-এ এক key "patenteB_v1" + JSON export/import।
+
+
+অলঙ্ঘনীয়: italiano কখনো মুছবে না (সব লেবেলে italiano+বাংলা); বাংলা সহজ গ্রাম্য ৩–৫ লাইন; গেম নয় (স্কোর/XP/লিডারবোর্ড নয়, শুধু অগ্রগতি ও দুর্বলতা); সাইন নিজে আঁকবে না; এক ফাইল, external কোনো script/font/img নয়; ৩৬০px-এ horizontal scroll ০; html,body overflow-x hidden।
+
+
+অফিসিয়াল সূত্র (এগুলো ব্যবহার করো, অনুমান নয়): ilportaledellautomobilista.it/it/quiz-patente · /it/patente-di-guida · /it/fogli-rosa · normattiva.it L.285/1992 · DPR 495/1992 (Tavola I–II, figura II xxx = সাইনের আসল রেফারেন্স) · mit.gov.it · aci.it · gazzettaufficiale.it · poliziadistato.it · salute.gov.it।
+
+
+পরীক্ষার তথ্য: ৩০ প্রশ্ন, ২০ মিনিট, সর্বোচ্চ ৩ ভুল, ফাঁকা উত্তর = ভুল, ২৫ টপিক (৫,১২,১৩,১৭,২২ থেকে ২টি করে), ৬ মাসে ২ চেষ্টা (≥৩০ দিন), foglio rosa ১২ মাস, প্র্যাকটিক্যাল ১১ মাসে ৩ বার। সংখ্যা: ৫০/৯০/১১০/১৩০ km/h · neopatentati ১০৫ kW ও ৭৫ kW/t, autostrada ১০০ · অ্যালকোহল ০,৫ g/l (নতুন ০) · ২০ পয়েন্ট · battistrada ১,৬ mm · ১১২ · ২ সেকেন্ড · সাইকেল ১,৫ m · ত্রিভুজ ৫০/১০০ m।
+
+
+বিল্ড: driving/template.html + src/*.js → build.py → patente-B-100.html (এক ফাইল, <৪ MB)। প্রতিবার বিল্ডের আগে node --check সব JS-এ (বাংলার দাঁড়ি double-quote-এ থাকলে parse ভাঙে)।
+
+
+যাচাই (নিজে করে দেখাবে): Playwright ৩৯০×৮৪৪ + ১২৮০×৯০০, ৮টি ভিউ, ০ pageerror, ০ console error, scrollWidth == innerWidth, মক ৩০ প্রশ্ন পুরোটা খেলে ফিনিশ পর্যন্ত, 3D ১০ ভিউ + অংশে ক্লিক, 20 sims লোড, export/import, file:// থেকে খোলা — সব পাস করতে হবে।
+
+
+সৎ থাকবে: যেটা পাওনি বা বানাতে পারোনি README.md-তে স্পষ্ট তালিকা দেবে (কতটি সাইনের ছবি বাকি, কী কী বাকি)। বানানো তথ্য দেবে না।
+
+
+শেষে দেবে: patente-B-100.html + README.md + master-plan (সিলেবাস, ২২৮ শব্দের টেবিল, ১০০ অংশ, ২০ পরিস্থিতি, সূত্র, ১৬ দিনের রুটিন) — আর বাংলায় সংক্ষিপ্ত রিপোর্ট: কী কী আছে, কীভাবে পড়বে, কী কী বাকি।
+
+________________
+§১৬ — সংজ্ঞা: "perfect" কখন
+1. ৮টি ভিউ, ৩৯০ px-এ ভাঙে না, ০ এরর।
+2. ≥১৬০ সাইনের মধ্যে ≥১৩০টি আসল ছবি (PD/CC0), বাকিগুলো স্পষ্টভাবে চিহ্নিত।
+3. ২২৮ শব্দ, ৪১০+ প্রশ্ন, ১০০ গাড়ির অংশ (3D-তে ক্লিকযোগ্য), ২০ সিমুলেশন (3D-তে চলমান)।
+4. মক টেস্ট হুবহু পরীক্ষার মতো (৩০/২০/৩ ভুল/ফাঁকা=ভুল)।
+5. Leitner + মাইন্ড ম্যাপ রং + দুর্বল টপিক — সব localStorage-এ টেকে।
+6. file:// থেকে, ইন্টারনেট ছাড়া, ফোনে — সব কাজ করে।
+7. README-তে সৎ বাকি-তালিকা + সব সূত্রের লিংক।
+এই ৭টি পাস = ব্যবহারকারী ১০০/১০০ পাবে — শুধু ছবি মুখস্থ নয়, নিয়ম বুঝে।

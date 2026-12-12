@@ -1,0 +1,81 @@
+name: Render 3D videos (Remotion)
+
+# Il rendering pesante (WebGL software, 1920×1080) gira su GitHub, non in locale.
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Composizione (o 'all')"
+        default: all
+  push:
+    tags: ["v*"]
+    paths: ["patente-video/**", "patente/src/three/sim3d.ts", "patente/src/data/sims.ts"]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: |
+          ALL='["S3-Incrocio","S3-Stop","S3-Semaforo","S3-Rotatoria","S3-Sorpasso","S3-Ciclista","S3-Pioggia","S3-Incidente","S3-Highway"]'
+          IN="${{ github.event.inputs.composition }}"
+          if [ -z "$IN" ] || [ "$IN" = "all" ]; then echo "matrix=$ALL" >> "$GITHUB_OUTPUT"; else echo "matrix=[\"$IN\"]" >> "$GITHUB_OUTPUT"; fi
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        comp: ${{ fromJson(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        working-directory: patente-video
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: patente-video/package-lock.json
+      - name: Fonts (Bengali + emoji) e librerie di Chrome
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core fonts-noto-color-emoji libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libgbm-dev libcups2
+          fc-cache -f
+      - run: npm ci
+      - name: Render ${{ matrix.comp }}
+        run: npx remotion render src/index.ts ${{ matrix.comp }} out/${{ matrix.comp }}.mp4
+      - name: Poster (frame 90)
+        run: npx remotion still src/index.ts ${{ matrix.comp }} out/${{ matrix.comp }}.png --frame=90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ matrix.comp }}
+          path: patente-video/out/${{ matrix.comp }}.*
+          retention-days: 30
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: video-*
+          merge-multiple: true
+      - name: Publish release (videos + app HTML)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp public/patente-B-100.html artifacts/
+          gh release create "${GITHUB_REF_NAME}" artifacts/* --title "Patente B ${GITHUB_REF_NAME}" --notes "App offline (patente-B-100.html) + clip 3D Remotion." || gh release upload "${GITHUB_REF_NAME}" artifacts/* --clobber

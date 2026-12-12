@@ -1,0 +1,42 @@
+name: CI — build + QA (Patente B)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-qa:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: patente
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: patente/package-lock.json
+      - run: npm ci
+      - name: TypeScript
+        run: npm run typecheck
+      - name: Build (single-file HTML)
+        run: npm run build
+      - name: Size budget (< 6 MB)
+        run: |
+          SIZE=$(stat -c%s dist/index.html)
+          echo "dist/index.html = $SIZE bytes"
+          test "$SIZE" -lt 6000000
+      - name: Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: QA (8+1 views, 360/390/1280 px, full 30-question mock, persistence)
+        run: npm run qa
+      - name: Keep the built file
+        run: cp dist/index.html patente-B-100.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patente-B-100.html
+          path: patente/patente-B-100.html
+          retention-days: 30

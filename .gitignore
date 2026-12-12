@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.local
+patente/dist/
+patente-video/out/
+patente-video/build/
+playwright-report/
+test-results/

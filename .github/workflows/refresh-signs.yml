@@ -1,0 +1,26 @@
+name: Refresh sign images (Wikimedia Commons)
+
+# Rilancia gli script tools/make_icons.py + tools/build_signs.py (User-Agent, pausa ≥0,6 s, solo PD/CC0/CC-BY-SA con crediti).
+on:
+  workflow_dispatch:
+
+jobs:
+  signs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: patente
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: mkdir -p /tmp/signs
+      - run: python3 tools/make_icons.py
+      - run: python3 tools/build_signs.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signs_out
+          path: /tmp/signs/signs_out.json
+          retention-days: 30

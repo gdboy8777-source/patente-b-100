@@ -1,0 +1,27 @@
+name: Weekly backup
+
+on:
+  schedule:
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Git bundle + zip snapshot
+        run: |
+          D=$(date +%F)
+          git bundle create "patente-backup-$D.bundle" --all
+          zip -qr "patente-snapshot-$D.zip" . -x ".git/*"
+          ls -la patente-backup-*.bundle patente-snapshot-*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup
+          path: |
+            patente-backup-*.bundle
+            patente-snapshot-*.zip
+          retention-days: 90

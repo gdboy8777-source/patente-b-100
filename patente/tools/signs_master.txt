@@ -1,0 +1,256 @@
+# key (Commons name after "Italian traffic signs - ", senza estensione) | cat | bn | tip
+# --- PERICOLO (triangolo, bordo rosso) ---
+strada deformata (figura II 1)|pericolo|রাস্তা উঁচু-নিচু, ভাঙাচোরা|গতি কমাও, ঝাঁকুনি লাগবে
+dosso|pericolo|রাস্তায় উঁচু ঢিবি (স্পিডব্রেকার)|গতি কমাও, নইলে গাড়ি লাফিয়ে উঠবে
+cunetta|pericolo|রাস্তায় নিচু খাদ বা গর্ত|পানি জমতে পারে, গতি কমাও
+curva pericolosa a destra|pericolo|ডান দিকে বিপজ্জনক বাঁক|বাঁকে ওভারটেক নয়, আগে থেকে গতি কমাও
+curva pericolosa a sinistra|pericolo|বাম দিকে বিপজ্জনক বাঁক|বাঁকের আগে ব্রেক, বাঁকের ভেতরে নয়
+doppia curva dx|pericolo|পরপর দুই বাঁক, প্রথমটা ডানে|একটা বাঁক শেষ ভেবে গতি বাড়িও না
+doppia curva sx|pericolo|পরপর দুই বাঁক, প্রথমটা বামে|দুটো বাঁকই পার না হওয়া পর্যন্ত সাবধান
+salita ripida|pericolo|খাড়া চড়াই|নিচু গিয়ারে ওঠো
+discesa pericolosa|pericolo|বিপজ্জনক ঢালু উৎরাই|ইঞ্জিন ব্রেক (নিচু গিয়ার) ব্যবহার করো
+strada sdrucciolevole|pericolo|পিচ্ছিল রাস্তা|হঠাৎ ব্রেক বা স্টিয়ারিং নয়
+strada sdrucciolevole per ghiaccio|pericolo|বরফে পিচ্ছিল রাস্তা|শীতে ব্রিজ আর ছায়ায় বরফ আগে জমে
+strada sdrucciolevole per pioggia|pericolo|বৃষ্টিতে পিচ্ছিল রাস্তা|বৃষ্টিতে ব্রেকিং দূরত্ব বেড়ে যায়
+strettoia simmetrica|pericolo|দুই দিক থেকে রাস্তা সরু হয়েছে|সামনে সরু জায়গা, আগে যেতে দেওয়ার সাইন আছে কিনা দেখো
+strettoia asimmetrica a destra|pericolo|ডান দিকে রাস্তা সরু|ডান দিক থেকে জায়গা কমছে
+strettoia asimmetrica a sinistra|pericolo|বাম দিকে রাস্তা সরু|বাম দিক থেকে জায়গা কমছে
+ponte mobile|pericolo|খোলা-বন্ধ হওয়া সেতু|সেতু খুললে থামতে হবে
+banchina pericolosa|pericolo|রাস্তার কিনারা বিপজ্জনক|কিনারা ঘেঁষে চালিও না
+materiale instabile|pericolo|রাস্তায় ঢিলা পাথর/নুড়ি|পাথর ছিটকে উঠতে পারে, দূরত্ব রাখো
+caduta massi da destra|pericolo|ডান দিক থেকে পাথর পড়তে পারে|পাহাড়ি রাস্তায় থামো না
+caduta massi da sinistra|pericolo|বাম দিক থেকে পাথর পড়তে পারে|পাহাড়ি রাস্তায় থামো না
+zona soggetta ad allagamento|pericolo|বন্যা/জলাবদ্ধতার এলাকা|পানিতে গাড়ি নামিও না
+piena improvvisa|pericolo|হঠাৎ পানি বেড়ে যেতে পারে|বৃষ্টির সময় বেশি সাবধান
+forte vento laterale|pericolo|পাশ থেকে জোর বাতাস|হাত শক্ত করে ধরো, ট্রাকের পাশ থেকে সাবধান
+attraversamento pedonale|pericolo|পথচারী পারাপারের জায়গা|জেব্রায় পথচারী থাকলে অবশ্যই থামো
+attraversamento ciclabile|pericolo|সাইকেল পারাপারের জায়গা|সাইকেলওয়ালাকে আগে যেতে দাও
+attraversamento tramviario|pericolo|ট্রামলাইন পার হওয়ার জায়গা|ট্রামের আগে যাওয়ার অধিকার
+bambini|pericolo|বাচ্চাদের এলাকা (স্কুল/খেলার মাঠ)|হঠাৎ বাচ্চা দৌড়ে আসতে পারে, গতি কমাও
+animali domestici vaganti|pericolo|গৃহপালিত পশু ঘুরে বেড়ায়|গরু-ছাগল রাস্তায় আসতে পারে
+animali selvatici vaganti|pericolo|বন্য প্রাণী রাস্তায় আসতে পারে|ভোর ও সন্ধ্যায় বেশি ঝুঁকি
+passaggio a livello con barriere|pericolo|গেটওয়ালা রেলক্রসিং|গেট নামলে থামো, কখনো গেটের নিচ দিয়ে নয়
+passaggio a livello senza barriere|pericolo|গেটহীন রেলক্রসিং|দুই দিক দেখে তবেই পার হও
+confluenza dx|pericolo|ডান দিক থেকে রাস্তা মিশেছে|ডান দিক থেকে গাড়ি ঢুকতে পারে
+confluenza sx|pericolo|বাম দিক থেকে রাস্তা মিশেছে|বাম দিক থেকে গাড়ি ঢুকতে পারে
+circolazione rotatoria|pericolo|সামনে রাউন্ডঅ্যাবাউট (গোল চত্বর)|রোটারিতে যারা ভেতরে আছে তাদের আগে যেতে দাও
+altri pericoli|pericolo|অন্য কোনো বিপদ (প্যানেলে লেখা থাকে)|নিচের প্যানেল পড়ে বোঝো কী বিপদ
+pericolo di incendio|pericolo|আগুন লাগার ঝুঁকি|জঙ্গলের ধারে আগুন বা সিগারেট নয়
+aeromobili|pericolo|কম উচ্চতায় বিমান ওড়ে|হঠাৎ শব্দে ভয় পেও না
+coda|pericolo|সামনে গাড়ির লাইন (জ্যাম)|আচমকা ব্রেক নয়, আগে থেকে গতি কমাও
+doppio senso di circolazione (figura II 26)|pericolo|দুই দিকেই গাড়ি চলে (দুমুখো রাস্তা)|একমুখো রাস্তা শেষে এই সাইন আসে
+sbocco su molo|pericolo|সামনে জেটি বা নদী/সমুদ্রের কিনারা|রাস্তা পানিতে শেষ
+intersezione con diritto di precedenza|pericolo|সামনে চৌরাস্তা, তুমি মূল রাস্তায় (আগে যাবে)|তবুও সাবধানে যাও
+intersezione con precedenza a destra|pericolo|সামনে চৌরাস্তা, ডান দিকের গাড়ি আগে যাবে|ডান দিকে আগে তাকাও
+intersezione a T con diritto di precedenza dx|pericolo|T-মোড়, ডান দিকের রাস্তা কম গুরুত্বের|তুমি মূল রাস্তায়, আগে যেতে পারো
+intersezione a T con diritto di precedenza sx|pericolo|T-মোড়, বাম দিকের রাস্তা কম গুরুত্বের|তুমি মূল রাস্তায়
+# --- DIVIETO ---
+divieto di transito|divieto|সব গাড়ির চলাচল নিষেধ (দুই দিকেই)|খালি লাল বৃত্ত = কোনো যান ঢুকবে না
+senso vietato|divieto|এই দিক থেকে ঢোকা নিষেধ (No Entry)|লাল বৃত্তে সাদা দাগ: উল্টো দিকে ঢুকো না
+divieto di sorpasso|divieto|ওভারটেক করা নিষেধ|লাল গাড়ি বাঁয়ে = সব গাড়ির ওভারটেক নিষেধ
+fine del divieto di sorpasso|divieto|ওভারটেক নিষেধ শেষ|এখন থেকে নিয়ম মেনে ওভারটেক চলবে
+divieto di sorpasso per veicoli oltre 3,5t|divieto|৩.৫ টনের বেশি ওজনের ট্রাকের ওভারটেক নিষেধ|ছোট গাড়ির জন্য নিষেধ নয়
+fine del divieto di sorpasso per veicoli oltre 3,5t|divieto|ভারী ট্রাকের ওভারটেক নিষেধ শেষ|-
+divieto di sosta|divieto|পার্কিং নিষেধ (থামা যায়, দাঁড়িয়ে থাকা যায় না)|নীল ব্যাকগ্রাউন্ডে একটা লাল দাগ = sosta নিষেধ
+divieto di fermata|divieto|থামাও নিষেধ (যাত্রী ওঠানামাও নয়)|দুটো লাল দাগ (X) = fermata নিষেধ, সবচেয়ে কড়া
+divieto di segnalazioni acustiche|divieto|হর্ন বাজানো নিষেধ|হাসপাতাল/স্কুলের কাছে দেখা যায়
+limite di velocità 30|divieto|সর্বোচ্চ গতি ৩০ কিমি/ঘণ্টা|এই সাইন যতক্ষণ না শেষ, গতি এর বেশি না
+limite di velocità 40|divieto|সর্বোচ্চ গতি ৪০ কিমি/ঘণ্টা|পরের সাইন না আসা পর্যন্ত চলে
+limite di velocità 50|divieto|সর্বোচ্চ গতি ৫০ কিমি/ঘণ্টা|শহরের সাধারণ সীমা ৫০
+limite di velocità 60|divieto|সর্বোচ্চ গতি ৬০ কিমি/ঘণ্টা|সাইনে যা লেখা সেটাই শেষ কথা
+limite di velocità 70|divieto|সর্বোচ্চ গতি ৭০ কিমি/ঘণ্টা|সাইনের সীমা সাধারণ সীমার চেয়ে আগে
+limite di velocità 80|divieto|সর্বোচ্চ গতি ৮০ কিমি/ঘণ্টা|-
+limite di velocità 90|divieto|সর্বোচ্চ গতি ৯০ কিমি/ঘণ্টা|শহরের বাইরে সাধারণ রাস্তার সীমা ৯০
+limite di velocità 100|divieto|সর্বোচ্চ গতি ১০০ কিমি/ঘণ্টা|নতুন চালকের অটোস্ট্রাডা সীমাও ১০০
+limite di velocità 110|divieto|সর্বোচ্চ গতি ১১০ কিমি/ঘণ্টা|দ্রুতগামী রাস্তার সীমা ১১০
+limite di velocità 130|divieto|সর্বোচ্চ গতি ১৩০ কিমি/ঘণ্টা|অটোস্ট্রাডার সীমা ১৩০
+fine limite di velocità 50|divieto|৫০ কিমি/ঘণ্টা সীমা শেষ|এরপর সাধারণ সীমা ফেরে
+fine limite di velocità 70|divieto|৭০ কিমি/ঘণ্টা সীমা শেষ|-
+fine limite di velocità 90|divieto|৯০ কিমি/ঘণ্টা সীমা শেষ|-
+limite minimo di velocità (figura II 85)|obbligo|সর্বনিম্ন গতি বেঁধে দেওয়া (এর নিচে চলা যাবে না)|নীল বৃত্ত = বাধ্যতামূলক
+fine limite minimo di velocità 30|obbligo|সর্বনিম্ন গতির বাধ্যবাধকতা শেষ|-
+transito vietato ai pedoni|divieto|পথচারীর যাওয়া নিষেধ|শুধু পথচারীর জন্য নিষেধ
+transito vietato ai velocipedi (figura II 55)|divieto|সাইকেলের যাওয়া নিষেধ|-
+divieto di transito motocicli|divieto|মোটরসাইকেল নিষেধ|-
+divieto di transito motocarrozzette|divieto|সাইডকারওয়ালা মোটরসাইকেল নিষেধ|-
+divieto di transito a tutti gli autoveicoli|divieto|সব মোটর গাড়ি নিষেধ|-
+divieto di transito autocarri|divieto|ট্রাক/লরি নিষেধ|-
+divieto di transito agli autobus|divieto|বাস নিষেধ|-
+divieto di transito alle macchine agricole|divieto|ট্র্যাক্টর/কৃষি যন্ত্র নিষেধ|-
+divieto di transito ai veicoli a motore con rimorchio|divieto|ট্রেইলারসহ গাড়ি নিষেধ|-
+divieto di transito a trasporti pericolosi|divieto|বিপজ্জনক মাল বহনকারী গাড়ি নিষেধ|-
+divieto di transito ai veicoli con esplosivi od infiammabili|divieto|বিস্ফোরক/দাহ্য মালের গাড়ি নিষেধ|-
+divieto di transito agli inquinanti idrici|divieto|পানি দূষণ হতে পারে এমন মালের গাড়ি নিষেধ|-
+divieto di transito ai veicoli lunghi|divieto|খুব লম্বা গাড়ি নিষেধ|-
+divieto di transito alla trazione animale|divieto|পশুটানা গাড়ি নিষেধ|-
+divieto di transito a veicoli a braccia|divieto|হাতে ঠেলা গাড়ি নিষেধ|-
+transito vietato ai veicoli aventi larghezza superiore a ... metri (figura II 65)|divieto|নির্দিষ্ট মিটারের চেয়ে চওড়া গাড়ি নিষেধ|সাইনে লেখা সংখ্যা দেখো
+transito vietato ai veicoli aventi altezza superiore a ... metri (figura II 66)|divieto|নির্দিষ্ট মিটারের চেয়ে উঁচু গাড়ি নিষেধ|সেতু/টানেলের আগে থাকে
+transito vietato ai veicoli aventi massa per asse superiore a ... tonnellate (figura II 69)|divieto|অ্যাক্সেল প্রতি নির্দিষ্ট টনের বেশি ওজন নিষেধ|-
+transito vietato ai veicoli di massa a pieno carico superiore alle ... tonnellate (figura II 60-b)|divieto|মোট ওজন নির্দিষ্ট টনের বেশি হলে নিষেধ|-
+zona a velocità limitata (figura II 323-a)|divieto|সীমিত গতির এলাকা শুরু|পুরো এলাকায় সাইনের গতিসীমা চলে
+fine zona a velocità limitata (figura II 323-b)|divieto|সীমিত গতির এলাকা শেষ|-
+via libera|divieto|সব নিষেধাজ্ঞা শেষ (via libera)|সব আগের নিষেধ এখানে শেষ
+rimozione forzata|divieto|এখানে রাখলে গাড়ি টেনে নিয়ে যাবে|প্যানেল: পার্কিং নিষেধের সঙ্গে থাকে
+# --- OBBLIGO (cerchio blu) ---
+direzione obbligatoria a destra|obbligo|শুধু ডানে যেতে হবে|সোজা বা বামে নয়
+direzione obbligatoria a sinistra|obbligo|শুধু বামে যেতে হবে|-
+direzione obbligatoria dritto|obbligo|শুধু সোজা যেতে হবে|-
+passaggio obbligatorio a destra|obbligo|বাধার ডান দিক দিয়ে যেতে হবে|-
+passaggio obbligatorio a sinistra|obbligo|বাধার বাম দিক দিয়ে যেতে হবে|-
+direzioni consentite a destra ed a sinistra|obbligo|শুধু ডানে বা বামে যাওয়া যাবে|সোজা নিষেধ
+direzioni consentite a dritto ed a destra|obbligo|সোজা বা ডানে যাওয়া যাবে|-
+direzioni consentite a dritto ed a sinistra|obbligo|সোজা বা বামে যাওয়া যাবে|-
+rotatoria|obbligo|রাউন্ডঅ্যাবাউটে ঘড়ির উল্টো দিকে ঘুরতে হবে|নীল বৃত্তে তিনটি তীর
+catene da neve obbligatorie|obbligo|বরফে চেইন বা স্নো-টায়ার বাধ্যতামূলক|শীতে চেইন বা স্নো-টায়ার সঙ্গে রাখো
+velocità consigliata 30|obbligo|পরামর্শমূলক গতি ৩০ (নীল বর্গ)|নীল বর্গ = পরামর্শ, বাধ্যতা নয়
+velocità consigliata 50|obbligo|পরামর্শমূলক গতি ৫০ (নীল বর্গ)|-
+velocità consigliata 70|obbligo|পরামর্শমূলক গতি ৭০ (নীল বর্গ)|-
+fine velocità consigliata 50|obbligo|পরামর্শমূলক গতি ৫০ শেষ|-
+percorso pedonale|obbligo|শুধু পথচারীর পথ|-
+fine percorso pedonale|obbligo|পথচারীর শুধু-পথ শেষ|-
+pista ciclabile|obbligo|সাইকেলের আলাদা লেন (বাধ্যতামূলক)|সাইকেলওয়ালারা এই লেন ব্যবহার করবে
+pista ciclabile contigua al marciapiede|obbligo|ফুটপাথ-লাগোয়া সাইকেল লেন|-
+fine pista ciclabile|obbligo|সাইকেল লেন শেষ|-
+percorso pedonale e ciclabile (figura II 92-b)|obbligo|পথচারী ও সাইকেলের যৌথ পথ|-
+fine percorso pedonale e ciclabile|obbligo|যৌথ পথ শেষ|-
+percorso riservato ai quadrupedi|obbligo|ঘোড়া/চতুষ্পদ প্রাণীর পথ|-
+strada riservata ai veicoli a motore|obbligo|শুধু মোটরযানের রাস্তা|সাইকেল, ঠেলাগাড়ি নিষেধ
+fine strada riservata ai veicoli a motore|obbligo|মোটরযানের রাস্তা শেষ|-
+corsia riservata agli autobus|obbligo|শুধু বাসের লেন|অন্য গাড়ি ঢুকবে না
+distanziamento minimo obbligatorio|obbligo|গাড়ির মধ্যে সর্বনিম্ন দূরত্ব রাখা বাধ্যতামূলক|-
+# --- PRECEDENZA ---
+dare precedenza|precedenza|আগে যেতে দাও (উল্টো ত্রিভুজ)|থামা বাধ্যতামূলক নয়, কিন্তু কাউকে বিরক্ত করা যাবে না
+fermarsi e dare precedenza - stop|precedenza|থামতেই হবে, তারপর আগে যেতে দাও (STOP)|পুরো থামা, স্টপ-লাইনে — না থামলে ফেল
+diritto di precedenza|precedenza|তোমার আগে যাওয়ার অধিকার (হলুদ রম্বস)|এই সাইন যতক্ষণ আছে তুমি মূল রাস্তায়
+fine del diritto di precedenza|precedenza|আগে যাওয়ার অধিকার শেষ|এবার ডানের নিয়ম/অন্য সাইন দেখো
+dare precedenza nei sensi unici alternati|precedenza|সরু জায়গায় অন্য দিকের গাড়িকে আগে দাও|লাল তীর = তোমার দিক
+diritto di precedenza nei sensi unici alternati|precedenza|সরু জায়গায় তুমি আগে যাবে|নীল তীর = তোমার দিক
+preavviso di dare precedenza (figura II 38)|precedenza|সামনে 'আগে যেতে দাও' সাইন আসছে|দূরত্ব লেখা থাকে
+preavviso di fermarsi e dare precedenza (figura II 39)|precedenza|সামনে STOP আসছে|আগে থেকে গতি কমাও
+croce di S.Andrea|precedenza|রেলক্রসিং-এর X চিহ্ন (এক লাইন)|গেটহীন রেল লাইনে দেখা যায়
+Doppia croce di Sant'Andrea|precedenza|রেলক্রসিং-এর দ্বিগুণ X (একাধিক লাইন)|-
+# --- INDICAZIONE ---
+parcheggio (figura II 76)|indicazione|পার্কিং এলাকা|নীল বর্গে P
+preavviso di parcheggio (figura II 77)|indicazione|সামনে পার্কিং আছে|-
+parcheggio riservato ai disabili ad personam - new|indicazione|বিশেষ প্রতিবন্ধী চালকের নির্দিষ্ট পার্কিং|অন্যরা রাখলে জরিমানা
+ospedale|indicazione|হাসপাতাল|হাসপাতাল এলাকায় হর্ন নিষেধ
+autostrada|indicazione|অটোস্ট্রাডা (সবুজ সাইন)|সবুজ = অটোস্ট্রাডা
+strada extraurbana principale|indicazione|দ্রুতগামী রাস্তা (নীল সাইন)|সর্বোচ্চ গতি ১১০
+inizio autostrada (figura II 345)|indicazione|অটোস্ট্রাডা শুরু|এখান থেকে অটোস্ট্রাডার নিয়ম
+fine autostrada (figura II 346)|indicazione|অটোস্ট্রাডা শেষ|-
+inizio strada extraurbana principale (figura II 345)|indicazione|দ্রুতগামী রাস্তা শুরু|-
+fine strada extraurbana principale (figura II 346)|indicazione|দ্রুতগামী রাস্তা শেষ|-
+inizio centro abitato (figura II 273)|indicazione|শহর/লোকালয় শুরু (৫০ কিমি/ঘণ্টা নিয়ম)|সাইন থেকেই centro abitato শুরু
+fine centro abitato (figura II 274)|indicazione|শহর/লোকালয় শেষ|-
+senso unico frontale|indicazione|সামনে একমুখী রাস্তা|-
+senso unico (a destra)|indicazione|একমুখী রাস্তা, ডান দিকে যাও|-
+senso unico (a sinistra)|indicazione|একমুখী রাস্তা, বাম দিকে যাও|-
+inversione di marcia|indicazione|ইউ-টার্ন করা যায়|-
+strada senza uscita|indicazione|ডেড-এন্ড রাস্তা (বের হওয়ার পথ নেই)|-
+preavviso di strada senza uscita DX|indicazione|ডান দিকের রাস্তা ডেড-এন্ড|-
+preavviso di strada senza uscita SX|indicazione|বাম দিকের রাস্তা ডেড-এন্ড|-
+piazzola su viabilità ordinaria|indicazione|রাস্তার ধারে থামার জায়গা (সাধারণ রাস্তা)|-
+piazzola autostradale|indicazione|অটোস্ট্রাডায় থামার জায়গা|-
+piazzola autostradale sos|indicazione|অটোস্ট্রাডায় জরুরি ফোনসহ থামার জায়গা|-
+sottopassaggio pedonale|indicazione|পথচারীর আন্ডারপাস|-
+sovrappassaggio pedonale|indicazione|পথচারীর ওভারব্রিজ|-
+galleria|indicazione|টানেল|টানেলে লো-বিম লাইট জ্বালাও
+uscita galleria|indicazione|টানেল থেকে বের হওয়ার পথ|-
+scuolabus (figura II 304)|indicazione|স্কুলবাসের স্টপ|-
+fermata tram|indicazione|ট্রাম স্টপ|-
+SOS (figura II 305)|indicazione|জরুরি ফোন (SOS)|-
+zona residenziale|indicazione|আবাসিক এলাকা (পথচারীর অগ্রাধিকার)|ধীরে চলো
+fine zona residenziale|indicazione|আবাসিক এলাকা শেষ|-
+confine di Stato tra paesi della Comunità Europea (figura II 97-a)|indicazione|ইউরোপীয় ইউনিয়নের দুই দেশের সীমানা|-
+direzione verde|indicazione|সবুজ দিকনির্দেশক = অটোস্ট্রাডা|সবুজ = অটোস্ট্রাডা
+direzione blu (destra)|indicazione|নীল দিকনির্দেশক = শহরের বাইরের রাস্তা|নীল = extraurbana
+direzione marrone|indicazione|বাদামি দিকনির্দেশক = দর্শনীয় স্থান|-
+direzione giallo|indicazione|হলুদ দিকনির্দেশক = অস্থায়ী/কাজের এলাকা|-
+segnale identificazione autostrada (figura II 257)|indicazione|অটোস্ট্রাডার নম্বর|-
+segnale identificazione strada statale (figura II 258)|indicazione|জাতীয় সড়কের নম্বর (SS)|-
+segnale identificazione strada provinciale (figura II 259)|indicazione|প্রাদেশিক সড়কের নম্বর (SP)|-
+segnale identificazione strada comunale (figura II 260)|indicazione|পৌর সড়কের নম্বর|-
+segnale di progressiva chilometrica (figura II 261)|indicazione|কিলোমিটার পোস্ট|জরুরি কলে কিমি নম্বর বলো
+localizzazione pronto soccorso (figura II 277)|indicazione|জরুরি চিকিৎসা কেন্দ্র কোথায়|-
+localizzazione ospedale (figura II 282)|indicazione|হাসপাতাল কোথায়|-
+localizzazione polizia (figura II 279)|indicazione|পুলিশ কোথায়|-
+localizzazione stazione (figura II 278)|indicazione|রেল স্টেশন কোথায়|-
+simbolo area servizio|indicazione|সার্ভিস এরিয়া (পেট্রল/খাবার)|-
+rifornimento|indicazione|পেট্রল পাম্প|-
+riparazioni|indicazione|গাড়ি মেরামত|-
+assistenza meccanica|indicazione|মেকানিক সহায়তা|-
+telefono|indicazione|টেলিফোন|-
+albergo|indicazione|হোটেল|-
+ristorante|indicazione|রেস্তোরাঁ|-
+bar|indicazione|বার/ক্যাফে|-
+campeggio|indicazione|ক্যাম্পিং এলাকা|-
+area pic nic|indicazione|পিকনিক এলাকা|-
+Parcheggio autostradale|indicazione|অটোস্ট্রাডার ধারে পার্কিং|-
+# --- PANNELLI INTEGRATIVI ---
+distanza (modello II 1-a)|pannelli|দূরত্ব (সাইন থেকে কত দূরে বিপদ)|প্যানেল নিজে কিছু নয়, মূল সাইনের সঙ্গে পড়ো
+distanza (modello II 1-b)|pannelli|দূরত্ব (সাইন থেকে কত দূরে বিপদ)|-
+estesa (modello II 2-a)|pannelli|কতটা দূর পর্যন্ত এই সাইন প্রযোজ্য|-
+estesa (modello II 2-b)|pannelli|কতটা দূর পর্যন্ত এই সাইন প্রযোজ্য|-
+validità (modello II 3-a)|pannelli|কোন সময়/দিনে এই সাইন প্রযোজ্য|-
+validità (modello II 3-b)|pannelli|কোন সময়/দিনে এই সাইন প্রযোজ্য|-
+validità (modello II 3-c)|pannelli|কোন সময়/দিনে এই সাইন প্রযোজ্য|-
+validità (modello II 3-d)|pannelli|কোন সময়/দিনে এই সাইন প্রযোজ্য|-
+limitazione (modello II 4-a)|pannelli|কোন ধরনের গাড়ির জন্য এই সাইন|-
+eccezione (modello II 4-b)|pannelli|ব্যতিক্রম (কারা মানতে বাধ্য নয়)|'eccetto' = ছাড়া
+inizio verticale (modello II 5-a1)|pannelli|নিষেধ শুরু (খাড়া তীর)|-
+continua verticale (modello II 5-a2)|pannelli|নিষেধ চলছে (খাড়া তীর)|-
+fine verticale (modello II 5-a3)|pannelli|নিষেধ শেষ (খাড়া তীর)|-
+inizio orizzontale (modello II 5-b1)|pannelli|নিষেধ শুরু (আড়াআড়ি তীর)|-
+continua orizzontale (modello II 5-b2)|pannelli|নিষেধ চলছে (আড়াআড়ি তীর)|-
+fine orizzontale (modello II 5-b3)|pannelli|নিষেধ শেষ (আড়াআড়ি তীর)|-
+segni orizzontali in rifacimento (modello II 6-a)|pannelli|রাস্তার দাগ নতুন করে আঁকা হচ্ছে|-
+incidente (modello II 6-b)|pannelli|সামনে দুর্ঘটনা|-
+tornante (modello II 6-p1)|pannelli|পাহাড়ি পেঁচানো বাঁক (tornante)|-
+numero del tornante (modello II 6-p2)|pannelli|পেঁচানো বাঁকের নম্বর|-
+pulizia meccanica della strada (modello II 6-q2)|pannelli|রাস্তা মেশিনে পরিষ্কার চলছে|-
+itinerario obbligatorio merci pericolose (modello II 8-b)|pannelli|বিপজ্জনক মালের গাড়ির বাধ্যতামূলক পথ|-
+sgombraneve in azione|pannelli|বরফ সরানোর গাড়ি কাজ করছে|-
+mezzi di lavoro in azione|pannelli|কাজের গাড়ি রাস্তায় কাজ করছে|-
+# --- SEGNALETICA ORIZZONTALE ---
+striscia trasversale di arresto (figura II 432-a)|orizzontale|থামার সাদা দাগ (STOP লাইন)|এই দাগের আগে থামতে হবে
+striscia trasversale di arresto (figura II 432-b)|orizzontale|থামার সাদা দাগ (STOP লাইন)|-
+striscia trasversale di dare precedenza (figura II 433)|orizzontale|'আগে যেতে দাও' দাগ (ত্রিভুজ দাগ)|-
+attraversamenti pedonali (figura II 434)|orizzontale|জেব্রা ক্রসিং (সাদা ডোরা)|পথচারী থাকলে থামো
+attraversamento pedonale arretrato (figura II 435)|orizzontale|পিছিয়ে থাকা জেব্রা ক্রসিং|-
+attraversamenti ciclabili (figura II 437)|orizzontale|সাইকেল পারাপারের দাগ|-
+strisce longitudinali (figura II 415)|orizzontale|লম্বালম্বি দাগের ধরন|ধারাবাহিক দাগ = পার হওয়া নিষেধ
+strisce che delimitano corsie riservate (figura II 427-a)|orizzontale|বিশেষ লেনের সীমানা দাগ|-
+strisce che delimitano piste ciclabili (figura II 427-b)|orizzontale|সাইকেল লেনের সীমানা দাগ|-
+strisce di guida sulle intersezioni (figura II 431-a)|orizzontale|মোড়ে পথ দেখানো দাগ|-
+simboli sulla pavimentazione (figura II 442-a)|orizzontale|রাস্তার ওপর আঁকা চিহ্ন|-
+iscrizione di stop su strade tipo A-B-C-D (figura II 441-a)|orizzontale|রাস্তায় লেখা STOP|-
+delimitazione degli stalli di sosta (figura II 444)|orizzontale|পার্কিং ঘরের দাগ|সাদা = ফ্রি, নীল = টাকা, হলুদ = বিশেষ
+simbolo di passaggio a livello sulla pavimentazione (figura II 443)|orizzontale|রাস্তায় আঁকা রেলক্রসিং চিহ্ন|-
+forma e dimensioni delle frecce direzionali (figura II 438-a)|orizzontale|রাস্তায় আঁকা দিক-তীর|-
+uso corsie (figura II 337)|orizzontale|লেন ব্যবহারের নির্দেশ|-
+# --- SEMAFORI ---
+semaforo verticale|semafori|সামনে ট্রাফিক সিগন্যাল আছে|-
+semaforo veicolare di corsia|semafori|লেন-ভিত্তিক গাড়ির সিগন্যাল|-
+# --- CANTIERI / TEMPORANEI ---
+lavori|cantieri|রাস্তায় কাজ চলছে|ধীরে চলো, কর্মীদের দিকে খেয়াল রাখো
+altri pericoli - provvisorio|cantieri|অস্থায়ী বিপদ (হলুদ)|হলুদ সাইন = অস্থায়ী, সাদা/নিয়মিত সাইনকে ছাপিয়ে যায়
+doppio senso - provvisorio|cantieri|অস্থায়ীভাবে দুই দিকেই গাড়ি চলে|-
+strettoia simmetrica - provvisorio|cantieri|অস্থায়ী সরু রাস্তা|-
+materiale instabile - provvisorio|cantieri|অস্থায়ী ঢিলা নুড়ি|-
+strada dissestata - provvisorio|cantieri|অস্থায়ী ভাঙা রাস্তা|-
+direzione autocarri consigliata - provvisorio|cantieri|ট্রাকের জন্য বিকল্প পথ|-
+preavviso deviazione obbligatoria autocarri|cantieri|ট্রাককে ঘুরে যেতে হবে|-
+preavviso di deviazione (figura II 405)|cantieri|ঘুরপথের আগাম সাইন|-
+palette transito alternato|cantieri|পালা করে যাওয়ার পতাকা-পাটা|-
+segnale di corsia chiusa (chiusura corsia di destra) (figura II 411-a)|cantieri|ডান লেন বন্ধ|-
+# --- DELINEATORI ---
+delineatore di curva|delineatori|বাঁকের পাশে লাল-সাদা দেখানো স্তম্ভ|রাতে বাঁক বোঝায়
+delineatore di curva d|delineatori|বাঁকের পাশে দিকনির্দেশক|-
+delineatore per intersezione a T (figura II 467)|delineatori|T-মোড়ের সামনে দিক দেখানো|-
+delineatori di margine - senso unico|delineatori|রাস্তার ধারের স্তম্ভ (একমুখী)|-
+delineatori di margine - doppio senso|delineatori|রাস্তার ধারের স্তম্ভ (দুই মুখো)|-
+delineatori per gallerie (figura II 464)|delineatori|টানেলের ভেতরের দিকনির্দেশক|-
+delineatori per strade di montagna (figura II 465)|delineatori|পাহাড়ি রাস্তার কিনারার দাগ|-
+delineatori modulari di curva (figura II 468)|delineatori|বাঁকের সারি তীর|-
+delineatore modulare di curva|delineatori|বাঁকের এক-টুকরো তীর|-
