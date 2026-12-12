@@ -12,10 +12,11 @@ type State = {
   t: number;
   dur: number;
   rate: number;
+  queue: { src: string; title: string; sub?: string; kind?: Track["kind"] }[]; // riproduzione automatica
 };
 
 let el: HTMLAudioElement | null = null;
-let state: State = { track: null, playing: false, t: 0, dur: 0, rate: 1 };
+let state: State = { track: null, playing: false, t: 0, dur: 0, rate: 1, queue: [] };
 const subs = new Set<(s: State) => void>();
 const emit = () => subs.forEach((f) => f({ ...state }));
 
@@ -29,7 +30,21 @@ function audio() {
   el.addEventListener("loadedmetadata", () => { state.dur = el!.duration || 0; emit(); });
   el.addEventListener("play", () => { state.playing = true; emit(); });
   el.addEventListener("pause", () => { state.playing = false; emit(); });
-  el.addEventListener("ended", () => { state.playing = false; state.t = state.dur; emit(); });
+  el.addEventListener("ended", () => {
+    state.t = state.dur;
+    // riproduzione automatica: passa alla traccia successiva della coda
+    if (state.queue.length) {
+      const [nx, ...rest] = state.queue;
+      state.queue = rest;
+      state.playing = true;
+      el!.src = nx.src; el!.playbackRate = state.rate;
+      state.track = { src: nx.src, title: nx.title, sub: nx.sub, kind: nx.kind };
+      emit();
+      el!.play().catch(() => { state.playing = false; emit(); });
+      return;
+    }
+    state.playing = false; emit();
+  });
   return el;
 }
 
@@ -42,6 +57,7 @@ export const player = {
   play(src: string, title: string, sub?: string, kind: Track["kind"] = "capitolo") {
     const a = audio();
     killSpeech();
+    state.queue = []; // un tocco diretto annulla la coda
     // stessa traccia: play/pausa
     if (state.track && state.track.src === src) {
       if (a.paused) { a.play().catch(() => { }); } else { a.pause(); }
@@ -59,6 +75,19 @@ export const player = {
   stop() { if (el) { el.pause(); el.currentTime = 0; } state = { ...state, playing: false, t: 0 }; emit(); },
   seek(sec: number) { if (el) { el.currentTime = sec; } },
   rate(r: number) { state.rate = r; if (el) el.playbackRate = r; emit(); },
+  /** accoda più tracce in fila (play-all); parte subito la prima */
+  playAll(list: { src: string; title: string; sub?: string; kind?: Track["kind"] }[]) {
+    if (!list.length) return;
+    const [first, ...rest] = list;
+    const a = audio();
+    killSpeech();
+    a.pause();
+    a.src = first.src; a.playbackRate = state.rate;
+    state = { ...state, track: { ...first }, playing: true, t: 0, dur: 0, queue: rest };
+    emit();
+    a.play().catch(() => { state.playing = false; emit(); });
+  },
+  queueInfo() { return state.queue.map((q) => q.title); },
   isSame(src: string) { return !!state.track && state.track.src === src && state.playing; },
   get() { return { ...state }; },
   /** diagnostica: c'è UN solo elemento audio e dice se sta suonando */

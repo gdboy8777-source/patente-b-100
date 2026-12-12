@@ -1,0 +1,13 @@
+import { chromium } from "playwright";
+import { pathToFileURL } from "node:url";
+const b = await chromium.launch({ args:["--no-sandbox"] });
+const ctx = await b.newContext({ viewport:{width:390,height:844} });
+const pg = await ctx.newPage();
+await pg.goto(pathToFileURL("/tmp/repo/patente/dist/index.html").href);
+await pg.waitForTimeout(900);
+await pg.evaluate(()=>{ document.querySelectorAll("button").forEach(x=>{ if(/বাদ দাও/.test(x.textContent||"")) x.click(); }); });
+await pg.evaluate(()=>window.goTo("maestro")); await pg.waitForTimeout(500);
+await pg.evaluate(()=>{ const b=[...document.querySelectorAll("#v-maestro button")].find(x=>/প্লে অল/.test(x.textContent||"")); b&&b.click(); });
+await pg.waitForTimeout(1200);
+await pg.screenshot({ path:"/home/user/qa-shots/31-play-all.png" });
+await b.close(); console.log("ok");

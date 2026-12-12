@@ -51,7 +51,7 @@ export function MaestroBar() {
                 {s.track.kind === "regola" ? "নিয়ম" : "মাস্টার"}
               </span>
               <span className="text-[9.5px] text-[#8ba3ad] tnum">{idx >= 0 ? `${idx + 1}/${ALL.length}` : ""}</span>
-              <span className="ml-auto text-[9px] text-[#b6c8cf]">একসাথে একটাই চলে</span>
+              <span className="ml-auto text-[9px] text-[#b6c8cf]">{s.queue.length ? `পরে আরও ${s.queue.length}` : "একসাথে একটাই চলে"}</span>
             </div>
             <div className="text-[12px] font-[Hind_Siliguri,ui-sans-serif] font-semibold text-[#0b1a24] truncate">{labelOf(e as Entry) ?? s.track.title}</div>
             <div className="mt-1 flex items-center gap-2">
@@ -158,6 +158,12 @@ export default function Maestro({ go }: { go: Go }) {
         এই অডিওগুলো অ্যাপের জন্য তৈরি করা — <b>সরকারি নয়</b>। কিন্তু প্রতিটা ইতালিয়ান শব্দ (obbligo, precedenza, rotatoria)
         আসল উচ্চারণেই বলা হয়েছে। লেখাগুলো অ্যাপের নিজের ভাষায়।
       </Note>
+      <button
+        onClick={() => player.playAll(list.map((c) => ({ src: c.src, title: c.bn, sub: c.it, kind: tab === "capitoli" ? "capitolo" : "regola" })))}
+        className="press w-full min-h-[46px] rounded-[14px] bg-[#0b6b52] text-white text-[13px] font-bold flex items-center justify-center gap-2">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg>
+        প্লে অল — {tab === "capitoli" ? "সব ১০ অধ্যায়" : "সব ১৮ নিয়ম"} একটার পর একটা
+      </button>
       <Label it={tab === "capitoli" ? "Capitoli" : "Regole"} bn={tab === "capitoli" ? "অধ্যায়" : "নিয়ম"}
         right={<span className="text-[11px] text-[#8ba3ad] tnum">{Math.round((tab === "capitoli" ? MAESTRO_META.totSec : RULE_META.totSec) / 60)} min</span>} />
       <div className="space-y-2">

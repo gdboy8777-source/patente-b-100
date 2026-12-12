@@ -267,6 +267,20 @@ for (const [w, h] of SIZES) {
     must(spoke === 0, `audio: la parola italiana mette in pausa il capitolo (${spoke} attivi)`);
     await pg.evaluate(() => window.__player && window.__player.stop());
 
+    // PLAY-ALL: parte la prima, la coda contiene le altre, e resta una sola traccia attiva
+    const qa = await pg.evaluate(async () => {
+      window.__player.stop();
+      const btn = [...document.querySelectorAll("#v-maestro button")].find((b) => /প্লে অল/.test(b.textContent || ""));
+      if (!btn) return { ok: false };
+      btn.click();
+      await new Promise((r) => setTimeout(r, 900));
+      const p = window.__player;
+      return { ok: true, queue: p.queueInfo().length, sounding: p.debug().sounding, kind: p.get().track?.kind };
+    });
+    must(qa.ok && qa.sounding === 1, `play-all: una sola traccia suona (${qa.sounding})`);
+    must(qa.queue >= 9, `play-all: coda pronta con le tracce successive (${qa.queue})`);
+    await pg.evaluate(() => window.__player.stop());
+
     // barra persistente su un'altra schermata
     await pg.evaluate(() => window.goTo("impara"));
     await pg.waitForTimeout(500);
