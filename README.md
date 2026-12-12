@@ -53,3 +53,9 @@ cd patente-video && npm ci && npm run studio # Remotion Studio (লোকাল�
 - Remotion ক্লিপ ও Playwright QA এই স্যান্ডবক্সে **স্থানীয়ভাবে চালানো গেছে** (৩৬০/৩৯০/১২৮০ px, ৯ ভিউ, ৩০ প্রশ্নের মক — ০ এরর), কিন্তু রেন্ডার করা MP4 এখনো Release-এ দেওয়া হয়নি।
 - গতি-সীমা, neopatentati (১০৫ kW / ৭৫ kW/t) ইত্যাদি সংখ্যা normattiva.it / L. 285/1992 দিয়ে যাচাই করা; DSA +৪০ মিনিট, ৩০ প্রশ্ন/২০ মিনিট/৩ ভুল — MIT circolare 38460/2021 অনুযায়ী।
 - **অ্যাপটি অফিসিয়াল নয়**, ilportaledellautomobilista.it-এর প্রশ্নব্যাংকের বিকল্প নয় — আসল পরীক্ষার আগে সেখানেও মক দাও।
+
+## Maestro Pizza — lezioni animate (Remotion) + guida
+
+- **7 lezioni in motion graphics** costruite con **Remotion** (`src/motion/`): Benvenuto, L'esame, Il piano 16 giorni, Vero o falso, Simulazione 3D, Il giorno X, 30/30. Riprodotte in-app con `@remotion/player` (30 fps, 960×540).
+- **Maestro Pizza**: personaggio-maestro (una pizza con il cappello da chef), disegnato in SVG e animato — parla, indica, sbatte le palpebre, ti guarda.
+- **Rompighiaccio (quarta parete)**: dentro l'app il personaggio commenta **i tuoi dati reali** (`src/lib/coach.ts`): errori in coda, tema rosso, ripassi scaduti, ultimo mock. Ogni consiglio ha un pulsante che porta subito all'azione.

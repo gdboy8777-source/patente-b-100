@@ -248,6 +248,7 @@ export default function Oggi({ go }: { go: Go }) {
       {/* ---------- ACCESSI RAPIDI ---------- */}
       <div className="grid grid-cols-2 gap-2.5">
         {[
+          { i: "🎓", it: "Lezioni", bn: "মাস্ট্রো পিৎজা", v: "lezioni" as const },
           { i: "🚸", it: "Segnali", bn: "সব সাইন", v: "segnali" as const },
           { i: "🎬", it: "Simulazione", bn: "৩ডি সিমুলেশন", v: "sim" as const },
           { i: "🚗", it: "Il veicolo", bn: "গাড়ির যন্ত্রাংশ", v: "car" as const },

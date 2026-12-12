@@ -11,6 +11,8 @@ import Car from "./views/Car";
 import SimView from "./views/Sim";
 import Mind from "./views/Mind";
 import Altro from "./views/Altro";
+import Lezioni from "./views/Lezioni";
+import Coach from "./components/Coach";
 
 const NAV: { id: ViewId; icon: string; it: string }[] = [
   { id: "oggi", icon: "sun", it: "Oggi" },
@@ -18,6 +20,7 @@ const NAV: { id: ViewId; icon: string; it: string }[] = [
   { id: "segnali", icon: "sign", it: "Segnali" },
   { id: "quiz", icon: "check", it: "Quiz" },
   { id: "vocab", icon: "book", it: "Parole" },
+  { id: "lezioni", icon: "play", it: "Lezioni" },
   { id: "altro", icon: "grid", it: "Altro" },
 ];
 
@@ -27,6 +30,7 @@ const TITLES: Record<ViewId, [string, string]> = {
   segnali: ["Segnali stradali", "সব সাইন"],
   quiz: ["Quiz", "প্রশ্নোত্তর"],
   vocab: ["Vocabolario", "শব্দভাণ্ডার"],
+  lezioni: ["Lezioni · Maestro Pizza", "ভিডিও লেসন"],
   car: ["Il veicolo 3D", "গাড়ি"],
   sim: ["Simulazione 3D", "সিমুলেশন"],
   mind: ["Mappa mentale", "মাইন্ড ম্যাপ"],
@@ -49,6 +53,8 @@ const Icon = ({ n, on }: { n: string; on: boolean }) => {
       return <svg {...s} viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M7.5 12l3 3 6-6" /></svg>;
     case "book":
       return <svg {...s} viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z" /><path d="M4 18.5V21h16" /></svg>;
+    case "play":
+      return <svg {...s} viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M10 8.5l6 3.5-6 3.5z" /></svg>;
     case "grid":
       return <svg {...s} viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.6" /><circle cx="12" cy="6" r="1.6" /><circle cx="18" cy="6" r="1.6" /><circle cx="6" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="18" cy="12" r="1.6" /><circle cx="6" cy="18" r="1.6" /><circle cx="12" cy="18" r="1.6" /><circle cx="18" cy="18" r="1.6" /></svg>;
     default:
@@ -118,6 +124,7 @@ export default function App() {
       </header>
 
       <main className="max-w-2xl mx-auto px-3.5 pt-3.5 pb-6">
+        {view === "oggi" && <div className="mb-3.5"><Coach where="oggi" go={go} /></div>}
         <section id={"v-" + view} key={props.key} className="view rise">
           {view === "oggi" && <Oggi {...props} />}
           {view === "piano" && <Piano {...props} />}
@@ -127,8 +134,14 @@ export default function App() {
           {view === "car" && <Car key={props.key} />}
           {view === "sim" && <SimView key={props.key} />}
           {view === "mind" && <Mind {...props} />}
+          {view === "lezioni" && <Lezioni {...props} />}
           {view === "altro" && <Altro {...props} />}
         </section>
+        {view !== "oggi" && (
+          <div className="mt-3.5">
+            <Coach where={view} go={go} compact />
+          </div>
+        )}
       </main>
 
       <nav
@@ -137,7 +150,7 @@ export default function App() {
       >
         <div className="max-w-2xl mx-auto">
           <div className="glass rounded-[20px] border border-white/70 shadow-[0_18px_40px_-24px_rgba(11,38,30,.7)] px-1.5 py-1.5">
-            <div className="grid grid-cols-6">
+            <div className="grid grid-cols-7">
               {NAV.map((n) => {
                 const on = active === n.id;
                 return (
@@ -145,10 +158,10 @@ export default function App() {
                     key={n.id}
                     onClick={() => go(n.id)}
                     aria-current={on ? "page" : undefined}
-                    className={`press relative min-h-[54px] rounded-[16px] flex flex-col items-center justify-center gap-[3px] ${on ? "bg-[#eaf6f0]" : ""}`}
+                    className={`press relative min-h-[54px] rounded-[14px] flex flex-col items-center justify-center gap-[2px] ${on ? "bg-[#eaf6f0]" : ""}`}
                   >
                     <Icon n={n.icon} on={on} />
-                    <span className={`font-[Outfit,ui-sans-serif] text-[10.5px] font-semibold tracking-[-0.01em] ${on ? "text-[#0b6b52]" : "text-[#8ba3ad]"}`}>
+                    <span className={`font-[Outfit,ui-sans-serif] text-[9.5px] font-semibold tracking-[-0.02em] ${on ? "text-[#0b6b52]" : "text-[#8ba3ad]"}`}>
                       {n.it}
                     </span>
                     {on ? <span className="absolute bottom-[3px] w-1 h-1 rounded-full bg-[#12a37c]" /> : null}

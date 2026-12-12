@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const URL = process.env.QA_URL || pathToFileURL(path.resolve(here, "../dist/index.html")).href;
-const VIEWS = ["oggi", "piano", "segnali", "quiz", "vocab", "car", "sim", "mind", "altro"];
+const VIEWS = ["oggi", "piano", "segnali", "quiz", "vocab", "lezioni", "car", "sim", "mind", "altro"];
 const SIZES = [[360, 740], [390, 844], [1280, 900]];
 
 const fails = [];
