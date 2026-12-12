@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { TOPICS, topicName, EXAM, EXAM_DOUBLE } from "../data/core";
-import { buildMock, buildSmart, buildTraps, QUESTIONS, shuffle, trapCount, type Question } from "../lib/questions";
+import { buildMockExam, buildSmart, buildTraps, figAlt, figImg, QUESTIONS, shuffle, trapCount, type Question } from "../lib/questions";
 import { nav } from "../lib/nav";
 import { sfx } from "../lib/sfx";
 import { leitnerAnswer, todayStr, topicRate, update, useStore } from "../lib/store";
@@ -15,7 +15,7 @@ export default function Quiz({ go }: { go: Go }) {
   const [n, setN] = useState(15);
   useEffect(() => {
     const p = nav.params;
-    if (p.mock) start({ qs: buildMock(), mock: true, title: "Simulazione d'esame · মক পরীক্ষা" });
+    if (p.mock) start({ qs: buildMockExam(), mock: true, title: "Simulazione d'esame · মক পরীক্ষা" });
     else if (p.topic) { const t = p.topic as number; start({ qs: shuffle(QUESTIONS.filter((q) => q.t === t)).slice(0, p.n || 15), mock: false, title: `${t}. ${topicName(t).it}` }); }
     else if (p.drill) startDrill();
     else if (p.smart) start({ qs: buildSmart(p.n || 20), mock: false, title: "Drill intelligente · স্মার্ট ড্রিল" });
@@ -69,7 +69,7 @@ export default function Quiz({ go }: { go: Go }) {
             </ul>
           </details>
         </div>
-        <Btn kind="lime" full className="mt-4" onClick={() => start({ qs: buildMock(), mock: true, title: "Simulazione d'esame · মক পরীক্ষা" })}>
+        <Btn kind="lime" full className="mt-4" onClick={() => start({ qs: buildMockExam(), mock: true, title: "Simulazione d'esame · মক পরীক্ষা" })}>
           Inizia simulazione · শুরু করো
         </Btn>
         {s.mock.length > 0 && (
@@ -144,6 +144,9 @@ export default function Quiz({ go }: { go: Go }) {
               </button>
             );
           })}
+        </div>
+        <div className="mt-2 text-[11.5px] text-[#6b7f8d]">
+          🖼 <b className="text-[#0b1a24]">{QUESTIONS.filter((q) => q.fig).length}</b> domande con figura · ছবিসহ প্রশ্ন
         </div>
         <div className="mt-3"><Note>Banca dati: {QUESTIONS.length} domande scritte per questa app (non è l'elenco ufficiale ministeriale). Quiz ufficiale: ilportaledellautomobilista.it/it/quiz-patente · প্রশ্নগুলো এই অ্যাপের জন্য লেখা, সরকারি তালিকা নয়।</Note></div>
       </Card>
@@ -268,6 +271,11 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
         {wrong.map(({ q, k }) => (
           <Card key={q.id}>
             <div className="text-xs text-slate-500">#{k + 1} · {topicName(q.t).it}</div>
+            {q.fig && (
+              <div className="my-2 rounded-[14px] bg-[#f7fbf9] border border-[#eef5f2] flex items-center justify-center" style={{ height: 116 }}>
+                <img src={figImg(q)} alt={figAlt(q)} className="max-w-full max-h-full p-2 object-contain" />
+              </div>
+            )}
             <Bi it={q.q} bn={q.bn} />
             <div className="mt-2 text-sm"><b>Tua risposta · তোমার উত্তর:</b> {ans[k] === null ? "—" : ans[k] ? "VERO" : "FALSO"} · <b className="text-emerald-700">Corretta · সঠিক: {q.a ? "VERO (সত্য)" : "FALSO (মিথ্যা)"}</b></div>
             <div className="mt-1 text-sm bg-emerald-50 rounded-lg p-2"><div>{q.ref}</div>{q.why && q.why !== q.ref && <div className="text-slate-700">{q.why}</div>}<div className="text-slate-700 mt-1">{q.bnWhy}</div></div>
@@ -306,7 +314,14 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
 
       {/* affermazione */}
       <Card className="!rounded-[24px] !p-5 min-h-[180px] flex flex-col justify-center">
-        <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8ba3ad] mb-2">Affermazione · উক্তি</div>
+        {q.fig && (
+          <div className="mb-3 rounded-[16px] bg-[#f7fbf9] border border-[#eef5f2] flex items-center justify-center" style={{ height: 148 }}>
+            <img src={figImg(q)} alt={figAlt(q)} className="max-w-full max-h-full p-2 object-contain" />
+          </div>
+        )}
+        <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8ba3ad] mb-2">
+          {q.fig ? "Segnale in figura · ছবির সাইন" : "Affermazione · উক্তি"}
+        </div>
         <div className="font-[Outfit,ui-sans-serif] text-[19px] font-semibold leading-[1.42] tracking-[-0.015em] text-[#0b1a24]">{q.q}</div>
         <div className="mt-2.5 font-[Hind_Siliguri,ui-sans-serif] text-[14px] leading-[1.6] text-[#6b7f8d]">{q.bn}</div>
       </Card>
@@ -369,8 +384,10 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
           const bg = a === null ? "#eef5f2" : mock ? "#bcd4ec" : a === qs[k].a ? "#a9e3c8" : "#f6c3c9";
           return (
             <button key={k} onClick={() => setI(k)} title={`Domanda ${k + 1}`}
-              className={`press min-h-[30px] rounded-[8px] font-[Outfit,ui-sans-serif] text-[11.5px] font-bold tnum ${cur ? "ring-2 ring-[#0b6b52] ring-offset-1 text-[#0b1a24]" : "text-[#4a6172]"}`}
-              style={{ background: bg }}>{k + 1}</button>
+              className={`press relative min-h-[30px] rounded-[8px] font-[Outfit,ui-sans-serif] text-[11.5px] font-bold tnum ${cur ? "ring-2 ring-[#0b6b52] ring-offset-1 text-[#0b1a24]" : "text-[#4a6172]"}`}
+              style={{ background: bg }}>{k + 1}
+              {qs[k].fig ? <span className="absolute top-[2px] right-[2px] w-1 h-1 rounded-full bg-[#2f6dbd]" /> : null}
+            </button>
           );
         })}
       </div>
