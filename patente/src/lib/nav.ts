@@ -6,6 +6,6 @@ export type ViewId =
   | "pratica"   // প্র্যাকটিক্যাল
   | "piu"       // আরও
   // viste interne (aperte da «আরও»)
-  | "nuovo" | "piano" | "quiz" | "vocab" | "car" | "sim" | "mind" | "lezioni" | "altro";
+  | "nuovo" | "trappole" | "piano" | "quiz" | "vocab" | "car" | "sim" | "mind" | "lezioni" | "altro";
 export const nav: { params: Record<string, any> } = { params: {} };
 export type Go = (v: ViewId, params?: Record<string, any>) => void;

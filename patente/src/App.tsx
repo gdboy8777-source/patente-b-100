@@ -18,6 +18,7 @@ import Mind from "./views/Mind";
 import Altro from "./views/Altro";
 import Lezioni from "./views/Lezioni";
 import Nuovo2024 from "./views/Nuovo2024";
+import Trappole from "./views/Trappole";
 import Coach from "./components/Coach";
 import Tour from "./components/Tour";
 
@@ -38,6 +39,7 @@ const TITLES: Record<ViewId, [string, string]> = {
   pratica: ["প্র্যাকটিক্যাল", "Dopo la teoria"],
   piu: ["আরও", "Altro"],
   nuovo: ["Nuovo listato 2024 (non in uso)", "২০২৪-এর নতুন তালিকা"],
+  trappole: ["Parole trappola", "ফাঁদ-শব্দ কোর্স"],
   piano: ["Piano 16 giorni", "১৬ দিনের প্ল্যান"],
   quiz: ["Pratica (vecchia banca)", "Domande scritte dall'app"],
   vocab: ["Vocabolario", "শব্দভাণ্ডার"],
@@ -126,6 +128,7 @@ export default function App() {
           {view === "pratica" && <Pratica {...props} />}
           {view === "piu" && <Piu {...props} />}
           {view === "nuovo" && <Nuovo2024 {...props} />}
+          {view === "trappole" && <Trappole {...props} />}
           {view === "piano" && <Piano {...props} />}
           {view === "quiz" && <QuizLegacy {...props} />}
           {view === "vocab" && <Vocab {...props} />}

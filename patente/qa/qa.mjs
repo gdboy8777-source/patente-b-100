@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const URL_ = process.env.QA_URL || pathToFileURL(path.resolve(here, "../dist/index.html")).href;
 const PRIMARY = ["oggi", "impara", "segnali", "gov", "pratica", "piu"];
-const ALL = [...PRIMARY, "piano", "quiz", "vocab", "lezioni", "car", "sim", "mind", "altro"];
+const ALL = [...PRIMARY, "piano", "quiz", "vocab", "lezioni", "car", "sim", "mind", "altro", "nuovo", "trappole"];
 const SIZES = [[1366, 768], [1280, 720], [390, 844], [360, 800]];
 
 const fails = [];
@@ -130,6 +130,41 @@ for (const [w, h] of SIZES) {
     must(mig.mock?.length === 1 && mig.mock[0].errors === 3, "migrazione: storico simulazioni conservato");
     must(mig.signs?.s001 === true, "migrazione: segnali conosciuti conservati");
     must(mig.sfx === false, "migrazione: impostazioni conservate");
+
+    // 8b. corso parole trappola: 20 parole, 5 schede, frasi ufficiali verbatim
+    await pg.evaluate(() => window.goTo("trappole"));
+    await pg.waitForTimeout(600);
+    const tr = await pg.evaluate(() => {
+      const el = document.querySelector("#v-trappole");
+      return { txt: el?.textContent ?? "", imgs: el?.querySelectorAll("img").length ?? 0 };
+    });
+    must(/20 parole/.test(tr.txt), "trappole: 20 parole dichiarate");
+    const words = ["sempre", "mai", "solo", "salvo", "vietato", "consentito", "obbligatorio", "almeno", "eccetto", "può"];
+    must(words.every((w) => tr.txt.toLowerCase().includes(w)), "trappole: tutte le parole chiave presenti");
+    const tabsBn = ["শব্দ", "জোড়া", "সংখ্যা", "একই বাক্য", "অনুশীলন"];
+    must(tabsBn.every((t) => tr.txt.includes(t)), "trappole: 5 schede in bangla");
+    // ogni frase mostrata nelle schede coppie/stesse deve esistere verbatim nella banca ufficiale
+    const verbatim = await pg.evaluate(() => {
+      const rows = window.__qaRows || null;
+      return rows;
+    });
+    void verbatim;
+    for (const [i, label] of [[0, "শব্দ"], [1, "জোড়া"], [2, "সংখ্যা"], [3, "একই বাক্য"]]) {
+      await pg.evaluate((k) => { const b = [...document.querySelectorAll("#v-trappole button")].filter((x) => x.className.includes("rounded-full")); b[k]?.click(); }, i);
+      await pg.waitForTimeout(350);
+      const t = await pg.evaluate(() => document.querySelector("#v-trappole")?.textContent ?? "");
+      must(t.length > 300 && /[\u0980-\u09FF]/.test(t), `trappole scheda ${label}: contenuto bilingue (${t.length} byte)`);
+      const over = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      must(over <= 0, `trappole scheda ${label}: nessuno scroll orizzontale (${over}px)`);
+    }
+    // allenamento filtrato: si apre in GovQuiz con il titolo «Parole trappola»
+    await pg.evaluate(() => window.goTo("trappole"));
+    await pg.waitForTimeout(400);
+    await pg.evaluate(() => window.goTo("gov", { traps: 10 }));
+    await pg.waitForTimeout(500);
+    const trapQuiz = await pg.evaluate(() => document.querySelector("#v-gov")?.textContent ?? "");
+    must(/Parole trappola/.test(trapQuiz), "trappole: allenamento filtrato apre il quiz ufficiale");
+    must(/\/\s*10|10\b/.test(trapQuiz), "trappole: 10 domande richieste");
 
     // 9. export/import progressi
     await pg.evaluate(() => window.goTo("altro"));

@@ -23,6 +23,7 @@ export default function GovQuiz({ go }: { go: Go }) {
     if (p.mock) start(buildMock(), true, "Simulazione d'esame · মক পরীক্ষা");
     else if (p.distributed) start(buildMock(), true, "Mock «distribuito» (25 argomenti) · ২৫ টপিক ধরে");
     else if (p.topic) start(practice(Number(p.topic), Number(p.n) || 15), false, `${p.topic}. ${topicName(Number(p.topic)).it}`);
+    else if (p.traps) start(traps(Number(p.traps) || 20), false, "Parole trappola · ফাঁদ-শব্দ");
     else if (p.mode === "topics") setMode("topics");
     else if (p.mode === "mistakes") setMode("mistakes");
     nav.params = {};

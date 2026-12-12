@@ -26,5 +26,10 @@ await run("11-mock-result", 390, 844, async (pg) => {
 await run("12-gov-menu", 390, 844, async (pg) => { await pg.evaluate(() => window.goTo("gov")); });
 await run("13-pratica", 390, 844, async (pg) => { await pg.evaluate(() => window.goTo("pratica")); await pg.getByText("পরীক্ষা ও নিয়ম").click(); });
 await run("14-desktop-segnali", 1366, 768, async (pg) => { await pg.evaluate(() => window.goTo("segnali")); });
+await run("16-trappole-parole", 390, 844, async (pg) => { await pg.evaluate(() => window.goTo("trappole")); await pg.waitForTimeout(500); });
+await run("17-trappole-coppie", 390, 844, async (pg) => { await pg.evaluate(() => window.goTo("trappole")); await pg.waitForTimeout(400); await pg.evaluate(() => { const b=[...document.querySelectorAll("#v-trappole button")].filter(x=>x.className.includes("rounded-full")); b[1]?.click(); }); await pg.waitForTimeout(400); });
+await run("18-trappole-stesse", 390, 844, async (pg) => { await pg.evaluate(() => window.goTo("trappole")); await pg.waitForTimeout(400); await pg.evaluate(() => { const b=[...document.querySelectorAll("#v-trappole button")].filter(x=>x.className.includes("rounded-full")); b[3]?.click(); }); await pg.waitForTimeout(400); });
+await run("19-trappole-desktop", 1366, 768, async (pg) => { await pg.evaluate(() => window.goTo("trappole")); await pg.waitForTimeout(500); });
 await run("15-nuovo", 390, 844, async (pg) => { await pg.evaluate(() => window.goTo("nuovo")); });
-await b.close(); console.log("ok");
+await run("16-trappole-parole", 390, 844, async (pg) => { await pg.evaluate(() => window.goTo("trappole")); await pg.waitForTimeout(500); await pg.evaluate(() => { const b=[...document.querySelectorAll("#v-trappole button")].filter(x=>x.className.includes("rounded-full")); }); });
+await b.close(); console.log("ok")
