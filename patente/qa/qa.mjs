@@ -393,6 +393,137 @@ for (const [w, h] of SIZES) {
     const bar = await pg.evaluate(() => !!document.body.textContent.includes("মাস্টার"));
     must(bar, "maestro: barra «in riproduzione» visibile sulle altre schermate");
 
+    // 10. «Ascolta» sulla domanda ufficiale + «Controlla le risposte» + «Mai viste»
+    await pg.evaluate(() => { document.querySelectorAll("button").forEach((x) => { if (/বাদ দাও/.test(x.textContent || "")) x.click(); }); });
+    await pg.evaluate(() => window.goTo("gov", { mode: "never", n: 10 }));
+    await pg.waitForTimeout(900);
+    const hasListen = await pg.evaluate(() => !!document.querySelector("#v-gov button[title*='Ascolta'], #v-gov button"));
+    const listenBtn = await pg.evaluate(() => [...document.querySelectorAll("#v-gov button")].some((x) => /Ascolta/.test(x.textContent || "")));
+    must(hasListen && listenBtn, "gov: bottone «Ascolta» sulla domanda");
+    // rispondo a tutte e 10 con Vero, poi apro la revisione domanda per domanda
+    await pg.evaluate(async () => {
+      for (let i = 0; i < 10; i++) {
+        const b = [...document.querySelectorAll("#v-gov button")].find((x) => /VERO/.test(x.textContent || ""));
+        if (!b) break;
+        b.click();
+        await new Promise((r) => setTimeout(r, 140));
+      }
+    });
+    await pg.waitForTimeout(400);
+    // chiudo il quiz: tutte le 10 hanno risposta, «Fine» va ai risultati
+    await pg.evaluate(() => {
+      let b = [...document.querySelectorAll("#v-gov button")].find((x) => /Fine/.test(x.textContent || ""));
+      if (b) b.click();
+      setTimeout(() => {
+        const f = [...document.querySelectorAll("#v-gov button")].find((x) => /Finisci/.test(x.textContent || ""));
+        if (f) f.click();
+      }, 250);
+    });
+    await pg.waitForTimeout(1200);
+    const resTxt = await pg.evaluate(() => (document.querySelector("#v-gov")?.textContent || ""));
+    must(/Controlla le risposte/.test(resTxt), "gov: scheda «Controlla le risposte» nei risultati");
+    const opened = await pg.evaluate(async () => {
+      const num = [...document.querySelectorAll("#v-gov button")].filter((x) => /^\d+$/.test((x.textContent || "").trim()));
+      if (!num.length) return false;
+      num[0].click();
+      await new Promise((r) => setTimeout(r, 600));
+      return /Ascolta in italiano/.test(document.querySelector("#v-gov")?.textContent || "");
+    });
+    must(opened, "gov: «Controlla» apre una domanda con «Ascolta in italiano»");
+    // il log delle risposte è salvato (per le statistiche)
+    const logged = await pg.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem("patenteB_v2") || "{}");
+      return Array.isArray(s.log) ? s.log.length : 0;
+    });
+    must(logged >= 10, `store: registro risposte salvato (${logged})`);
+
+    await pg.evaluate(() => window.goTo("gov"));
+    await pg.waitForTimeout(600);
+    const neverBtn = await pg.evaluate(() => [...document.querySelectorAll("#v-gov button")].some((x) => /Domande mai viste/.test(x.textContent || "")));
+    must(neverBtn, "gov: card «Domande mai viste (N)» nel menu");
+    const neverWorks = await pg.evaluate(async () => {
+      const b = [...document.querySelectorAll("#v-gov button")].find((x) => /Domande mai viste/.test(x.textContent || ""));
+      b && b.click();
+      await new Promise((r) => setTimeout(r, 900));
+      const t = document.querySelector("#v-gov")?.textContent || "";
+      return /Domanda 1\/\d+/.test(t) || /VERO/.test(t);
+    });
+    must(neverWorks, "gov: «Domande mai viste» avvia un quiz");
+
+    // 11. statistiche
+    await pg.evaluate(() => window.goTo("stat"));
+    await pg.waitForTimeout(700);
+    const st = await pg.evaluate(() => document.querySelector("#v-stat")?.textContent || "");
+    must(/শেষ ৭ দিন/.test(st) && /দুর্বল টপিক/.test(st) && /মক পরীক্ষা/.test(st), "stat: 7 giorni + argomenti + simulazioni");
+
+    // 12. tema scuro e testo facilitato
+    await pg.evaluate(() => window.goTo("altro"));
+    await pg.waitForTimeout(500);
+    const darkOn = await pg.evaluate(async () => {
+      const b = [...document.querySelectorAll("#v-altro button")].find((x) => /Tema scuro/.test(x.textContent || ""));
+      b && b.click();
+      await new Promise((r) => setTimeout(r, 400));
+      const dark = document.documentElement.getAttribute("data-ui") || "";
+      const bg = getComputedStyle(document.body).backgroundColor;
+      const card = document.querySelector("#v-altro .bg-white, #v-altro [class*='bg-white']");
+      return { dark, bg, card: card ? getComputedStyle(card).backgroundColor : "" };
+    });
+    must(/dark/.test(darkOn.dark), "ui: tema scuro attivo su <html>");
+    must(darkOn.card !== "rgb(255, 255, 255)", `ui: le schede diventano scure (${darkOn.card})`);
+    const easyOn = await pg.evaluate(async () => {
+      const b = [...document.querySelectorAll("#v-altro button")].find((x) => /Testo facilitato/.test(x.textContent || ""));
+      b && b.click();
+      await new Promise((r) => setTimeout(r, 300));
+      return document.documentElement.getAttribute("data-ui") || "";
+    });
+    must(/easy/.test(easyOn), "ui: testo facilitato attivo");
+    await pg.reload();
+    await pg.waitForTimeout(1200);
+    const persistedUi = await pg.evaluate(() => document.documentElement.getAttribute("data-ui") || "");
+    must(/dark/.test(persistedUi) && /easy/.test(persistedUi), "ui: preferenze schermo salvate dopo il ricaricamento");
+    // torno al tema chiaro per le schermate successive
+    await pg.evaluate(() => window.goTo("altro"));
+    await pg.waitForTimeout(400);
+    await pg.evaluate(async () => {
+      for (const re of [/Tema scuro/, /Testo facilitato/]) {
+        const b = [...document.querySelectorAll("#v-altro button")].find((x) => re.test(x.textContent || ""));
+        b && b.click();
+        await new Promise((r) => setTimeout(r, 250));
+      }
+    });
+
+    // 13. incroci
+    await pg.evaluate(() => window.goTo("incroci"));
+    await pg.waitForTimeout(900);
+    const inc = await pg.evaluate(() => {
+      const t = document.querySelector("#v-incroci")?.textContent || "";
+      const img = document.querySelector("#v-incroci img");
+      return { t, img: !!img, src: img ? (img.getAttribute("src") || "").slice(0, 30) : "" };
+    });
+    must(/Chi passa per primo/.test(inc.t), "incroci: schermata aperta");
+    must(inc.img && inc.src.startsWith("data:image/jpeg"), "incroci: figura ufficiale (base64) visibile");
+    const incAns = await pg.evaluate(async () => {
+      const b = [...document.querySelectorAll("#v-incroci button")].find((x) => /Vero · সত্য/.test(x.textContent || ""));
+      b && b.click();
+      await new Promise((r) => setTimeout(r, 400));
+      return document.querySelector("#v-incroci")?.textContent || "";
+    });
+    must(/1\/[3-5]/.test(incAns), "incroci: risposta registrata sulla figura");
+
+    // 14. promemoria
+    await pg.evaluate(() => window.goTo("promemoria"));
+    await pg.waitForTimeout(600);
+    const rem = await pg.evaluate(async () => {
+      const t0 = document.querySelector("#v-promemoria")?.textContent || "";
+      const b = [...document.querySelectorAll("#v-promemoria button")].find((x) => /07:30/.test(x.textContent || ""));
+      b && b.click();
+      await new Promise((r) => setTimeout(r, 400));
+      const s = JSON.parse(localStorage.getItem("patenteB_v2") || "{}");
+      return { t0, alert: s.ui?.alert || "" };
+    });
+    must(/Ricordami di studiare/.test(rem.t0), "promemoria: schermata aperta");
+    must(rem.alert === "07:30", `promemoria: orario salvato (${rem.alert})`);
+
     // 9. export/import progressi
     await pg.evaluate(() => window.goTo("altro"));
     await pg.waitForTimeout(400);

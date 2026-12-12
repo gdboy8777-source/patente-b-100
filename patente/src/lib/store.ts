@@ -32,6 +32,10 @@ export type State = {
   mock: MockRes[];
   verified: Record<string, boolean>; // "official:<id>" letta e capita
   checks: Record<string, { r: number; n: number; last: string }>; // mini-check per regola: giuste, totali, data
+  // «Correggi domanda per domanda»: una riga per ogni risposta data in pratica (non nel mock).
+  log: { id: string; d: string; ok: boolean }[];
+  // Preferenze schermo: tema scuro, testo facilitato (DSA), promemoria di studio.
+  ui: { dark: boolean; easy: boolean; alert: string }; // alert = "HH:MM", "" = spento
 };
 
 export const todayStr = (d = new Date()) => {
@@ -44,7 +48,8 @@ export const addDays = (s: string, n: number) => {
 
 const fresh = (): State => ({
   v: 2, start: todayStr(), tour: false, done: {}, signs: {}, topic: {}, leitner: {},
-  vocab: {}, simDone: {}, carDone: {}, sfx: true, sfxVol: 0.5, wrong: [], mistakes: {}, mock: [], verified: {}, checks: {},
+  vocab: {}, simDone: {}, carDone: {}, sfx: true, sfxVol: 0.5, wrong: [], mistakes: {}, mock: [], verified: {}, checks: {}, log: [],
+  ui: { dark: false, easy: false, alert: "" },
 });
 
 /** Migra lo schema vecchio (patenteB_v1) senza perdere nulla. */
@@ -57,10 +62,14 @@ export function migrate(o: any): State {
     if (o[k] && typeof o[k] === "object") (out as any)[k] = o[k];
   }
   if (Array.isArray(o.wrong)) out.wrong = o.wrong.map(String);
+  if (Array.isArray(o.log)) out.log = o.log.filter((x: any) => x && typeof x.id === "string").slice(-4000);
   if (Array.isArray(o.mock)) out.mock = o.mock.filter((m: any) => m && typeof m.errors === "number").map((m: any) => ({
     date: String(m.date || todayStr()), score: Number(m.score ?? 30 - m.errors), errors: Number(m.errors),
     blank: 0, secs: 0, official: true as const,
   }));
+  if (o.ui && typeof o.ui === "object") {
+    out.ui = { dark: !!o.ui.dark, easy: !!o.ui.easy, alert: typeof o.ui.alert === "string" && /^\d{2}:\d{2}$/.test(o.ui.alert) ? o.ui.alert : "" };
+  }
   if (typeof o.sfx === "boolean") out.sfx = o.sfx;
   if (typeof o.sfxVol === "number") out.sfxVol = o.sfxVol;
   // le domande erano "q0001…": la banca è cambiata, gli id vecchi non esistono più.
@@ -105,6 +114,22 @@ export function importJson(txt: string) {
   persist(); subs.forEach((f) => f());
 }
 export function resetAll() { state = fresh(); persist(); subs.forEach((f) => f()); }
+
+/** Imposta una preferenza schermo (tema / testo facilitato / promemoria). */
+export function setUI(patch: Partial<State["ui"]>) {
+  update((s) => { s.ui = { ...fresh().ui, ...s.ui, ...patch }; });
+}
+
+/** Quante risposte oggi (per il promemoria). */
+export const answeredToday = (s: State) => s.log.filter((x) => x.d === todayStr()).length;
+
+/** Aggiunge una risposta al registro «domanda per domanda» (solo pratica). */
+export function logAnswer(id: string, ok: boolean) {
+  update((s) => {
+    s.log.push({ id, d: todayStr(), ok });
+    if (s.log.length > 4000) s.log = s.log.slice(-4000);
+  });
+}
 
 /** Registra una risposta del mini-check di una regola (r = id regola, ok = giusta). */
 export function recordCheck(r: string, ok: boolean) {

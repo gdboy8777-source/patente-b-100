@@ -7,6 +7,9 @@ import type { Go } from "../lib/nav";
 export default function Piu({ go }: { go: Go }) {
   const s = useStore();
   const items: { v: any; i: string; it: string; bn: string }[] = [
+    { v: "stat", i: "📊", it: "Statistiche", bn: "পরিসংখ্যান: ৭ দিন, দুর্বল টপিক, মক, নিয়ম" },
+    { v: "promemoria", i: "⏰", it: "Promemoria di studio", bn: `রিমাইন্ডার${s.ui.alert ? " · " + s.ui.alert : " · বন্ধ"}` },
+    { v: "incroci", i: "🚦", it: "Incroci animati", bn: "৫৬টি সরকারি ছবি — কে আগে যাবে?" },
     { v: "maestro", i: "🎧", it: "Il maestro — audio in bangla", bn: "মাস্টারের কণ্ঠ: ৪টা অডিও পাঠ" },
     { v: "trappole", i: "🪤", it: "Corso parole trappola", bn: "ফাঁদ-শব্দ কোর্স: sempre / mai / solo / salvo" },
     { v: "piano", i: "🗓", it: "Piano 16 giorni", bn: "১৬ দিনের প্ল্যান (পুরনো রুটিন)" },

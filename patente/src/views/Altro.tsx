@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { EXAM, SOURCES } from "../data/core";
-import { exportJson, importJson, resetAll, useStore } from "../lib/store";
+import { exportJson, importJson, resetAll, setUI, useStore } from "../lib/store";
 import { SFX_NAMES, setSfx, sfx } from "../lib/sfx";
 import { Bi, Btn, Card, Note } from "../lib/ui";
 import type { Go } from "../lib/nav";
@@ -33,6 +33,28 @@ export default function Altro({ go }: { go: Go }) {
           </button>
         ))}
       </div>
+      <Card>
+        <Bi it="Schermo" bn="স্ক্রিন সেটিংস" />
+        {[
+          { k: "dark" as const, it: "Tema scuro", bn: "ডার্ক থিম (রাতে চোখের আরাম)", v: s.ui.dark },
+          { k: "easy" as const, it: "Testo facilitato (DSA)", bn: "সহজ পড়া: বড় ফাঁক, কম ঘন লেখা", v: s.ui.easy },
+        ].map((x) => (
+          <button key={x.k} onClick={() => setUI({ [x.k]: !x.v })}
+            className={`press mt-2 w-full flex items-center gap-3 min-h-[52px] rounded-[14px] border px-3 ${x.v ? "bg-[#eaf7f1] border-[#bfe9d5]" : "bg-[#f6f9f8] border-[#e8f2ee]"}`}>
+            <span className="flex-1 text-left">
+              <span className="block font-[Outfit,ui-sans-serif] text-[13.5px] font-semibold text-[#0b1a24]">{x.it}</span>
+              <span className="block text-[12px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif] leading-tight">{x.bn}</span>
+            </span>
+            <span className={`relative w-[46px] h-[27px] rounded-full transition-colors ${x.v ? "bg-[#12a37c]" : "bg-[#cfded8]"}`}>
+              <span className={`absolute top-[3px] w-[21px] h-[21px] rounded-full bg-white shadow transition-all ${x.v ? "left-[22px]" : "left-[3px]"}`} />
+            </span>
+          </button>
+        ))}
+        <div className="grid grid-cols-2 gap-2 mt-2">
+          <Btn kind="sec" onClick={() => go("stat")}>📊 Statistiche</Btn>
+          <Btn kind="sec" onClick={() => go("promemoria")}>⏰ রিমাইন্ডার</Btn>
+        </div>
+      </Card>
       <Card>
         <Bi it="Impostazioni suoni" bn="সাউন্ড সেটিংস" />
         <button onClick={() => { const v = !s.sfx; setSfx(v); if (v) sfx("sfx_notify"); }} className={`press mt-2 w-full flex items-center gap-3 min-h-[52px] rounded-[14px] border px-3 ${s.sfx ? "bg-[#eaf7f1] border-[#bfe9d5]" : "bg-[#f6f9f8] border-[#e8f2ee]"}`}>

@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { official, figSrc, type OffQ, OFFICIAL_META } from "../lib/official";
-import { buildMock, practice, smart, traps, due, wrongOnly, withFigure } from "../lib/bank";
-import { recordAnswer, todayStr, update, useStore } from "../lib/store";
+import { buildMock, practice, smart, traps, due, wrongOnly, withFigure, neverSeen, neverSeenCount } from "../lib/bank";
+import { logAnswer, recordAnswer, todayStr, update, useStore } from "../lib/store";
 import { TOPICS, topicName } from "../data/core";
 import { WORDS, TOPIC_BN } from "../data/words";
 import { nav } from "../lib/nav";
-import { sfx } from "../lib/sfx";
+import { sfx, speak } from "../lib/sfx";
+
 import { Btn, Card, Label, Modal, Note, rateColor } from "../lib/ui";
 import type { Go } from "../lib/nav";
 
@@ -24,6 +25,7 @@ export default function GovQuiz({ go }: { go: Go }) {
     else if (p.distributed) start(buildMock(), true, "Mock «distribuito» (25 argomenti) · ২৫ টপিক ধরে");
     else if (p.topic) start(practice(Number(p.topic), Number(p.n) || 15), false, `${p.topic}. ${topicName(Number(p.topic)).it}`);
     else if (p.traps) start(traps(Number(p.traps) || 20), false, "Parole trappola · ফাঁদ-শব্দ");
+    else if (p.mode === "never") start(neverSeen(Number(p.n) || 20), false, "Domande mai viste · নতুন প্রশ্ন");
     else if (p.mode === "topics") setMode("topics");
     else if (p.mode === "mistakes") setMode("mistakes");
     nav.params = {};
@@ -111,6 +113,7 @@ export default function GovQuiz({ go }: { go: Go }) {
         <div className="grid grid-cols-2 gap-2">
           <Btn kind="sec" onClick={() => start(traps(20), false, "Parole trappola")}>Parole trappola</Btn>
           <Btn kind="sec" onClick={() => start(withFigure(20), false, "Domande con figura")}>Con figura</Btn>
+          <Btn kind="sec" onClick={() => { const q = neverSeen(20); if (q.length) start(q, false, "Domande mai viste · নতুন প্রশ্ন"); }}>Mai viste ({neverSeenCount()})</Btn>
         </div>
       </Card>
     </div>
@@ -171,6 +174,7 @@ export default function GovQuiz({ go }: { go: Go }) {
           { t: "Quaderno errori", b: `ভুলের খাতা · ${s.wrong.length}`, i: "📕", f: () => setMode("mistakes") },
           { t: "Drill intelligente", b: "দুর্বল জায়গা আগে", i: "🧠", f: () => start(smart(20), false, "Drill intelligente") },
           { t: "Parole trappola", b: "sempre / mai / solo", i: "🪤", f: () => start(traps(20), false, "Parole trappola") },
+          { t: "Domande mai viste", b: `যেগুলো এখনো আসেনি · ${neverSeenCount()}`, i: "🌱", f: () => start(neverSeen(20), false, "Domande mai viste · নতুন প্রশ্ন") },
         ].map((x) => (
           <button key={x.t} onClick={x.f} className="press text-left bg-white rounded-[18px] border border-[#dcebe7] card-elev p-3 min-h-[92px]">
             <div className="text-[18px] leading-none">{x.i}</div>
@@ -238,6 +242,7 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
   const ansRef = useRef(ans); ansRef.current = ans;
   const finRef = useRef(false);
   const [res, setRes] = useState<{ errors: number; blank: number; score: number } | null>(null);
+  const [focus, setFocus] = useState<number | null>(null);
 
   const finish = () => {
     if (finRef.current) return;
@@ -268,6 +273,7 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
 
   const pick = (v: boolean) => {
     const a = ans.slice(); a[i] = v; setAns(a);
+    if (!mock) logAnswer(qs[i].id, v === qs[i].a);
     sfx("sfx_tap"); if (!mock && i < N - 1) setTimeout(() => setI(i + 1), 260);
   };
 
@@ -317,6 +323,36 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
             </div>
           </Card>
         )}
+
+        <Card>
+          <Label it="Controlla le risposte" bn="প্রতিটা প্রশ্ন আলাদা করে দেখো" />
+          <div className="mt-1 grid grid-cols-5 gap-1.5">
+            {qs.map((qq, k) => {
+              const ok = ans[k] === qq.a;
+              return (
+                <button key={qq.id} onClick={() => setFocus(k)}
+                  className={`press min-h-[34px] rounded-[9px] text-[11.5px] font-bold tnum ${focus === k ? "ring-2 ring-[#0b6b52] ring-offset-1" : ""}`}
+                  style={{ background: ans[k] === null ? "#eef5f2" : ok ? "#a9e3c8" : "#f6c3c9" }}>{k + 1}</button>
+              );
+            })}
+          </div>
+          {focus !== null && (() => {
+            const qq = qs[focus];
+            return (
+              <div className="mt-2 rounded-[12px] border border-[#eef5f2] p-2">
+                <div className="flex items-center gap-2 text-[10px] text-[#8ba3ad] tnum">
+                  <span>#{qq.id} · {qq.t}. {topicName(qq.t).it}</span>
+                  <span className={`ml-auto font-bold ${ans[focus] === qq.a ? "text-[#0b6b52]" : "text-[#c0353f]"}`}>
+                    {ans[focus] === null ? "—" : ans[focus] ? "VERO" : "FALSO"} / {qq.a ? "VERO" : "FALSO"}
+                  </span>
+                </div>
+                {qq.f >= 0 && <img src={figSrc(qq.f)} alt="figura ufficiale" className="h-20 object-contain my-1" />}
+                <div className="text-[12.5px] leading-[1.45] text-[#0b1a24]">{qq.q}</div>
+                <button onClick={() => speak(qq.q, "it-IT")} className="press mt-1 text-[10.5px] font-semibold text-[#0b6b52]">🔊 Ascolta in italiano</button>
+              </div>
+            );
+          })()}
+        </Card>
 
         <div className="grid grid-cols-2 gap-2">
           <Btn onClick={onExit}>Menu quiz · মেনু</Btn>
@@ -378,7 +414,9 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
         <div className="flex items-center gap-2 mb-2">
           <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8ba3ad]">{q.f >= 0 ? "Figura ufficiale" : "Affermazione"}</span>
           <span className="text-[10px] text-[#8ba3ad] tnum">#{q.id}</span>
-          <button onClick={() => setGloss(!gloss)} className={`press ml-auto text-[10.5px] font-semibold rounded-full px-2 py-0.5 border ${gloss ? "bg-[#eaf7f1] border-[#bfe9d5] text-[#0b6b52]" : "bg-white border-[#dcebe7] text-[#8ba3ad]"}`}>বাংলা শব্দ</button>
+          <button onClick={() => speak(q.q, "it-IT")} aria-label="Ascolta la domanda in italiano"
+            className="press text-[10.5px] font-semibold rounded-full px-2 py-0.5 border bg-white border-[#dcebe7] text-[#0b6b52] ml-auto">🔊 Ascolta</button>
+          <button onClick={() => setGloss(!gloss)} className={`press text-[10.5px] font-semibold rounded-full px-2 py-0.5 border ${gloss ? "bg-[#eaf7f1] border-[#bfe9d5] text-[#0b6b52]" : "bg-white border-[#dcebe7] text-[#8ba3ad]"}`}>বাংলা শব্দ</button>
         </div>
         <div className="font-[Outfit,ui-sans-serif] text-[19px] font-semibold leading-[1.42] tracking-[-0.015em] text-[#0b1a24]">
           {gloss ? <Gloss q={q.q} /> : q.q}

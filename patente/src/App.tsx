@@ -18,6 +18,9 @@ import Mind from "./views/Mind";
 import Altro from "./views/Altro";
 import Lezioni from "./views/Lezioni";
 import Nuovo2024 from "./views/Nuovo2024";
+import Stat from "./views/Stat";
+import Reminder from "./views/Reminder";
+import Incroci from "./views/Incroci";
 import Trappole from "./views/Trappole";
 import Maestro, { MaestroBar } from "./views/Maestro";
 import Coach from "./components/Coach";
@@ -50,6 +53,9 @@ const TITLES: Record<ViewId, [string, string]> = {
   sim: ["Simulazione 3D", "সিমুলেশন"],
   mind: ["Mappa mentale", "মাইন্ড ম্যাপ"],
   altro: ["Impostazioni e fonti", "সেটিংস ও সূত্র"],
+  stat: ["Statistiche", "পরিসংখ্যান"],
+  promemoria: ["Promemoria", "রিমাইন্ডার"],
+  incroci: ["Incroci", "মোড়ে আগে যাওয়া"],
 };
 
 const Icon = ({ n, on }: { n: string; on: boolean }) => {
@@ -84,6 +90,13 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
   useEffect(() => { (window as any).goTo = go; });
+  // tema scuro / testo facilitato: due attributi su <html>, nessun re-render delle viste
+  useEffect(() => {
+    const el = document.documentElement;
+    el.setAttribute("data-ui", [s.ui.dark ? "dark" : "", s.ui.easy ? "easy" : ""].filter(Boolean).join(" "));
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", s.ui.dark ? "#0a1519" : "#0b3d30");
+  }, [s.ui.dark, s.ui.easy]);
   useEffect(() => {
     const b = document.getElementById("boot");
     if (b) { b.style.opacity = "0"; setTimeout(() => b.remove(), 500); }
@@ -140,6 +153,9 @@ export default function App() {
           {view === "mind" && <Mind {...props} />}
           {view === "lezioni" && <Lezioni {...props} />}
           {view === "altro" && <Altro {...props} />}
+          {view === "stat" && <Stat {...props} />}
+          {view === "promemoria" && <Reminder {...props} />}
+          {view === "incroci" && <Incroci {...props} />}
         </section>
         {view !== "oggi" && view !== "gov" && view !== "impara" && (
           <div className="mt-3.5"><Coach where={view} go={go} compact /></div>

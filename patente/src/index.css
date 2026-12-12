@@ -102,3 +102,84 @@ body { padding-bottom: 96px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Tema scuro e «testo facilitato» (DSA).
+   Attivi con <html data-ui="dark easy">: scritte in basso, così
+   il resto del codice resta invariato e si può tornare indietro.
+   ───────────────────────────────────────────────────────────── */
+html[data-ui~="easy"] body,
+html[data-ui~="easy"] button,
+html[data-ui~="easy"] input,
+html[data-ui~="easy"] select { letter-spacing: 0 !important; word-spacing: 0.09em; line-height: 1.72 !important; }
+html[data-ui~="easy"] p, html[data-ui~="easy"] li, html[data-ui~="easy"] span { line-height: 1.7 !important; }
+html[data-ui~="easy"] .tnum { font-variant-numeric: normal; }
+
+html[data-ui~="dark"] { color-scheme: dark; }
+html[data-ui~="dark"] body {
+  background: radial-gradient(1200px 600px at 10% -10%, #10302a 0%, rgba(16, 48, 42, 0) 55%),
+              radial-gradient(900px 500px at 100% 0%, #14243b 0%, rgba(20, 36, 59, 0) 50%),
+              #0a1519;
+  color: #e7f1ee;
+}
+html[data-ui~="dark"] .card-elev { box-shadow: 0 1px 2px rgba(0,0,0,.5), 0 16px 34px -22px rgba(0,0,0,.9); }
+html[data-ui~="dark"] .glass { background: rgba(12, 26, 30, .78); }
+html[data-ui~="dark"] ::-webkit-scrollbar-thumb { background: #2c4249; background-clip: content-box; }
+
+/* superfici chiare → scure */
+html[data-ui~="dark"] .bg-white,
+html[data-ui~="dark"] [class*="bg-white"] { background-color: #12232a !important; }
+html[data-ui~="dark"] .bg-\[\#f2f7f5\],
+html[data-ui~="dark"] [class*="bg-[#f7fbf9]"],
+html[data-ui~="dark"] [class*="bg-[#f6f9f8]"],
+html[data-ui~="dark"] [class*="bg-[#f4fbf8]"],
+html[data-ui~="dark"] [class*="bg-[#eef6f2]"],
+html[data-ui~="dark"] [class*="bg-[#eaf7f1]"],
+html[data-ui~="dark"] [class*="bg-[#eef5f2]"],
+html[data-ui~="dark"] [class*="bg-[#e8f2ee]"],
+html[data-ui~="dark"] [class*="bg-[#eaf6f0]"],
+html[data-ui~="dark"] [class*="bg-[#fdf5f5]"],
+html[data-ui~="dark"] [class*="bg-[#f2e0ab]"] { background-color: #16292f !important; }
+html[data-ui~="dark"] [class*="bg-[#f6d3d5]"],
+html[data-ui~="dark"] [class*="bg-[#ffe7e8]"] { background-color: #3a1f22 !important; }
+
+/* bordi chiari → scuri */
+html[data-ui~="dark"] .border-\[\#dcebe7\],
+html[data-ui~="dark"] [class*="border-[#e"] ,
+html[data-ui~="dark"] [class*="border-[#d"],
+html[data-ui~="dark"] [class*="border-[#c"] { border-color: #26404a !important; }
+
+/* testi scuri → chiari */
+html[data-ui~="dark"] .text-\[\#0b1a24\],
+html[data-ui~="dark"] [class*="text-[#0b1a24]"],
+html[data-ui~="dark"] [class*="text-[#111"],
+html[data-ui~="dark"] [class*="text-slate-9"] { color: #eaf4f1 !important; }
+html[data-ui~="dark"] .text-\[\#24384a\],
+html[data-ui~="dark"] [class*="text-[#24384a]"],
+html[data-ui~="dark"] [class*="text-[#1f3"],
+html[data-ui~="dark"] [class*="text-[#334"],
+html[data-ui~="dark"] [class*="text-[#4a6172]"],
+html[data-ui~="dark"] [class*="text-[#4a5"],
+html[data-ui~="dark"] [class*="text-slate-7"] { color: #cfe2dc !important; }
+html[data-ui~="dark"] [class*="text-[#6b7f8d]"],
+html[data-ui~="dark"] [class*="text-[#8ba3ad]"],
+html[data-ui~="dark"] [class*="text-[#b6c8cf]"],
+html[data-ui~="dark"] [class*="text-slate-5"],
+html[data-ui~="dark"] [class*="text-slate-6"] { color: #9fb9b2 !important; }
+html[data-ui~="dark"] [class*="text-[#0b6b52]"],
+html[data-ui~="dark"] [class*="text-[#12a37c]"],
+html[data-ui~="dark"] [class*="text-[#0e7a5c]"] { color: #6fe3b6 !important; }
+html[data-ui~="dark"] [class*="text-[#c0353f]"],
+html[data-ui~="dark"] [class*="text-[#e0454f]"] { color: #ff8b90 !important; }
+html[data-ui~="dark"] [class*="text-[#2f6dbd]"] { color: #8fb9f5 !important; }
+html[data-ui~="dark"] [class*="text-[#8a6d12]"], html[data-ui~="dark"] [class*="text-[#a4761d]"] { color: #f0c86a !important; }
+/* avvisi gialli (#fff8e6 / #fff9ec …) → ambra scura con testo crema */
+html[data-ui~="dark"] [class*="bg-[#fff"],
+html[data-ui~="dark"] [class*="bg-[#fdf7"],
+html[data-ui~="dark"] [class*="bg-[#fffa"] { background-color: #33291a !important; }
+html[data-ui~="dark"] [class*="text-[#7a5a10]"],
+html[data-ui~="dark"] [class*="text-[#6b5a22]"],
+html[data-ui~="dark"] [class*="text-[#6b5220]"],
+html[data-ui~="dark"] [class*="text-[#8a7332]"],
+html[data-ui~="dark"] [class*="text-[#8a6d12]"] { color: #f2d79a !important; }
+html[data-ui~="dark"] input, html[data-ui~="dark"] select, html[data-ui~="dark"] textarea { background-color: #16292f; color: #eaf4f1; }

@@ -61,3 +61,19 @@ export function smart(n = 20): OffQ[] {
   };
   return all.slice().sort((a, b) => score(b) - score(a)).slice(0, n);
 }
+
+/** «Domande mai viste»: quelle che non hanno mai avuto un tentativo (idea dall'app di riferimento). */
+export function neverSeen(n = 20): OffQ[] {
+  const s = getState();
+  const seen = new Set(Object.keys(s.leitner).filter((k) => k.startsWith("q:")).map((k) => k.slice(2)));
+  Object.keys(s.mistakes).forEach((id) => seen.add(id));
+  return shuffle(official().filter((q) => !seen.has(q.id))).slice(0, n);
+}
+
+/** Quante affermazioni non sono mai state viste (per mostrarlo nel menu). */
+export function neverSeenCount(): number {
+  const s = getState();
+  const seen = new Set(Object.keys(s.leitner).filter((k) => k.startsWith("q:")).map((k) => k.slice(2)));
+  Object.keys(s.mistakes).forEach((id) => seen.add(id));
+  return official().filter((q) => !seen.has(q.id)).length;
+}

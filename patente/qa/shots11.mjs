@@ -1,0 +1,38 @@
+import { chromium } from "playwright";
+import { pathToFileURL } from "node:url";
+const b = await chromium.launch({ args:["--no-sandbox"] });
+const pg = await b.newPage({ viewport:{width:390,height:844}, deviceScaleFactor:2 });
+await pg.goto(pathToFileURL("/tmp/repo/patente/dist/index.html").href);
+await pg.waitForTimeout(900);
+await pg.evaluate(()=>{ document.querySelectorAll("button").forEach(x=>{ if(/বাদ দাও/.test(x.textContent||"")) x.click(); }); });
+// stats con un po' di dati
+await pg.evaluate(()=>window.goTo("gov",{mode:"never",n:10}));
+await pg.waitForTimeout(700);
+await pg.evaluate(async()=>{for(let i=0;i<10;i++){const x=[...document.querySelectorAll("#v-gov button")].filter(b=>/^(VERO|FALSO)/.test((b.textContent||"").trim())); const pick=x[i%2]; if(!pick) break; pick.click(); await new Promise(r=>setTimeout(r,130));}});
+await pg.evaluate(()=>{const f=[...document.querySelectorAll("#v-gov button")].find(x=>/Fine/.test(x.textContent||"")); f&&f.click(); setTimeout(()=>{const g=[...document.querySelectorAll("#v-gov button")].find(x=>/Finisci/.test(x.textContent||"")); g&&g.click();},250);});
+await pg.waitForTimeout(1000);
+await pg.evaluate(()=>window.scrollTo(0,0));
+await pg.screenshot({ path:"/home/user/qa-shots/36-risultati-controlla.png" });
+await pg.evaluate(()=>window.goTo("stat"));
+await pg.waitForTimeout(800);
+await pg.screenshot({ path:"/home/user/qa-shots/37-statistiche.png" });
+await pg.evaluate(()=>window.goTo("incroci"));
+await pg.waitForTimeout(1000);
+await pg.screenshot({ path:"/home/user/qa-shots/38-incroci.png" });
+await pg.evaluate(()=>window.goTo("promemoria"));
+await pg.waitForTimeout(700);
+await pg.screenshot({ path:"/home/user/qa-shots/39-promemoria.png" });
+await pg.evaluate(()=>window.goTo("altro"));
+await pg.waitForTimeout(600);
+await pg.screenshot({ path:"/home/user/qa-shots/40-impostazioni-schermo.png" });
+// tema scuro su 3 schermate
+await pg.evaluate(async()=>{const b=[...document.querySelectorAll("#v-altro button")].find(x=>/Tema scuro/.test(x.textContent||"")); b&&b.click();});
+await pg.waitForTimeout(500);
+await pg.screenshot({ path:"/home/user/qa-shots/41-scuro-altro.png" });
+await pg.evaluate(()=>window.goTo("stat")); await pg.waitForTimeout(700);
+await pg.screenshot({ path:"/home/user/qa-shots/42-scuro-statistiche.png" });
+await pg.evaluate(()=>window.goTo("oggi")); await pg.waitForTimeout(800);
+await pg.screenshot({ path:"/home/user/qa-shots/43-scuro-oggi.png" });
+await pg.evaluate(()=>window.goTo("gov")); await pg.waitForTimeout(800);
+await pg.screenshot({ path:"/home/user/qa-shots/44-scuro-quiz.png" });
+await b.close(); console.log("ok");
