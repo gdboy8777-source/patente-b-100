@@ -18,12 +18,13 @@ import { Q16 } from "../data/q16";
 import { Q17 } from "../data/q17";
 import { Q18 } from "../data/q18";
 import { Q19 } from "../data/q19";
+import { Q20 } from "../data/q20";
 
 export type Question = { id: string; t: number; q: string; bn: string; a: boolean; ref: string; why: string; bnWhy: string };
 
 export const QUESTIONS: Question[] = (() => {
   const out: Question[] = []; let t = 0; let n = 1;
-  for (const raw of [Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19].join("\n").split("\n")) {
+  for (const raw of [Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20].join("\n").split("\n")) {
     const l = raw.trim(); if (!l) continue;
     if (l.startsWith("## ")) { t = parseInt(l.slice(3), 10); continue; }
     const p = l.split("|"); if (p.length < 5) continue;
