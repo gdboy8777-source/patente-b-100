@@ -2,22 +2,22 @@
 // Il numero dopo ## è l'argomento UFFICIALE (1–25 del listato ministeriale A-B).
 export const Q4 = `
 ## 4
-1|I segnali di obbligo hanno forma circolare con fondo blu.|বাধ্যতামূলক সাইন গোল, নীল জমি।|Reg. art. 104.|নীল গোল = করতেই হবে।
-0|I segnali di obbligo hanno forma triangolare con fondo blu.|বাধ্যতামূলক সাইন নীল ত্রিভুজ।|Sono circolari.|ত্রিভুজ হল বিপদ সাইন।
-1|Il segnale di direzione obbligatoria a destra obbliga a svoltare a destra.|ডানে যাওয়া বাধ্যতামূলক সাইনে ডানে ঘুরতেই হবে।|Segnali di obbligo.|সোজা বা বামে যাওয়া যাবে না।
-1|Il segnale di passaggio obbligatorio a sinistra impone di passare a sinistra dell'ostacolo.|বাম দিক দিয়ে যাওয়ার সাইনে বাধার বাম পাশ দিয়ে যেতে হয়।|Segnali di obbligo.|বাধাটা সাইনের তীরের উল্টো দিকে।
-1|Il segnale di rotatoria obbliga a circolare in senso antiorario.|রাউন্ডঅ্যাবাউট সাইন ঘড়ির উল্টো দিকে ঘুরতে বলে।|Art. 145 CdS.|ঘড়ির কাঁটার উল্টো দিকে।
-0|Il segnale di velocità minima consente di rallentare quando si vuole.|সর্বনিম্ন গতির সাইনে ইচ্ছেমতো ধীরে যাওয়া যায়।|Obbliga a tenere almeno quella velocità.|সাইনে দেওয়া গতির নিচে যাওয়া যায় না।
-1|La pista ciclabile è riservata ai velocipedi.|সাইকেল লেন শুধু সাইকেলের জন্য।|Segnali di obbligo.|অন্য গাড়ি ঢুকলে জরিমানা।
-0|Il segnale di percorso pedonale consente il transito dei ciclomotori.|পথচারীর পথে ছোট মোটরবাইক যেতে পারে।|Riservato ai pedoni.|শুধু পথচারীর পথ।
-1|Il segnale di catene da neve obbligatorie impone di montare le catene o avere pneumatici invernali.|চেইন বাধ্যতামূলক সাইনে চেইন বা শীতের টায়ার লাগাতে হয়।|Art. 6 CdS.|না থাকলে ওই রাস্তায় যাওয়া যাবে না।
-0|La velocità consigliata sul quadrato blu è un obbligo.|নীল বর্গের পরামর্শ-গতি মানা বাধ্যতামূলক।|È un consiglio.|এটা পরামর্শ। বাধ্যতা নয়, তবে মানা ভালো।
-1|Il segnale di fine obbligo annulla l'obbligo precedente.|শেষ সাইন আগের বাধ্যবাধকতা বাতিল করে।|Segnali di obbligo.|কিছু সাইন "fine" দিয়ে শেষ হয়।
-0|Con il segnale di direzione obbligatoria dritto posso svoltare a destra se la strada è libera.|সোজা যাওয়ার বাধ্যতায় রাস্তা ফাঁকা হলে ডানে ঘোরা যায়।|Non si può.|সাইন যা বলে, সেটাই।
-1|Il segnale di strada riservata ai veicoli a motore vieta il transito delle biciclette.|মোটরযানের রাস্তায় সাইকেল যেতে পারে না।|Segnali di obbligo/indicazione.|এটা সাইকেল ও পথচারীর জন্য নিষিদ্ধ।
-1|La corsia riservata agli autobus non può essere usata dagli altri veicoli (salvo eccezioni indicate).|বাস লেন অন্য গাড়ি ব্যবহার করতে পারে না (ব্যতিক্রম লেখা থাকলে ছাড়া)।|Corsia riservata.|ঢুকলে জরিমানা।
-0|Il segnale di direzioni consentite a destra e a sinistra permette di andare dritto.|ডানে-বামে যাওয়া সাইনে সোজা যাওয়া যায়।|Solo destra e sinistra.|সোজা যাওয়া নিষিদ্ধ।
-0|Il passaggio obbligatorio vale solo di notte.|বাধ্যতামূলক পথ শুধু রাতে প্রযোজ্য।|Vale sempre.|সবসময় প্রযোজ্য।
+1|I segnali di obbligo hanno forma circolare con fondo blu.|বাধ্যতামূলক সাইন গোল, নীল জমি।|Reg. art. 104.|বাধ্যতামূলক সাইন গোল আকৃতির, নীল পটভূমি, সাদা প্রতীক। গোল-নীল দেখলেই বুঝবে এটি ‘এটা করতেই হবে’ ধরনের নির্দেশ। লাল বর্ডার থাকলে সেটি নিষেধ, নীল গোল মানে বাধ্যতামূলক।
+0|I segnali di obbligo hanno forma triangolare con fondo blu.|বাধ্যতামূলক সাইন নীল ত্রিভুজ।|Sono circolari.|বাধ্যতামূলক সাইনের আকৃতি গোল, ত্রিভুজ নয়—ত্রিভুজ হলো বিপদ সংকেত। তাই ‘ত্রিভুজাকার নীল’ বলা ভুল; আকৃতি গুলিয়ে ফেললে পরীক্ষায় এমন প্রশ্নেই ফাঁদ থাকে।
+1|Il segnale di direzione obbligatoria a destra obbliga a svoltare a destra.|ডানে যাওয়া বাধ্যতামূলক সাইনে ডানে ঘুরতেই হবে।|Segnali di obbligo.|‘ডানে যাওয়ার বাধ্যতামূলক দিক’ সাইন মানে ওই মোড়ে ডানে ঘোরার ছাড়া উপায় নেই। বাঁয়ে বা সোজা যাওয়া নিষেধ, ভুল দিকে গেলে জরিমানা ও দুর্ঘটনার ঝুঁকি।
+1|Il segnale di passaggio obbligatorio a sinistra impone di passare a sinistra dell'ostacolo.|বাম দিক দিয়ে যাওয়ার সাইনে বাধার বাম পাশ দিয়ে যেতে হয়।|Segnali di obbligo.|‘বাম দিক দিয়ে যাওয়ার বাধ্যতামূলক পথ’ মানে সামনের বাধা (যেমন রাস্তার কাজ, দ্বীপ) বাঁ দিক থেকে পাশ কাটাতে হবে। ডান দিক দিয়ে গেলে বাধায় ধাক্কা লাগতে পারে।
+1|Il segnale di rotatoria obbliga a circolare in senso antiorario.|রাউন্ডঅ্যাবাউট সাইন ঘড়ির উল্টো দিকে ঘুরতে বলে।|Art. 145 CdS.|গোলচত্বরের (rotatoria) সাইন মানে ঘুরতে হবে ঘড়ির কাঁটার উল্টো দিকে (antiorario), অর্থাৎ ডান দিক থেকে ঢুকে বাঁ দিকে ঘুরে যাওয়া। ইতালিতে গোলচত্বরের দিক এই নিয়মেই।
+0|Il segnale di velocità minima consente di rallentare quando si vuole.|সর্বনিম্ন গতির সাইনে ইচ্ছেমতো ধীরে যাওয়া যায়।|Obbliga a tenere almeno quella velocità.|‘সর্বনিম্ন গতি’ সাইন মানে এর চেয়ে ধীরে চলা নিষেধ—খুব ধীর গাড়ি ট্রাফিক আটকে দেয় ও দুর্ঘটনার কারণ হয়। ইচ্ছেমতো গতি কমানো এই সাইনের পরিপন্থী।
+1|La pista ciclabile è riservata ai velocipedi.|সাইকেল লেন শুধু সাইকেলের জন্য।|Segnali di obbligo.|সাইকেল-লেন সাইন মানে ওই পথ শুধু সাইকেলের জন্য সংরক্ষিত। গাড়ি বা মোপেড সেখানে ঢুকতে পারবে না, পার্ক করাও যাবে না—পথচারীরাও নয়, যদি না আলাদা অনুমতি থাকে।
+0|Il segnale di percorso pedonale consente il transito dei ciclomotori.|পথচারীর পথে ছোট মোটরবাইক যেতে পারে।|Riservato ai pedoni.|পথচারী পথের সাইন মানে শুধু পথচারীর চলার জায়গা। সাইক্লোমোটর (মোপেড) বা গাড়ি সেখানে ঢুকতে পারে না; সাইকেলও সাধারণত নয়, যদি না আলাদা সাইনে অনুমতি থাকে।
+1|Il segnale di catene da neve obbligatorie impone di montare le catene o avere pneumatici invernali.|চেইন বাধ্যতামূলক সাইনে চেইন বা শীতের টায়ার লাগাতে হয়।|Art. 6 CdS.|‘স্নো-চেইন বাধ্যতামূলক’ সাইন মানে হয় চেইন লাগাও, নয়তো শীতকালীন (M+S) টায়ার থাকতে হবে। শুধু চার-চাকা চালিত গাড়ি থাকলেই ছাড় পাওয়া যায় না; শর্ত না মানলে পুলিশ আটকাতে পারে।
+0|La velocità consigliata sul quadrato blu è un obbligo.|নীল বর্গের পরামর্শ-গতি মানা বাধ্যতামূলক।|È un consiglio.|নীল চতুর্ভুজের ‘প্রস্তাবিত গতি’ (velocità consigliata) একটি পরামর্শ, বাধ্যবাধকতা নয়—আদর্শ আবহাওয়ায় এই গতিতে চললে আরামদায়ক ও নিরাপদ। তবে রাস্তার অবস্থা খারাপ হলে কমাতে হবে।
+1|Il segnale di fine obbligo annulla l'obbligo precedente.|শেষ সাইন আগের বাধ্যবাধকতা বাতিল করে।|Segnali di obbligo.|‘বাধ্যতামূলক নির্দেশ শেষ’ সাইন আগের বাধ্যতামূলক নির্দেশ (যেমন ডানে ঘোরো, সর্বনিম্ন গতি) বাতিল করে দেয়। এরপর সাধারণ নিয়ম প্রযোজ্য হয়; তাই পুরনো নির্দেশ আর মানতে হয় না।
+0|Con il segnale di direzione obbligatoria dritto posso svoltare a destra se la strada è libera.|সোজা যাওয়ার বাধ্যতায় রাস্তা ফাঁকা হলে ডানে ঘোরা যায়।|Non si può.|‘সোজা যাওয়ার বাধ্যতামূলক দিক’ সাইনে শুধু সোজা যাওয়ার অনুমতি; রাস্তা ফাঁকা থাকলেও ডানে বা বাঁয়ে ঘোরা যাবে না। ভুল দিকে গেলে জরিমানা হয়।
+1|Il segnale di strada riservata ai veicoli a motore vieta il transito delle biciclette.|মোটরযানের রাস্তায় সাইকেল যেতে পারে না।|Segnali di obbligo/indicazione.|‘শুধু মোটরযানের জন্য সংরক্ষিত রাস্তা’ (যেমন সুপারস্ট্রাডা) সাইনে সাইকেল, মোপেড ও পথচারীর প্রবেশ নিষেধ—কারণ সেখানে গতি বেশি ও নিরাপত্তা কম। তাই কথাটা সত্য।
+1|La corsia riservata agli autobus non può essere usata dagli altri veicoli (salvo eccezioni indicate).|বাস লেন অন্য গাড়ি ব্যবহার করতে পারে না (ব্যতিক্রম লেখা থাকলে ছাড়া)।|Corsia riservata.|বাস-লেন (corsia riservata) শুধু নির্দিষ্ট গণপরিবহন ও অনুমতিপ্রাপ্ত যানের জন্য; সাধারণ গাড়ি ওই লেনে চলতে বা পার্ক করতে পারে না। ব্যতিক্রম থাকলে সাইনে লেখা থাকে।
+0|Il segnale di direzioni consentite a destra e a sinistra permette di andare dritto.|ডানে-বামে যাওয়া সাইনে সোজা যাওয়া যায়।|Solo destra e sinistra.|‘ডানে ও বাঁয়ে যাওয়ার অনুমতি’ সাইনে সোজা যাওয়া নেই। তাই রাস্তা ফাঁকা হলেও সোজা গেলে নিয়ম ভাঙা হবে; সাইন যতটা অনুমতি দেয়, তার বাইরে যাওয়া যাবে না।
+0|Il passaggio obbligatorio vale solo di notte.|বাধ্যতামূলক পথ শুধু রাতে প্রযোজ্য।|Vale sempre.|‘বাধ্যতামূলক পথ’ (passaggio obbligatorio) সাইন দিন-রাত সব সময়ই প্রযোজ্য—রাতে আলাদা নিয়ম নেই, শুধু রাতে লাইট জ্বালাতে হয়। তাই ‘শুধু রাতে’ বলা ভুল।
 
 ## 9
 1|I segnali temporanei hanno fondo giallo.|অস্থায়ী সাইনের জমি হলুদ।|Reg. art. 31.|কাজের এলাকায় চোখে পড়ে।

@@ -2,20 +2,20 @@
 // Il numero dopo ## è l'argomento UFFICIALE (1–25 del listato ministeriale A-B).
 export const Q5 = `
 ## 5
-1|Al segnale di STOP devo sempre arrestarmi.|STOP সাইনে সবসময় থামতে হয়।|Art. 145 CdS.|কেউ না এলেও পুরো থামা চাই।
-0|Al segnale di dare precedenza devo sempre fermarmi.|'আগে যেতে দাও' সাইনে সবসময় থামতে হয়।|Mi fermo solo se necessario.|প্রয়োজন হলে থামি, নইলে ধীরে চলে যেতে পারি।
-1|Il triangolo con il vertice verso il basso significa dare precedenza.|নিচের দিকে ছুঁচোলো ত্রিভুজ মানে আগে যেতে দাও।|Segnali di precedenza.|এটা বিপদ সাইন নয়।
-1|Il rombo giallo indica che ho il diritto di precedenza.|হলুদ রম্বস মানে আমার আগে যাওয়ার অধিকার।|Segnali di precedenza.|যতক্ষণ সাইন আছে, তুমি মূল রাস্তায়।
-0|Il rombo barrato conferma il diritto di precedenza.|কাটা রম্বস আগে যাওয়ার অধিকার নিশ্চিত করে।|Indica la fine.|কাটা রম্বস অধিকার শেষ করে।
-1|Il segnale di STOP ha forma ottagonale.|STOP সাইন আটকোনা।|Segnali di precedenza.|আটকোনা শুধু STOP-এর।
-1|Al segnale di STOP devo fermarmi alla linea di arresto.|STOP-এ থামার দাগের আগে থামতে হয়।|Art. 145.|দাগ না থাকলে সাইনের সামনে।
-0|Se al STOP non arriva nessuno posso passare senza fermarmi.|STOP-এ কেউ না এলে না থেমেই চলে যাওয়া যায়।|Arresto obbligatorio.|না থামলে জরিমানা।
-1|Il preavviso di STOP avvisa che più avanti c'è un STOP.|STOP-এর আগাম সাইন বলছে সামনে STOP।|Segnali di preavviso.|আগে থেকে গতি কমাও।
-1|Nei sensi unici alternati il segnale rosso a sinistra impone di dare precedenza ai veicoli del senso opposto.|পালা করে যাওয়ার সরু জায়গায় লাল তীরের সাইনে উল্টো দিকের গাড়িকে আগে দিতে হয়।|Segnali di precedenza.|লাল তীর আমার দিকে।
-1|Il segnale 'diritto di precedenza nei sensi unici alternati' mi dà la precedenza.|এই সাইনে সরু জায়গায় আমি আগে যাই।|Segnali di precedenza.|নীল তীর আমার দিকে।
-1|La striscia trasversale con triangoli indica di dare precedenza.|ত্রিভুজওয়ালা আড়াআড়ি দাগ মানে আগে যেতে দাও।|Segnaletica orizzontale.|এটা 'dare precedenza' সাইনের দাগ।
-1|Prima di svoltare a sinistra devo dare precedenza ai veicoli che procedono in senso opposto.|বামে ঘোরার আগে উল্টো দিক থেকে আসা গাড়িকে আগে যেতে দিতে হয়।|Art. 154.|সোজা যাওয়া গাড়ির অধিকার।
-1|Il segnale di STOP prevale sulla precedenza a destra.|STOP সাইন ডান দিকের নিয়মের চেয়ে বড়।|Art. 145.|সাইন > সাধারণ নিয়ম।
+1|Al segnale di STOP devo sempre arrestarmi.|STOP সাইনে সবসময় থামতে হয়।|Art. 145 CdS.|STOP সাইনে সব সময় পুরোপুরি থামতে হবে—আশপাশে কেউ আসছে কি না তা দেখার আগেই। থামার পর পর্যাপ্ত জায়গা ফাঁকা থাকলে তবেই এগোবে। ‘ধীরে গেলেই হবে’ ভেবে থামা বাদ দেওয়া ভুল।
+0|Al segnale di dare precedenza devo sempre fermarmi.|'আগে যেতে দাও' সাইনে সবসময় থামতে হয়।|Mi fermo solo se necessario.|‘অগ্রাধিকার দাও’ (dare precedenza) সাইনে সব সময় থামা বাধ্যতামূলক নয়—শুধু যাদের অগ্রাধিকার আছে তাদের পথ ছাড়তে হবে। তবে নিরাপদে না পারলে থামতে হবে। তাই ‘সবসময় থামব’ বলা ভুল।
+1|Il triangolo con il vertice verso il basso significa dare precedenza.|নিচের দিকে ছুঁচোলো ত্রিভুজ মানে আগে যেতে দাও।|Segnali di precedenza.|উল্টো ত্রিভুজ (শীর্ষ নিচে) মানে ‘অগ্রাধিকার দাও’—ইতালির সড়কবিধিতে এই আকৃতিই নির্দিষ্ট। শীর্ষ উপরে থাকলে সেটি বিপদ সংকেত, তাই দিক দেখে মনে রাখো।
+1|Il rombo giallo indica che ho il diritto di precedenza.|হলুদ রম্বস মানে আমার আগে যাওয়ার অধিকার।|Segnali di precedenza.|হলুদ হীরকাকৃতি (rombo) মানে ‘তোমার অগ্রাধিকার আছে’—যে রাস্তা থেকে আসছে তারা তোমাকে পথ ছাড়বে। তবে অগ্রাধিকার মানে ‘বেপরোয়া যাওয়া’ নয়, তবু সতর্ক থাকতে হবে।
+0|Il rombo barrato conferma il diritto di precedenza.|কাটা রম্বস আগে যাওয়ার অধিকার নিশ্চিত করে।|Indica la fine.|হীরকার উপর লাল দাগ দেওয়া (rombo barrato) মানে ‘অগ্রাধিকার শেষ’—আগের অগ্রাধিকার আর নেই, এখন সাধারণ নিয়ম (যেমন ডানের অগ্রাধিকার) প্রযোজ্য। তাই ‘অগ্রাধিকার নিশ্চিত’ বলা ভুল।
+1|Il segnale di STOP ha forma ottagonale.|STOP সাইন আটকোনা।|Segnali di precedenza.|STOP সাইনের নির্দিষ্ট আকৃতি আটকোণা (ottagonale), বিশ্বজুড়ে একই—যাতে অন্য দিক থেকেও চেনা যায়। গোল বা ত্রিভুজ নয়, তাই আকৃতি নিয়ে প্রশ্ন এলে আটকোণা মনে রাখো।
+1|Al segnale di STOP devo fermarmi alla linea di arresto.|STOP-এ থামার দাগের আগে থামতে হয়।|Art. 145.|STOP-এ থামতে হবে রাস্তায় আঁকা সাদা ‘থামার রেখা’ (linea di arresto) বা তার আগে, যাতে পথচারী পারাপার ও চৌরাস্তা ফাঁকা থাকে। রেখা পেরিয়ে থামলে অন্য যানের পথ আটকে যায়।
+0|Se al STOP non arriva nessuno posso passare senza fermarmi.|STOP-এ কেউ না এলে না থেমেই চলে যাওয়া যায়।|Arresto obbligatorio.|STOP মানে ‘কেউ না থাকলেও থামা’। শুধু তাকিয়ে গেলে ভুল হবে—গাড়ি সম্পূর্ণ থামিয়ে, দুই দিক দেখে, তারপর এগোবে। এই নিয়ম না মানলে STOP-এ জরিমানা হয়।
+1|Il preavviso di STOP avvisa che più avanti c'è un STOP.|STOP-এর আগাম সাইন বলছে সামনে STOP।|Segnali di preavviso.|‘STOP-এর পূর্বসূচনা’ সাইন আগেই জানায় সামনে STOP আসছে। তাই আগে থেকে গতি কমিয়ে প্রস্তুত থাকো; হঠাৎ STOP দেখে জোরে ব্রেক করলে পেছনের গাড়ি ধাক্কা দিতে পারে।
+1|Nei sensi unici alternati il segnale rosso a sinistra impone di dare precedenza ai veicoli del senso opposto.|পালা করে যাওয়ার সরু জায়গায় লাল তীরের সাইনে উল্টো দিকের গাড়িকে আগে দিতে হয়।|Segnali di precedenza.|এক-লেন বিকল্প পথে (sensi unici alternati) লাল সাইন থাকা পাশকে অপেক্ষা করতে হয়—উল্টো দিকের গাড়ি আগে যাবে। সবুজ/সাদা তীর থাকলে তুমি আগে যাবে। এই নিয়ম না মানলে মুখোমুখি সংঘর্ষের ঝুঁকি।
+1|Il segnale 'diritto di precedenza nei sensi unici alternati' mi dà la precedenza.|এই সাইনে সরু জায়গায় আমি আগে যাই।|Segnali di precedenza.|‘এক-লেন বিকল্প পথে অগ্রাধিকার’ সাইন (নীল) মানে এই পাশের গাড়ির অগ্রাধিকার—তুমি আগে যাবে, উল্টো দিকের গাড়ি অপেক্ষা করবে। তবু সংকীর্ণ পথে সতর্কে এগোও।
+1|La striscia trasversale con triangoli indica di dare precedenza.|ত্রিভুজওয়ালা আড়াআড়ি দাগ মানে আগে যেতে দাও।|Segnaletica orizzontale.|রাস্তায় সাদা ত্রিভুজের সারি (striscia trasversale) মানে ‘অগ্রাধিকার দাও’—STOP-এর মতো কঠোর নয়, তবে বিপদ হলে থামতে হবে। চিহ্নটি STOP রেখার আগেও থাকে।
+1|Prima di svoltare a sinistra devo dare precedenza ai veicoli che procedono in senso opposto.|বামে ঘোরার আগে উল্টো দিক থেকে আসা গাড়িকে আগে যেতে দিতে হয়।|Art. 154.|বাঁয়ে ঘোরার সময় উল্টো দিক থেকে আসা গাড়ি ও পথচারীর অগ্রাধিকার—তাদের পথ ছেড়ে দিতে হবে। তাড়াহুড়ো করে ঘুরলে মুখোমুখি সংঘর্ষ বা পথচারীতে ধাক্কা লাগার ঝুঁকি।
+1|Il segnale di STOP prevale sulla precedenza a destra.|STOP সাইন ডান দিকের নিয়মের চেয়ে বড়।|Art. 145.|STOP সাইন সব কিছুর আগে—এমনকি ‘ডানের অগ্রাধিকার’ নিয়মও STOP-এর সামনে থেমে যায়। তাই STOP-এ থেমে, দেখে, তবেই রাস্তায় নামবে; নইলে দুর্ঘটনার দায় তোমার।
 
 ## 10
 0|Un divieto con pannello 'eccetto residenti' vieta il transito anche ai residenti.|'শুধু বাসিন্দারা ছাড়া' প্যানেল থাকলে বাসিন্দাদেরও নিষেধ।|Eccezione.|eccetto মানে ছাড়া। বাসিন্দারা পারে।
