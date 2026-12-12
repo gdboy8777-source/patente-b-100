@@ -1,0 +1,28 @@
+import { chromium } from "playwright";
+import path from "node:path"; import { pathToFileURL, fileURLToPath } from "node:url";
+const here = path.dirname(fileURLToPath(import.meta.url));
+const URL_ = pathToFileURL(path.resolve(here, "../dist/index.html")).href;
+const out = "/home/user/qa-shots";
+import fs from "node:fs"; fs.mkdirSync(out, { recursive: true });
+const b = await chromium.launch({ args: ["--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+const shot = async (name, w, h, fn) => {
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+  const pg = await ctx.newPage();
+  await pg.goto(URL_); await pg.waitForTimeout(700);
+  await fn(pg);
+  await pg.waitForTimeout(600);
+  await pg.screenshot({ path: `${out}/${name}-${w}.png`, fullPage: false });
+  await ctx.close();
+};
+const closeTour = async (pg) => { const c = await pg.getByRole("button", { name: /বাদ দাও/ }).count(); if (c) await pg.getByRole("button", { name: /বাদ দাও/ }).click(); };
+await shot("01-tour", 390, 844, async () => {});
+await shot("02-oggi", 390, 844, async (pg) => { await closeTour(pg); await pg.waitForTimeout(300); });
+await shot("03-oggi-desktop", 1366, 768, async (pg) => { await closeTour(pg); });
+await shot("04-impara", 390, 844, async (pg) => { await closeTour(pg); await pg.evaluate(() => window.goTo("impara")); });
+await shot("05-segnali", 390, 844, async (pg) => { await closeTour(pg); await pg.evaluate(() => window.goTo("segnali")); });
+await shot("06-gov", 390, 844, async (pg) => { await closeTour(pg); await pg.evaluate(() => window.goTo("gov")); });
+await shot("07-quiz", 390, 844, async (pg) => { await closeTour(pg); await pg.evaluate(() => window.goTo("gov", { mock: true })); });
+await shot("08-pratica", 390, 844, async (pg) => { await closeTour(pg); await pg.evaluate(() => window.goTo("pratica")); });
+await shot("09-360", 360, 800, async (pg) => { await closeTour(pg); await pg.evaluate(() => window.goTo("impara", { n: 3 })); });
+await b.close();
+console.log("ok");

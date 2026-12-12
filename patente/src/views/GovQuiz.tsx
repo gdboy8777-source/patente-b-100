@@ -1,0 +1,456 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { official, figSrc, type OffQ, OFFICIAL_META } from "../lib/official";
+import { buildMock, practice, smart, traps, due, wrongOnly, withFigure } from "../lib/bank";
+import { recordAnswer, todayStr, update, useStore } from "../lib/store";
+import { TOPICS, topicName } from "../data/core";
+import { WORDS, TOPIC_BN } from "../data/words";
+import { nav } from "../lib/nav";
+import { sfx } from "../lib/sfx";
+import { Btn, Card, Label, Modal, Note, rateColor } from "../lib/ui";
+import type { Go } from "../lib/nav";
+
+type Run = { qs: OffQ[]; mock: boolean; title: string; id: number };
+
+export default function GovQuiz({ go }: { go: Go }) {
+  const s = useStore();
+  const [run, setRun] = useState<Run | null>(null);
+  const [n, setN] = useState(15);
+  const [mode, setMode] = useState<"menu" | "topics" | "mistakes">("menu");
+
+  const all = useMemo(() => official(), []);
+  useEffect(() => {
+    const p = nav.params;
+    if (p.mock) start(buildMock(), true, "Simulazione d'esame · মক পরীক্ষা");
+    else if (p.distributed) start(buildMock(), true, "Mock «distribuito» (25 argomenti) · ২৫ টপিক ধরে");
+    else if (p.topic) start(practice(Number(p.topic), Number(p.n) || 15), false, `${p.topic}. ${topicName(Number(p.topic)).it}`);
+    else if (p.mode === "topics") setMode("topics");
+    else if (p.mode === "mistakes") setMode("mistakes");
+    nav.params = {};
+    // eslint-disable-next-line
+  }, []);
+
+  const start = (qs: OffQ[], mock: boolean, title: string) => {
+    if (!qs.length) return;
+    sfx("sfx_page"); setRun({ qs, mock, title, id: Math.random() });
+  };
+
+  if (run) return <QuizRun key={run.id} run={run} onExit={() => setRun(null)} onRedo={(qs) => start(qs, false, "Ripasso degli errori · ভুলের রিভিশন")} />;
+
+  if (mode === "topics") return (
+    <div className="space-y-3">
+      <Btn kind="sec" onClick={() => setMode("menu")}>‹ Menu quiz</Btn>
+      <Card>
+        <Label it="Pratica per argomento" bn="টপিক ধরে সরকারি প্রশ্ন · সঙ্গে সঙ্গে উত্তর" />
+        <div className="grid grid-cols-1 gap-1.5">
+          {TOPICS.map((t) => {
+            const cnt = all.filter((q) => q.t === t.id).length;
+            const done = s.topic[String(t.id)];
+            const r = done && done.n ? done.c / done.n : null;
+            return (
+              <button key={t.id} onClick={() => start(practice(t.id, n), false, `${t.id}. ${t.it}`)}
+                className="press flex items-center gap-3 text-left rounded-[14px] border border-[#e8f2ee] px-3 min-h-[56px] bg-white hover:border-[#bfe0d5]">
+                <span className="w-[27px] h-[27px] rounded-[9px] grid place-items-center font-[Outfit,ui-sans-serif] text-[11.5px] font-bold tnum shrink-0" style={{ background: "#eaf7f1", color: rateColor(r) }}>{t.id}</span>
+                <span className="flex-1 min-w-0">
+                  <span className="block font-[Outfit,ui-sans-serif] text-[13.5px] font-semibold text-[#0b1a24] leading-tight">{t.it}</span>
+                  <span className="block text-[12px] text-[#6b7f8d] leading-tight font-[Hind_Siliguri,ui-sans-serif] truncate">{TOPIC_BN[t.id]?.title ?? t.bn}</span>
+                </span>
+                <span className="text-right shrink-0">
+                  <span className="block font-[Outfit,ui-sans-serif] text-[12.5px] font-bold tnum" style={{ color: rateColor(r) }}>{r === null ? "—" : Math.round(r * 100) + "%"}</span>
+                  <span className="block text-[10.5px] text-[#8ba3ad] tnum">{cnt} dom.</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="flex items-center gap-2 mt-3">
+          <span className="text-[12px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif]">প্রতি বার</span>
+          <div className="flex gap-1.5 ml-auto">
+            {[10, 15, 20, 30].map((x) => (
+              <button key={x} onClick={() => setN(x)} className={`press w-10 h-9 rounded-[11px] font-[Outfit,ui-sans-serif] text-[13px] font-bold tnum border ${n === x ? "bg-[#0b6b52] text-white border-[#0b6b52]" : "bg-white text-[#24384a] border-[#dcebe7]"}`}>{x}</button>
+            ))}
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+
+  if (mode === "mistakes") return (
+    <div className="space-y-3">
+      <Btn kind="sec" onClick={() => setMode("menu")}>‹ Menu quiz</Btn>
+      <Card>
+        <Label it="Quaderno degli errori" bn="ভুলের খাতা" />
+        {s.wrong.length === 0 ? <Note>Nessun errore registrato. · এখনো কোনো ভুল জমেনি।</Note> : (
+          <>
+            <div className="text-[13px] text-[#24384a] mb-2">
+              <b className="tnum">{s.wrong.length}</b> affermazioni sbagliate · <span className="font-[Hind_Siliguri,ui-sans-serif]">{s.wrong.length}টি প্রশ্ন ভুল হয়েছে</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <Btn onClick={() => start(wrongOnly(), false, "Errori · ভুলগুলো")}>Rifai gli errori</Btn>
+              <Btn kind="sec" onClick={() => start(due(20), false, "Ripasso programmato")}>Ripasso di oggi</Btn>
+            </div>
+            <div className="mt-3 space-y-1 max-h-[52vh] overflow-y-auto pr-1">
+              {all.filter((q) => s.mistakes[q.id]).slice(0, 80).map((q) => {
+                const m = s.mistakes[q.id];
+                return (
+                  <div key={q.id} className="rounded-[12px] border border-[#eef5f2] px-2.5 py-2">
+                    <div className="flex items-center gap-2 text-[10.5px] text-[#8ba3ad]">
+                      <span className="tnum">#{q.id}</span><span>· {topicName(q.t).it}</span>
+                      <span className="ml-auto tnum">×{m.n}</span>
+                    </div>
+                    <div className="text-[12.5px] leading-[1.4] text-[#0b1a24]">{q.q}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        )}
+      </Card>
+      <Card>
+        <Label it="Filtri rapidi" bn="দ্রুত ফিল্টার" />
+        <div className="grid grid-cols-2 gap-2">
+          <Btn kind="sec" onClick={() => start(traps(20), false, "Parole trappola")}>Parole trappola</Btn>
+          <Btn kind="sec" onClick={() => start(withFigure(20), false, "Domande con figura")}>Con figura</Btn>
+        </div>
+      </Card>
+    </div>
+  );
+
+  const last = s.mock.slice(-5);
+  const best = s.mock.length ? Math.max(...s.mock.map((m) => m.score)) : 0;
+  return (
+    <div className="space-y-3">
+      <div className="relative mesh grain overflow-hidden rounded-[24px] p-5 text-white hero-glow">
+        <div className="relative">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/20 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#d9f7e9]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#b7e64a]" /> {OFFICIAL_META.n} affermazioni ufficiali
+          </div>
+          <h1 className="mt-2.5 font-[Outfit,ui-sans-serif] text-[23px] font-extrabold leading-[1.15] tracking-[-0.025em]">Quiz ufficiale</h1>
+          <p className="text-[12.5px] text-[#a9d6c2] font-[Hind_Siliguri,ui-sans-serif]">
+            ইতালিয়ান প্রশ্ন হুবহু সরকারি তালিকা থেকে · বাংলা ব্যাখ্যা সঙ্গে
+          </p>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {[
+              { v: OFFICIAL_META.n, l: "domande", b: "প্রশ্ন" },
+              { v: OFFICIAL_META.withFig, l: "con figura", b: "ছবিসহ" },
+              { v: OFFICIAL_META.figs, l: "figure ufficiali", b: "ছবি" },
+            ].map((x) => (
+              <div key={x.l} className="rounded-[13px] bg-white/10 border border-white/12 px-2 py-2">
+                <div className="font-[Outfit,ui-sans-serif] text-[16px] font-bold leading-none tnum">{x.v}</div>
+                <div className="mt-0.5 text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#a9d6c2]">{x.l}</div>
+                <div className="text-[10.5px] text-[#8fc4ad] font-[Hind_Siliguri,ui-sans-serif]">{x.b}</div>
+              </div>
+            ))}
+          </div>
+          <Btn kind="lime" full className="mt-4" onClick={() => start(buildMock(), true, "Simulazione d'esame · মক পরীক্ষা")}>
+            Simulazione: 30 domande · ২০ মিনিট
+          </Btn>
+          <div className="mt-2 text-[11px] text-[#a9d6c2] font-[Hind_Siliguri,ui-sans-serif] text-center">
+            আসল পরীক্ষার মতো: ৩০ প্রশ্ন, ২০ মিনিট, সর্বোচ্চ ৩ ভুল।
+          </div>
+        </div>
+      </div>
+
+      {last.length > 0 && (
+        <Card>
+          <Label it="Ultime simulazioni" bn="সর্বশেষ মকগুলো" right={<span className="text-[11.5px] text-[#6b7f8d] tnum">best {best}/30</span>} />
+          <div className="flex items-end gap-1.5 h-[54px]">
+            {last.map((m, i) => (
+              <div key={i} className="flex-1 flex flex-col items-center gap-1" title={`${m.score}/30 · ${m.errors} errori · ${m.date}`}>
+                <div className="w-full rounded-t-[6px]" style={{ height: Math.max(4, (m.score / 30) * 40), background: m.errors <= 2 ? "#12a37c" : m.errors <= 3 ? "#f4b942" : "#e0454f" }} />
+                <span className="text-[10px] tnum text-[#6b7f8d]">{m.score}</span>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      <div className="grid grid-cols-2 gap-2.5">
+        {[
+          { t: "Pratica per argomento", b: "২৫ টপিক · সঙ্গে উত্তর", i: "🎯", f: () => setMode("topics") },
+          { t: "Quaderno errori", b: `ভুলের খাতা · ${s.wrong.length}`, i: "📕", f: () => setMode("mistakes") },
+          { t: "Drill intelligente", b: "দুর্বল জায়গা আগে", i: "🧠", f: () => start(smart(20), false, "Drill intelligente") },
+          { t: "Parole trappola", b: "sempre / mai / solo", i: "🪤", f: () => start(traps(20), false, "Parole trappola") },
+        ].map((x) => (
+          <button key={x.t} onClick={x.f} className="press text-left bg-white rounded-[18px] border border-[#dcebe7] card-elev p-3 min-h-[92px]">
+            <div className="text-[18px] leading-none">{x.i}</div>
+            <div className="mt-1.5 font-[Outfit,ui-sans-serif] text-[13px] font-bold text-[#0b1a24] leading-tight">{x.t}</div>
+            <div className="text-[11.5px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif] leading-tight">{x.b}</div>
+          </button>
+        ))}
+      </div>
+
+      <Card>
+        <Label it="Listato ufficiale: cosa contiene" bn="সরকারি তালিকায় কী আছে" />
+        <div className="space-y-1">
+          {TOPICS.map((t) => {
+            const c = all.filter((q) => q.t === t.id).length;
+            const fig = all.filter((q) => q.t === t.id && q.f >= 0).length;
+            return (
+              <button key={t.id} onClick={() => start(practice(t.id, n), false, `${t.id}. ${t.it}`)} className="press w-full flex items-center gap-2 min-h-[34px] rounded-[9px] px-1 hover:bg-[#f7fbf9] text-left">
+                <span className="w-[19px] text-[10.5px] font-bold tnum text-[#8ba3ad]">{t.id}</span>
+                <span className="flex-1 min-w-0 truncate text-[12px] text-[#24384a]">{t.it}</span>
+                {fig > 0 && <span className="text-[10px] text-[#2f6dbd] tnum">🖼{fig}</span>}
+                <span className="text-[11px] font-bold tnum text-[#0b6b52] w-[34px] text-right">{c}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="mt-2 flex items-center justify-between text-[11px] text-[#8ba3ad] tnum">
+          <span>totale {OFFICIAL_META.n}</span>
+          <span>{OFFICIAL_META.vero} VERO · {OFFICIAL_META.n - OFFICIAL_META.vero} FALSO</span>
+        </div>
+      </Card>
+      <Note>
+        Fonte: MIT, «210926_Conseguimento A-B italiano» — il listato in esercizio (7.020 affermazioni, 715 quesiti, 320 figure).
+        Testi e risposte non sono modificati. · সূত্র: ইতালিয়ান পরিবহন মন্ত্রণালয়ের (MIT) সরকারি listato; প্রশ্ন ও উত্তর অপরিবর্তিত।
+      </Note>
+      <button onClick={() => go("nuovo")} className="press w-full text-left rounded-[14px] border border-[#f2e0ab] bg-[#fff9ec] px-3 py-2.5">
+        <span className="block font-[Outfit,ui-sans-serif] text-[12.5px] font-bold text-[#7a5a10]">Nuovo listato 2024 · 7.185 affermazioni — pubblicato, non ancora in esercizio</span>
+        <span className="block text-[11.5px] text-[#8a7332] font-[Hind_Siliguri,ui-sans-serif]">২০২৪-এর নতুন তালিকা দেখো (এখনো পরীক্ষায় আসে না) →</span>
+      </button>
+    </div>
+  );
+}
+
+/** Glossario: evidenzia le parole italiane note dentro la frase, senza riscriverla. */
+function Gloss({ q }: { q: string }) {
+  const parts = q.split(/([A-Za-zÀ-ÿ]+)/g);
+  return (
+    <>{parts.map((p, i) => {
+      const k = p.toLowerCase().replace(/[^a-zàèéìòù']/g, "");
+      const bn = WORDS[k];
+      return bn ? <span key={i} className="underline decoration-[#b7e64a] decoration-2 underline-offset-2" title={bn}>{p}</span> : <span key={i}>{p}</span>;
+    })}</>
+  );
+}
+
+function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo: (qs: OffQ[]) => void }) {
+  const { qs, mock } = run; const N = qs.length;
+  const [ans, setAns] = useState<(boolean | null)[]>(() => Array(N).fill(null));
+  const [i, setI] = useState(0);
+  const [left, setLeft] = useState(20 * 60);
+  const [fin, setFin] = useState(false);
+  const [ask, setAsk] = useState<null | "exit" | "finish">(null);
+  const [spent, setSpent] = useState(0);
+  const [t0] = useState(Date.now());
+  const [gloss, setGloss] = useState(true);
+  const ansRef = useRef(ans); ansRef.current = ans;
+  const finRef = useRef(false);
+  const [res, setRes] = useState<{ errors: number; blank: number; score: number } | null>(null);
+
+  const finish = () => {
+    if (finRef.current) return;
+    finRef.current = true; setFin(true);
+    const a = ansRef.current; const secs = Math.round((Date.now() - t0) / 1000);
+    setSpent(secs);
+    let errors = 0, blank = 0;
+    update((s) => {
+      qs.forEach((q, k) => {
+        const my = a[k];
+        if (my === null) { blank++; errors++; recordAnswer(s, q.id, q.t, false, null); return; }
+        const ok = my === q.a;
+        if (!ok) errors++;
+        recordAnswer(s, q.id, q.t, ok, my);
+      });
+      if (mock) s.mock.push({ date: todayStr(), score: N - errors, errors, blank, secs, official: true });
+    });
+    setRes({ errors, blank, score: N - errors });
+    sfx(errors <= 3 ? "sfx_pass" : "sfx_wrong");
+  };
+
+  useEffect(() => {
+    if (!mock || fin) return;
+    const id = setInterval(() => setLeft((l) => { if (l <= 1) { clearInterval(id); setTimeout(finish, 0); return 0; } if (l <= 11) sfx("sfx_tick"); return l - 1; }), 1000);
+    return () => clearInterval(id);
+    // eslint-disable-next-line
+  }, [mock, fin]);
+
+  const pick = (v: boolean) => {
+    const a = ans.slice(); a[i] = v; setAns(a);
+    sfx("sfx_tap"); if (!mock && i < N - 1) setTimeout(() => setI(i + 1), 260);
+  };
+
+  if (fin && res) {
+    const wrong = qs.map((q, k) => ({ q, k })).filter(({ q, k }) => ans[k] !== q.a);
+    const byTopic: Record<number, { e: number; n: number }> = {};
+    qs.forEach((q, k) => { const x = byTopic[q.t] || { e: 0, n: 0 }; x.n++; if (ans[k] !== q.a) x.e++; byTopic[q.t] = x; });
+    const pass = res.errors <= 3;
+    return (
+      <div className="space-y-3">
+        <div className={`rounded-[24px] p-5 text-white ${pass ? "bg-gradient-to-br from-[#0d7d5e] to-[#0b5c47]" : "bg-gradient-to-br from-[#c0353f] to-[#8f262e]"}`}>
+          <div className="text-[11px] font-bold uppercase tracking-[0.14em] opacity-80">{mock ? "Simulazione d'esame" : "Sessione di pratica"}</div>
+          <div className="mt-1 flex items-end gap-2">
+            <div className="font-[Outfit,ui-sans-serif] text-[42px] font-extrabold leading-none tnum">{res.score}<span className="text-[20px] opacity-70">/{N}</span></div>
+            <div className="pb-1.5 font-[Outfit,ui-sans-serif] text-[15px] font-bold">{mock ? (pass ? "PASSATO" : "BOCCIATO") : "fine"}</div>
+          </div>
+          <div className="mt-1.5 text-[13px] font-[Hind_Siliguri,ui-sans-serif]">
+            {mock ? (pass ? `পাশ — ${res.errors} ভুল (সীমা ৩)` : `ফেল — ${res.errors} ভুল (৪ বা তার বেশি)`) : `${res.errors} ভুল`}
+          </div>
+          <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+            {[{ v: res.errors, l: "errori", b: "ভুল" }, { v: res.blank, l: "senza risposta", b: "উত্তর নেই" }, { v: `${Math.floor(spent / 60)}′${String(spent % 60).padStart(2, "0")}″`, l: "tempo", b: "সময়" }].map((x) => (
+              <div key={x.l} className="rounded-[13px] bg-white/12 border border-white/15 px-2 py-2">
+                <div className="font-[Outfit,ui-sans-serif] text-[17px] font-bold tnum">{x.v}</div>
+                <div className="text-[10px] uppercase tracking-[0.06em] opacity-80">{x.l}</div>
+                <div className="text-[10.5px] opacity-70 font-[Hind_Siliguri,ui-sans-serif]">{x.b}</div>
+              </div>
+            ))}
+          </div>
+          {mock && (
+            <div className="mt-3 text-[11.5px] leading-[1.5] opacity-90 font-[Hind_Siliguri,ui-sans-serif]">
+              সরকারি নিয়ম: ৩ ভুল পর্যন্ত পাশ। নিজের লক্ষ্য ৩০/৩০ — এটা সরকারি নিয়ম নয়, ব্যক্তিগত টার্গেট।
+            </div>
+          )}
+        </div>
+
+        {Object.keys(byTopic).length > 1 && (
+          <Card>
+            <Label it="Argomenti" bn="কোন টপিকে ভুল হয়েছে" />
+            <div className="space-y-1">
+              {Object.entries(byTopic).filter(([, v]) => v.e > 0).map(([t, v]) => (
+                <div key={t} className="flex items-center gap-2 text-[12px]">
+                  <span className="flex-1 truncate text-[#24384a]">{Number(t)}. {topicName(Number(t)).it}</span>
+                  <span className="font-bold tnum text-[#c0353f]">{v.e}/{v.n}</span>
+                </div>
+              ))}
+              {Object.values(byTopic).every((v) => v.e === 0) && <div className="text-[12.5px] text-[#0b6b52] font-semibold">Nessun errore · কোনো ভুল নেই 🎉</div>}
+            </div>
+          </Card>
+        )}
+
+        <div className="grid grid-cols-2 gap-2">
+          <Btn onClick={onExit}>Menu quiz · মেনু</Btn>
+          <Btn kind="red" disabled={!wrong.length} onClick={() => onRedo(wrong.map((w) => w.q))}>Rifai errori · আবার</Btn>
+        </div>
+
+        {wrong.length > 0 && <div className="font-[Outfit,ui-sans-serif] text-[13px] font-bold uppercase tracking-[0.1em] text-[#8ba3ad]">
+          Revisione · রিভিউ ({wrong.length})
+        </div>}
+        {wrong.map(({ q, k }) => (
+          <Card key={q.id}>
+            <div className="text-[10.5px] text-[#8ba3ad] tnum">#{q.id} · {q.t}. {topicName(q.t).it}</div>
+            {q.f >= 0 && <div className="my-2 rounded-[14px] bg-[#f7fbf9] border border-[#eef5f2] flex items-center justify-center" style={{ height: 116 }}>
+              <img src={figSrc(q.f)} alt="figura ufficiale" className="max-w-full max-h-full object-contain" />
+            </div>}
+            <div className="font-[Outfit,ui-sans-serif] text-[15px] font-semibold leading-[1.4] text-[#0b1a24]">{q.q}</div>
+            <div className="mt-2 text-[12.5px]">
+              <b>Tua risposta:</b> {ans[k] === null ? "—" : ans[k] ? "VERO" : "FALSO"} · <b className="text-[#0b6b52]">Corretta: {q.a ? "VERO" : "FALSO"}</b>
+            </div>
+            <div className="mt-1.5 rounded-[10px] bg-[#f4fbf8] border border-[#e2f1ea] p-2 text-[12.5px] leading-[1.55] text-[#24384a]">
+              <div className="font-bold text-[#0b6b52] mb-1">Parole chiave · শব্দগুলো</div>
+              <Gloss q={q.q} />
+            </div>
+            <div className="mt-1.5 text-[12px] leading-[1.5] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif]">
+              {q.a ? "এই উক্তিটি সরকারি তালিকায় সত্য (VERO)।" : "এই উক্তিটি সরকারি তালিকায় মিথ্যা (FALSO)।"} টপিক: {TOPIC_BN[q.t]?.title}. {TOPIC_BN[q.t]?.line}
+            </div>
+          </Card>
+        ))}
+      </div>
+    );
+  }
+
+  const q = qs[i]; const answered = ans[i] !== null;
+  const right = answered && ans[i] === q.a;
+  const done = ans.filter((a) => a !== null).length;
+  const mm = String(Math.floor(left / 60)).padStart(2, "0"), ss = String(left % 60).padStart(2, "0");
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center gap-2.5">
+        <button onClick={() => setAsk("exit")} aria-label="Esci" className="press w-10 h-10 rounded-[13px] bg-white border border-[#dcebe7] grid place-items-center shrink-0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#24384a" strokeWidth="2.2" strokeLinecap="round" /></svg>
+        </button>
+        <div className="flex-1 min-w-0">
+          <div className="font-[Outfit,ui-sans-serif] text-[13.5px] font-bold text-[#0b1a24] leading-tight truncate">{run.title}</div>
+          <div className="text-[11.5px] text-[#6b7f8d] leading-tight">Domanda <b className="text-[#0b6b52] tnum">{i + 1}</b>/{N} · risposte <b className="tnum">{done}</b></div>
+        </div>
+        {mock && <div className={`px-3 py-2 rounded-[13px] font-[Outfit,ui-sans-serif] font-extrabold text-[17px] tnum shrink-0 border ${left < 120 ? "bg-[#fdeeee] text-[#c0353f] border-[#f6d3d5]" : "bg-[#eaf7f1] text-[#0b6b52] border-[#c8e9db]"}`}>{mm}:{ss}</div>}
+      </div>
+      <div className="h-1 rounded-full bg-[#e8f3ee] overflow-hidden">
+        <div className="h-full rounded-full bg-gradient-to-r from-[#12a37c] to-[#0b6b52] transition-[width] duration-500" style={{ width: `${(done / N) * 100}%` }} />
+      </div>
+
+      <Card className="!rounded-[24px] !p-5 min-h-[190px] flex flex-col justify-center">
+        {q.f >= 0 && (
+          <div className="mb-3 rounded-[16px] bg-[#f7fbf9] border border-[#eef5f2] flex items-center justify-center" style={{ height: 150 }}>
+            <img src={figSrc(q.f)} alt="figura ufficiale del listato" className="max-w-full max-h-full object-contain p-1" />
+          </div>
+        )}
+        <div className="flex items-center gap-2 mb-2">
+          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8ba3ad]">{q.f >= 0 ? "Figura ufficiale" : "Affermazione"}</span>
+          <span className="text-[10px] text-[#8ba3ad] tnum">#{q.id}</span>
+          <button onClick={() => setGloss(!gloss)} className={`press ml-auto text-[10.5px] font-semibold rounded-full px-2 py-0.5 border ${gloss ? "bg-[#eaf7f1] border-[#bfe9d5] text-[#0b6b52]" : "bg-white border-[#dcebe7] text-[#8ba3ad]"}`}>বাংলা শব্দ</button>
+        </div>
+        <div className="font-[Outfit,ui-sans-serif] text-[19px] font-semibold leading-[1.42] tracking-[-0.015em] text-[#0b1a24]">
+          {gloss ? <Gloss q={q.q} /> : q.q}
+        </div>
+      </Card>
+
+      <div className="grid grid-cols-2 gap-3">
+        {[true, false].map((v) => {
+          const sel = ans[i] === v, show = !mock && answered, ok = q.a === v;
+          const cls = show
+            ? ok ? "bg-[#12a37c] text-white border-[#12a37c]" : sel ? "bg-[#e0454f] text-white border-[#e0454f]" : "bg-white text-[#b6c8cf] border-[#e8f2ee]"
+            : sel ? "bg-[#0b6b52] text-white border-[#0b6b52]" : v ? "bg-white text-[#0b6b52] border-[#bfe0d5]" : "bg-white text-[#c0353f] border-[#f2cfd2]";
+          return (
+            <button key={String(v)} onClick={() => pick(v)} aria-pressed={sel}
+              className={`press min-h-[86px] rounded-[20px] flex flex-col items-center justify-center gap-0.5 font-[Outfit,ui-sans-serif] font-extrabold text-[19px] border-2 transition-colors ${cls}`}>
+              {v ? "VERO" : "FALSO"}
+              <span className="text-[11.5px] font-medium opacity-70 font-[Hind_Siliguri,ui-sans-serif]">{v ? "সত্য" : "মিথ্যা"}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {!mock && answered && (
+        <Card className={`pop !rounded-[20px] ${right ? "!bg-[#f1fbf6] !border-[#bfe9d5]" : "!bg-[#fdf5f5] !border-[#f6d3d5]"}`}>
+          <div className="flex items-center gap-2">
+            <span className={`w-7 h-7 rounded-full grid place-items-center shrink-0 ${right ? "bg-[#12a37c]" : "bg-[#e0454f]"}`}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                {right ? <path d="M4 12.5l5 5L20 6.5" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /> : <path d="M6 6l12 12M18 6L6 18" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" />}
+              </svg>
+            </span>
+            <div className="font-[Outfit,ui-sans-serif] text-[14.5px] font-bold" style={{ color: right ? "#0b6b52" : "#c0353f" }}>{right ? "Corretto · ঠিক" : "Sbagliato · ভুল"}</div>
+            {!right && <span className="ml-auto text-[11.5px] font-semibold text-[#6b7f8d]">Giusta: <b className="text-[#0b1a24]">{q.a ? "VERO" : "FALSO"}</b></span>}
+          </div>
+          <div className="mt-2 text-[12px] font-semibold text-[#0b6b52]">Argomento {q.t} · {topicName(q.t).it}</div>
+          <div className="mt-1 font-[Hind_Siliguri,ui-sans-serif] text-[13px] leading-[1.65] text-[#4a6172]">
+            {TOPIC_BN[q.t]?.line} {q.a ? "এই বাক্যটি সরকারি তালিকায় সত্য।" : "এই বাক্যটি সরকারি তালিকায় মিথ্যা — ভেতরের শব্দটা খেয়াল করো।"}
+          </div>
+        </Card>
+      )}
+
+      <div className="grid grid-cols-10 gap-1">
+        {ans.map((a, k) => {
+          const cur = k === i;
+          const bg = a === null ? "#eef5f2" : mock ? "#bcd4ec" : a === qs[k].a ? "#a9e3c8" : "#f6c3c9";
+          return (
+            <button key={k} onClick={() => setI(k)} title={`Domanda ${k + 1}`}
+              className={`press min-h-[30px] rounded-[8px] font-[Outfit,ui-sans-serif] text-[11.5px] font-bold tnum ${cur ? "ring-2 ring-[#0b6b52] ring-offset-1" : ""}`}
+              style={{ background: bg }}>{k + 1}</button>
+          );
+        })}
+      </div>
+
+      {ask && (
+        <Modal onClose={() => setAsk(null)}>
+          <div className="font-[Outfit,ui-sans-serif] text-[17px] font-bold text-[#0b1a24]">{ask === "exit" ? "Uscire dal quiz?" : "Finire adesso?"}</div>
+          <div className="mt-1 text-[13px] text-[#4a6172] leading-snug">
+            {ask === "exit" ? "Le risposte già date restano nel progresso." : `${N - done} domande senza risposta: in esame sarebbero errori.`}
+          </div>
+          <div className="mt-1 text-[12.5px] text-[#6b7f8d] leading-snug font-[Hind_Siliguri,ui-sans-serif]">
+            {ask === "exit" ? "যা উত্তর দিয়েছ, সেগুলো সেভ থাকবে।" : `${N - done}টি প্রশ্নের উত্তর নেই — পরীক্ষায় এগুলো ভুল ধরা হতো।`}
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Btn kind="sec" onClick={() => setAsk(null)}>No, resto</Btn>
+            <Btn kind="red" onClick={() => { const a = ask; setAsk(null); a === "exit" ? onExit() : finish(); }}>{ask === "exit" ? "Esci" : "Finisci"}</Btn>
+          </div>
+        </Modal>
+      )}
+
+      <div className="grid grid-cols-3 gap-2">
+        <Btn kind="sec" disabled={i === 0} onClick={() => setI(i - 1)}>‹ Prec.</Btn>
+        <Btn kind="sec" disabled={i === N - 1} onClick={() => setI(i + 1)}>Succ. ›</Btn>
+        <Btn kind="red" onClick={() => (done < N ? setAsk("finish") : finish())}>Fine ({done}/{N})</Btn>
+      </div>
+    </div>
+  );
+}

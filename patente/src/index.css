@@ -81,6 +81,9 @@ button { cursor: pointer; }
 @keyframes floaty { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-4px) } }
 @keyframes ringPulse { 0% { box-shadow: 0 0 0 0 rgba(18, 163, 124, .45) } 100% { box-shadow: 0 0 0 14px rgba(18, 163, 124, 0) } }
 .rise { animation: riseIn .34s cubic-bezier(.22, .8, .3, 1) both; }
+/* spazio per la barra di navigazione fissa: nessun contenuto resta coperto */
+body { padding-bottom: 96px; }
+@media (prefers-reduced-motion: reduce) { .rise, .stagger > * { animation: none !important; } }
 .pop { animation: popIn .22s cubic-bezier(.22, .8, .3, 1) both; }
 .floaty { animation: floaty 4.5s ease-in-out infinite; }
 .pulse-ring { animation: ringPulse 2.2s ease-out infinite; }

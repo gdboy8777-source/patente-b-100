@@ -171,7 +171,7 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
         const t = s.topic[q.t] || { c: 0, n: 0 }; t.n++; if (ok) t.c++; s.topic[q.t] = t;
         if (!ok) { if (!s.wrong.includes(q.id)) s.wrong.push(q.id); } else s.wrong = s.wrong.filter((w) => w !== q.id);
       });
-      if (mock) s.mock.push({ date: todayStr(), score: N - errors, errors });
+      if (mock) s.mock.push({ date: todayStr(), score: N - errors, errors, blank: 0, secs: 0, official: true });
     });
     sfx(timeUp ? "sfx_timeup" : errors <= 3 ? "sfx_pass" : "sfx_wrong");
   };

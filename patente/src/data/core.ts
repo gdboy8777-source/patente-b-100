@@ -50,9 +50,9 @@ export const NUMERI: { n: string; it: string; bn: string; k: string }[] = [
   { n: "90 km/h", it: "Strada extraurbana secondaria", bn: "শহরের বাইরে সাধারণ রাস্তা", k: "extraurbana secondaria" },
   { n: "110 km/h", it: "Strada extraurbana principale", bn: "দ্রুতগামী রাস্তা", k: "extraurbana principale" },
   { n: "130 km/h", it: "Autostrada", bn: "অটোস্ট্রাডা", k: "autostrada" },
-  { n: "110 km/h", it: "Autostrada con pioggia", bn: "বৃষ্টিতে অটোস্ট্রাডায় (এক্সট্রা: নিয়ম বদলায়)", k: "pioggia" },
+  { n: "110 km/h", it: "Autostrada con pioggia (limite ridotto)", bn: "বৃষ্টিতে অটোস্ট্রাডায় গতিসীমা ১১০", k: "pioggia" },
   { n: "100 km/h · 0 g/l", it: "Neopatentato (3 anni) in autostrada · alcol", bn: "নতুন চালক (৩ বছর): অটোস্ট্রাডায় ১০০, অ্যালকোহল ০", k: "neopatentato" },
-  { n: "105 kW · 75 kW/t", it: "Limiti di potenza del neopatentato", bn: "নতুন চালকের গাড়ির পাওয়ার সীমা", k: "limiti neopatentati" },
+  { n: "105 kW · 75 kW/t", it: "Limiti di potenza per neopatentati (da verificare con il foglio rosa: la norma è cambiata più volte)", bn: "নতুন চালকের গাড়ির পাওয়ার সীমা — নিয়ম কয়েকবার বদলেছে, নিজের ফোলিও রোজায় মিলিয়ে নাও", k: "limiti neopatentati" },
   { n: "0,5 g/l", it: "Tasso alcolemico massimo (0 per neopatentati)", bn: "রক্তে অ্যালকোহল সর্বোচ্চ (নতুন চালকের জন্য ০)", k: "tasso alcolemico" },
   { n: "1,6 mm", it: "Profondità minima del battistrada", bn: "টায়ারের খাঁজের সর্বনিম্ন গভীরতা", k: "battistrada" },
   { n: "20 punti", it: "Punti iniziali della patente", bn: "লাইসেন্সে শুরুর পয়েন্ট", k: "punti patente" },
@@ -60,7 +60,6 @@ export const NUMERI: { n: string; it: string; bn: string; k: string }[] = [
   { n: "≥ 2 secondi", it: "Distanza di sicurezza (regola pratica)", bn: "সামনের গাড়ি থেকে নিরাপদ দূরত্ব (সময়ের হিসাবে)", k: "distanza di sicurezza" },
   { n: "≥ 1,5 m", it: "Sorpasso di un ciclista", bn: "সাইকেল ওভারটেকে পাশে ফাঁক", k: "sorpasso ciclisti" },
   { n: "50 m / 100 m", it: "Triangolo: fuori città / in autostrada", bn: "ত্রিভুজ (ওয়ার্নিং ট্রায়াঙ্গেল): বাইরে ৫০, অটোস্ট্রাডায় ১০০ মিটার", k: "triangolo" },
-  { n: "80 km/h", it: "Minimo per immettersi in autostrada (corsia di accelerazione)", bn: "অটোস্ট্রাডায় ঢোকার সময় গতি তুলতে হবে (নতুন চালক ১০০ পর্যন্ত)", k: "corsia accelerazione" },
 ];
 
 export const SOURCES: { name: string; url: string; use: string }[] = [

@@ -1,5 +1,5 @@
 import { GROUPS, NUMERI, TOPICS, topicName } from "../data/core";
-import { BOX_DAYS, dueKeys, dueQuestions, topicRate, useStore } from "../lib/store";
+import { BOX_DAYS, dueQuestions, topicRate, useStore } from "../lib/store";
 import { Bi, Btn, Card, rateColor } from "../lib/ui";
 import type { Go } from "../lib/nav";
 
@@ -103,7 +103,7 @@ export default function Mind({ go }: { go: Go }) {
       <Card>
         <Bi it="Scatole Leitner" bn={`লাইটনার বক্স [${BOX_DAYS.join(", ")} দিন]`} />
         <div className="grid grid-cols-5 gap-1 text-center mt-2">{boxes.map((b, i) => <div key={i} className="bg-emerald-50 rounded-lg p-2"><div className="text-xs">Box {i}</div><div className="font-bold text-lg">{b}</div><div className="text-[10px]">{BOX_DAYS[i]}g</div></div>)}</div>
-        <div className="mt-2 text-sm">Da ripassare oggi · আজ পড়তে হবে: <b>{dueKeys(s).length + dueQuestions(s).length}</b></div>
+        <div className="mt-2 text-sm">Da ripassare oggi · আজ পড়তে হবে: <b>{Object.keys(s.leitner).length + dueQuestions(s).length}</b></div>
         <div className="flex gap-2 mt-2"><Btn kind="blue" onClick={() => go("segnali", { due: true })}>Segnali</Btn><Btn kind="ghost" onClick={() => go("vocab", { due: true })}>Parole</Btn></div>
       </Card>
     </div>
