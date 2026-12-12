@@ -15,7 +15,7 @@ export const Q3 = `## 3
 1|Il segnale di transito vietato ai pedoni vieta ai pedoni di percorrere quel tratto.|পথচারীর নিষেধ সাইনে পথচারী সেই রাস্তায় যেতে পারে না।|Segnali di divieto.|পথচারী-নিষেধ সাইন মানে ওই অংশ দিয়ে পথচারীর হাঁটা নিষেধ—যেমন টানেল বা মোটরওয়ের মতো জায়গা যেখানে পথচারীর নিরাপত্তা নেই। তাই এই কথাটা সত্য।
 
 ## 8
-1|Le strade extraurbane principali sono contrassegnate da segnali con fondo blu.|দ্রুতগামী রাস্তার সাইন নীল জমির।|Segnali di indicazione.|সবুজ = অটোস্ট্রাডা।
+1|Le strade extraurbane principali sono contrassegnate da segnali con fondo blu.|দ্রুতগামী রাস্তার সাইন নীল জমির।|Segnali di indicazione.|ইতালিতে রাস্তার ধরন রঙ দিয়েই চেনা যায়: নীল পট = extraurbana principale (ও শহরের বাইরের সাধারণ বড় রাস্তা), সবুজ = অটোস্ট্রাডা, সাদা = শহরের ভেতরের রাস্তা। রঙ দেখেই বুঝবে তুমি কোন শ্রেণির রাস্তায় আছ।
 
 ## 13
 1|La linea di margine continua indica il limite della carreggiata.|কিনারার অবিচ্ছিন্ন দাগ রাস্তার সীমা বোঝায়।|Segnaletica orizzontale.|এর বাইরে চলার জায়গা নয়।

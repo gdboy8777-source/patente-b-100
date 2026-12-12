@@ -19,22 +19,22 @@ export const Q4 = `## 4
 0|Il passaggio obbligatorio vale solo di notte.|বাধ্যতামূলক পথ শুধু রাতে প্রযোজ্য।|Vale sempre.|‘বাধ্যতামূলক পথ’ (passaggio obbligatorio) সাইন দিন-রাত সব সময়ই প্রযোজ্য—রাতে আলাদা নিয়ম নেই, শুধু রাতে লাইট জ্বালাতে হয়। তাই ‘শুধু রাতে’ বলা ভুল।
 
 ## 9
-1|I segnali temporanei hanno fondo giallo.|অস্থায়ী সাইনের জমি হলুদ।|Reg. art. 31.|কাজের এলাকায় চোখে পড়ে।
-0|I segnali temporanei hanno fondo blu.|অস্থায়ী সাইন নীল জমির।|Fondo giallo.|নীল হলো বাধ্যতামূলক সাইন।
-1|Quando contrastano, i segnali temporanei prevalgono su quelli permanenti.|অস্থায়ী ও স্থায়ী সাইনে মিল না থাকলে অস্থায়ীটা মানতে হয়।|Art. 38 CdS.|কাজের জন্য ভিন্ন নিয়ম।
-1|In prossimità di un cantiere devo ridurre la velocità.|কাজের এলাকার কাছে গতি কমাতে হয়।|Art. 141 CdS.|শ্রমিকদের নিরাপত্তা।
-0|In un cantiere posso sorpassare liberamente.|কাজের এলাকায় যখন খুশি ওভারটেক করা যায়।|Se vietato, no.|সাইন দেখো। নিষেধ থাকলে নয়।
-1|I coni delimitano la zona dei lavori.|কোন দিয়ে কাজের এলাকা আলাদা করা হয়।|Segnaletica temporanea.|কোন ধরে চলো।
-1|Il segnale di lavori avvisa della presenza di operai sulla strada.|লাভোরি সাইন বলছে রাস্তায় শ্রমিক আছে।|Segnali di pericolo.|ধীরে চলো।
-0|La strettoia temporanea non va rispettata.|অস্থায়ী সরু জায়গার সাইন না মানলেও চলে।|Va rispettata.|অস্থায়ী হলেও আইন একই।
-1|Con la paletta del movieri si regola il transito alternato.|মুভিয়েরের পাটা দিয়ে পালা করে চলাচল চালানো হয়।|Art. 43 CdS.|পাটা নির্দেশ মানতে হয়।
-1|Le strisce gialle provvisorie prevalgono su quelle bianche.|হলুদ অস্থায়ী দাগ সাদা দাগের চেয়ে প্রাধান্য পায়।|Segnaletica temporanea.|হলুদ = অস্থায়ী।
-1|Il segnale di deviazione obbligatoria impone di seguire il percorso alternativo.|ঘুরপথ বাধ্যতামূলক সাইনে বিকল্প পথে যেতে হয়।|Segnali temporanei.|পুরনো পথ বন্ধ।
-1|Il segnale di corsia chiusa avvisa che devo spostarmi sull'altra corsia.|লেন বন্ধ সাইন বলছে অন্য লেনে সরতে হবে।|Segnali temporanei.|সময় থাকতে ইন্ডিকেটর দাও।
-0|Nei cantieri la distanza di sicurezza può essere ridotta.|কাজের এলাকায় নিরাপদ দূরত্ব কমানো যায়।|Va mantenuta.|আরও বেশি রাখা ভালো।
-1|Il segnale di mezzi di lavoro in azione avverte che macchine operano sulla strada.|কাজের গাড়ি সাইন বলছে যন্ত্র রাস্তায় কাজ করছে।|Segnali temporanei.|দূরত্ব রাখো।
-1|Il personale che lavora sulla strada deve indossare indumenti ad alta visibilità.|রাস্তায় কাজ করা কর্মীদের ঝলমলে রঙের পোশাক পরতে হয়।|Art. 37 CdS.|দূর থেকে দেখা যায়।
-0|Il limite di velocità del cantiere vale solo per i camion.|কাজের এলাকার গতিসীমা শুধু ট্রাকের জন্য।|Vale per tutti.|সব গাড়ির জন্য।
+1|I segnali temporanei hanno fondo giallo.|অস্থায়ী সাইনের জমি হলুদ।|Reg. art. 31.|রাস্তার কাজ, দূরত্ব বা সাময়িক পরিবর্তন বোঝাতে ব্যবহৃত অস্থায়ী সাইন সাধারণত হলুদ পটভূমির হয়—যাতে চালক সহজে চিনতে পারেন এটি স্থায়ী নয়। স্থায়ী সাইনের পট সাদা/নীল।
+0|I segnali temporanei hanno fondo blu.|অস্থায়ী সাইন নীল জমির।|Fondo giallo.|অস্থায়ী সাইন মানে কাজ চলার সময়কার নির্দেশ—এগুলোর পটভূমি নীল নয়, সাধারণত হলুদ। নীল পট হয় স্থায়ী তথ্য/বাধ্যতামূলক সাইনের। তাই এই কথাটা মিথ্যা।
+1|Quando contrastano, i segnali temporanei prevalgono su quelli permanenti.|অস্থায়ী ও স্থায়ী সাইনে মিল না থাকলে অস্থায়ীটা মানতে হয়।|Art. 38 CdS.|স্থায়ী ও অস্থায়ী সাইন বিপরীত নির্দেশ দিলে অস্থায়ী (কাজের এলাকার) সাইনই প্রযোজ্য—কারণ বাস্তব পরিস্থিতি সেটাই। কাজ শেষ হলে অস্থায়ী সাইন সরিয়ে নেওয়া হয়, তখন পুরনো নিয়ম ফিরে আসে।
+1|In prossimità di un cantiere devo ridurre la velocità.|কাজের এলাকার কাছে গতি কমাতে হয়।|Art. 141 CdS.|কাজের এলাকার পাশ দিয়ে যাওয়ার সময় গতি কমাতে হবে—শ্রমিকরা রাস্তার পাশে কাজ করেন, যন্ত্রপাতি ও বালু-পাথর থাকে, লেন হঠাৎ সরু হয়ে যায়। জরিমানার আগে নিরাপত্তার প্রশ্ন।
+0|In un cantiere posso sorpassare liberamente.|কাজের এলাকায় যখন খুশি ওভারটেক করা যায়।|Se vietato, no.|কাজের এলাকায় ওভারটেক সাধারণত নিষেধ বা খুব সীমিত—সরু লেন, শ্রমিক, মেশিন আর অস্থায়ী দাগের কারণে ঝুঁকি বেশি। ‘যেমন খুশি ওভারটেক’ ভাবা বিপজ্জনক ও নিয়মবিরোধী।
+1|I coni delimitano la zona dei lavori.|কোন দিয়ে কাজের এলাকা আলাদা করা হয়।|Segnaletica temporanea.|কাজের এলাকা ঘিরে রাখা কমলা-সাদা কোন (coni) ও বেড়া দেখায় কোন অংশে ঢোকা যাবে না এবং কোন পথ ধরে যেতে হবে। কোন সরিয়ে ফেলা বা ভেতরে ঢোকা নিষেধ।
+1|Il segnale di lavori avvisa della presenza di operai sulla strada.|লাভোরি সাইন বলছে রাস্তায় শ্রমিক আছে।|Segnali di pericolo.|‘কাজ চলছে’ (lavori) সাইন আগেই জানায় সামনে রাস্তার কাজ ও শ্রমিক থাকতে পারেন। গতি কমানো, দূরত্ব রাখা ও শ্রমিকের ইশারা মানার প্রস্তুতি নিতে হবে।
+0|La strettoia temporanea non va rispettata.|অস্থায়ী সরু জায়গার সাইন না মানলেও চলে।|Va rispettata.|অস্থায়ী সরু পথের (strettoia temporanea) সাইনও মানতে হবে—এটি সাময়িক হলেও বাধ্যতামূলক নির্দেশ। না মানলে সংকীর্ণ লেনে ধাক্কা বা শ্রমিকের ক্ষতির ঝুঁকি।
+1|Con la paletta del movieri si regola il transito alternato.|মুভিয়েরের পাটা দিয়ে পালা করে চলাচল চালানো হয়।|Art. 43 CdS.|কাজের এলাকায় হাতে সংকেত-পট্টা (paletta) নিয়ে দাঁড়ানো কর্মী বা moviere পালা করে এক দিকের গাড়ি ছাড়েন। তাঁর সংকেত মানা বাধ্যতামূলক—এটি ট্রাফিক পুলিশের মতোই কর্তৃত্বপূর্ণ।
+1|Le strisce gialle provvisorie prevalgono su quelle bianche.|হলুদ অস্থায়ী দাগ সাদা দাগের চেয়ে প্রাধান্য পায়।|Segnaletica temporanea.|কাজের এলাকায় হলুদ অস্থায়ী দাগ বসানো হয়, আর এগুলো পুরনো সাদা দাগের উপরে প্রযোজ্য—যেখানে বিপরীত নির্দেশ, সেখানে হলুদ দাগই মানবে। কাজ শেষ হলে হলুদ দাগ সরানো হয়।
+1|Il segnale di deviazione obbligatoria impone di seguire il percorso alternativo.|ঘুরপথ বাধ্যতামূলক সাইনে বিকল্প পথে যেতে হয়।|Segnali temporanei.|‘বাধ্যতামূলক পথ পরিবর্তন’ (deviazione) সাইন মানে নির্দিষ্ট বিকল্প পথ ধরতেই হবে—পুরনো পথ বন্ধ। বিকল্প পথে না গিয়ে বাধা ডিঙানোর চেষ্টা বিপজ্জনক ও নিষেধ।
+1|Il segnale di corsia chiusa avvisa che devo spostarmi sull'altra corsia.|লেন বন্ধ সাইন বলছে অন্য লেনে সরতে হবে।|Segnali temporanei.|‘লেন বন্ধ’ (corsia chiusa) সাইন আগেই জানায় সামনের লেন বন্ধ, তাই অন্য লেনে যেতে হবে। দেরি করে সরলে লেনের শেষে গাড়ি আটকে যায় ও ধাক্কার ঝুঁকি বাড়ে—সাইন দেখেই আগে সরো।
+0|Nei cantieri la distanza di sicurezza può essere ridotta.|কাজের এলাকায় নিরাপদ দূরত্ব কমানো যায়।|Va mantenuta.|কাজের এলাকায় নিরাপদ দূরত্ব কমানো যায় না—বরং বাড়ানো উচিত, কারণ সামনের গাড়ি হঠাৎ ব্রেক করতে পারে, ধুলো-বালি দেখতে কমে। ‘কমানো যায়’ ভাবা বিপজ্জনক।
+1|Il segnale di mezzi di lavoro in azione avverte che macchine operano sulla strada.|কাজের গাড়ি সাইন বলছে যন্ত্র রাস্তায় কাজ করছে।|Segnali temporanei.|‘চলমান কাজের যন্ত্র’ (mezzi di lavoro in azione) সাইন জানায় রাস্তায় খননযন্ত্র, রোলার বা ট্রাক চলছে—এরা ধীরে চলে ও হঠাৎ থামে। গতি কমিয়ে ধৈর্য ধরে পাশ কাটাতে হবে।
+1|Il personale che lavora sulla strada deve indossare indumenti ad alta visibilità.|রাস্তায় কাজ করা কর্মীদের ঝলমলে রঙের পোশাক পরতে হয়।|Art. 37 CdS.|রাস্তায় কাজ করা শ্রমিকদের উচ্চ-দৃশ্যমানতার (hi-vis) পোশাক পরা বাধ্যতামূলক, যাতে দূর থেকেই তাঁদের দেখা যায়। না পরলে গাড়িচালক দেখতে পান না—দুর্ঘটনার বড় কারণ।
+0|Il limite di velocità del cantiere vale solo per i camion.|কাজের এলাকার গতিসীমা শুধু ট্রাকের জন্য।|Vale per tutti.|কাজের এলাকায় বসানো গতি সীমা সব ধরনের যানের জন্য—গাড়ি, বাইক, ট্রাক সবাইকে মানতে হবে। ‘শুধু ট্রাকের জন্য’ বলা ভুল।
 
 ## 14
 1|Il segnale di intersezione con precedenza a destra avverte che i veicoli da destra hanno la precedenza.|ডানের নিয়মের সাইন বলছে ডানের গাড়ি আগে।|Art. 145.|সামনের মোড়ে সাবধান।
