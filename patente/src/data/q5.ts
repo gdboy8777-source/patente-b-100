@@ -1,7 +1,7 @@
 // Domande — formato: V (1=vero, 0=falso) | italiano | bengali | riferimento italiano | perché in bengalese
 // Il numero dopo ## è l'argomento UFFICIALE (1–25 del listato ministeriale A-B).
 export const Q5 = `## 5
-1|Al segnale di STOP devo sempre arrestarmi.|STOP সাইনে সবসময় থামতে হয়।|Art. 145 CdS.|STOP সাইনে সব সময় পুরোপুরি থামতে হবে—আশপাশে কেউ আসছে কি না তা দেখার আগেই। থামার পর পর্যাপ্ত জায়গা ফাঁকা থাকলে তবেই এগোবে। ‘ধীরে গেলেই হবে’ ভেবে থামা বাদ দেওয়া ভুল।
+1|Al segnale di STOP devo sempre arrestarmi.|STOP সাইনে সবসময় থামতে হয়।|Art. 145 CdS.|STOP সাইনে সব সময় পুরোপুরি থামতে হবে—আশপাশে কেউ আসছে কি না তা দেখার আগেই থামা, তারপর দেখা, তারপর এগোনো। 'ধীরে গেলেই হবে' ভেবে না থামলে জরিমানা ও দুর্ঘটনার দায় নিজের।
 0|Al segnale di dare precedenza devo sempre fermarmi.|'আগে যেতে দাও' সাইনে সবসময় থামতে হয়।|Mi fermo solo se necessario.|STOP সাইনে সব সময় পুরোপুরি থামতে হবে—আশপাশে কেউ আসছে কি না তা দেখার আগেই। থামার পর পর্যাপ্ত জায়গা ফাঁকা থাকলে তবেই এগোবে। ‘ধীরে গেলেই হবে’ ভেবে থামা বাদ দেওয়া ভুল।
 1|Il triangolo con il vertice verso il basso significa dare precedenza.|নিচের দিকে ছুঁচোলো ত্রিভুজ মানে আগে যেতে দাও।|Segnali di precedenza.|‘অগ্রাধিকার দাও’ (dare precedenza) সাইনে সব সময় থামা বাধ্যতামূলক নয়—শুধু যাদের অগ্রাধিকার আছে তাদের পথ ছাড়তে হবে। তবে নিরাপদে না পারলে থামতে হবে। তাই ‘সবসময় থামব’ বলা ভুল।
 1|Il rombo giallo indica che ho il diritto di precedenza.|হলুদ রম্বস মানে আমার আগে যাওয়ার অধিকার।|Segnali di precedenza.|উল্টো ত্রিভুজ (শীর্ষ নিচে) মানে ‘অগ্রাধিকার দাও’—ইতালির সড়কবিধিতে এই আকৃতিই নির্দিষ্ট। শীর্ষ উপরে থাকলে সেটি বিপদ সংকেত, তাই দিক দেখে মনে রাখো।
