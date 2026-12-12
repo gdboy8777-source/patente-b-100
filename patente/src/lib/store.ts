@@ -31,6 +31,7 @@ export type State = {
   mistakes: Record<string, Mistake>;
   mock: MockRes[];
   verified: Record<string, boolean>; // "official:<id>" letta e capita
+  checks: Record<string, { r: number; n: number; last: string }>; // mini-check per regola: giuste, totali, data
 };
 
 export const todayStr = (d = new Date()) => {
@@ -43,7 +44,7 @@ export const addDays = (s: string, n: number) => {
 
 const fresh = (): State => ({
   v: 2, start: todayStr(), tour: false, done: {}, signs: {}, topic: {}, leitner: {},
-  vocab: {}, simDone: {}, carDone: {}, sfx: true, sfxVol: 0.5, wrong: [], mistakes: {}, mock: [], verified: {},
+  vocab: {}, simDone: {}, carDone: {}, sfx: true, sfxVol: 0.5, wrong: [], mistakes: {}, mock: [], verified: {}, checks: {},
 });
 
 /** Migra lo schema vecchio (patenteB_v1) senza perdere nulla. */
@@ -52,7 +53,7 @@ export function migrate(o: any): State {
   if (!o || typeof o !== "object") return f;
   const out: State = { ...f };
   if (typeof o.start === "string" && /^\d{4}-\d{2}-\d{2}$/.test(o.start)) out.start = o.start;
-  for (const k of ["signs", "topic", "leitner", "vocab", "simDone", "carDone", "done"] as const) {
+  for (const k of ["signs", "topic", "leitner", "vocab", "simDone", "carDone", "done", "checks"] as const) {
     if (o[k] && typeof o[k] === "object") (out as any)[k] = o[k];
   }
   if (Array.isArray(o.wrong)) out.wrong = o.wrong.map(String);
@@ -104,6 +105,14 @@ export function importJson(txt: string) {
   persist(); subs.forEach((f) => f());
 }
 export function resetAll() { state = fresh(); persist(); subs.forEach((f) => f()); }
+
+/** Registra una risposta del mini-check di una regola (r = id regola, ok = giusta). */
+export function recordCheck(r: string, ok: boolean) {
+  update((s) => {
+    const c = s.checks[r] || { r: 0, n: 0, last: "" };
+    s.checks[r] = { r: c.r + (ok ? 1 : 0), n: c.n + 1, last: todayStr() };
+  });
+}
 
 export function leitnerAnswer(s: State, key: string, ok: boolean) {
   const cur = s.leitner[key]?.box ?? 0;

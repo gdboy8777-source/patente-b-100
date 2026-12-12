@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { MAESTRO, MAESTRO_META, MAESTRO_RULES, RULE_META, type MaestroCap, type MaestroRule } from "../data/voiceMaestro";
 import { player, usePlayer } from "../lib/player";
+import { recordCheck, useStore } from "../lib/store";
 import { speak } from "../lib/sfx";
 import { Bi, Btn, Card, Label, Note } from "../lib/ui";
 import { topicName } from "../data/core";
@@ -101,6 +102,11 @@ export function MaestroBar() {
 function RuleCheck({ id }: { id: string }) {
   const qs: RuleQ[] = RULE_QUIZ[id] || [];
   const [sel, setSel] = useState<Record<number, number>>({});
+  const pick = (qi: number, oi: number) => {
+    if (sel[qi] !== undefined) return; // una sola risposta per domanda
+    setSel((x) => ({ ...x, [qi]: oi }));
+    recordCheck(id, oi === qs[qi].a);
+  };
   if (!qs.length) return null;
   const done = Object.keys(sel).length;
   return (
@@ -123,7 +129,7 @@ function RuleCheck({ id }: { id: string }) {
                   const right = oi === q.a;
                   const show = picked !== undefined;
                   return (
-                    <button key={oi} onClick={() => setSel((x) => ({ ...x, [qi]: oi }))}
+                    <button key={oi} onClick={() => pick(qi, oi)}
                       className={`press text-left text-[11.5px] font-[Hind_Siliguri,ui-sans-serif] rounded-[8px] px-2 py-[5px] border leading-snug ${
                         show && right ? "bg-[#eaf7f1] border-[#8fd0b6] text-[#0b5b46] font-semibold"
                           : show && isPicked ? "bg-[#fdeeee] border-[#f0b6b9] text-[#9c2a33]"
@@ -150,6 +156,8 @@ function RuleCheck({ id }: { id: string }) {
 function CapRow({ c, onPlay, playing, go }: { c: MaestroCap | MaestroRule; onPlay: () => void; playing: boolean; go?: Go }) {
   const [open, setOpen] = useState(false);
   const hasCheck = !!(RULE_QUIZ as Record<string, RuleQ[]>)[c.id];
+  const st = useStore().checks[c.id];
+  const pct = st && st.n ? Math.round((st.r / st.n) * 100) : null;
   return (
     <Card className="!p-2.5">
       <div className="flex items-start gap-2.5">
@@ -187,6 +195,9 @@ function CapRow({ c, onPlay, playing, go }: { c: MaestroCap | MaestroRule; onPla
                 <button onClick={() => setOpen(!open)}
                   className={`press text-[10.5px] font-bold rounded-full border px-2 py-[3px] ${open ? "bg-[#8a6a1a] text-white border-[#8a6a1a]" : "bg-[#fffdf5] border-[#eee3c6] text-[#8a6a1a]"}`}>
                   ✔ ৩টা চেক প্রশ্ন
+                  {pct !== null && (
+                    <span className={`ml-1 rounded-full px-1 text-[9.5px] tnum ${pct >= 67 ? "bg-[#d9f2e6] text-[#0b6b52]" : "bg-[#fbe6e7] text-[#a8262f]"}`}>{pct}%</span>
+                  )}
                 </button>
               )}
             </div>
@@ -200,6 +211,7 @@ function CapRow({ c, onPlay, playing, go }: { c: MaestroCap | MaestroRule; onPla
 
 export default function Maestro({ go }: { go: Go }) {
   const st = usePlayer();
+  const store = useStore();
   const [tab, setTab] = useState<"capitoli" | "regole">("capitoli");
   const list: (MaestroCap | MaestroRule)[] = tab === "capitoli" ? MAESTRO : MAESTRO_RULES;
   const isPlaying = (c: MaestroCap | MaestroRule) => !!st.track && st.track.src === c.src && st.playing;
@@ -234,6 +246,47 @@ export default function Maestro({ go }: { go: Go }) {
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg>
         প্লে অল — {tab === "capitoli" ? `সব ${MAESTRO.length} অধ্যায়` : `সব ${MAESTRO_RULES.length} নিয়ম`} · {Math.round(list.reduce((a, c) => a + c.sec, 0) / 60)} মিনিট
       </button>
+      {tab === "regole" && (() => {
+        const st = store.checks;
+        const rows = MAESTRO_RULES.map((r) => ({ id: r.id, bn: r.bn, it: r.it, s: st[r.id] })).filter((x) => x.s && x.s.n > 0);
+        const weak = rows.filter((x) => x.s!.r / x.s!.n < 0.67).sort((a, b) => a.s!.r / a.s!.n - b.s!.r / b.s!.n);
+        const strong = rows.filter((x) => x.s!.r / x.s!.n >= 0.1 + 0.66).length;
+        if (!rows.length) return (
+          <Note>
+            এখনো কোনো চেক প্রশ্নের উত্তর দেওয়া হয়নি। নিচের যেকোনো নিয়মে <b>✔ ৩টা চেক প্রশ্ন</b> খুলে উত্তর দাও —
+            ফলাফল এখানে জমা হবে, আর যেগুলো দুর্বল সেগুলো উপরে দেখাবে।
+          </Note>
+        );
+        return (
+          <Card className="!p-3">
+            <div className="flex items-center gap-2">
+              <Label it={weak.length ? "Le mie regole deboli" : "Regole controllate"} bn={weak.length ? "আমার দুর্বল নিয়ম" : "সব কন্ট্রোল ঠিক আছে"} />
+              <span className="ml-auto text-[10.5px] text-[#8ba3ad] tnum">{rows.length}/{MAESTRO_RULES.length} নিয়ম চেক করা</span>
+            </div>
+            <div className="mt-1.5 space-y-1">
+              {(weak.length ? weak : rows).slice(0, 6).map((x) => {
+                const pct = Math.round((x.s!.r / x.s!.n) * 100);
+                const isWeak = pct < 67;
+                return (
+                  <button key={x.id} onClick={() => player.play(MAESTRO_RULES.find((r) => r.id === x.id)!.src, x.bn, x.it, "regola")}
+                    className={`press w-full flex items-center gap-2 text-left rounded-[10px] px-2 py-1.5 border ${isWeak ? "bg-[#fdf7f7] border-[#f4e0e1]" : "bg-[#f4fbf8] border-[#d5ece2]"}`}>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[11.5px] font-[Hind_Siliguri,ui-sans-serif] font-semibold text-[#0b1a24] truncate">{x.bn}</span>
+                      <span className="block text-[10px] text-[#8ba3ad] truncate">{x.it}</span>
+                    </span>
+                    <span className="text-[10.5px] text-[#8ba3ad] tnum shrink-0">{x.s!.r}/{x.s!.n}</span>
+                    <span className={`text-[10.5px] font-bold rounded-full px-1.5 py-[1px] tnum shrink-0 ${pct >= 67 ? "bg-[#d9f2e6] text-[#0b6b52]" : "bg-[#fbe6e7] text-[#a8262f]"}`}>{pct}%</span>
+                    <span className="text-[11px] text-[#0b6b52] shrink-0">▶</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mt-1.5 text-[10.5px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif]">
+              {weak.length ? `যেগুলো ৬৭%-এর নিচে — সেগুলো আগে শোনো, তারপর আবার চেক দাও।` : `সব চেক করা নিয়ম ৬৭%-এর উপরে (${strong}টি)। ভালো এগোচ্ছো।`}
+            </div>
+          </Card>
+        );
+      })()}
       {tab === "regole" && (
         <Note>
           প্রতিটা নিয়মের নিচে <b>✔ ৩টা চেক প্রশ্ন</b> — বাংলায়, অ্যাপের নিজের লেখা। এগুলো <b>সরকারি প্রশ্ন নয়</b>;

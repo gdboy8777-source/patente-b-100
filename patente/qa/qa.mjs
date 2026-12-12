@@ -324,7 +324,43 @@ for (const [w, h] of SIZES) {
     must(check.options >= 9, `regole: 3 domande × 3 opzioni presenti (${check.options})`);
     must(check.feedback, "regole: la risposta mostra subito la spiegazione");
     await pg.evaluate(() => window.goTo("maestro"));
-    await pg.waitForTimeout(300);
+    await pg.waitForTimeout(500);
+    // riapro la scheda "নিয়ম" e il check della prima regola
+    await pg.evaluate(async () => {
+      const tab = [...document.querySelectorAll("#v-maestro button")].find((b) => /18/.test(b.textContent || "") && b.className.includes("rounded-full"));
+      tab && tab.click();
+      await new Promise((r) => setTimeout(r, 350));
+      const btn = [...document.querySelectorAll("#v-maestro button")].find((b) => /৩টা চেক প্রশ্ন/.test(b.textContent || ""));
+      btn && btn.click();
+    });
+    await pg.waitForTimeout(400);
+
+    // salvataggio dei risultati: rispondo alle 3 domande di una regola e ricarico la pagina
+    const save = await pg.evaluate(async () => {
+      const el = document.querySelector("#v-maestro");
+      if (!el) return { checks: -1, first: null, why: "vista assente" };
+      const opts = [...el.querySelectorAll("button")].filter((b) => b.className.includes("text-left") && b.className.includes("rounded-[8px]"));
+      // rispondo alla prima domanda di ognuna delle 3 (indice 0, 3, 6)
+      [0, 3, 6].forEach((i) => opts[i] && opts[i].click());
+      await new Promise((r) => setTimeout(r, 300));
+      const j = JSON.parse(localStorage.getItem("patenteB_v2") || "{}");
+      return { checks: j.checks ? Object.keys(j.checks).length : 0, first: j.checks ? Object.values(j.checks)[0] : null };
+    });
+    must(save.checks >= 1 && save.first.n >= 3, `check: risultati salvati in localStorage (${save.checks} regola/e, ${save.first?.n} risposte)`);
+    await pg.reload();
+    await pg.waitForTimeout(900);
+    await pg.evaluate(() => window.goTo("maestro"));
+    await pg.waitForTimeout(500);
+    const persist = await pg.evaluate(() => {
+      const b = [...document.querySelectorAll("#v-maestro button")].find((x) => /18/.test(x.textContent || "") && x.className.includes("rounded-full"));
+      b && b.click();
+      return true;
+    });
+    void persist;
+    await pg.waitForTimeout(400);
+    const weak = await pg.evaluate(() => (document.querySelector("#v-maestro")?.textContent || ""));
+    must(/আমার দুর্বল নিয়ম/.test(weak) || /চেক করা/.test(weak), "check: dopo il ricaricamento la scheda «নিয়ম» mostra i risultati salvati");
+    must(/\d+%/.test(weak), "check: percentuale per regola visibile");
 
     // piano 16 giorni: audio del giorno con play-all (clic reale sul giorno 1)
     await pg.evaluate(() => window.goTo("piano"));
