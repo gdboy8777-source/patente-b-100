@@ -19,36 +19,36 @@ export const Q1 = `## 1
 0|La segnaletica orizzontale ha valore soltanto indicativo.|রাস্তার দাগ শুধু ইঙ্গিত।|Ha valore normativo.|রাস্তার দাগও (semafori-র মতোই) বাধ্যতামূলক সংকেত—শুধু ‘পরামর্শ’ নয়। অবিচ্ছিন্ন দাগ পেরোনো, পার্কিং নিষেধ লঙ্ঘন ইত্যাদি সবই শাস্তিযোগ্য অপরাধ।
 
 ## 10
-1|I pannelli integrativi hanno generalmente forma rettangolare.|সহায়ক প্যানেল সাধারণত আয়তক্ষেত্রাকার।|Pannelli integrativi.|বিপদ/নিষেধ সাইনের নিচে থাকে।
-0|I pannelli integrativi possono essere collocati senza segnale principale.|সহায়ক প্যানেল মূল সাইন ছাড়া থাকতে পারে।|Sempre abbinati.|ছাড়া থাকে না।
-0|Le prescrizioni dei pannelli integrativi non sono obbligatorie.|প্যানেলের নির্দেশ মানা বাধ্যতামূলক নয়।|Sono obbligatorie.|মূল সাইনের মতোই।
-1|Le strisce blu indicano sosta a pagamento.|নীল দাগ মানে টাকা দিয়ে পার্কিং।|Segnaletica.|টিকিট কাটো।
-0|Le strisce gialle indicano sosta libera per tutti.|হলুদ দাগ মানে সবার জন্য ফ্রি পার্কিং।|Riservata.|বিশেষ গাড়ির জন্য সংরক্ষিত।
-1|Le strisce bianche indicano sosta libera (se non vietato).|সাদা দাগ ফ্রি পার্কিং (নিষেধ না থাকলে)।|Segnaletica.|কিন্তু অন্য সাইন দেখো।
-1|I pedoni sulle strisce pedonali hanno la precedenza.|জেব্রা ক্রসিংয়ে পথচারী আগে যায়।|Art. 191 CdS.|থামো।
+1|I pannelli integrativi hanno generalmente forma rettangolare.|সহায়ক প্যানেল সাধারণত আয়তক্ষেত্রাকার।|Pannelli integrativi.|সহায়ক প্যানেল (pannelli integrativi) সাধারণত আয়তাকার সাদা প্লেট, যা মূল সাইনের নিচে বসে—দূরত্ব, সময়, ব্যতিক্রম বা ধরন লেখা থাকে। আকৃতি আয়তাকার, তাই এই কথাটা সত্য।
+0|I pannelli integrativi possono essere collocati senza segnale principale.|সহায়ক প্যানেল মূল সাইন ছাড়া থাকতে পারে।|Sempre abbinati.|সহায়ক প্যানেল একা বসানো যায় না—এটি সব সময় কোনো মূল সাইনের (নিষেধ/বিপদ/বাধ্যতামূলক) নিচে যুক্ত হয়ে তার অর্থ বিশদ করে। মূল সাইন ছাড়া প্যানেলের কোনো অর্থ দাঁড়ায় না।
+0|Le prescrizioni dei pannelli integrativi non sono obbligatorie.|প্যানেলের নির্দেশ মানা বাধ্যতামূলক নয়।|Sono obbligatorie.|সহায়ক প্যানেলের লেখা মূল সাইনের অংশ, তাই সেটিও বাধ্যতামূলক—যেমন ‘কেবল বাসের জন্য’ লেখা থাকলে অন্য গাড়ি ঢুকলে জরিমানা হবে। ‘শুধু তথ্য, মানতে হবে না’ ভাবা ভুল।
+1|Le strisce blu indicano sosta a pagamento.|নীল দাগ মানে টাকা দিয়ে পার্কিং।|Segnaletica.|নীল দাগ (strisce blu) মানে সশুল্ক পার্কিং—মিটারে টাকা দিয়ে টিকিট বা অ্যাপে পেমেন্ট করতে হবে। টিকিট না নিলে জরিমানা হয়; বাসিন্দাদের অনুমতিপত্র থাকলে ব্যতিক্রম।
+0|Le strisce gialle indicano sosta libera per tutti.|হলুদ দাগ মানে সবার জন্য ফ্রি পার্কিং।|Riservata.|হলুদ দাগ (strisce gialle) সাধারণ গাড়ির জন্য সংরক্ষিত নয়—এগুলো বাস, ট্যাক্সি ও নির্দিষ্ট ব্যবহারের জন্য বরাদ্দ। সাধারণ গাড়ি সেখানে পার্ক করলে জরিমানা হয়, তাই ‘সবার জন্য মুক্ত’ ভুল।
+1|Le strisce bianche indicano sosta libera (se non vietato).|সাদা দাগ ফ্রি পার্কিং (নিষেধ না থাকলে)।|Segnaletica.|সাদা দাগ মানে নির্দিষ্ট স্লটে পার্কিং অনুমোদিত—যদি না কোনো সাইন বা সময়সীমা নিষেধ করে। না হলে জরিমানা নেই; তবে পার্কিংয়ের সাধারণ নিয়ম (ক্রসিং, হাইড্র্যান্ট ইত্যাদির সামনে নয়) মানতে হবে।
+1|I pedoni sulle strisce pedonali hanno la precedenza.|জেব্রা ক্রসিংয়ে পথচারী আগে যায়।|Art. 191 CdS.|জেব্রা ক্রসিংয়ে পথচারীর অগ্রাধিকার আইনি নিয়ম। তারা পার হচ্ছেন বা পার হতে যাচ্ছেন—তখন গাড়ি থামিয়ে পথ ছাড়তে হবে, নইলে জরিমানা ও পয়েন্ট কাটা।
 
 ## 11
-1|La croce di Sant'Andrea indica un passaggio a livello a un solo binario.|সেন্ট অ্যান্ড্রুর X চিহ্ন এক লাইনের রেলক্রসিং।|Art. 147 CdS.|গেট থাকে না, নিজে দেখো।
-0|La doppia croce di Sant'Andrea indica un solo binario.|দুই X মানে এক লাইন।|Indica più binari.|দুই X মানে একাধিক লাইন।
-1|Nei centri abitati il limite generale di velocità è di 50 km/h.|শহরের ভেতরে সাধারণ গতিসীমা ৫০ কিমি/ঘণ্টা।|Art. 142 CdS.|সাইনে ভিন্ন লেখা থাকলে সেটাই।
-0|Sulle strade extraurbane secondarie il limite generale è di 110 km/h.|শহরের বাইরে সাধারণ রাস্তায় সীমা ১১০ কিমি।|Il limite è 90 km/h.|এখানে ৯০।
-1|Sulle strade extraurbane principali il limite generale per le autovetture è di 110 km/h.|দ্রুতগামী রাস্তায় গাড়ির সীমা ১১০।|Art. 142.|নীল সাইন।
-1|Con la nebbia devo ridurre la velocità.|কুয়াশায় গতি কমাতে হয়।|Art. 141.|দেখা কম, থামতে দূরত্ব বেশি।
-0|Se ho fretta posso superare di poco il limite di velocità.|তাড়া থাকলে সীমার একটু ওপরে যাওয়া চলে।|Vietato.|সামান্যও নিষেধ।
-1|Devo regolare la velocità in modo da potermi arrestare entro lo spazio visibile.|এমন গতিতে চালাতে হবে যাতে যতটুকু দেখা যায় তার মধ্যে থামা যায়।|Art. 141.|বাঁকে ও রাতে।
-0|Con la nebbia è corretto seguire da vicino il veicolo che precede.|কুয়াশায় সামনের গাড়ির খুব কাছ ধরে চলা ঠিক।|Aumentare distanza.|আরও দূরত্ব রাখো।
-1|Sul ghiaccio devo evitare frenate brusche.|বরফে হঠাৎ ব্রেক করা চলবে না।|Art. 141.|পিছলে যাবে।
-1|In caso di aquaplaning tolgo il piede dall'acceleratore.|অ্যাকুয়াপ্লেনিংয়ে অ্যাক্সিলারেটর থেকে পা তুলি।|Art. 141.|ধীরে গতি কমে।
-0|In caso di aquaplaning devo frenare a fondo.|অ্যাকুয়াপ্লেনিংয়ে জোরে ব্রেক করতে হয়।|Non frenare.|আরও পিছলাবে।
-1|Con vento laterale devo tenere salda la presa del volante.|পাশের বাতাসে স্টিয়ারিং শক্ত ধরে রাখতে হয়।|Art. 141.|ঝাপটা আসে।
-1|Su fondo scivoloso è utile partire con marcia alta (seconda).|পিচ্ছিল রাস্তায় দ্বিতীয় গিয়ারে শুরু করলে সুবিধা।|Tecnica di guida.|চাকা ঘোরে না।
-1|Con le catene non devo superare i 50 km/h.|চেইন থাকলে ৫০ কিমি/ঘণ্টার বেশি নয়।|Art. 142.|ক্ষতি ও বিপদ।
-0|Con la neve posso andare a qualsiasi velocità se ho un 4x4.|৪x৪ হলে বরফে যে গতিতে খুশি চালানো যায়।|No.|থামা সহজ নয়।
-1|Con il sole radente è utile usare occhiali da sole o la visiera.|নিচু সূর্যের আলোয় সানগ্লাস বা ভাইজার ব্যবহার করা ভালো।|Sicurezza.|চোখ ধাঁধায়।
-1|All'uscita da una galleria possono esserci vento laterale o cambio di aderenza.|টানেল থেকে বেরোলে পাশের বাতাস বা গ্রিপ বদলাতে পারে।|Art. 141.|হাত শক্ত।
-1|Ponti e zone d'ombra ghiacciano prima.|ব্রিজ ও ছায়ায় আগে বরফ জমে।|Art. 141.|শীতে সাবধান।
-0|Il ghiaccio si forma solo sotto i -10 gradi.|বরফ শুধু মাইনাস ১০ ডিগ্রির নিচে হয়।|Può formarsi sotto i 3-4 gradi.|৩-৪ ডিগ্রিতেও হয়।
-1|Dopo forti piogge possono esserci allagamenti sulla strada.|ভারী বৃষ্টির পর রাস্তায় পানি জমতে পারে।|Art. 141.|গভীরতা অজানা।
+1|La croce di Sant'Andrea indica un passaggio a livello a un solo binario.|সেন্ট অ্যান্ড্রুর X চিহ্ন এক লাইনের রেলক্রসিং।|Art. 147 CdS.|সেন্ট অ্যান্ড্রু'র ক্রস (একটি X) মানে একলাইনের (একটি রেলপথ) রেলক্রসিং। দুই লাইন থাকলে ডাবল ক্রস হয়। ক্রস দেখলেই গতি কমিয়ে সতর্কে পার হও।
+0|La doppia croce di Sant'Andrea indica un solo binario.|দুই X মানে এক লাইন।|Indica più binari.|ডাবল ক্রস মানে দুই বা তার বেশি রেললাইন—একলাইন নয়। দুটি ট্রেন একসাথে আসতে পারে, তাই অপেক্ষা বেশি করতে হতে পারে; তাই কথাটা মিথ্যা।
+1|Nei centri abitati il limite generale di velocità è di 50 km/h.|শহরের ভেতরে সাধারণ গতিসীমা ৫০ কিমি/ঘণ্টা।|Art. 142 CdS.|শহরের ভেতরে (centri abitati) সাধারণ সর্বোচ্চ গতি 50 কিমি/ঘণ্টা—আলাদা সাইন না থাকলে। শিশু, পথচারী ও সাইকেলের ভিড়ে এই সীমা নিরাপত্তার জন্যই।
+0|Sulle strade extraurbane secondarie il limite generale è di 110 km/h.|শহরের বাইরে সাধারণ রাস্তায় সীমা ১১০ কিমি।|Il limite è 90 km/h.|extraurbana secondaria (শহরের বাইরের ছোট আঞ্চলিক রাস্তা) সাধারণ সীমা 90 কিমি/ঘণ্টা, 110 নয়। 110 হয় extraurbana principale-র জন্য। সংখ্যাগুলো মনে রাখো: 50/90/110/130।
+1|Sulle strade extraurbane principali il limite generale per le autovetture è di 110 km/h.|দ্রুতগামী রাস্তায় গাড়ির সীমা ১১০।|Art. 142.|শহরের বাইরের প্রধান রাস্তায় (extraurbana principale, নীল সাইন) গাড়ির সাধারণ সীমা 110 কিমি/ঘণ্টা। বৃষ্টিতে এই সীমা কমে যায়—তাই আবহাওয়া দেখে গতি ঠিক করো।
+1|Con la nebbia devo ridurre la velocità.|কুয়াশায় গতি কমাতে হয়।|Art. 141.|কুয়াশায় দেখা যায় কম, তাই থামার দূরত্বের মধ্যে রাস্তা দেখা যায় না। গতি কমিয়ে হেডলাইট (anabbaglianti) জ্বালাতে হবে; বেপরোয়া গতিতে চালালে মুখোমুখি বা পেছনের ধাক্কা অনিবার্য।
+0|Se ho fretta posso superare di poco il limite di velocità.|তাড়া থাকলে সীমার একটু ওপরে যাওয়া চলে।|Vietato.|গতি সীমা ‘একটু’ ছাড়িয়ে যাওয়াও নিষেধ—এমনকি ৫ কিমি/ঘণ্টা বেশি হলে জরিমানা হতে পারে। তাড়া থাকলে আগে বের হও, সীমা ভাঙা নয়।
+1|Devo regolare la velocità in modo da potermi arrestare entro lo spazio visibile.|এমন গতিতে চালাতে হবে যাতে যতটুকু দেখা যায় তার মধ্যে থামা যায়।|Art. 141.|গতি এমন হতে হবে যাতে দেখা যায় তার মধ্যেই থামা যায়—রাতে, কুয়াশায় বা মোড়ের কাছে বিশেষভাবে। দেখা যাচ্ছে না এমন জায়গায় গতি বেশি থাকলে ব্রেক করেও থামা যাবে না।
+0|Con la nebbia è corretto seguire da vicino il veicolo che precede.|কুয়াশায় সামনের গাড়ির খুব কাছ ধরে চলা ঠিক।|Aumentare distanza.|কুয়াশায় সামনের গাড়িকে খুব কাছে অনুসরণ করা সবচেয়ে বিপজ্জনক—সে হঠাৎ ব্রেক করলে ধাক্কা অনিবার্য। দূরত্ব বাড়াও, গতি কমাও এবং কুয়াশার আলো ব্যবহার করো।
+1|Sul ghiaccio devo evitare frenate brusche.|বরফে হঠাৎ ব্রেক করা চলবে না।|Art. 141.|বরফে টায়ারের পাকড় খুব কম—জোরে ব্রেক করলে চাকা ঘষা খেয়ে গাড়ি ঘুরে যায়। তাই গতি কম, আলতো ব্রেক, আলতো স্টিয়ারিং এবং যথাসম্ভব আগে থেকেই গতি কমানো।
+1|In caso di aquaplaning tolgo il piede dall'acceleratore.|অ্যাকুয়াপ্লেনিংয়ে অ্যাক্সিলারেটর থেকে পা তুলি।|Art. 141.|অ্যাকোাপ্লেনিং-এ (জলের স্তরে টায়ার ভেসে যাওয়া) গতি কমাতেই হবে—অ্যাক্সিলারেটর থেকে পা তুলে গতি স্বাভাবিকভাবে কমতে দাও ও স্টিয়ারিং সোজা রাখো। তবেই টায়ার আবার রাস্তা ধরবে।
+0|In caso di aquaplaning devo frenare a fondo.|অ্যাকুয়াপ্লেনিংয়ে জোরে ব্রেক করতে হয়।|Non frenare.|অ্যাকোাপ্লেনিং-এ জোরে ব্রেক করলে চাকা লক হয়ে গাড়ি স্পিন করতে পারে। তাই ব্রেক নয়, আগে গতি কমাও; নিয়ন্ত্রণ ফিরলে তবেই আলতো ব্রেক।
+1|Con vento laterale devo tenere salda la presa del volante.|পাশের বাতাসে স্টিয়ারিং শক্ত ধরে রাখতে হয়।|Art. 141.|জোরালো পাশের বাতাসে স্টিয়ারিং দুই হাতে শক্ত করে ধরে রাখো এবং গতি কমাও—বিশেষত বড় গাড়ি বা ট্রাক পাশ কাটানোর সময়, সেতু ও টানেলের মুখে।
+1|Su fondo scivoloso è utile partire con marcia alta (seconda).|পিচ্ছিল রাস্তায় দ্বিতীয় গিয়ারে শুরু করলে সুবিধা।|Tecnica di guida.|পিচ্ছিল বা বরফের রাস্তায় প্রথম গিয়ারে বেশি টর্ক চাকা ঘোরাতে পারে। তাই দ্বিতীয় গিয়ারে ধীরে শুরু করলে চাকা কামড়ে ধরে, গাড়ি ভালোভাবে এগোয়।
+1|Con le catene non devo superare i 50 km/h.|চেইন থাকলে ৫০ কিমি/ঘণ্টার বেশি নয়।|Art. 142.|চেইন লাগানো অবস্থায় সর্বোচ্চ 50 কিমি/ঘণ্টা—এর বেশি গেলে চেইন ছিঁড়ে গাড়ি ও অন্য যানের ক্ষতি হতে পারে। চেইন শুধু বরফ/তুষারময় রাস্তায় ব্যবহার করো।
+0|Con la neve posso andare a qualsiasi velocità se ho un 4x4.|৪x৪ হলে বরফে যে গতিতে খুশি চালানো যায়।|No.|চার-চাকা চালিত (4x4) গাড়িও বরফে ব্রেক করার সময় সাধারণ গাড়ির মতোই পিছলে যায়—4x4 শুধু এগোনোয় সাহায্য করে, থামানোয় নয়। তাই গতি সীমা সবার জন্য।
+1|Con il sole radente è utile usare occhiali da sole o la visiera.|নিচু সূর্যের আলোয় সানগ্লাস বা ভাইজার ব্যবহার করা ভালো।|Sicurezza.|সূর্য ডোবার সময় বা সকালে সোজা চোখে আলো পড়লে দেখা কমে যায়। সানগ্লাস বা সান ভাইজার নামিয়ে নিলে রাস্তা ও পথচারী স্পষ্ট দেখা যায়।
+1|All'uscita da una galleria possono esserci vento laterale o cambio di aderenza.|টানেল থেকে বেরোলে পাশের বাতাস বা গ্রিপ বদলাতে পারে।|Art. 141.|টানেলের ভেতরে বাতাস স্থির থাকে, বাইরে বেরোনোর মুখে হঠাৎ পাশের বাতাস ও রাস্তার পাকড় বদলাতে পারে। তাই মুখে গতি কমিয়ে দুই হাতে স্টিয়ারিং ধরে বেরোও।
+1|Ponti e zone d'ombra ghiacciano prima.|ব্রিজ ও ছায়ায় আগে বরফ জমে।|Art. 141.|সেতু, ওভারপাস ও গাছের ছায়া-জায়গা বাতাসে ঠান্ডা থাকে, তাই সেখানে আগে বরফ জমে—রাস্তার অন্য অংশ শুকনো থাকলেও এই অংশ পিচ্ছিল হতে পারে। সেখানে বিশেষ সতর্ক থাকো।
+0|Il ghiaccio si forma solo sotto i -10 gradi.|বরফ শুধু মাইনাস ১০ ডিগ্রির নিচে হয়।|Può formarsi sotto i 3-4 gradi.|বরফ শূন্য ডিগ্রির কাছাকাছি তাপমাত্রাতেও তৈরি হয়—বিশেষত রাতে সেতু ও ছায়ায়। -10 ডিগ্রি লাগে না, তাই এই কথাটা মিথ্যা; শীতের রাতে সতর্ক থাকা জরুরি।
+1|Dopo forti piogge possono esserci allagamenti sulla strada.|ভারী বৃষ্টির পর রাস্তায় পানি জমতে পারে।|Art. 141.|ভারী বৃষ্টির পর রাস্তা নিচু জায়গায় পানি জমে—গভীর জল দেখলে গতি কমাও, পুরনো পথে না গিয়ে বিকল্প নাও, নইলে ইঞ্জিনে পানি ঢুকে গাড়ি বন্ধ হয়ে যেতে পারে।
 
 ## 16
 1|La fermata è l'interruzione della marcia per il tempo strettamente necessario, con il conducente a bordo o vicino.|ফারমাটা হলো অল্প সময়ের থামা, চালক গাড়িতেই বা কাছে থাকে।|Art. 3 CdS.|যাত্রী ওঠা-নামার জন্য থামলে এটা fermata।
