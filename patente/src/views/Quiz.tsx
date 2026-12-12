@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { TOPICS, topicName, EXAM, EXAM_DOUBLE } from "../data/core";
-import { buildMock, QUESTIONS, shuffle, type Question } from "../lib/questions";
+import { buildMock, buildSmart, QUESTIONS, shuffle, type Question } from "../lib/questions";
 import { nav } from "../lib/nav";
 import { sfx } from "../lib/sfx";
 import { leitnerAnswer, todayStr, topicRate, update, useStore } from "../lib/store";
@@ -18,12 +18,13 @@ export default function Quiz({ go }: { go: Go }) {
     if (p.mock) start({ qs: buildMock(), mock: true, title: "Simulazione d'esame · মক পরীক্ষা" });
     else if (p.topic) { const t = p.topic as number; start({ qs: shuffle(QUESTIONS.filter((q) => q.t === t)).slice(0, p.n || 15), mock: false, title: `${t}. ${topicName(t).it}` }); }
     else if (p.drill) startDrill();
+    else if (p.smart) start({ qs: buildSmart(p.n || 20), mock: false, title: "Drill intelligente · স্মার্ট ড্রিল" });
     nav.params = {};
     // eslint-disable-next-line
   }, []);
   const start = (r: Run) => { sfx("sfx_page"); setRun({ ...r, id: Math.random() }); };
   const startDrill = () => { const ids = new Set(s.wrong); const qs = shuffle(QUESTIONS.filter((q) => ids.has(q.id))); if (qs.length) start({ qs, mock: false, title: "Ripasso errori · ভুলের ড্রিল" }); };
-  if (run) return <QuizRun key={run.id} run={run} onExit={() => setRun(null)} />;
+  if (run) return <QuizRun key={run.id} run={run} onExit={() => setRun(null)} onRedo={(qs) => start({ qs, mock: false, title: "Ripasso degli errori · ভুলগুলোর রিভিশন" })} />;
   return (
     <div className="space-y-3">
       <Card>
@@ -31,6 +32,13 @@ export default function Quiz({ go }: { go: Go }) {
         <ul className="text-sm mt-2 space-y-1">{EXAM.map((e) => <li key={e.it}>• {e.it}<span className="text-slate-600"> — {e.bn}</span></li>)}</ul>
         <Btn className="w-full mt-3" onClick={() => start({ qs: buildMock(), mock: true, title: "Simulazione d'esame · মক পরীক্ষা" })}>▶ Inizia simulazione (30 domande · 20:00)</Btn>
         {s.mock.length > 0 && <div className="mt-2 text-sm">Ultime · সাম্প্রতিক: {s.mock.slice(-5).map((m, i) => <span key={i} className="inline-block mr-1 px-2 rounded text-white font-bold" style={{ background: m.errors <= 3 ? "#1f9d62" : "#d0263a" }}>{m.errors}✗</span>)}</div>}
+      </Card>
+      <Card>
+        <Bi it="Drill intelligente" bn="স্মার্ট ড্রিল — দুর্বল জায়গা আগে" />
+        <div className="mt-2 flex flex-wrap gap-2">
+          {[10, 20, 30].map((x) => <Btn key={x} kind={x === 20 ? "pri" : "sec"} onClick={() => start({ qs: buildSmart(x), mock: false, title: `Drill intelligente · ${x} প্রশ্ন` })}>{x} · {x}টি</Btn>)}
+        </div>
+        <div className="text-xs text-slate-600 mt-2">Priorità: errori recenti → argomenti rossi → schede scadute (Leitner) → domande mai viste. · আগে ভুল প্রশ্ন, তারপর দুর্বল টপিক, তারপর পুরনো কার্ড, শেষে নতুন।</div>
       </Card>
       <Card>
         <Bi it="Ripasso errori" bn="ভুলের ড্রিল" />
@@ -54,13 +62,14 @@ export default function Quiz({ go }: { go: Go }) {
   );
 }
 
-function QuizRun({ run, onExit }: { run: Run; onExit: () => void }) {
+function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo: (qs: Question[]) => void }) {
   const { qs, mock } = run; const N = qs.length;
   const [ans, setAns] = useState<(boolean | null)[]>(() => Array(N).fill(null));
   const [i, setI] = useState(0); const [left, setLeft] = useState(20 * 60); const [fin, setFin] = useState(false);
+  const [t0] = useState(Date.now()); const [spent, setSpent] = useState(0);
   const ansRef = useRef(ans); ansRef.current = ans;
   const finish = (timeUp = false) => {
-    if (fin) return; setFin(true); const a = ansRef.current;
+    if (fin) return; setFin(true); setSpent(Math.round((Date.now() - t0) / 1000)); const a = ansRef.current;
     let errors = 0;
     update((s) => {
       qs.forEach((q, k) => {
@@ -94,8 +103,29 @@ function QuizRun({ run, onExit }: { run: Run; onExit: () => void }) {
           <div className="text-lg">{N - errors} / {N} corrette · ঠিক · <b>{errors}</b> errori · ভুল</div>
           {mock && !pass && <div className="text-sm mt-1">Il 4° errore è alla domanda {fourth + 1}. In esame la prova finirebbe lì; qui puoi vedere tutto. · ৪র্থ ভুল প্রশ্ন {fourth + 1}-এ। আসল পরীক্ষায় এখানেই শেষ হতো; এখানে বাকিটা দেখতে পারো।</div>}
           {mock && ans.some((a) => a === null) && <div className="text-sm mt-1">Senza risposta = errore ({ans.filter((a) => a === null).length}). · উত্তর না দেওয়া = ভুল।</div>}
+          <div className="text-sm mt-1">Tempo · সময়: {Math.floor(spent / 60)}:{String(spent % 60).padStart(2, "0")}</div>
         </Card>
-        <Btn onClick={onExit} className="w-full">Torna al menu · মেনুতে ফেরো</Btn>
+        {(() => {
+          const per: Record<number, { n: number; e: number }> = {};
+          qs.forEach((q, k) => { const o = per[q.t] || { n: 0, e: 0 }; o.n++; if (ans[k] !== q.a) o.e++; per[q.t] = o; });
+          const rows = Object.entries(per).filter(([, v]) => v.e > 0).sort((a, b) => b[1].e - a[1].e);
+          return rows.length ? (
+            <Card>
+              <div className="font-bold mb-1">Argomenti da rivedere · যে টপিকে ভুল হয়েছে</div>
+              {rows.map(([t, v]) => (
+                <div key={t} className="flex items-center gap-2 py-1 text-sm">
+                  <span className="w-3 h-3 rounded-full shrink-0" style={{ background: "#d0263a" }} />
+                  <span className="flex-1">{t}. {topicName(Number(t)).it}<span className="block text-slate-600">{topicName(Number(t)).bn}</span></span>
+                  <b className="text-red-700">{v.e}/{v.n}</b>
+                </div>
+              ))}
+            </Card>
+          ) : null;
+        })()}
+        <div className="grid grid-cols-2 gap-2">
+          <Btn onClick={onExit}>Torna al menu · মেনু</Btn>
+          <Btn kind="red" disabled={!wrong.length} onClick={() => onRedo(wrong.map((w) => w.q))}>Rifai gli errori · আবার</Btn>
+        </div>
         <div className="font-bold">Revisione errori · ভুলের রিভিউ ({errors})</div>
         {wrong.map(({ q, k }) => (
           <Card key={q.id}>
@@ -134,8 +164,12 @@ function QuizRun({ run, onExit }: { run: Run; onExit: () => void }) {
           <div className="text-sm mt-1">{q.ref}</div>{q.why && q.why !== q.ref && <div className="text-sm text-slate-700">{q.why}</div>}<div className="text-sm text-slate-700 mt-1">{q.bnWhy}</div>
         </Card>
       )}
-      <div className="flex flex-wrap gap-1.5 justify-center" aria-label="progresso">
-        {ans.map((a, k) => <span key={k} className={`w-3 h-3 rounded-full ${k === i ? "ring-2 ring-offset-1 ring-[#0b57a4]" : ""}`} style={{ background: a === null ? "#cbd5d1" : mock ? "#0b57a4" : a === qs[k].a ? "#1f9d62" : "#d0263a" }} />)}
+      <div className="grid grid-cols-10 gap-1" aria-label="griglia domande">
+        {ans.map((a, k) => (
+          <button key={k} onClick={() => setI(k)} title={`Domanda ${k + 1}`}
+            className={`min-h-[32px] rounded-lg text-[12px] font-bold ${k === i ? "ring-2 ring-[#0b57a4] ring-offset-1" : ""} ${a !== null && !mock && a !== qs[k].a ? "text-white" : "text-slate-700"}`}
+            style={{ background: a === null ? "#e2e8e5" : mock ? "#b9cfe6" : a === qs[k].a ? "#a7e0c2" : "#f3b6bd" }}>{k + 1}</button>
+        ))}
       </div>
       <div className="grid grid-cols-3 gap-2">
         <Btn kind="sec" disabled={i === 0} onClick={() => setI(i - 1)}>‹ Prec.</Btn>

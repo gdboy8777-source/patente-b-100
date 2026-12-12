@@ -1,3 +1,4 @@
+import { QUESTIONS } from "./questions";
 import { useSyncExternalStore } from "react";
 
 export const KEY = "patenteB_v1";
@@ -61,7 +62,13 @@ export function leitnerAnswer(s: State, key: string, ok: boolean) {
   const box = ok ? Math.min(4, cur + 1) : 1;
   s.leitner[key] = { box, due: addDays(todayStr(), BOX_DAYS[box]) };
 }
-export const dueKeys = (s: State) => Object.entries(s.leitner).filter(([, v]) => v.due <= todayStr()).map(([k]) => k);
+export const VALID_IDS = new Set(QUESTIONS.map((q) => "q:" + q.id));
+export const dueKeys = (s: State) =>
+  Object.entries(s.leitner)
+    .filter(([k, v]) => v.due <= todayStr() && k.split(":")[0] !== "q")   // domande: vedi dueQuestions()
+    .map(([k]) => k);
+export const dueQuestions = (s: State) =>
+  Object.entries(s.leitner).filter(([k, v]) => k.startsWith("q:") && v.due <= todayStr()).map(([k]) => k.slice(2));
 export const dayNumber = (s: State) => {
   const a = new Date(s.start + "T12:00:00").getTime(), b = new Date(todayStr() + "T12:00:00").getTime();
   return Math.max(1, Math.min(16, Math.round((b - a) / 86400000) + 1));

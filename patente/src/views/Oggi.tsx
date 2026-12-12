@@ -4,7 +4,7 @@ import { SIMS } from "../data/sims";
 import { CAR } from "../data/car";
 import signsData from "../data/signs.json";
 import { QUESTIONS } from "../lib/questions";
-import { dayNumber, dueKeys, topicRate, update, useStore } from "../lib/store";
+import { dayNumber, dueKeys, dueQuestions, topicRate, update, useStore } from "../lib/store";
 import { Bar, Bi, Btn, Card, rateColor } from "../lib/ui";
 import type { Go } from "../lib/nav";
 
@@ -18,7 +18,7 @@ export default function Oggi({ go }: { go: Go }) {
   const vocabK = VOCAB.filter((w) => s.vocab[w.id]).length;
   const answered = Object.values(s.topic).reduce((a, t) => a + t.n, 0);
   const simD = Object.keys(s.simDone).length, carD = Object.keys(s.carDone).length;
-  const due = dueKeys(s);
+  const due = dueKeys(s); const dueQ = dueQuestions(s);
   const weak = TOPICS.map((t) => ({ t, r: topicRate(s, t.id), n: s.topic[t.id]?.n ?? 0 })).filter((x) => x.r !== null && x.r < 0.55 && x.n >= 3).sort((a, b) => a.r! - b.r!);
   const mocks = s.mock.slice(-5);
   const ready = mocks.length >= 5 && mocks.every((m) => m.errors <= 2);
@@ -69,9 +69,10 @@ export default function Oggi({ go }: { go: Go }) {
       <Card>
         <div className="font-bold">Da ripassare oggi <span className="font-normal text-slate-600">· আজ যা পড়তে হবে (Leitner)</span></div>
         <div className="text-3xl font-bold text-[#0b57a4] my-1">{due.length}</div>
-        <div className="text-sm text-slate-600">Caselle: 0, 1, 3, 7, 16 giorni · বক্স: ১, ৩, ৭, ১৬ দিন। ঠিক হলে বক্স +১, ভুল হলে বক্স ১।</div>
+        <div className="text-sm text-slate-600">Caselle: 0, 1, 3, 7, 16 giorni · বক্স: ০, ১, ৩, ৭, ১৬ দিন। ঠিক হলে বক্স +১, ভুল হলে বক্স ১।</div>
         <div className="flex flex-wrap gap-2 mt-2">
-          <Btn kind="blue" onClick={() => go("segnali", { due: true })}>Segnali da ripassare</Btn>
+          <Btn kind="blue" onClick={() => go("quiz", { smart: true, n: 20 })}>Domande scadute · {dueQ.length} <span className="text-[11px] font-normal">ব্যাকলগ প্রশ্ন</span></Btn>
+          <Btn kind="ghost" onClick={() => go("segnali", { due: true })}>Segnali da ripassare</Btn>
           <Btn kind="ghost" onClick={() => go("vocab", { due: true })}>Parole da ripassare</Btn>
         </div>
       </Card>

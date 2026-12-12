@@ -39,9 +39,10 @@ export default function Segnali({ go }: { go: Go }) {
   const [unk, setUnk] = useState(false); const [due, setDue] = useState(!!nav.params.due);
   const [fc, setFc] = useState<number | null>(null); const [flip, setFlip] = useState(false);
   const list = useMemo(() => {
-    const dueSet = new Set(Object.entries(st.leitner).filter(([, v]) => v.due <= new Date().toISOString().slice(0, 10)).map(([k]) => k));
+    const today = new Date().toISOString().slice(0, 10);
+    const dueSet = new Set(Object.entries(st.leitner).filter(([k, v]) => k.startsWith("sign:") && v.due <= today).map(([k]) => k.slice(5)));
     const ql = q.trim().toLowerCase();
-    return SIGNS.filter((s) => (cat === "all" || s.cat === cat) && (!unk || !st.signs[s.id]) && (!due || dueSet.has("sign:" + s.id)) &&
+    return SIGNS.filter((s) => (cat === "all" || s.cat === cat) && (!unk || !st.signs[s.id]) && (!due || dueSet.has(s.id)) &&
       (!ql || s.it.toLowerCase().includes(ql) || s.bn.includes(q.trim()) || s.figura.toLowerCase().includes(ql)));
   }, [cat, q, unk, due, st.signs, st.leitner]);
   const cur = fc !== null ? list[fc] : null;

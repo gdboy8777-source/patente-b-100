@@ -1,14 +1,16 @@
+import { getState } from "./store";
 import { Q1 } from "../data/q1";
 import { Q2 } from "../data/q2";
 import { Q3 } from "../data/q3";
 import { Q4 } from "../data/q4";
 import { Q5 } from "../data/q5";
+import { Q6 } from "../data/q6";
 
 export type Question = { id: string; t: number; q: string; bn: string; a: boolean; ref: string; why: string; bnWhy: string };
 
 export const QUESTIONS: Question[] = (() => {
   const out: Question[] = []; let t = 0; let n = 1;
-  for (const raw of [Q1, Q2, Q3, Q4, Q5].join("\n").split("\n")) {
+  for (const raw of [Q1, Q2, Q3, Q4, Q5, Q6].join("\n").split("\n")) {
     const l = raw.trim(); if (!l) continue;
     if (l.startsWith("## ")) { t = parseInt(l.slice(3), 10); continue; }
     const p = l.split("|"); if (p.length < 5) continue;
@@ -29,4 +31,21 @@ export function buildMock(): Question[] {
     out.push(...pool.slice(0, [5, 12, 13, 17, 22].includes(t) ? 2 : 1));
   }
   return shuffle(out);
+}
+
+// Drill intelligente: pesca prima gli errori recenti, poi i topic con la resa più bassa,
+// poi le carte Leitner in box 0–1, poi le domande mai viste.
+export function buildSmart(n = 20): Question[] {
+  const s = getState();
+  const score = (q: Question) => {
+    let v = 0;
+    if (s.wrong.includes(q.id)) v += 6;
+    const t = s.topic[q.t];
+    const r = t && t.n >= 3 ? t.c / t.n : null;
+    if (r !== null) v += (1 - r) * 5;
+    const l = s.leitner["q:" + q.id];
+    if (!l) v += 1.2; else if (l.box <= 1) v += 3;
+    return v + Math.random() * 1.5;
+  };
+  return QUESTIONS.slice().sort((a, b) => score(b) - score(a)).slice(0, Math.min(n, QUESTIONS.length));
 }
