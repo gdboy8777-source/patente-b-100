@@ -38,6 +38,7 @@ export default function Altro({ go }: { go: Go }) {
         {[
           { k: "dark" as const, it: "Tema scuro", bn: "ডার্ক থিম (রাতে চোখের আরাম)", v: s.ui.dark },
           { k: "easy" as const, it: "Testo facilitato (DSA)", bn: "সহজ পড়া: বড় ফাঁক, কম ঘন লেখা", v: s.ui.easy },
+          { k: "fix" as const, it: "Correggi subito", bn: "প্রতিটা উত্তরের সঙ্গে সঙ্গে ব্যাখ্যা দেখাও", v: s.ui.fix },
         ].map((x) => (
           <button key={x.k} onClick={() => setUI({ [x.k]: !x.v })}
             className={`press mt-2 w-full flex items-center gap-3 min-h-[52px] rounded-[14px] border px-3 ${x.v ? "bg-[#eaf7f1] border-[#bfe9d5]" : "bg-[#f6f9f8] border-[#e8f2ee]"}`}>

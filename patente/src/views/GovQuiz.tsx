@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { official, figSrc, type OffQ, OFFICIAL_META } from "../lib/official";
-import { buildMock, practice, smart, traps, due, wrongOnly, withFigure, neverSeen, neverSeenCount } from "../lib/bank";
+import { buildMock, practice, smart, traps, due, wrongOnly, withFigure, neverSeen, neverSeenCount, ruleForTopic } from "../lib/bank";
 import { logAnswer, recordAnswer, todayStr, update, useStore } from "../lib/store";
 import { TOPICS, topicName } from "../data/core";
 import { WORDS, TOPIC_BN } from "../data/words";
 import { nav } from "../lib/nav";
 import { sfx, speak } from "../lib/sfx";
+import { shareQuestion } from "../lib/share";
 
 import { Btn, Card, Label, Modal, Note, rateColor } from "../lib/ui";
 import type { Go } from "../lib/nav";
@@ -26,6 +27,7 @@ export default function GovQuiz({ go }: { go: Go }) {
     else if (p.topic) start(practice(Number(p.topic), Number(p.n) || 15), false, `${p.topic}. ${topicName(Number(p.topic)).it}`);
     else if (p.traps) start(traps(Number(p.traps) || 20), false, "Parole trappola · ফাঁদ-শব্দ");
     else if (p.mode === "never") start(neverSeen(Number(p.n) || 20), false, "Domande mai viste · নতুন প্রশ্ন");
+    else if (p.single) { const one = all.filter((q) => q.id === String(p.single)); if (one.length) start(one, false, `Quesito condiviso #${p.single}`); }
     else if (p.mode === "topics") setMode("topics");
     else if (p.mode === "mistakes") setMode("mistakes");
     nav.params = {};
@@ -37,7 +39,7 @@ export default function GovQuiz({ go }: { go: Go }) {
     sfx("sfx_page"); setRun({ qs, mock, title, id: Math.random() });
   };
 
-  if (run) return <QuizRun key={run.id} run={run} onExit={() => setRun(null)} onRedo={(qs) => start(qs, false, "Ripasso degli errori · ভুলের রিভিশন")} />;
+  if (run) return <QuizRun key={run.id} run={run} go={go} onExit={() => setRun(null)} onStart={(qs, t) => start(qs, false, t)} onRedo={(qs) => start(qs, false, "Ripasso degli errori · ভুলের রিভিশন")} />;
 
   if (mode === "topics") return (
     <div className="space-y-3">
@@ -229,7 +231,8 @@ function Gloss({ q }: { q: string }) {
   );
 }
 
-function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo: (qs: OffQ[]) => void }) {
+function QuizRun({ run, onExit, onRedo, go, onStart }: { run: Run; onExit: () => void; onRedo: (qs: OffQ[]) => void; go: Go; onStart: (qs: OffQ[], t: string) => void }) {
+  const s = useStore();
   const { qs, mock } = run; const N = qs.length;
   const [ans, setAns] = useState<(boolean | null)[]>(() => Array(N).fill(null));
   const [i, setI] = useState(0);
@@ -243,6 +246,7 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
   const finRef = useRef(false);
   const [res, setRes] = useState<{ errors: number; blank: number; score: number } | null>(null);
   const [focus, setFocus] = useState<number | null>(null);
+  const [shared, setShared] = useState<null | "share" | "copy" | "text">(null);
 
   const finish = () => {
     if (finRef.current) return;
@@ -274,7 +278,10 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
   const pick = (v: boolean) => {
     const a = ans.slice(); a[i] = v; setAns(a);
     if (!mock) logAnswer(qs[i].id, v === qs[i].a);
-    sfx("sfx_tap"); if (!mock && i < N - 1) setTimeout(() => setI(i + 1), 260);
+    sfx("sfx_tap");
+    // con «Correggi subito» non salto: prima leggo la correzione, poi passo io
+    const auto = !s.ui.fix;
+    if (!mock && auto && i < N - 1) setTimeout(() => setI(i + 1), 260);
   };
 
   if (fin && res) {
@@ -454,7 +461,27 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
           <div className="mt-1 font-[Hind_Siliguri,ui-sans-serif] text-[13px] leading-[1.65] text-[#4a6172]">
             {TOPIC_BN[q.t]?.line} {q.a ? "এই বাক্যটি সরকারি তালিকায় সত্য।" : "এই বাক্যটি সরকারি তালিকায় মিথ্যা — ভেতরের শব্দটা খেয়াল করো।"}
           </div>
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <button onClick={() => speak(q.a ? "La risposta corretta è vero." : "La risposta corretta è falso.", "it-IT")}
+              className="press min-h-[32px] rounded-full bg-white border border-[#dcebe7] px-2.5 text-[11px] font-semibold text-[#0b6b52]">🔊 Perché</button>
+            <button onClick={() => go("maestro", { rule: ruleForTopic(q.t) })}
+              className="press min-h-[32px] rounded-full bg-white border border-[#dcebe7] px-2.5 text-[11px] font-semibold text-[#0b6b52]">🎧 নিয়ম শোনো</button>
+            <button onClick={() => onStart(qs.filter((x) => x.t === q.t && x.id !== q.id).slice(0, 5), `Ripasso: ${topicName(q.t).it}`)}
+              disabled={!qs.some((x) => x.t === q.t && x.id !== q.id)}
+              className="press min-h-[32px] rounded-full bg-white border border-[#dcebe7] px-2.5 text-[11px] font-semibold text-[#0b6b52] disabled:opacity-40">↻ একই টপিক</button>
+            <button onClick={async () => { const r = await shareQuestion(q, topicName(q.t).it); setShared(r); setTimeout(() => setShared(null), 2200); }}
+              className="press min-h-[32px] rounded-full bg-white border border-[#dcebe7] px-2.5 text-[11px] font-semibold text-[#0b6b52]">📤 শেয়ার</button>
+            {!mock && i < N - 1 && (
+              <button onClick={() => setI(i + 1)} className="press ml-auto min-h-[32px] rounded-full bg-[#0b6b52] px-3 text-[11.5px] font-bold text-white">পরের ›</button>
+            )}
+          </div>
         </Card>
+      )}
+
+      {shared && (
+        <div className="pop rounded-[12px] bg-[#f1fbf6] border border-[#bfe9d5] px-2.5 py-1.5 text-[11.5px] font-semibold text-[#0b6b52]">
+          {shared === "share" ? "শেয়ার শিট খোলা হয়েছে" : shared === "copy" ? "কপি হয়েছে — paste করে পাঠাও" : "লিংক ও লেখা তৈরি হয়েছে (clipboard ব্লকড)"}
+        </div>
       )}
 
       <div className="grid grid-cols-10 gap-1">

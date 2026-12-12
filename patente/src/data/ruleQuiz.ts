@@ -117,6 +117,12 @@ export const RULE_QUIZ: Record<string, RuleQ[]> = {
   ],
 };
 
+// Regola → argomenti ufficiali del listato (per aprire il «১০ প্রশ্ন» giusto).
+export const RULE_TOPICS: Record<string, number[]> = {
+  r1: [14], r2: [5, 14], r3: [14], r4: [7], r5: [11], r6: [12], r7: [15], r8: [16], r9: [19],
+  r10: [22], r11: [20], r12: [20], r13: [23], r14: [17], r15: [16], r16: [21], r17: [25], r18: [24],
+};
+
 export const RULE_QUIZ_META = {
   regole: Object.keys(RULE_QUIZ).length,
   domande: Object.values(RULE_QUIZ).reduce((a, b) => a + b.length, 0),

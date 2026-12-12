@@ -3,6 +3,7 @@ import { nav, type Go, type ViewId } from "./lib/nav";
 import { sfx } from "./lib/sfx";
 import { dayNumber, update, useStore } from "./lib/store";
 import { OFFICIAL_META } from "./lib/official";
+import { hashQuestion } from "./lib/share";
 import Oggi from "./views/Oggi";
 import Impara from "./views/Impara";
 import Segnali from "./views/Segnali";
@@ -21,6 +22,7 @@ import Nuovo2024 from "./views/Nuovo2024";
 import Stat from "./views/Stat";
 import Reminder from "./views/Reminder";
 import Incroci from "./views/Incroci";
+import Esame from "./views/Esame";
 import Trappole from "./views/Trappole";
 import Maestro, { MaestroBar } from "./views/Maestro";
 import Coach from "./components/Coach";
@@ -56,6 +58,7 @@ const TITLES: Record<ViewId, [string, string]> = {
   stat: ["Statistiche", "পরিসংখ্যান"],
   promemoria: ["Promemoria", "রিমাইন্ডার"],
   incroci: ["Incroci", "মোড়ে আগে যাওয়া"],
+  esame: ["Il mio esame", "পুরো রিহার্সাল"],
 };
 
 const Icon = ({ n, on }: { n: string; on: boolean }) => {
@@ -90,6 +93,14 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
   useEffect(() => { (window as any).goTo = go; });
+  // link condiviso «#q=12345»: apro direttamente quella domanda ufficiale
+  useEffect(() => {
+    const id = hashQuestion();
+    if (!id) return;
+    go("gov", { single: id });
+    history.replaceState(null, "", location.pathname);
+    // eslint-disable-next-line
+  }, []);
   // tema scuro / testo facilitato: due attributi su <html>, nessun re-render delle viste
   useEffect(() => {
     const el = document.documentElement;
@@ -156,6 +167,7 @@ export default function App() {
           {view === "stat" && <Stat {...props} />}
           {view === "promemoria" && <Reminder {...props} />}
           {view === "incroci" && <Incroci {...props} />}
+          {view === "esame" && <Esame {...props} />}
         </section>
         {view !== "oggi" && view !== "gov" && view !== "impara" && (
           <div className="mt-3.5"><Coach where={view} go={go} compact /></div>

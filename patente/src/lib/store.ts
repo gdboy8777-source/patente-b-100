@@ -35,7 +35,7 @@ export type State = {
   // «Correggi domanda per domanda»: una riga per ogni risposta data in pratica (non nel mock).
   log: { id: string; d: string; ok: boolean }[];
   // Preferenze schermo: tema scuro, testo facilitato (DSA), promemoria di studio.
-  ui: { dark: boolean; easy: boolean; alert: string }; // alert = "HH:MM", "" = spento
+  ui: { dark: boolean; easy: boolean; alert: string; fix: boolean }; // alert = "HH:MM", "" = spento; fix = «Correggi subito»
 };
 
 export const todayStr = (d = new Date()) => {
@@ -49,7 +49,7 @@ export const addDays = (s: string, n: number) => {
 const fresh = (): State => ({
   v: 2, start: todayStr(), tour: false, done: {}, signs: {}, topic: {}, leitner: {},
   vocab: {}, simDone: {}, carDone: {}, sfx: true, sfxVol: 0.5, wrong: [], mistakes: {}, mock: [], verified: {}, checks: {}, log: [],
-  ui: { dark: false, easy: false, alert: "" },
+  ui: { dark: false, easy: false, alert: "", fix: true },
 });
 
 /** Migra lo schema vecchio (patenteB_v1) senza perdere nulla. */
@@ -68,7 +68,7 @@ export function migrate(o: any): State {
     blank: 0, secs: 0, official: true as const,
   }));
   if (o.ui && typeof o.ui === "object") {
-    out.ui = { dark: !!o.ui.dark, easy: !!o.ui.easy, alert: typeof o.ui.alert === "string" && /^\d{2}:\d{2}$/.test(o.ui.alert) ? o.ui.alert : "" };
+    out.ui = { dark: !!o.ui.dark, easy: !!o.ui.easy, alert: typeof o.ui.alert === "string" && /^\d{2}:\d{2}$/.test(o.ui.alert) ? o.ui.alert : "", fix: o.ui.fix !== false };
   }
   if (typeof o.sfx === "boolean") out.sfx = o.sfx;
   if (typeof o.sfxVol === "number") out.sfxVol = o.sfxVol;

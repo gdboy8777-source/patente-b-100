@@ -1,14 +1,14 @@
 // Voce del maestro: 4 capitoli audio (registrati per questa app) + voce di sistema per le parole.
 // Tutto offline: gli MP3 sono data URI dentro il file HTML.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MAESTRO, MAESTRO_META, MAESTRO_RULES, RULE_META, type MaestroCap, type MaestroRule } from "../data/voiceMaestro";
 import { player, usePlayer } from "../lib/player";
 import { recordCheck, useStore } from "../lib/store";
 import { speak } from "../lib/sfx";
 import { Bi, Btn, Card, Label, Note } from "../lib/ui";
 import { topicName } from "../data/core";
-import { RULE_QUIZ, RULE_QUIZ_META, type RuleQ } from "../data/ruleQuiz";
-import type { Go } from "../lib/nav";
+import { RULE_QUIZ, RULE_QUIZ_META, RULE_TOPICS, type RuleQ } from "../data/ruleQuiz";
+import { nav, type Go } from "../lib/nav";
 
 const mmss = (s: number) => {
   if (!isFinite(s) || s < 0) s = 0;
@@ -153,8 +153,17 @@ function RuleCheck({ id }: { id: string }) {
 }
 
 /* ------------------------------------------------------- vista «Maestro» */
-function CapRow({ c, onPlay, playing, go }: { c: MaestroCap | MaestroRule; onPlay: () => void; playing: boolean; go?: Go }) {
-  const [open, setOpen] = useState(false);
+function CapRow({ c, onPlay, playing, go, opened, onToggle }: { c: MaestroCap | MaestroRule; onPlay: () => void; playing: boolean; go?: Go; opened?: boolean; onToggle?: () => void }) {
+  const [openLocal, setOpenLocal] = useState(false);
+  // se il genitore controlla l'apertura (arrivo da un quiz) uso quello stato
+  const open = onToggle ? !!opened : openLocal;
+  // se la scheda viene aperta da fuori (quiz → «নিয়ম শোনো») la porto in vista
+  useEffect(() => {
+    if (!opened) return;
+    const el = document.getElementById("rule-" + c.id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [opened, c.id]);
+  const setOpen = (v: boolean) => (onToggle ? onToggle() : setOpenLocal(v));
   const hasCheck = !!(RULE_QUIZ as Record<string, RuleQ[]>)[c.id];
   const st = useStore().checks[c.id];
   const pct = st && st.n ? Math.round((st.r / st.n) * 100) : null;
@@ -183,7 +192,34 @@ function CapRow({ c, onPlay, playing, go }: { c: MaestroCap | MaestroRule; onPla
             ))}
           </div>
           <div className="mt-1 text-[11px] leading-[1.5] text-[#4a6172] font-[Hind_Siliguri,ui-sans-serif]">{c.txt}</div>
-          {go && c.topics && c.topics.length > 0 && (
+            {go && RULE_TOPICS[c.id] && (
+              <div className="mt-1.5 flex flex-wrap gap-1">
+                {RULE_TOPICS[c.id].slice(0, 2).map((t) => (
+                  <button key={t} onClick={() => go("gov", { topic: t, n: 10 })}
+                    className="press text-[10.5px] font-bold rounded-full bg-[#eaf7f1] border border-[#bfe0d5] text-[#0b6b52] px-2 py-[3px]">
+                    ▶ ১০টি প্রশ্ন · {topicName(t).bn}
+                  </button>
+                ))}
+                {hasCheck && (
+                  <button onClick={() => setOpen(!open)}
+                    className={`press text-[10.5px] font-bold rounded-full border px-2 py-[3px] ${open ? "bg-[#8a6a1a] text-white border-[#8a6a1a]" : "bg-[#fffdf5] border-[#eee3c6] text-[#8a6a1a]"}`}>
+                    ✔ ৩টা চেক প্রশ্ন
+                    {pct !== null && (
+                      <span className={`ml-1 rounded-full px-1 text-[9.5px] tnum ${pct >= 67 ? "bg-[#d9f2e6] text-[#0b6b52]" : "bg-[#fbe6e7] text-[#a8262f]"}`}>{pct}%</span>
+                    )}
+                  </button>
+                )}
+                {(() => {
+                  const ch = MAESTRO.find((m) => (m.topics || []).some((t) => (RULE_TOPICS[c.id] || []).includes(t)));
+                  if (!ch) return null;
+                  return (
+                    <button onClick={() => go("maestro", { cap: ch.id })}
+                      className="press text-[10.5px] font-bold rounded-full bg-[#eef4fb] border border-[#cfe0f2] text-[#2f6dbd] px-2 py-[3px]">🎬 পাঠ</button>
+                  );
+                })()}
+              </div>
+            )}
+            {go && c.topics && c.topics.length > 0 && !RULE_TOPICS[c.id] && (
             <div className="mt-1.5 flex flex-wrap gap-1">
               {c.topics.slice(0, 2).map((t) => (
                 <button key={t} onClick={() => go("gov", { topic: t, n: 10 })}
@@ -212,7 +248,29 @@ function CapRow({ c, onPlay, playing, go }: { c: MaestroCap | MaestroRule; onPla
 export default function Maestro({ go }: { go: Go }) {
   const st = usePlayer();
   const store = useStore();
-  const [tab, setTab] = useState<"capitoli" | "regole">("capitoli");
+  // arrivo da un quiz («নিয়ম শোনো»): apro direttamente la scheda della regola
+  const [open, setOpen] = useState<string | null>(() => {
+    const r = nav.params.rule;
+    if (r && MAESTRO_RULES.some((x) => x.id === r)) { nav.params = {}; return r; }
+    return null;
+  });
+  const [tab, setTab] = useState<"capitoli" | "regole">(open ? "regole" : "capitoli");
+  // arrivo da una regola con «পাঠ»: apro il capitolo collegato e lo metto in play
+  const capId = nav.params.cap ? String(nav.params.cap) : "";
+  // arrivando dal quiz, la regola parte subito (una sola audio: il player ferma le altre)
+  useEffect(() => {
+    if (!capId) return;
+    nav.params = {};
+    const c = MAESTRO.find((x) => x.id === capId);
+    if (c) player.play(c.src, c.bn, c.it, "capitolo");
+    // eslint-disable-next-line
+  }, []);
+  useEffect(() => {
+    if (!open) return;
+    const r = MAESTRO_RULES.find((x) => x.id === open);
+    if (r) player.play(r.src, r.bn, r.it, "regola");
+    // eslint-disable-next-line
+  }, []);
   const list: (MaestroCap | MaestroRule)[] = tab === "capitoli" ? MAESTRO : MAESTRO_RULES;
   const isPlaying = (c: MaestroCap | MaestroRule) => !!st.track && st.track.src === c.src && st.playing;
   const play = (c: MaestroCap | MaestroRule) => player.play(c.src, c.bn, c.it, tab === "capitoli" ? "capitolo" : "regola");
@@ -297,8 +355,9 @@ export default function Maestro({ go }: { go: Go }) {
         right={<span className="text-[11px] text-[#8ba3ad] tnum">{Math.round((tab === "capitoli" ? MAESTRO_META.totSec : RULE_META.totSec) / 60)} min</span>} />
       <div className="space-y-2">
         {list.map((c) => (
-          <div key={c.id}>
-            <CapRow c={c} playing={isPlaying(c)} onPlay={() => play(c)} go={go} />
+          <div key={c.id} id={"rule-" + c.id}>
+            <CapRow c={c} playing={isPlaying(c)} onPlay={() => play(c)} go={go}
+              opened={open === c.id} onToggle={() => setOpen((o) => (o === c.id ? null : c.id))} />
             <audio src={c.src} preload="none" className="hidden" />
           </div>
         ))}

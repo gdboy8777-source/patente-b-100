@@ -1,0 +1,18 @@
+import { chromium } from "playwright";
+import { pathToFileURL } from "node:url";
+const b = await chromium.launch({ args:["--no-sandbox"] });
+const ctx = await b.newContext({ viewport:{width:390,height:844}, deviceScaleFactor:2, permissions:["clipboard-read","clipboard-write"] });
+const pg = await ctx.newPage();
+await pg.goto(pathToFileURL("/tmp/repo/patente/dist/index.html").href);
+await pg.waitForTimeout(900);
+await pg.evaluate(()=>{ document.querySelectorAll("button").forEach(x=>{ if(/বাদ দাও/.test(x.textContent||"")) x.click(); }); });
+await pg.evaluate(()=>window.goTo("gov",{mode:"never",n:5})); await pg.waitForTimeout(800);
+await pg.evaluate(()=>{const b=[...document.querySelectorAll("#v-gov button")].find(x=>/VERO/.test(x.textContent||"")); b&&b.click();});
+await pg.waitForTimeout(600);
+await pg.evaluate(()=>{const s=[...document.querySelectorAll("#v-gov button")].find(x=>/📤 শেয়ার/.test(x.textContent||"")); s&&s.click();});
+await pg.waitForTimeout(600);
+await pg.evaluate(()=>window.scrollTo(0,430)); await pg.waitForTimeout(300);
+await pg.screenshot({ path:"/home/user/qa-shots/51-share.png" });
+await pg.evaluate(()=>window.goTo("maestro",{rule:"r5"})); await pg.waitForTimeout(1200);
+await pg.screenshot({ path:"/home/user/qa-shots/52-maestro-regola.png" });
+await b.close(); console.log("ok");

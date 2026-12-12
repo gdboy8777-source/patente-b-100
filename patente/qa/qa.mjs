@@ -285,7 +285,7 @@ for (const [w, h] of SIZES) {
     const toGov = await pg.evaluate(async () => {
       window.__player.stop();
       await new Promise((r) => setTimeout(r, 150));
-      const btn = [...document.querySelectorAll("#v-maestro button")].find((b) => /১০ প্রশ্ন/.test(b.textContent || ""));
+      const btn = [...document.querySelectorAll("#v-maestro button")].find((b) => /১০টি প্রশ্ন|১০ প্রশ্ন/.test(b.textContent || ""));
       if (!btn) return { ok: false };
       btn.click();
       await new Promise((r) => setTimeout(r, 700));
@@ -449,6 +449,98 @@ for (const [w, h] of SIZES) {
       return /Domanda 1\/\d+/.test(t) || /VERO/.test(t);
     });
     must(neverWorks, "gov: «Domande mai viste» avvia un quiz");
+
+    // 10b. «Correggi subito» + «নিয়ম শোনো»
+    await pg.evaluate(() => window.goTo("gov", { mode: "never", n: 5 }));
+    await pg.waitForTimeout(800);
+    await pg.evaluate(() => { const b = [...document.querySelectorAll("#v-gov button")].find((x) => /VERO/.test(x.textContent || "")); b && b.click(); });
+    await pg.waitForTimeout(700);
+    const fix = await pg.evaluate(() => {
+      const t = document.querySelector("#v-gov")?.textContent || "";
+      return { corr: /Corretto|Sbagliato/.test(t), why: /Perché/.test(t), rule: /নিয়ম শোনো/.test(t), same: /একই টপিক/.test(t), next: /পরের/.test(t), dom: (t.match(/Domanda (\d+)/) || [])[1] };
+    });
+    must(fix.corr && fix.why && fix.rule && fix.same && fix.next, "correggi subito: pannello con Perché / নিয়ম শোনো / একই টপিক / পরের");
+    must(fix.dom === "1", `correggi subito: la domanda non salta da sola (siamo alla ${fix.dom})`);
+    const toRule = await pg.evaluate(async () => {
+      const b = [...document.querySelectorAll("#v-gov button")].find((x) => /নিয়ম শোনো/.test(x.textContent || ""));
+      if (!b) return null;
+      b.click();
+      await new Promise((r) => setTimeout(r, 1000));
+      return { v: !!document.querySelector("#v-maestro"), open: (document.querySelector("#v-maestro")?.textContent || "").includes("চেক প্রশ্ন"), dbg: window.__player ? JSON.stringify(window.__player.debug()).slice(0, 90) : "" };
+    });
+    must(!!toRule && toRule.v && toRule.open, "quiz → maestro: la regola si apre con il suo mini-check");
+    must(!!toRule && /"sounding":1/.test(toRule.dbg || ""), "quiz → maestro: audio della regola avviato");
+
+    // 10c. «Il mio esame»
+    await pg.evaluate(() => window.goTo("esame"));
+    await pg.waitForTimeout(700);
+    await pg.evaluate(() => { const b = [...document.querySelectorAll("#v-esame button")].find((x) => /Inizia la prova/.test(x.textContent || "")); b && b.click(); });
+    await pg.waitForTimeout(900);
+    const ex = await pg.evaluate(() => (document.querySelector("#v-esame")?.textContent || ""));
+    must(/Esame teorico B/.test(ex) && /domanda 1 \/ 30/.test(ex), "esame: schermata tipo Motorizzazione con timer");
+    await pg.evaluate(async () => {
+      for (let k = 0; k < 6; k++) {
+        const b = [...document.querySelectorAll("#v-esame button")].find((x) => /^VERO/.test((x.textContent || "").trim()));
+        b && b.click();
+        await new Promise((r) => setTimeout(r, 320));
+      }
+    });
+    await pg.waitForTimeout(400);
+    await pg.evaluate(() => { const b = [...document.querySelectorAll("#v-esame button")].find((x) => /Consegna · /.test(x.textContent || "")); b && b.click(); });
+    await pg.waitForTimeout(400);
+    await pg.evaluate(() => { const b = [...document.querySelectorAll("#v-esame button")].find((x) => /^Consegna$/.test((x.textContent || "").trim())); b && b.click(); });
+    await pg.waitForTimeout(900);
+    const esito = await pg.evaluate(() => (document.querySelector("#v-esame")?.textContent || ""));
+    must(/Esito/.test(esito) && /\/30/.test(esito), "esame: consegna → esito con punteggio");
+    must(/Foglio risposte/.test(esito), "esame: foglio risposte 1..30");
+    const exSaved = await pg.evaluate(() => { const st = JSON.parse(localStorage.getItem("patenteB_v2") || "{}"); return (st.mock || []).length; });
+    must(exSaved >= 1, `esame: risultato salvato fra i mock (${exSaved})`);
+
+    // 10d. condividi spiegazione + link condiviso + «পাঠ» dalla regola
+    const shareRes = await pg.evaluate(async () => {
+      const b = [...document.querySelectorAll("#v-gov button")].find((x) => /📤 শেয়ার/.test(x.textContent || ""));
+      if (!b) return null;
+      b.click();
+      await new Promise((r) => setTimeout(r, 500));
+      return document.querySelector("#v-gov")?.textContent || "";
+    });
+    // (siamo nella revisione di prima: se il bottone non c'è, apro una correzione)
+    const shareOk = shareRes && /কপি হয়েছে|লিংক ও লেখা|শেয়ার শিট/.test(shareRes) ? true : await pg.evaluate(async () => {
+      window.goTo("gov", { mode: "never", n: 3 });
+      await new Promise((r) => setTimeout(r, 600));
+      const v = [...document.querySelectorAll("#v-gov button")].find((x) => /VERO/.test(x.textContent || ""));
+      v && v.click();
+      await new Promise((r) => setTimeout(r, 500));
+      const s2 = [...document.querySelectorAll("#v-gov button")].find((x) => /📤 শেয়ার/.test(x.textContent || ""));
+      s2 && s2.click();
+      await new Promise((r) => setTimeout(r, 500));
+      return /কপি হয়েছে|লিংক ও লেখা|শেয়ার শিট/.test(document.querySelector("#v-gov")?.textContent || "");
+    });
+    must(!!shareOk, "condividi: il link della spiegazione viene copiato/condiviso");
+
+    const linked = await pg.evaluate(async () => {
+      const u = location.href.split("#")[0] + "#q=18348";
+      history.replaceState(null, "", u);
+      return u;
+    });
+    // un cambio di solo #hash non ricarica: forza il reload come farebbe un link vero
+    await pg.goto(linked);
+    await pg.reload();
+    await pg.waitForTimeout(1400);
+    const fromLink = await pg.evaluate(() => document.querySelector("#v-gov")?.textContent || "");
+    must(/Quesito condiviso #18348/.test(fromLink), "link condiviso: apre direttamente quella domanda");
+    must(/#18348/.test(fromLink), "link condiviso: la domanda è quella giusta");
+
+    await pg.evaluate(() => window.goTo("maestro", { rule: "r5" }));
+    await pg.waitForTimeout(900);
+    const lesson = await pg.evaluate(async () => {
+      const b = [...document.querySelectorAll("#v-maestro button")].find((x) => /🎬 পাঠ/.test(x.textContent || ""));
+      if (!b) return null;
+      b.click();
+      await new Promise((r) => setTimeout(r, 900));
+      return JSON.stringify(window.__player ? window.__player.debug() : {});
+    });
+    must(!!lesson && /"sounding":1/.test(lesson) && /capitolo/.test(lesson), "regola → পাঠ: il capitolo collegato parte");
 
     // 11. statistiche
     await pg.evaluate(() => window.goTo("stat"));

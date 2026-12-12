@@ -89,6 +89,17 @@ export default function Oggi({ go, tour }: { go: Go; tour: () => void }) {
         </div>
       </Card>
 
+      <button onClick={() => go("esame")} className="press w-full text-left rounded-[18px] border border-[#0b6b52] bg-[#0b6b52] px-3.5 py-3 text-white card-elev">
+        <div className="flex items-center gap-3">
+          <span className="w-9 h-9 rounded-[11px] bg-white/15 border border-white/20 grid place-items-center text-[16px] shrink-0">🎓</span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-[Outfit,ui-sans-serif] text-[13.5px] font-bold leading-tight">Il mio esame · পুরো রিহার্সাল</span>
+            <span className="block text-[11.5px] text-[#bfe6d5] font-[Hind_Siliguri,ui-sans-serif] leading-tight">৩০ প্রশ্ন · ২০ মিনিট · পরীক্ষার স্ক্রিন</span>
+          </span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="shrink-0 opacity-80"><path d="M9 6l6 6-6 6" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </div>
+      </button>
+
       <div className="grid grid-cols-2 gap-2.5">
         <button onClick={() => go("segnali")} className="press text-left bg-white rounded-[18px] border border-[#dcebe7] card-elev p-3 min-h-[84px]">
           <div className="text-[17px]">🛑</div>

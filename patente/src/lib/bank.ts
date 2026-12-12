@@ -1,6 +1,7 @@
 // Selettori per la banca ufficiale: mock, pratica per argomento, trappole, figure.
 import { official, type OffQ } from "./official";
 import { getState } from "./store";
+import { RULE_TOPICS } from "../data/ruleQuiz";
 
 export const shuffle = <T,>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
@@ -76,4 +77,10 @@ export function neverSeenCount(): number {
   const seen = new Set(Object.keys(s.leitner).filter((k) => k.startsWith("q:")).map((k) => k.slice(2)));
   Object.keys(s.mistakes).forEach((id) => seen.add(id));
   return official().filter((q) => !seen.has(q.id)).length;
+}
+
+/** Regola del maestro più adatta a un argomento ufficiale (per il tasto «নিয়ম শোনো»). */
+export function ruleForTopic(t: number): string {
+  const hit = Object.entries(RULE_TOPICS).find(([, ts]) => ts.includes(t));
+  return hit ? hit[0] : "r1";
 }
