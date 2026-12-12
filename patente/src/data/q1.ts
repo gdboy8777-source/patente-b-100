@@ -72,28 +72,28 @@ export const Q1 = `## 1
 1|In una sosta prolungata conviene spegnere il motore.|অনেকক্ষণ থামলে ইঞ্জিন বন্ধ করা ভালো।|Ambiente.|দীর্ঘ সময় দাঁড়িয়ে থাকলে ইঞ্জিন বন্ধ করা ভালো—জ্বালানি বাঁচে, দূষণ ও শব্দ কমে। শুধু ঠান্ডায় ইঞ্জিন গরম রাখতে কিছুক্ষণ চালু রাখার প্রয়োজন হতে পারে।
 
 ## 21
-1|Devo dare via libera ai veicoli di soccorso con segnali acustici e luminosi attivi.|সাইরেন ও বাতি চালু জরুরি গাড়িকে পথ ছেড়ে দিতে হয়।|Art. 177 CdS.|অ্যাম্বুলেন্স, পুলিশ।
-1|Il 112 è il numero unico di emergenza.|১১২ হলো একমাত্র জরুরি নম্বর।|Numero unico europeo.|পুলিশ, অ্যাম্বুলেন্স, ফায়ার — সব।
-1|Chiamando il 112 devo indicare il luogo, il numero dei feriti e il tipo di incidente.|১১২ এ ফোন করলে জায়গা, আহতের সংখ্যা ও দুর্ঘটনার ধরন বলতে হয়।|Primo soccorso.|পরিষ্কার তথ্য।
-0|A un ferito non cosciente va dato da bere.|অজ্ঞান আহতকে পানি খাওয়াতে হয়।|Non va dato nulla.|দম আটকে যেতে পারে।
-1|Non devo spostare un ferito se non è necessario.|প্রয়োজন না হলে আহতকে সরানো উচিত নয়।|Primo soccorso.|মেরুদণ্ডের ক্ষতি হতে পারে।
-1|Se il ferito non respira, devo chiamare i soccorsi e, se so farlo, praticare la rianimazione.|আহত শ্বাস না নিলে সাহায্য ডাকো, জানলে কৃত্রিম শ্বাস দাও।|Primo soccorso.|সময় কম।
-1|Per fermare un'emorragia si comprime la ferita.|রক্ত বন্ধ করতে ক্ষতস্থান চেপে ধরতে হয়।|Primo soccorso.|পরিষ্কার কাপড় দিয়ে।
-1|L'incidente va segnalato con il triangolo.|দুর্ঘটনার জায়গা ত্রিভুজ দিয়ে চিহ্নিত করতে হয়।|Art. 162.|অন্যকে সতর্ক।
-1|Coprire il ferito aiuta a evitare la perdita di calore.|আহতকে ঢেকে রাখলে শরীরের তাপ কমে না।|Primo soccorso.|শক এড়ায়।
-1|Devo verificare coscienza e respirazione del ferito.|আহতের জ্ঞান ও শ্বাস আছে কিনা দেখতে হয়।|Primo soccorso.|প্রথম ধাপ।
-1|L'omissione di soccorso è un reato.|সাহায্য না করা অপরাধ।|Art. 593 c.p.|থেমে সাহায্য করো।
-0|Chi presta soccorso può spostare il ferito in ogni caso.|সাহায্যকারী যেকোনো অবস্থায় আহতকে নাড়াতে পারে।|Solo se necessario.|শুধু আগুন বা বিপদ থাকলে।
-1|In caso di incendio dell'auto devo allontanare le persone e chiamare il 112.|গাড়িতে আগুন লাগলে সবাইকে সরিয়ে ১১২ ডাকতে হয়।|Primo soccorso.|দূরে সরো।
-0|Se esce fumo dal cofano devo aprirlo subito.|বোনেট থেকে ধোঁয়া উঠলে সঙ্গে সঙ্গে খুলতে হয়।|Pericoloso.|আগুন ঝলকে উঠতে পারে।
-1|Chi soccorre deve proteggersi dal pericolo, ad esempio dal traffico.|সাহায্যকারীকে নিজেকে বিপদ থেকে বাঁচাতে হয়।|Primo soccorso.|নিজে আহত হলে কাউকে বাঁচাতে পারবে না।
-0|Dare farmaci al ferito è una buona pratica.|আহতকে ওষুধ খাওয়ানো ভালো কাজ।|Non farlo.|চিকিৎসক ছাড়া নয়।
-1|Il 112 è valido in tutta l'Unione Europea.|১১২ পুরো ইউরোপীয় ইউনিয়নে কাজ করে।|Numero unico europeo.|কল ফ্রি।
-1|In caso di incidente con feriti ho l'obbligo di fermarmi e prestare soccorso.|আহতসহ দুর্ঘটনায় থামতে ও সাহায্য করতে বাধ্য।|Art. 189 CdS.|অপরাধ না করতে।
-1|Chi non si ferma dopo un incidente con feriti commette reato.|আহতসহ দুর্ঘটনায় না থেমে চলে গেলে অপরাধ।|Art. 189.|পালানো গুরুতর।
-0|Dopo un incidente con soli danni alle cose posso andarmene lasciando un biglietto.|শুধু জিনিসপত্রের ক্ষতি হলে নোট রেখে চলে যাওয়া যায়।|Devo fermarmi.|পরিচয় দিতে হয়।
-1|Devo chiamare il 112.|১১২ এ ফোন করতে হবে।|Art. 189.|সাহায্য আসবে।
-1|Devo fermarmi anche se l'incidente non è colpa mia.|দোষ আমার না হলেও থামতে হবে।|Art. 189.|যে-ই জড়িত।
-1|La velocità eccessiva è tra le principali cause di incidente.|অতিরিক্ত গতি দুর্ঘটনার প্রধান কারণগুলোর একটি।|Statistiche.|গতি কমাও।
-1|Davanti a un autobus fermo devo prestare attenzione ai pedoni che attraversano.|থামা বাসের সামনে-পেছন দিয়ে পথচারী আসতে পারে, সাবধান।|Art. 141.|দেখা যায় না।
+1|Devo dare via libera ai veicoli di soccorso con segnali acustici e luminosi attivi.|সাইরেন ও বাতি চালু জরুরি গাড়িকে পথ ছেড়ে দিতে হয়।|Art. 177 CdS.|সাইরেন ও ফ্ল্যাশার জ্বালানো অ্যাম্বুলেন্স, ফায়ার সার্ভিস বা পুলিশকে পথ ছাড়তে হবে—পাশে সরে, গতি কমিয়ে বা থেমে। পথ না দিলে আইনগত শাস্তি হয় এবং কারও জীবন বিপন্ন হতে পারে।
+1|Il 112 è il numero unico di emergenza.|১১২ হলো একমাত্র জরুরি নম্বর।|Numero unico europeo.|112 হলো ইউরোপের একক জরুরি নম্বর—অ্যাম্বুলেন্স, ফায়ার ও পুলিশ সবই এই নম্বরে কল করা যায়, বিনামূল্যে। ইতালিতে 118 অ্যাম্বুলেন্সের পুরনো নম্বর, তবে 112-ই সবচেয়ে দ্রুত।
+1|Chiamando il 112 devo indicare il luogo, il numero dei feriti e il tipo di incidente.|১১২ এ ফোন করলে জায়গা, আহতের সংখ্যা ও দুর্ঘটনার ধরন বলতে হয়।|Primo soccorso.|112-এ কল করে বলতে হবে: কোথায় (রাস্তা, কিলোমিটার, চিহ্ন), কতজন আহত, কী ধরনের দুর্ঘটনা ও আশপাশে বিপদ আছে কি না। স্পষ্ট তথ্য দিলে উদ্ধারকারীরা দ্রুত ও সঠিকভাবে আসতে পারে।
+0|A un ferito non cosciente va dato da bere.|অজ্ঞান আহতকে পানি খাওয়াতে হয়।|Non va dato nulla.|অচেতন মানুষকে কিছু খাওয়ানো বা পান করানো নিষেধ—গলা দিয়ে খাবার বা পানি ফুসফুসে গিয়ে শ্বাসরোধ করতে পারে। তাকে পাশ ফিরিয়ে রাখো ও শ্বাস দেখো, জরুরি সেবার নির্দেশ মানো।
+1|Non devo spostare un ferito se non è necessario.|প্রয়োজন না হলে আহতকে সরানো উচিত নয়।|Primo soccorso.|আহতকে অকারণে নড়ানো-সরানো নিষেধ—মেরুদণ্ড বা ঘাড়ে আঘাত থাকলে নড়ালে পক্ষাঘাত হতে পারে। আগুন, বিস্ফোরণ বা ট্রাফিকের মতো আসন্ন বিপদ থাকলে তবেই বিশেষভাবে সরাতে হয়।
+1|Se il ferito non respira, devo chiamare i soccorsi e, se so farlo, praticare la rianimazione.|আহত শ্বাস না নিলে সাহায্য ডাকো, জানলে কৃত্রিম শ্বাস দাও।|Primo soccorso.|আহত শ্বাস না নিলে সঙ্গে সঙ্গে 112-এ কল দাও এবং শ্বাস-প্রশ্বাস কৃত্রিম উপায় (CPR) জানা থাকলে শুরু করো—বুকে চাপ ও কৃত্রিম শ্বাস। প্রথম কয়েক মিনিটই মস্তিষ্ক বাঁচানোর সময়।
+1|Per fermare un'emorragia si comprime la ferita.|রক্ত বন্ধ করতে ক্ষতস্থান চেপে ধরতে হয়।|Primo soccorso.|রক্তক্ষরণ থামাতে ক্ষতের উপর পরিষ্কার কাপড়/গজ দিয়ে শক্ত করে চেপে ধরো এবং সম্ভব হলে ক্ষত অংশ উঁচুতে রাখো। টর্নিকেট শুধু চরম অবস্থায়, প্রশিক্ষণ থাকলে।
+1|L'incidente va segnalato con il triangolo.|দুর্ঘটনার জায়গা ত্রিভুজ দিয়ে চিহ্নিত করতে হয়।|Art. 162.|দুর্ঘটনার জায়গা ট্রায়াঙ্গল ও হ্যাজার্ড লাইট দিয়ে চিহ্নিত করতে হবে—শহরের বাইরে ৫০ মিটার, অটোস্ট্রাডায় ১০০ মিটার আগে। এতে পেছনের গাড়ি সময়মতো গতি কমাতে পারে।
+1|Coprire il ferito aiuta a evitare la perdita di calore.|আহতকে ঢেকে রাখলে শরীরের তাপ কমে না।|Primo soccorso.|আহতের শরীরে কম্বল, জ্যাকেট বা কাপড় দিয়ে ঢেকে রাখলে শরীরের তাপ কম হারায়—আঘাতের পর ঠান্ডা লাগলে অবস্থা দ্রুত খারাপ হয় (শক)। তবে শ্বাস বন্ধ হলে মুখ ঢাকবে না।
+1|Devo verificare coscienza e respirazione del ferito.|আহতের জ্ঞান ও শ্বাস আছে কিনা দেখতে হয়।|Primo soccorso.|প্রথমেই দেখো আহত সাড়া দিচ্ছেন কি না (নাম ধরে ডাকো, কাঁধে আলতো টোকা) এবং শ্বাস নিচ্ছেন কি না (বুক ওঠানামা, নাকের কাছে অনুভব)। এই তথ্যই পরবর্তী পদক্ষেপ ঠিক করে দেয়।
+1|L'omissione di soccorso è un reato.|সাহায্য না করা অপরাধ।|Art. 593 c.p.|দুর্ঘটনায় আহতকে সাহায্য না করে চলে যাওয়া (omissione di soccorso) ফৌজদারি অপরাধ—জেল ও লাইসেন্স বাতিল পর্যন্ত হতে পারে। তাই থামা ও 112-এ কল করা আইনি বাধ্যবাধকতা।
+0|Chi presta soccorso può spostare il ferito in ogni caso.|সাহায্যকারী যেকোনো অবস্থায় আহতকে নাড়াতে পারে।|Solo se necessario.|সাহায্যকারী ইচ্ছেমতো আহতকে নড়াতে পারেন না—কেবল আসন্ন বিপদ (আগুন, ট্রাফিক, বিস্ফোরণ) থাকলে, বিশেষ পদ্ধতিতে সরাতে হয়। অন্যথায় অপেক্ষা করাই নিরাপদ।
+1|In caso di incendio dell'auto devo allontanare le persone e chiamare il 112.|গাড়িতে আগুন লাগলে সবাইকে সরিয়ে ১১২ ডাকতে হয়।|Primo soccorso.|গাড়িতে আগুন লাগলে সবাইকে দূরে সরাও, দরজা-জানালা খোলা রেখে বেরিয়ে আসো এবং 112-এ কল দাও। ছোট আগুন হলে অগ্নিনির্বাপক দিয়ে নেভানোর চেষ্টা করা যায়, তবে নিজের নিরাপত্তা আগে।
+0|Se esce fumo dal cofano devo aprirlo subito.|বোনেট থেকে ধোঁয়া উঠলে সঙ্গে সঙ্গে খুলতে হয়।|Pericoloso.|বোনেট থেকে ধোঁয়া বেরোলে সঙ্গে সঙ্গে খোলা নিষেধ—ভেতরে আগুন জ্বলতে পারে, খুললে অক্সিজেন পেয়ে আগুন ভয়াবহ হয়ে ওঠে ও মুখে আগুন লাগতে পারে। দাঁড়িয়ে অপেক্ষা করো, 112-এ কল দাও।
+1|Chi soccorre deve proteggersi dal pericolo, ad esempio dal traffico.|সাহায্যকারীকে নিজেকে বিপদ থেকে বাঁচাতে হয়।|Primo soccorso.|সাহায্য করতে গিয়ে নিজে আহত হলে দুজনকেই বাঁচাতে হবে—তাই আগে গাড়ি থামাও, হ্যাজার্ড লাইট ও ট্রায়াঙ্গল দাও, ভেস্ট পরো, তারপর সাহায্যে এগোও।
+0|Dare farmaci al ferito è una buona pratica.|আহতকে ওষুধ খাওয়ানো ভালো কাজ।|Non farlo.|আহতকে নিজের ইচ্ছায় ওষুধ খাওয়ানো নিষেধ—ভুল ওষুধ বা ডোজে অবস্থা আরও খারাপ হতে পারে, এমনকি শ্বাস বন্ধ হতে পারে। শুধু জরুরি সেবার নির্দেশ মানো।
+1|Il 112 è valido in tutta l'Unione Europea.|১১২ পুরো ইউরোপীয় ইউনিয়নে কাজ করে।|Numero unico europeo.|112 সমগ্র ইউরোপীয় ইউনিয়নে কাজ করে—ইতালি, ফ্রান্স, স্পেন, জার্মানি সব জায়গায় একই নম্বর। বিদেশে গাড়ি নিয়ে গেলে এই নম্বর মনে রাখাই যথেষ্ট।
+1|In caso di incidente con feriti ho l'obbligo di fermarmi e prestare soccorso.|আহতসহ দুর্ঘটনায় থামতে ও সাহায্য করতে বাধ্য।|Art. 189 CdS.|আহতসহ দুর্ঘটনা ঘটলে আইনত থামা ও সাহায্য করা বাধ্যতামূলক—নিজের দোষ থাকুক বা না থাকুক। না থামলে ফৌজদারি অপরাধ ও ভারী শাস্তি।
+1|Chi non si ferma dopo un incidente con feriti commette reato.|আহতসহ দুর্ঘটনায় না থেমে চলে গেলে অপরাধ।|Art. 189.|আহতসহ দুর্ঘটনার পর না থেমে পালানো (fuga) গুরুতর ফৌজদারি অপরাধ—জেল, লাইসেন্স বাতিল ও বীমা ক্ষতিপূরণ দিতে অস্বীকার করতে পারে। তাই থামা, সাহায্য ও তথ্য দেওয়া বাধ্যতামূলক।
+0|Dopo un incidente con soli danni alle cose posso andarmene lasciando un biglietto.|শুধু জিনিসপত্রের ক্ষতি হলে নোট রেখে চলে যাওয়া যায়।|Devo fermarmi.|শুধু সম্পত্তির ক্ষতি হলে দুই পক্ষ তথ্য বিনিময় করে চলে যেতে পারে—কিন্তু ‘শুধু কাগজ লিখে রেখে যাওয়া’ যথেষ্ট নয়; অন্য পক্ষের সাথে যোগাযোগ ও বীমাকে জানানো দরকার। আহত থাকলে থামা বাধ্যতামূলক।
+1|Devo chiamare il 112.|১১২ এ ফোন করতে হবে।|Art. 189.|দুর্ঘটনায় আহত থাকলে সঙ্গে সঙ্গে 112-এ কল দাও—নম্বর মনে না থাকলে হেল্প কলাম/জরুরি ফোন ব্যবহার করো। দ্রুত কল = দ্রুত উদ্ধার = বেশি জীবন বাঁচানো।
+1|Devo fermarmi anche se l'incidente non è colpa mia.|দোষ আমার না হলেও থামতে হবে।|Art. 189.|দুর্ঘটনায় নিজের দোষ না থাকলেও থামতে হবে—আহতকে সাহায্য করা ও তথ্য দেওয়া বাধ্যতামূলক। না থামলে ‘omissione di soccorso’ অপরাধে দোষী হতে হবে।
+1|La velocità eccessiva è tra le principali cause di incidente.|অতিরিক্ত গতি দুর্ঘটনার প্রধান কারণগুলোর একটি।|Statistiche.|অতিরিক্ত গতি দুর্ঘটনার প্রধান কারণগুলোর একটি—গতি বাড়লে থামার দূরত্ব বাড়ে ও দেখা কমে। তাই গতি সীমা ও আবহাওয়া অনুযায়ী গতি রাখাই সবচেয়ে বড় নিরাপত্তা।
+1|Davanti a un autobus fermo devo prestare attenzione ai pedoni che attraversano.|থামা বাসের সামনে-পেছন দিয়ে পথচারী আসতে পারে, সাবধান।|Art. 141.|দাঁড়ানো বাসের সামনে-পেছনে থেকে পথচারীরা হঠাৎ রাস্তা পার হতে পারেন—বাস তাদের আড়াল করে দেয়। তাই বাস পাশ কাটানোর সময় গতি কমাও ও সতর্কে এগোও।
 `;
