@@ -10,7 +10,7 @@ export const Q10 = `
 1|Con la nebbia la velocità va ridotta in modo da potersi fermare entro lo spazio visibile.|কুয়াশায় গতি এমন রাখতে হবে যাতে দেখা যায় তার মধ্যেই থামা যায়।|Art. 141 CdS|কুয়াশায় দেখা দূরত্ব কম, তাই একই গতিতে ব্রেক করলে থামা যায় না—ধীর গতি একমাত্র সমাধান।
 1|Con la pioggia i pneumatici possono perdere aderenza (aquaplaning).|বৃষ্টিতে টায়ারের পাকড় হারিয়ে যেতে পারে (aquaplaning)।|Art. 141 CdS|জলের স্তরে টায়ার ভেসে গেলে স্টিয়ারিং ও ব্রেক দুটোই কাজ করে না; গতি কমিয়ে পানি এড়িয়ে চলো।
 1|I pneumatici invernali sono obbligatori in alcuni periodi dell'anno o su alcune strade.|শীতকালীন টায়ার নির্দিষ্ট সময়ে বা নির্দিষ্ট রাস্তায় বাধ্যতামূলক।|Art. 6 CdS|ইতালিতে সাধারণত ১৫ নভেম্বর–১৫ এপ্রিল নির্দিষ্ট রাস্তায় লাগে; না থাকলে চেইন বা শীতকালীন টায়ার—নইলে জরিমানা।
-0|Con le catene da neve si può viaggiare fino a 100 km/h.|চেইন লাগানো অবস্থায় ১০০ কিমি/ঘণ্টা পর্যন্ত চালানো যায়—এটা ভুল।|Art. 6 CdS|সীমা ৫০ কিমি/ঘণ্টা; এর বেশি চালালে চেইন ছিঁড়ে গাড়ি ও অন্য যানের ক্ষতি হয়।
+0|Con le catene da neve si può viaggiare fino a 100 km/h in autostrada.|চেইন লাগিয়ে অটোস্ট্রাডায় ১০০ কিমি/ঘণ্টা পর্যন্ত চালানো যায়—এটা ভুল।|Art. 6 c.4 lett. e CdS · istruzioni del costruttore|চেইনের নিজস্ব গতিসীমা থাকে (সাধারণত ৫০ কিমি/ঘণ্টা) ও রাস্তার নির্দেশও মানতে হয়; তাই ১০০ কিমি/ঘণ্টা কোনোভাবেই নয়।
 1|Il retronebbia va spento quando la visibilità migliora.|দৃশ্যমানতা ভালো হলে রিয়ার ফগ-লাইট নেভাতে হবে।|Art. 153 CdS|ভালো দৃশ্যমানতায় জ্বালিয়ে রাখলে পেছনের চালকের চোখ ধাঁধায় ও ব্রেক-লাইটের সাথে গুলিয়ে যায়—তাই নেভাও।
 
 ## 12

@@ -16,7 +16,7 @@ export const Q18 = `
 1|Il cordolo è il bordo rialzato che delimita il marciapiede.|কর্ডোলো হলো ফুটপাতের কিনারার উঁচু অংশ।|Art. 3 CdS|এটিতে চাকা ঠোকা দিলে টায়ার ও হুইল অ্যালাইনমেন্ট নষ্ট হয়।
 
 ## 3
-1|Il segnale di divieto di transito vieta il passaggio in entrambi i sensi.|‘প্রবেশ নিষেধ’ সাইন দুই দিক থেকেই চলাচল বন্ধ করে।|Art. 116 Reg. CdS|শুধু সাইকেল-পথচারী ছাড়া সব গাড়ি; বাসিন্দারাও এখানে ঢুকতে পারবে না।
+0|Il divieto di transito, a differenza del senso vietato, consente la circolazione in un solo senso.|‘প্রবেশ নিষেধ’ আর ‘একমুখী নিষেধ’ এক নয়—প্রবেশ নিষেধ এক দিকের চলাচল অনুমতি দেয়—এটা ভুল।|Art. 116 Reg. CdS|দুই সাইনের পার্থক্যটাই এখানে যাচাই হয়: divieto di transito দুই দিক থেকেই সব গাড়ির প্রবেশ বন্ধ করে, আর senso vietato শুধু এক দিক থেকে ঢোকা বন্ধ করে; উল্টো দিকের গাড়ি চলে।
 1|Il divieto di sorpasso vieta di superare i veicoli a motore.|ওভারটেকিং নিষেধ সাইনে মোটরযানকে টপকানো নিষেধ।|Art. 148 CdS|এই সাইন থাকলে দুই-চাকার গাড়িকেও সতর্কভাবে টপকাও; সাধারণত দাগও মিলিয়ে থাকে।
 0|Il divieto di sosta vieta anche la fermata.|পার্কিং নিষেধ সাইনে থামাও নিষেধ—এটা ভুল।|Art. 158 CdS|পার্কিং নিষেধে যাত্রী ওঠানো-নামানো ও লোড দেওয়া যায়; দুই লাল ক্রস থাকলে থামাও নিষেধ।
 1|Il segnale di divieto di transito ai pedoni vieta il passaggio ai pedoni.|পথচারী নিষেধ সাইন পথচারীদের চলাচল বন্ধ করে।|Art. 116 Reg. CdS|গাড়ি চলে, পথচারী নয়; ভুল করে পথচারী ঢুকে পড়লে দুর্ঘটনা ঘটে।

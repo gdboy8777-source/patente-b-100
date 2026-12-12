@@ -3,7 +3,7 @@
 export const Q17 = `
 ## 21
 1|In caso di incidente con feriti gravi bisogna chiamare il 112 e non spostare i feriti se non necessario.|গুরুতর আহতসহ দুর্ঘটনায় ১১২-এ কল দাও; দরকার ছাড়া আহতকে নড়াবে না।|Art. 189 CdS|নড়ালে মেরুদণ্ডের আঘাত বাড়তে পারে; উদ্ধারকারীদের নির্দেশ মানাই নিরাপদ।
-1|Il triangolo di emergenza va collocato a 50 metri dal veicolo fuori dai centri abitati.|শহরের বাইরে ট্রায়াঙ্গল গাড়ি থেকে ৫০ মিটার দূরে বসাতে হবে।|Art. 162 CdS|পর্যাপ্ত দূরত্বে বসালে পেছনের গাড়ি সময়মতো ব্রেক করতে পারে।
+1|Fuori dai centri abitati il triangolo di emergenza va collocato ad almeno 50 metri dal veicolo fermo, e comunque in modo da essere visibile da 100 metri.|শহরের বাইরে ট্রায়াঙ্গল থেমে যাওয়া গাড়ি থেকে অন্তত ৫০ মিটার পেছনে বসাতে হয়, আর যেভাবেই হোক ১০০ মিটার দূর থেকে দেখা যেতে হবে।|Art. 162 CdS · art. 357 Reg.|আইনে ৫০ মিটার ন্যূনতম, কোনো নির্দিষ্ট মান নয়; বাঁকের পর বা উঁচু জায়গার পেছনে গাড়ি থামলে আরও পেছনে বসাতে হয়, যেন ১০০ মিটার থেকে দেখা যায়।
 1|Se un ferito ha un oggetto conficcato nel corpo, non va estratto.|আহতের শরীরে বিদ্ধ বস্তু টেনে বের করা যাবে না।|Art. 189 CdS|বের করলে রক্তক্ষরণ বেড়ে যেতে পারে; বস্তুর চারপাশে চাপ দিয়ে রক্ত বন্ধ করো ও সাহায্য ডাকো।
 1|Il ferito in stato di shock va coperto e tenuto calmo.|শকে থাকা আহতকে ঢেকে রাখতে ও শান্ত রাখতে হবে।|Art. 189 CdS|শকে শরীর ঠান্ডা হয় ও রক্তচাপ কমে; কম্বল ও শান্ত কথা অবস্থা স্থির রাখে।
 0|Se il ferito è cosciente posso somministrare qualsiasi farmaco per il dolore.|আহত সচেতন হলে ইচ্ছেমতো ব্যথানাশক দেওয়া যায়—এটা ভুল।|Art. 189 CdS|ভুল ওষুধ বা অ্যালার্জি থাকলে অবস্থা মারাত্মক হতে পারে; শুধু জরুরি সেবার নির্দেশ মানো।

@@ -40,7 +40,7 @@ export const EXAM = [
   { it: "20 minuti", bn: "সময় ২০ মিনিট" },
   { it: "Massimo 3 errori: il 4° errore = bocciato", bn: "সর্বোচ্চ ৩ ভুল। ৪র্থ ভুল হলে ফেল" },
   { it: "Risposta non data = errore", bn: "উত্তর না দিলে সেটাও ভুল" },
-  { it: "25 argomenti: 2 domande da 5, 12, 13, 17, 22 e 1 dagli altri 20", bn: "২৫ টপিক: ৫, ১২, ১৩, ১৭, ২২ থেকে ২টি, বাকি ২০টি থেকে ১টি" },
+  { it: "25 argomenti: 2 domande da 5, 12, 13, 17, 22 e 1 dagli altri 20 (ripartizione annunciata con il listato 2024, non ancora in vigore: fino ad allora la scheda è estratta dall'intero programma)", bn: "২৫ টপিক: ৫, ১২, ১৩, ১৭, ২২ থেকে ২টি, বাকি ২০টি থেকে ১টি — তবে এটি ২০২৪-এর নতুন listato-র ঘোষিত বিভাজন, এখনো চালু হয়নি; ততদিন পুরো সিলেবাস থেকেই প্রশ্ন আসে" },
   { it: "2 tentativi in 6 mesi, almeno 30 giorni tra l'uno e l'altro", bn: "৬ মাসে ২ বার পরীক্ষা, দুই বারের মাঝে অন্তত ৩০ দিন" },
   { it: "Foglio rosa valido 12 mesi; prova pratica: 3 tentativi in 11 mesi", bn: "ফোলিও রোজা ১২ মাস বৈধ; প্র্যাকটিক্যাল ১১ মাসে ৩ বার" },
 ];

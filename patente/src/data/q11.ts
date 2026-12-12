@@ -43,7 +43,7 @@ export const Q11 = `
 
 ## 17
 1|In autostrada è vietato circolare sulla corsia di emergenza.|অটোস্ট্রাডায় জরুরি লেনে সাধারণ চলাচল নিষেধ।|Art. 176 CdS|জরুরি লেন শুধু বিকল গাড়ি ও অ্যাম্বুলেন্সের জন্য; সেখানে চালালে দুর্ঘটনার সময় উদ্ধার বন্ধ হয়ে যায়।
-1|Il triangolo di emergenza va posto a 100 metri dal veicolo in autostrada.|অটোস্ট্রাডায় ট্রায়াঙ্গল ১০০ মিটার দূরে বসাতে হবে।|Art. 162 CdS|১০০ মিটার দূর থেকে পেছনের গাড়ি সময়মতো বুঝতে পারে ও ব্রেক করতে পারে; কাছে বসালে দুর্ঘটনা অনিবার্য।
+1|In autostrada il triangolo di emergenza va posto ad almeno 100 metri dal veicolo fermo, in modo che sia visibile da altri 100 metri.|অটোস্ট্রাডায় থেমে যাওয়া গাড়ির পেছনে ট্রায়াঙ্গল অন্তত ১০০ মিটার দূরে বসাতে হয়, যেন আরও ১০০ মিটার দূর থেকেও দেখা যায়।|Art. 162 CdS · art. 357 Reg. · prassi autostradale|অটোস্ট্রাডায় গতি অনেক বেশি, তাই কম দূরত্বে ট্রায়াঙ্গল দেখা যায় না; আইনে ন্যূনতম ৫০ মিটার ও ১০০ মিটার দৃশ্যমানতা লাগে, বাস্তবে অটোস্ট্রাডায় ১০০ মিটারই ব্যবহার করা হয়।
 0|In autostrada posso fare retromarcia per raggiungere l'uscita mancata.|এক্সিট মিস করলে অটোস্ট্রাডায় রিভার্স করে ফেরা যায়—এটা ভুল।|Art. 176 CdS|রিভার্সে পেছন থেকে ১৩০ গতির গাড়ির সাথে ভয়াবহ সংঘর্ষ হয়; পরের এক্সিট পর্যন্ত যেতে হবে।
 1|Un carico che sporge posteriormente deve essere segnalato con pannello e luci.|পেছনে বেরোনো মাল প্যানেল ও লাইট দিয়ে চিহ্নিত করতে হবে।|Art. 164 CdS|রাতে বা খারাপ আবহাওয়ায় পেছনের গাড়ি বেরোনো মাল দেখতে না পেলে ধাক্কা লাগে; তাই চিহ্ন বাধ্যতামূলক।
 1|Se il veicolo si ferma in autostrada per un guasto, devo indossare il giubbotto retroriflettente.|অটোস্ট্রাডায় গাড়ি বিকল হলে রিফ্লেক্টিভ ভেস্ট পরতে হবে।|Art. 162 CdS|ভেস্ট না পরে নামলে ১৩০ গতির গাড়ি তোমাকে দেখতে পায় না; এটি জীবন বাঁচানোর সবচেয়ে সহজ উপায়।

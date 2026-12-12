@@ -11,7 +11,7 @@ export const Q9 = `
 
 ## 9
 1|Nei cantieri la segnaletica temporanea ha fondo giallo e prevale su quella permanente.|কাজের এলাকায় অস্থায়ী সাইন হলুদ পটভূমির এবং স্থায়ী সাইনের উপরে প্রযোজ্য।|DPR 495/1992 · Art. 140 CdS|কাজ চলাকালীন অবস্থা বদলে যায়, তাই সাময়িক সাইনই বাস্তব; কাজ শেষ হলে স্থায়ী নিয়ম ফিরে আসে।
-1|Il segnale di lavori indica un cantiere stradale e impone di moderare la velocità.|‘কাজ চলছে’ সাইন রাস্তার কাজ জানিয়ে গতি কমাতে বলে।|DPR 495/1992 · fig. II 383|শ্রমিক, যন্ত্রপাতি ও সরু লেন—তিনটিই ঝুঁকি; গতি কমিয়ে সতর্কে পার হতে হবে।
+1|Con il segnale di lavori si deve moderare la velocità e rispettare la segnaletica temporanea, che è gialla.|‘কাজ চলছে’ সাইনে গতি কমাতে হয় এবং সাময়িক (হলুদ) সাইনগুলো মানতে হয়।|Art. 30 Reg. CdS · art. 39 CdS|সাময়িক সাইন সবসময় হলুদ পটভূমির; সেগুলোই ক্যান্টিয়ারে আইন—না মানলে কর্মী ও নিজের জীবন ঝুঁকিতে।
 0|Nei cantieri è consentito sorpassare se la strada sembra libera.|কাজের এলাকায় রাস্তা ফাঁকা মনে হলেও ওভারটেক অনুমোদিত নয়।|DPR 495/1992|সরু লেন, অস্থায়ী দাগ ও শ্রমিকের উপস্থিতিতে ওভারটেক বিপজ্জনক; সাধারণত নিষেধ বা কঠোরভাবে সীমিত থাকে।
 1|Il segnale di deviazione obbligatoria impone di seguire un percorso alternativo.|বাধ্যতামূলক ডিভিয়েশন সাইন বিকল্প পথ ধরতে বাধ্য করে।|DPR 495/1992 · fig. II 385|পুরনো পথ বন্ধ থাকলে বিকল্প পথেই যেতে হবে; বাধা ডিঙানোর চেষ্টা বিপজ্জনক ও নিষেধ।
 1|I coni e i delineatori temporanei delimitano la zona di lavoro e il percorso da seguire.|কোন ও অস্থায়ী ডেলিনেটর কাজের এলাকা ও অনুসরণীয় পথ ঘিরে রাখে।|DPR 495/1992|কোন সরানো বা ভেতরে ঢোকা নিষেধ; শ্রমিকের নিরাপত্তা ও গাড়ির পথ—দুটোই এই ঘেরের উপর নির্ভর করে।
