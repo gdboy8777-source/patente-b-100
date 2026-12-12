@@ -6,6 +6,7 @@ import { player, usePlayer } from "../lib/player";
 import { speak } from "../lib/sfx";
 import { Bi, Btn, Card, Label, Note } from "../lib/ui";
 import { topicName } from "../data/core";
+import { RULE_QUIZ, RULE_QUIZ_META, type RuleQ } from "../data/ruleQuiz";
 import type { Go } from "../lib/nav";
 
 const mmss = (s: number) => {
@@ -96,8 +97,59 @@ export function MaestroBar() {
   );
 }
 
+/* ------------------------------------- mini-check di una regola (app, bangla) */
+function RuleCheck({ id }: { id: string }) {
+  const qs: RuleQ[] = RULE_QUIZ[id] || [];
+  const [sel, setSel] = useState<Record<number, number>>({});
+  if (!qs.length) return null;
+  const done = Object.keys(sel).length;
+  return (
+    <div className="mt-2 rounded-[12px] border border-[#f2e0ab] bg-[#fffdf5] p-2.5">
+      <div className="flex items-center gap-1.5">
+        <span className="text-[9px] font-bold uppercase tracking-[0.1em] text-[#8a6a1a] bg-[#fdf3dd] rounded px-1.5 py-[1px]">
+          অ্যাপের লেখা প্রশ্ন — সরকারি নয়
+        </span>
+        <span className="ml-auto text-[10px] text-[#b39a55] tnum">{done}/{qs.length}</span>
+      </div>
+      <div className="mt-1.5 space-y-2">
+        {qs.map((q, qi) => {
+          const picked = sel[qi];
+          return (
+            <div key={qi}>
+              <div className="text-[12px] font-[Hind_Siliguri,ui-sans-serif] font-semibold text-[#3d2f0d] leading-snug">{qi + 1}. {q.q}</div>
+              <div className="mt-1 grid gap-1">
+                {q.o.map((o, oi) => {
+                  const isPicked = picked === oi;
+                  const right = oi === q.a;
+                  const show = picked !== undefined;
+                  return (
+                    <button key={oi} onClick={() => setSel((x) => ({ ...x, [qi]: oi }))}
+                      className={`press text-left text-[11.5px] font-[Hind_Siliguri,ui-sans-serif] rounded-[8px] px-2 py-[5px] border leading-snug ${
+                        show && right ? "bg-[#eaf7f1] border-[#8fd0b6] text-[#0b5b46] font-semibold"
+                          : show && isPicked ? "bg-[#fdeeee] border-[#f0b6b9] text-[#9c2a33]"
+                            : "bg-white border-[#eee3c6] text-[#4a3d17]"}`}>
+                      {show && right ? "✓ " : show && isPicked ? "✕ " : ""}{o}
+                    </button>
+                  );
+                })}
+              </div>
+              {picked !== undefined && (
+                <div className="mt-1 text-[11px] leading-snug text-[#6b5a22] font-[Hind_Siliguri,ui-sans-serif] bg-[#fdf7e3] rounded px-2 py-1">
+                  {picked === q.a ? "ঠিক আছে। " : "না, ঠিক নয়। "}{q.why}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------- vista «Maestro» */
 function CapRow({ c, onPlay, playing, go }: { c: MaestroCap | MaestroRule; onPlay: () => void; playing: boolean; go?: Go }) {
+  const [open, setOpen] = useState(false);
+  const hasCheck = !!(RULE_QUIZ as Record<string, RuleQ[]>)[c.id];
   return (
     <Card className="!p-2.5">
       <div className="flex items-start gap-2.5">
@@ -131,8 +183,15 @@ function CapRow({ c, onPlay, playing, go }: { c: MaestroCap | MaestroRule; onPla
                   ▶ {t}. {topicName(t).bn} · ১০ প্রশ্ন
                 </button>
               ))}
+              {hasCheck && (
+                <button onClick={() => setOpen(!open)}
+                  className={`press text-[10.5px] font-bold rounded-full border px-2 py-[3px] ${open ? "bg-[#8a6a1a] text-white border-[#8a6a1a]" : "bg-[#fffdf5] border-[#eee3c6] text-[#8a6a1a]"}`}>
+                  ✔ ৩টা চেক প্রশ্ন
+                </button>
+              )}
             </div>
           )}
+          {open && hasCheck && <RuleCheck id={c.id} />}
         </div>
       </div>
     </Card>
@@ -175,6 +234,12 @@ export default function Maestro({ go }: { go: Go }) {
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg>
         প্লে অল — {tab === "capitoli" ? `সব ${MAESTRO.length} অধ্যায়` : `সব ${MAESTRO_RULES.length} নিয়ম`} · {Math.round(list.reduce((a, c) => a + c.sec, 0) / 60)} মিনিট
       </button>
+      {tab === "regole" && (
+        <Note>
+          প্রতিটা নিয়মের নিচে <b>✔ ৩টা চেক প্রশ্ন</b> — বাংলায়, অ্যাপের নিজের লেখা। এগুলো <b>সরকারি প্রশ্ন নয়</b>;
+          সরকারি হুবহু প্রশ্ন পেতে নিয়মের নিচের «১০ প্রশ্ন» বাটনে চাপ দাও। মোট {RULE_QUIZ_META.regole} নিয়ম · {RULE_QUIZ_META.domande} চেক প্রশ্ন।
+        </Note>
+      )}
       <Label it={tab === "capitoli" ? "Capitoli" : "Regole"} bn={tab === "capitoli" ? "অধ্যায়" : "নিয়ম"}
         right={<span className="text-[11px] text-[#8ba3ad] tnum">{Math.round((tab === "capitoli" ? MAESTRO_META.totSec : RULE_META.totSec) / 60)} min</span>} />
       <div className="space-y-2">

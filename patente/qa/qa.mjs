@@ -296,6 +296,36 @@ for (const [w, h] of SIZES) {
     await pg.evaluate(() => window.goTo("maestro"));
     await pg.waitForTimeout(400);
 
+    // mini-check delle regole: 18 regole × 3 domande, in bangla, etichettate come non ufficiali
+    const check = await pg.evaluate(async () => {
+      // la scheda "নিয়ম" dev'essere attiva: la apro qui per non dipendere dall'ordine dei test
+      const tabBtn = [...document.querySelectorAll("#v-maestro button")].find((b) => /18/.test(b.textContent || "") && b.className.includes("rounded-full"));
+      tabBtn && tabBtn.click();
+      await new Promise((r) => setTimeout(r, 350));
+      const btn = [...document.querySelectorAll("#v-maestro button")].find((b) => /৩টা চেক প্রশ্ন/.test(b.textContent || ""));
+      if (!btn) return { ok: false };
+      btn.click();
+      await new Promise((r) => setTimeout(r, 400));
+      const el = document.querySelector("#v-maestro");
+      const t = el?.textContent || "";
+      // rispondo a tutte le domande visibili: 3 domande × 3 opzioni
+      const opts = [...el.querySelectorAll("button")].filter((b) => b.className.includes("text-left") && b.className.includes("rounded-[8px]"));
+      opts[0]?.click(); await new Promise((r) => setTimeout(r, 120));
+      const after = el?.textContent || "";
+      return {
+        ok: true,
+        label: /অ্যাপের লেখা প্রশ্ন — সরকারি নয়/.test(t),
+        questions: (t.match(/\b\d\.\s/g) || []).length,
+        options: opts.length,
+        feedback: /ঠিক আছে।|না, ঠিক নয়।/.test(after),
+      };
+    });
+    must(check.ok && check.label, "regole: le 3 domande di controllo sono etichettate «app, non ufficiali»");
+    must(check.options >= 9, `regole: 3 domande × 3 opzioni presenti (${check.options})`);
+    must(check.feedback, "regole: la risposta mostra subito la spiegazione");
+    await pg.evaluate(() => window.goTo("maestro"));
+    await pg.waitForTimeout(300);
+
     // piano 16 giorni: audio del giorno con play-all (clic reale sul giorno 1)
     await pg.evaluate(() => window.goTo("piano"));
     await pg.waitForTimeout(700);

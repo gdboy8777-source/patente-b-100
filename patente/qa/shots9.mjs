@@ -1,0 +1,16 @@
+import { chromium } from "playwright";
+import { pathToFileURL } from "node:url";
+const b = await chromium.launch({ args:["--no-sandbox"] });
+const pg = await b.newPage({ viewport:{width:390,height:844} });
+await pg.goto(pathToFileURL("/tmp/repo/patente/dist/index.html").href);
+await pg.waitForTimeout(900);
+await pg.evaluate(()=>{ document.querySelectorAll("button").forEach(x=>{ if(/বাদ দাও/.test(x.textContent||"")) x.click(); }); });
+await pg.evaluate(()=>window.goTo("maestro")); await pg.waitForTimeout(500);
+await pg.evaluate(()=>{ const b=[...document.querySelectorAll("#v-maestro button")].find(x=>/নিয়ম/.test(x.textContent||"")&&x.className.includes("rounded-full")); b&&b.click(); });
+await pg.waitForTimeout(500);
+await pg.evaluate(async ()=>{ const b=[...document.querySelectorAll("#v-maestro button")].find(x=>/৩টা চেক/.test(x.textContent||"")); b&&b.click(); await new Promise(r=>setTimeout(r,300)); });
+await pg.waitForTimeout(400);
+await pg.evaluate(async ()=>{ const opts=[...document.querySelectorAll("#v-maestro button")].filter(b=>b.className.includes("text-left")&&b.className.includes("rounded-[8px]")); opts[0]&&opts[0].click(); });
+await pg.waitForTimeout(400);
+await pg.screenshot({ path:"/home/user/qa-shots/34-check-regola.png" });
+await b.close(); console.log("ok");
