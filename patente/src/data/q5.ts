@@ -35,36 +35,28 @@ export const Q5 = `## 5
 1|Il pannello 'rimozione forzata' avverte che il veicolo può essere rimosso.|'রিমুভাল' প্যানেল জানায় গাড়ি টেনে নেওয়া হতে পারে।|Art. 159 CdS.|‘রিমুভাল’ প্যানেল আগেই সতর্ক করে—নিয়ম ভেঙে পার্ক করলে গাড়ি তুলে নেওয়া হবে। জরিমানা ও গাড়ি ছাড়ানোর ঝামেলা এড়াতে সাইন মানাই বুদ্ধিমানের কাজ।
 
 ## 15
-1|Il segnale di divieto di sorpasso vieta di superare i veicoli.|ওভারটেক নিষেধ সাইন ওভারটেক করতে দেয় না।|Art. 148 CdS.|সাইন যতক্ষণ আছে, ফাঁকা থাকলেও ওভারটেক নয়।
-0|Il divieto di sorpasso vale solo in curva.|ওভারটেক নিষেধ কেবল বাঁকে প্রযোজ্য।|Vale fino al segnale di fine.|সাইন থেকে শেষ সাইন পর্যন্ত নিষেধ।
-0|La striscia longitudinale continua può essere superata per sorpassare.|অবিচ্ছিন্ন দাগ ওভারটেকের জন্য পার করা যায়।|Non si può superare.|ধারাবাহিক দাগ পার হওয়া নিষেধ।
-1|La striscia discontinua consente il sorpasso se la strada è libera.|ভাঙা দাগে ফাঁকা হলে ওভারটেক করা যায়।|Segnaletica orizzontale.|ভাঙা দাগ সীমা নয়।
-0|In prossimità di un incrocio è sempre consentito sorpassare.|মোড়ের কাছে সবসময় ওভারটেক করা যায়।|Di norma vietato.|মোড়ে ঝুঁকি।
-1|Il sorpasso si effettua a sinistra.|ওভারটেক বাম দিক দিয়ে করতে হয়।|Art. 148.|ডান নয়।
-0|Il sorpasso si effettua a destra quando è più comodo.|সুবিধা হলে ডান দিক দিয়ে ওভারটেক।|Normalmente a sinistra.|বাম দিক।
-1|Prima di sorpassare devo accertarmi che la strada sia libera.|ওভারটেকের আগে রাস্তা ফাঁকা কিনা দেখতে হয়।|Art. 148.|সামনে ও পেছনে।
-1|È vietato sorpassare in curva senza visibilità.|দৃশ্যমানতা ছাড়া বাঁকে ওভারটেক নিষেধ।|Art. 148.|সামনে কী আছে জানো না।
-0|Posso sorpassare in prossimità di un dosso.|ঢিবির কাছে ওভারটেক করা যায়।|Vietato.|সামনে দেখা যায় না।
-1|Prima di sorpassare devo segnalare con la freccia a sinistra.|ওভারটেকের আগে বাম ইন্ডিকেটর দিতে হয়।|Art. 148.|সংকেত দাও।
-0|Il conducente che viene sorpassato deve aumentare la velocità.|যাকে ওভারটেক করা হচ্ছে সে গতি বাড়াবে।|Non deve accelerare.|বাড়ালে ওভারটেক কঠিন হয়।
-1|Il conducente sorpassato deve agevolare il sorpasso, senza accelerare.|যাকে ওভারটেক করা হচ্ছে সে সুবিধা করে দেবে, গতি বাড়াবে না।|Art. 148.|ডানে সরে যাবে।
-1|Dopo il sorpasso devo rientrare a destra senza intralciare.|ওভারটেকের পর কাউকে বিরক্ত না করে ডানে ফিরতে হয়।|Art. 148.|ফাঁক নিশ্চিত হয়ে।
-0|Presso un passaggio a livello il sorpasso è consentito.|রেলক্রসিংয়ের কাছে ওভারটেক করা যায়।|Vietato.|রেলক্রসিংয়ে নিষেধ।
-1|È vietato sorpassare un veicolo fermo davanti alle strisce per far passare i pedoni.|জেব্রার সামনে পথচারীর জন্য থেমে থাকা গাড়িকে ওভারটেক নিষেধ।|Art. 148.|পথচারী দেখা যায় না।
-1|Il sorpasso a destra è consentito se il veicolo davanti ha segnalato di svoltare a sinistra e si è portato al centro.|সামনের গাড়ি বামে ঘোরার ইশারা দিয়ে মাঝে সরে গেলে ডান দিক দিয়ে যাওয়া যায়।|Art. 148.|ব্যতিক্রম।
-0|Posso sorpassare in galleria sopra la linea continua.|টানেলে অবিচ্ছিন্ন দাগ পেরিয়ে ওভারটেক করা যায়।|Vietato.|দাগ পার করা যায় না।
-1|È vietato sorpassare un veicolo che sta già sorpassando un altro.|যে গাড়ি নিজেই ওভারটেক করছে তাকে ওভারটেক নিষেধ।|Art. 148.|দুজন একসাথে বিপদ।
-0|Se la linea è discontinua posso sorpassare anche se vedo un'auto in arrivo.|ভাঙা দাগ থাকলে উল্টো দিকে গাড়ি দেখলেও ওভারটেক করা যায়।|No.|আগে ফাঁকা দেখো।
-1|Durante il sorpasso devo mantenere una distanza laterale di sicurezza.|ওভারটেকের সময় পাশে নিরাপদ ফাঁক রাখতে হয়।|Art. 148.|ঘেঁষে নয়।
-0|In salita posso sorpassare con minore attenzione.|চড়াইয়ে কম সতর্কতায় ওভারটেক করা যায়।|Più attenzione.|চড়াইয়ে দৃশ্যমানতা কম।
-0|La RCA copre i danni al proprio veicolo.|RCA নিজের গাড়ির ক্ষতিও পূরণ করে।|Copre i terzi.|অন্যের ক্ষতি।
-1|La RCA copre i danni causati a terzi.|RCA অন্যের ক্ষতি পূরণ করে।|Art. 2054 c.c.|তৃতীয় পক্ষ।
-1|La RCA non copre i danni fisici subiti dal conducente responsabile.|দোষী চালকের নিজের আঘাত RCA কভার করে না।|Art. 2054.|নিজের দায়।
-0|Se il veicolo non è assicurato il proprietario non risponde dei danni.|বিমা না থাকলে মালিক ক্ষতির দায়ী নয়।|Risponde.|মালিকই দায়ী।
-1|In caso di veicolo non assicurato interviene il Fondo di garanzia vittime della strada.|বিমাহীন গাড়ির ক্ষেত্রে ভিক্টিম ফান্ড সাহায্য করে।|Codice delle assicurazioni.|ভুক্তভোগীর সুরক্ষা।
-1|Le forze dell'ordine possono verificare la copertura assicurativa con le banche dati.|পুলিশ ডাটাবেসে বিমা আছে কিনা দেখতে পারে।|Art. 193.|কাগজ না থাকলেও।
-0|La RCA copre anche il furto del veicolo.|RCA গাড়ি চুরিও কভার করে।|Serve garanzia furto.|আলাদা কভারেজ।
-1|Nel sorpassare un ciclista devo lasciare almeno 1,5 m di distanza laterale.|সাইকেল ওভারটেকে পাশে কমপক্ষে ১.৫ মিটার ফাঁক রাখতে হয়।|Art. 148.|দুর্ঘটনা এড়ায়।
+1|Il segnale di divieto di sorpasso vieta di superare i veicoli.|ওভারটেক নিষেধ সাইন ওভারটেক করতে দেয় না।|Art. 148 CdS.|‘ওভারটেক নিষেধ’ সাইন মানে নির্দিষ্ট অংশে অন্য যানকে ছাড়িয়ে যাওয়া নিষেধ—বিশেষত ধীর গাড়ি, ট্রাক। সাইন শেষ হওয়া বা ‘নিষেধ শেষ’ সাইন পর্যন্ত এই নিয়ম বলবৎ; ভাঙলে জরিমানা।
+0|Il divieto di sorpasso vale solo in curva.|ওভারটেক নিষেধ কেবল বাঁকে প্রযোজ্য।|Vale fino al segnale di fine.|ওভারটেক নিষেধ শুধু বাঁকের জন্য নয়—সরু রাস্তা, চূড়া, মোড়, রেলক্রসিং ও কম দৃশ্যমানতার সব জায়গায় প্রযোজ্য। তাই ‘শুধু বাঁকে’ বলা ভুল।
+0|La striscia longitudinale continua può essere superata per sorpassare.|অবিচ্ছিন্ন দাগ ওভারটেকের জন্য পার করা যায়।|Non si può superare.|টানা (অবিচ্ছিন্ন) দাগ পার হওয়া নিষেধ—ওভারটেকের জন্যও নয়। টানা দাগ মানে সামনে দেখা যাচ্ছে না বা ঝুঁকি বেশি; দাগ পার হয়ে ওভারটেক করলে মুখোমুখি সংঘর্ষের ভয়।
+1|La striscia discontinua consente il sorpasso se la strada è libera.|ভাঙা দাগে ফাঁকা হলে ওভারটেক করা যায়।|Segnaletica orizzontale.|ভাঙা (discontinua) দাগ পার হওয়া অনুমোদিত, তবে শুধু তখনই যখন রাস্তা ফাঁকা ও নিরাপদ—অর্থাৎ সামনে বিপরীত দিক থেকে গাড়ি আসছে না। ভাঙা দাগ মানেই ‘সবসময় অনুমতি’ নয়।
+0|In prossimità di un incrocio è sempre consentito sorpassare.|মোড়ের কাছে সবসময় ওভারটেক করা যায়।|Di norma vietato.|মোড়ের কাছে ওভারটেক সাধারণত নিষেধ—কারণ মোড় থেকে গাড়ি বেরোতে বা ঢুকতে পারে, দেখা কম। ‘সবসময় অনুমোদিত’ ভাবা বিপজ্জনক ভুল।
+1|Il sorpasso si effettua a sinistra.|ওভারটেক বাম দিক দিয়ে করতে হয়।|Art. 148.|ইতালিতে ওভারটেক বাম দিক দিয়ে করতে হয়—সামনের গাড়িকে বাম দিক দিয়ে ছাড়িয়ে, তারপর ডানে ফিরে আসতে হয়। ডান দিক দিয়ে ওভারটেক শুধু বিশেষ ক্ষেত্রে অনুমোদিত।
+0|Il sorpasso si effettua a destra quando è più comodo.|সুবিধা হলে ডান দিক দিয়ে ওভারটেক।|Normalmente a sinistra.|সুবিধা অনুযায়ী ডান দিক দিয়ে ওভারটেক করা যায় না—এটি নিয়মবিরোধী ও বিপজ্জনক, কারণ পেছন থেকে কেউ আসতে পারে বা সামনের গাড়ি ডানে ঘুরতে পারে।
+1|Prima di sorpassare devo accertarmi che la strada sia libera.|ওভারটেকের আগে রাস্তা ফাঁকা কিনা দেখতে হয়।|Art. 148.|ওভারটেকের আগে অবশ্যই দেখতে হবে সামনের রাস্তা ফাঁকা, বিপরীত দিক থেকে কিছু আসছে না, আয়না ও অন্ধ কোণ পরিষ্কার। এক সেকেন্ডের তাড়াহুড়ো জীবনঘাতী হতে পারে।
+1|È vietato sorpassare in curva senza visibilità.|দৃশ্যমানতা ছাড়া বাঁকে ওভারটেক নিষেধ।|Art. 148.|যেখানে বাঁক বা উঁচু-নিচু থাকায় দূর দেখা যায় না, সেখানে ওভারটেক নিষেধ—সামনে বিপরীত দিক থেকে গাড়ি থাকলে দেখা যাবে না, ফলে মুখোমুখি সংঘর্ষ ঘটে।
+0|Posso sorpassare in prossimità di un dosso.|ঢিবির কাছে ওভারটেক করা যায়।|Vietato.|চূড়া (dosso) বা ঢিবির কাছে ওভারটেক নিষেধ—উঁচু থেকে দেখা কম, সামনে কী আছে বোঝা যায় না। তাই চূড়ার আগে ও পরে ওভারটেক করা বিপজ্জনক।
+1|Prima di sorpassare devo segnalare con la freccia a sinistra.|ওভারটেকের আগে বাম ইন্ডিকেটর দিতে হয়।|Art. 148.|ওভারটেকের আগে বাম দিকের সংকেত (freccia) দিতে হবে, যাতে পেছনের ও সামনের গাড়ি বুঝতে পারে তুমি কী করছ। সংকেত না দিয়ে হঠাৎ বেরোলে ধাক্কা লাগার ঝুঁকি।
+0|Il conducente che viene sorpassato deve aumentare la velocità.|যাকে ওভারটেক করা হচ্ছে সে গতি বাড়াবে।|Non deve accelerare.|যাকে ওভারটেক করা হচ্ছে সে গতি বাড়িয়ে দিলে ওভারটেক শেষ করা যায় না—এতে দুর্ঘটনার ঝুঁকি বাড়ে এবং আইনতও তা নিষেধ। তাকে স্বাভাবিক গতি রাখতে হবে বা একটু কমাতে হবে।
+1|Il conducente sorpassato deve agevolare il sorpasso, senza accelerare.|যাকে ওভারটেক করা হচ্ছে সে সুবিধা করে দেবে, গতি বাড়াবে না।|Art. 148.|যাকে ছাড়িয়ে যাওয়া হচ্ছে তাকে ওভারটেক সহজ করতে হবে—গতি না বাড়িয়ে ডানে একটু সরে বা ধীরে চলে জায়গা দিতে হবে। এতে ওভারটেক দ্রুত ও নিরাপদে শেষ হয়।
+1|Dopo il sorpasso devo rientrare a destra senza intralciare.|ওভারটেকের পর কাউকে বিরক্ত না করে ডানে ফিরতে হয়।|Art. 148.|ওভারটেক শেষ হলে ডান দিকে ফিরে আসতে হবে, তবে যাকে ছাড়িয়ে গেলে তার সামনে হঠাৎ কেটে না পড়ে—যথেষ্ট জায়গা রেখে ধীরে ফিরবে, নইলে ব্রেক করাতে হবে।
+0|Presso un passaggio a livello il sorpasso è consentito.|রেলক্রসিংয়ের কাছে ওভারটেক করা যায়।|Vietato.|রেলক্রসিংয়ের কাছে ওভারটেক নিষেধ—ট্রেন আসছে কি না দেখার জন্য মনোযোগ ও জায়গা দুটোই কমে যায়। এখানে ওভারটেক করলে ট্রেনের সাথে সংঘর্ষের ভয়।
+1|È vietato sorpassare un veicolo fermo davanti alle strisce per far passare i pedoni.|জেব্রার সামনে পথচারীর জন্য থেমে থাকা গাড়িকে ওভারটেক নিষেধ।|Art. 148.|পথচারী পারাপারের সামনে থেমে থাকা গাড়িকে ছাড়িয়ে যাওয়া নিষেধ—সে পথচারীদের পার হতে দিচ্ছে। ছাড়িয়ে গেলে লুকানো পথচারীতে ধাক্কা লাগতে পারে।
+1|Il sorpasso a destra è consentito se il veicolo davanti ha segnalato di svoltare a sinistra e si è portato al centro.|সামনের গাড়ি বামে ঘোরার ইশারা দিয়ে মাঝে সরে গেলে ডান দিক দিয়ে যাওয়া যায়।|Art. 148.|সামনের গাড়ি বাঁয়ে ঘোরার সংকেত দিয়ে মাঝখানে এলে ডান দিক দিয়ে ছাড়িয়ে যাওয়া অনুমোদিত—কারণ সে বাঁয়ে যাচ্ছে, তাই ডান দিক ফাঁকা থাকলে নিরাপদ।
+0|Posso sorpassare in galleria sopra la linea continua.|টানেলে অবিচ্ছিন্ন দাগ পেরিয়ে ওভারটেক করা যায়।|Vietato.|টানেলের ভেতরে টানা দাগ পার হওয়া বা ওভারটেক নিষেধ—জায়গা সরু, দেখা কম ও বিপদে বেরোনোর পথ কম। তাই ‘টানেলের উপরে’ এ ধরনের ছাড় নেই, কথাটা মিথ্যা।
+1|È vietato sorpassare un veicolo che sta già sorpassando un altro.|যে গাড়ি নিজেই ওভারটেক করছে তাকে ওভারটেক নিষেধ।|Art. 148.|যে গাড়ি ইতিমধ্যে অন্য একটি গাড়িকে ছাড়িয়ে যাচ্ছে, তাকে ছাড়িয়ে যাওয়া নিষেধ—দুই ওভারটেক একসাথে হলে তিনটি গাড়ি পাশাপাশি এসে পড়ে, সংঘর্ষ অনিবার্য।
+0|Se la linea è discontinua posso sorpassare anche se vedo un'auto in arrivo.|ভাঙা দাগ থাকলে উল্টো দিকে গাড়ি দেখলেও ওভারটেক করা যায়।|No.|ভাঙা দাগ থাকলেও সামনে আসা গাড়ি দেখলে ওভারটেক নিষেধ—দাগ শুধু অনুমতির একটা শর্ত, নিরাপত্তা শর্ত আরও বড়। সামনে গাড়ি এলে থামো/অপেক্ষা করো।
+1|Durante il sorpasso devo mantenere una distanza laterale di sicurezza.|ওভারটেকের সময় পাশে নিরাপদ ফাঁক রাখতে হয়।|Art. 148.|ওভারটেকের সময় পাশের গাড়ি থেকে যথেষ্ট ফাঁকা রাখতে হবে (সাইকেলের ক্ষেত্রে অন্তত 1.5 মিটার)। খুব কাছে দিয়ে গেলে বাতাসের চাপ ও আতঙ্কে দুর্ঘটনা ঘটে।
+0|In salita posso sorpassare con minore attenzione.|চড়াইয়ে কম সতর্কতায় ওভারটেক করা যায়।|Più attenzione.|চড়াইয়ে ওভারটেক আরও বেশি সতর্কতার কাজ—গাড়ি ধীরে ওঠে, দেখা কম এবং সামনের গাড়িও ধীর হতে পারে। ‘কম মনোযোগ’ ভাবা বিপজ্জনক।
 
 ## 20
 1|Durante la guida devo avere con me la patente.|গাড়ি চালানোর সময় সঙ্গে লাইসেন্স রাখতে হয়।|Art. 180 CdS.|না থাকলে জরিমানা।
@@ -98,6 +90,16 @@ export const Q5 = `## 5
 1|Per i neopatentati il tasso alcolemico consentito è zero.|নতুন চালকের জন্য অ্যালকোহল সীমা শূন্য।|Art. 186-bis.|এক ফোঁটাও নয়।
 0|Aprire il finestrino basta per vincere il sonno.|জানালা খুললেই ঘুম কেটে যায়।|Non basta.|থামা ছাড়া উপায় নেই।
 1|Guidare in stato di alterazione psicofisica è sanzionato.|শারীরিক-মানসিক ভারসাম্য নষ্ট অবস্থায় চালানো শাস্তিযোগ্য।|Art. 186-187.|জরিমানা ও লাইসেন্স।
+
+## 23
+0|La RCA copre i danni al proprio veicolo.|RCA নিজের গাড়ির ক্ষতিও পূরণ করে।|Copre i terzi.|RCA শুধু ‘অন্যের’ (তৃতীয় পক্ষের) ক্ষতি পূরণ করে—নিজের গাড়ির ক্ষতি নয়। নিজের গাড়ির জন্য আলাদা কাস্কো বীমা লাগে। তাই এই কথাটা মিথ্যা।
+1|La RCA copre i danni causati a terzi.|RCA অন্যের ক্ষতি পূরণ করে।|Art. 2054 c.c.|RCA-এর মূল কাজই অন্যের (তৃতীয় পক্ষের) শরীর ও সম্পত্তির ক্ষতি পূরণ করা—যেমন অন্য গাড়ির ক্ষতি বা আহত পথচারীর চিকিৎসা। বীমা ছাড়া এই ক্ষতি নিজের পকেট থেকে দিতে হয়।
+1|La RCA non copre i danni fisici subiti dal conducente responsabile.|দোষী চালকের নিজের আঘাত RCA কভার করে না।|Art. 2054.|নিজের ভুলে দুর্ঘটনায় আহত হলে নিজের চিকিৎসার খরচ RCA বহন করে না—কারণ RCA অন্যের ক্ষতি পূরণ করে। নিজের জন্য আলাদা দুর্ঘটনা-বীমা (infortuni) নিতে হয়।
+0|Se il veicolo non è assicurato il proprietario non risponde dei danni.|বিমা না থাকলে মালিক ক্ষতির দায়ী নয়।|Risponde.|গাড়ি বীমা না করালেও মালিক/চালক দুর্ঘটনার ক্ষতিপূরণের দায় থেকে মুক্তি পায় না—বরং নিজের পকেট থেকে পুরো ক্ষতি দিতে হয়। তাই কথাটা মিথ্যা।
+1|In caso di veicolo non assicurato interviene il Fondo di garanzia vittime della strada.|বিমাহীন গাড়ির ক্ষেত্রে ভিক্টিম ফান্ড সাহায্য করে।|Codice delle assicurazioni.|বীমাহীন গাড়ি বা অজ্ঞাত গাড়ি ঘটিত দুর্ঘটনায় ক্ষতিগ্রস্তকে সাহায্য করে ‘সড়ক দুর্ঘটনা ভুক্তভোগী তহবিল’ (Fondo di garanzia vittime della strada)। তাই বীমাহীন চালকও চলে যেতে পারে না—এই তহবিল পরে তার কাছে টাকা আদায় করে।
+1|Le forze dell'ordine possono verificare la copertura assicurativa con le banche dati.|পুলিশ ডাটাবেসে বিমা আছে কিনা দেখতে পারে।|Art. 193.|পুলিশ গাড়ির নম্বর প্লেট দিয়ে ডেটাবেসে বীমার মেয়াদ যাচাই করতে পারে—এমনকি ক্যামেরা দিয়েও। তাই বীমা ছাড়া চলার ঝুঁকি বড়, ধরা পড়লে জরিমানা ও গাড়ি আটক।
+0|La RCA copre anche il furto del veicolo.|RCA গাড়ি চুরিও কভার করে।|Serve garanzia furto.|গাড়ি চুরি বা আগুন RCA-তে কভার হয় না—এর জন্য আলাদা ‘furto e incendio’ বীমা নিতে হয়। তাই ‘RCA চুরিও কভার করে’ ভাবা ভুল।
+1|Nel sorpassare un ciclista devo lasciare almeno 1,5 m di distanza laterale.|সাইকেল ওভারটেকে পাশে কমপক্ষে ১.৫ মিটার ফাঁক রাখতে হয়।|Art. 148.|সাইকেলকে ওভারটেক করার সময় অন্তত ১.৫ মিটার পাশের দূরত্ব রাখতে হবে। কম দূরত্বে গেলে সাইকেল ভারসাম্য হারাতে পারে ও ধাক্কা লাগতে পারে—এটি আইনি বাধ্যবাধকতা।
 
 ## 25
 0|Con pneumatici usurati lo spazio di frenatura diminuisce.|ক্ষয়ে যাওয়া টায়ারে থামার দূরত্ব কমে।|Aumenta.|খাঁজ কম হলে গ্রিপ কমে।

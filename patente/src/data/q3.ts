@@ -52,16 +52,16 @@ export const Q3 = `## 3
 1|Con il parabrezza appannato devo usare lo sbrinatore.|কাচ ঝাপসা হলে ডিফগার ব্যবহার করতে হয়।|Sicurezza.|সামনে স্পষ্ট দেখো।
 
 ## 23
-1|L'assicurazione RCA è obbligatoria per circolare.|RCA বিমা ছাড়া গাড়ি চালানো যায় না।|Art. 193 CdS.|বাধ্যতামূলক।
-1|Circolare senza assicurazione comporta sanzioni.|বিমা ছাড়া চালালে জরিমানা।|Art. 193.|গাড়ি আটকে যায়।
-1|In caso di incidente lieve si può compilare la constatazione amichevole.|ছোট দুর্ঘটনায় 'কনস্তাতাতসিওনে আমিকেভোলে' ফর্ম ভরা যায়।|CAI.|বিমা কোম্পানিকে জানাতে।
-0|La constatazione amichevole deve essere firmata solo dal responsabile.|ফর্মে শুধু দোষী ব্যক্তি সই করবে।|Da entrambi.|দুজনই।
-1|La constatazione amichevole va firmata da entrambi i conducenti.|ফর্মে দুই চালকই সই করে।|CAI.|সম্মতির জন্য।
-1|La polizza kasko copre i danni al proprio veicolo.|কাস্কো বিমা নিজের গাড়ির ক্ষতি কভার করে।|Assicurazione facoltativa.|ঐচ্ছিক।
-1|Il massimale è la somma massima che l'assicurazione può pagare.|massimale মানে বিমা কোম্পানি যে সর্বোচ্চ টাকা দেবে।|Polizza.|সীমা।
-0|Posso circolare senza assicurazione se non uso strade principali.|প্রধান রাস্তা না ব্যবহার করলে বিমা ছাড়া চলা যায়।|No.|সব রাস্তায় বাধ্যতামূলক।
-1|L'assicurazione RCA è collegata al veicolo.|RCA গাড়ির সঙ্গে যুক্ত।|Art. 193.|মালিক বদলালে নতুন।
-1|Per un incidente lieve si può compilare la constatazione amichevole.|ছোট দুর্ঘটনায় কনস্তাতাতসিওনে আমিকেভোলে ভরা যায়।|CAI.|দুজনের সম্মতি।
-0|La constatazione amichevole può essere compilata solo dalle forze dell'ordine.|শুধু পুলিশ ফর্মটি ভরতে পারে।|Dai conducenti.|চালকরা নিজেরাই।
-1|Vicino alle scuole devo ridurre la velocità.|স্কুলের কাছে গতি কমাতে হয়।|Art. 141.|বাচ্চারা হঠাৎ আসে।
+1|L'assicurazione RCA è obbligatoria per circolare.|RCA বিমা ছাড়া গাড়ি চালানো যায় না।|Art. 193 CdS.|RCA (বাধ্যতামূলক দায়বীমা) ছাড়া রাস্তায় নামাই যায় না—এটি আইন। বীমা না থাকলে জরিমানা, গাড়ি আটকানো এবং দুর্ঘটনায় ক্ষতিপূরণের বিশাল দায় নিজের কাঁধে।
+1|Circolare senza assicurazione comporta sanzioni.|বিমা ছাড়া চালালে জরিমানা।|Art. 193.|বীমা ছাড়া চললে জরিমানা হয় এবং গাড়ি প্রশাসনিকভাবে আটকে রাখা হতে পারে। দুর্ঘটনা ঘটলে ক্ষতিপূরণ নিজের পকেট থেকে দিতে হয়—তাই বীমা নবায়ন ভুলে যাওয়া মহাভুল।
+1|In caso di incidente lieve si può compilare la constatazione amichevole.|ছোট দুর্ঘটনায় 'কনস্তাতাতসিওনে আমিকেভোলে' ফর্ম ভরা যায়।|CAI.|ছোটখাটো দুর্ঘটনায় (শুধু গাড়ির ক্ষতি, কেউ আহত নয়) দুই পক্ষ মিলে ‘বন্ধুত্বপূর্ণ বিবৃতি’ (constatazione amichevole) ফর্ম পূরণ করে বীমা কোম্পানিতে পাঠাতে পারে—ঝামেলা কমে, দ্রুত ক্ষতিপূরণ মেলে।
+0|La constatazione amichevole deve essere firmata solo dal responsabile.|ফর্মে শুধু দোষী ব্যক্তি সই করবে।|Da entrambi.|বন্ধুত্বপূর্ণ বিবৃতিতে দুই চালকেরই স্বাক্ষর লাগে—একজনের একক স্বাক্ষরে ফর্মটি বৈধ হয় না। দুই পক্ষের বক্তব্য ও গাড়ির ছবি/স্কেচ থাকলে বীমা দ্রুত নিষ্পত্তি করে।
+1|La constatazione amichevole va firmata da entrambi i conducenti.|ফর্মে দুই চালকই সই করে।|CAI.|বন্ধুত্বপূর্ণ বিবৃতি দুই চালক মিলে পূরণ ও স্বাক্ষর করেন, তারপর বীমা কোম্পানিতে জমা দেন। হাতে হাতে ফর্ম নকল করে প্রত্যেকে নিজের বীমাকে দেন—এতে ঝামেলা কমে।
+1|La polizza kasko copre i danni al proprio veicolo.|কাস্কো বিমা নিজের গাড়ির ক্ষতি কভার করে।|Assicurazione facoltativa.|‘কাস্কো’ (kasko) বীমা নিজের গাড়ির ক্ষতি পূরণ করে—RCA শুধু অন্যের ক্ষতি দেয়। তাই কাস্কো আলাদা, ঐচ্ছিক পলিসি; নিজের গাড়ির নিরাপত্তার জন্য বাড়তি খরচে নেওয়া যায়।
+1|Il massimale è la somma massima che l'assicurazione può pagare.|massimale মানে বিমা কোম্পানি যে সর্বোচ্চ টাকা দেবে।|Polizza.|‘ম্যাক্সিমাল’ (massimale) হলো বীমা কোম্পানি সর্বোচ্চ যে পরিমাণ টাকা দিতে পারে। ক্ষতির পরিমাণ এর বেশি হলে অতিরিক্ত অংশ দায়ী ব্যক্তিকে নিজে দিতে হয়—তাই পলিসির সীমা দেখা জরুরি।
+0|Posso circolare senza assicurazione se non uso strade principali.|প্রধান রাস্তা না ব্যবহার করলে বিমা ছাড়া চলা যায়।|No.|বীমা ছাড়া চলার অনুমতি নেই—শহরের ভেতর, গ্রামীণ রাস্তা বা ফাঁকা রাস্তা সব জায়গায় একই নিয়ম। ‘প্রধান রাস্তা নইলে চলবে’ ভাবা ভুল, জরিমানা হবে।
+1|L'assicurazione RCA è collegata al veicolo.|RCA গাড়ির সঙ্গে যুক্ত।|Art. 193.|RCA বীমা যুক্ত থাকে ‘গাড়ির’ সাথে, ব্যক্তির সাথে নয়—গাড়ি বিক্রি করলে বীমাও সাধারণত নতুন মালিকের কাছে যায় (নির্দিষ্ট নিয়মে)। তাই গাড়ি বদলালে বীমার তথ্য হালনাগাদ করতে হয়।
+1|Per un incidente lieve si può compilare la constatazione amichevole.|ছোট দুর্ঘটনায় কনস্তাতাতসিওনে আমিকেভোলে ভরা যায়।|CAI.|ছোটখাটো দুর্ঘটনায় (কেউ আহত নয়) দুই পক্ষ মিলে ক্ষতির ছবি, তথ্য ও স্কেচ দিয়ে ‘বন্ধুত্বপূর্ণ বিবৃতি’ পূরণ করতে পারেন—এটি বীমা নিষ্পত্তির সবচেয়ে সহজ পথ।
+0|La constatazione amichevole può essere compilata solo dalle forze dell'ordine.|শুধু পুলিশ ফর্মটি ভরতে পারে।|Dai conducenti.|বন্ধুত্বপূর্ণ বিবৃতি দুই চালক নিজেরাই পূরণ করেন—পুলিশের জন্য অপেক্ষা করতে হয় না। পুলিশ ডাকার দরকার হয় তখনই যখন কেউ আহত, ক্ষতি বড় বা পক্ষরা একমত নয়।
+1|Vicino alle scuole devo ridurre la velocità.|স্কুলের কাছে গতি কমাতে হয়।|Art. 141.|স্কুলের কাছে শিশুরা হঠাৎ রাস্তায় এসে পড়তে পারে, তাই গতি কমাতে হয়। স্কুলের সামনে গতি সীমা আরও কম থাকে; জরিমানা ছাড়াও শিশুর নিরাপত্তা এর প্রধান কারণ।
 `;
