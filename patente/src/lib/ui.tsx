@@ -1,37 +1,36 @@
 import type { ReactNode } from "react";
 import { sfx, speak } from "./sfx";
+import { roleColor, T } from "./theme";
 
-/* ---------- token di stile condivisi ---------- */
+/* ---------- token di stile condivisi (iOS) ---------- */
 const TONE = {
-  brand: { bg: "#0b6b52", soft: "rgba(11,107,82,.10)", text: "#0b6b52" },
-  sky: { bg: "#2f6dbd", soft: "rgba(47,109,189,.10)", text: "#245a9f" },
-  coral: { bg: "#e0454f", soft: "rgba(224,69,79,.10)", text: "#c0353f" },
-  gold: { bg: "#c98a12", soft: "rgba(244,185,66,.16)", text: "#9a6a08" },
-  ink: { bg: "#0b1a24", soft: "rgba(11,26,36,.06)", text: "#0b1a24" },
+  brand: { bg: T.accent, soft: "rgba(10,132,255,.10)", text: T.accent },
+  sky: { bg: T.accent, soft: "rgba(10,132,255,.10)", text: T.accent },
+  coral: { bg: T.red, soft: "rgba(255,59,48,.10)", text: "#D70015" },
+  gold: { bg: T.orange, soft: "rgba(255,159,10,.12)", text: "#8A6A12" },
+  ink: { bg: T.ink, soft: "rgba(28,28,30,.06)", text: T.ink },
 } as const;
 export type Tone = keyof typeof TONE;
+
+const SANS = 'font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif]';
+const BN = 'font-[Hind_Siliguri,Noto_Sans_Bengali,ui-sans-serif]';
 
 /* ---------- testo bilingue: italiano = voce, bengalese = supporto ---------- */
 export const Bi = ({ it, bn, big, center }: { it: ReactNode; bn?: ReactNode; big?: boolean; center?: boolean }) => (
   <div className={center ? "text-center" : ""}>
-    <div
-      className={
-        "font-[Outfit,ui-sans-serif,system-ui] font-semibold text-[#0b1a24] leading-[1.32] tracking-[-0.012em] " +
-        (big ? "text-[20px]" : "text-[15px]")
-      }
-    >
+    <div className={`${SANS} font-semibold text-[#1C1C1E] leading-[1.3] tracking-[-0.02em] ` + (big ? "text-[22px]" : "text-[16px]")}>
       {it}
     </div>
-    {bn ? <div className="mt-1 text-[13.5px] leading-[1.5] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif]">{bn}</div> : null}
+    {bn ? <div className={`mt-1 text-[13px] leading-[1.45] text-[#8E8E93] ${BN}`}>{bn}</div> : null}
   </div>
 );
 
-/* ---------- etichetta di sezione ---------- */
-export const Label = ({ it, bn, right }: { it: string; bn?: string; right?: ReactNode }) => (
-  <div className="flex items-baseline justify-between gap-3 mb-3">
+/* ---------- etichetta di sezione: come un header di gruppo iOS ---------- */
+export const Label = ({ it, bn, right }: { it?: string; bn?: string; right?: ReactNode }) => (
+  <div className="flex items-end justify-between gap-3 mb-2 px-1">
     <div className="min-w-0">
-      <h2 className="font-[Outfit,ui-sans-serif] text-[13px] font-bold uppercase tracking-[0.13em] text-[#0b6b52]">{it}</h2>
-      {bn ? <div className="text-[12px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif] leading-tight">{bn}</div> : null}
+      {it ? <h2 className={`${SANS} text-[13px] font-semibold uppercase tracking-[0.06em] text-[#8E8E93]`}>{it}</h2> : null}
+      {bn ? <div className={`text-[12.5px] text-[#8E8E93] ${BN} leading-tight`}>{bn}</div> : null}
     </div>
     {right}
   </div>
@@ -40,7 +39,7 @@ export const Label = ({ it, bn, right }: { it: string; bn?: string; right?: Reac
 export const Card = ({ children, className = "", pad = true, hover }: { children: ReactNode; className?: string; pad?: boolean; hover?: boolean }) => (
   <div
     className={
-      "relative bg-white rounded-[22px] border border-[#dcebe7] card-elev " +
+      "relative bg-white rounded-[18px] border border-[#EDEDF0] card-elev " +
       (pad ? "p-4 " : "") +
       (hover ? "card-hover " : "") +
       className
@@ -54,21 +53,22 @@ type BtnKind = "pri" | "sec" | "red" | "blue" | "ghost" | "lime" | "dark";
 export const Btn = ({
   children, onClick, kind = "pri", className = "", disabled, title, full,
 }: { children: ReactNode; onClick?: () => void; kind?: BtnKind; className?: string; disabled?: boolean; title?: string; full?: boolean }) => {
+  // pulsanti iOS: riempimento pieno per l'azione principale, grigio per la secondaria
   const k: Record<BtnKind, string> = {
-    pri: "text-white bg-gradient-to-b from-[#0d7d5e] to-[#0b6b52] shadow-[0_8px_20px_-10px_rgba(11,107,82,.9)] hover:from-[#0f8b68]",
-    lime: "text-[#0b2a1f] bg-gradient-to-b from-[#c8f06a] to-[#b7e64a] shadow-[0_8px_20px_-12px_rgba(183,230,74,.9)]",
-    sec: "bg-white text-[#0b6b52] border border-[#bfe0d5] hover:bg-[#f4fbf8]",
-    red: "text-white bg-gradient-to-b from-[#e8535c] to-[#d0353f] shadow-[0_8px_20px_-12px_rgba(208,53,63,.9)]",
-    blue: "text-white bg-gradient-to-b from-[#3b7ac9] to-[#2f6dbd]",
-    dark: "text-white bg-[#0b1a24]",
-    ghost: "bg-[#eef6f2] text-[#0b442f] hover:bg-[#e4f1eb]",
+    pri: "text-white bg-[#0A84FF] active:bg-[#0060DF]",
+    lime: "text-[#1C1C1E] bg-[#FFD60A]",
+    sec: "bg-[#EFEFF4] text-[#0A84FF]",
+    red: "text-white bg-[#FF3B30]",
+    blue: "text-white bg-[#0A84FF]",
+    dark: "text-white bg-[#1C1C1E]",
+    ghost: "bg-transparent text-[#0A84FF]",
   };
   return (
     <button
       title={title}
       disabled={disabled}
       onClick={() => { sfx("sfx_tap"); onClick && onClick(); }}
-      className={`press min-h-[46px] px-4 rounded-[14px] font-[Outfit,ui-sans-serif] font-semibold text-[14.5px] tracking-[-0.01em] disabled:opacity-40 disabled:shadow-none ${
+      className={`press min-h-[50px] px-4 rounded-[14px] ${SANS} font-semibold text-[16px] tracking-[-0.015em] disabled:opacity-35 ${
         full ? "w-full " : ""
       }${k[kind]} ${className}`}
     >
@@ -81,28 +81,24 @@ export const Speak = ({ text, label = "উচ্চারণ" }: { text: string;
   <button
     aria-label={label}
     onClick={(e) => { e.stopPropagation(); speak(text); }}
-    className="press min-w-[42px] min-h-[42px] rounded-full bg-[#eef6f2] text-[#0b6b52] text-[15px] shrink-0 border border-[#d9ece5]"
+    className="press min-w-[42px] min-h-[42px] rounded-full bg-[#F2F2F7] text-[#0A84FF] text-[15px] shrink-0"
   >
     🔊
   </button>
 );
 
-export const Bar = ({ v, color, h = 8, track = "#e8f3ee" }: { v: number; color?: string; h?: number; track?: string }) => (
+export const Bar = ({ v, color, h = 8, track = "#EFEFF4" }: { v: number; color?: string; h?: number; track?: string }) => (
   <div className="rounded-full overflow-hidden" style={{ height: h, background: track }}>
     <div
-      className="h-full rounded-full transition-[width] duration-700 ease-out"
-      style={{
-        width: Math.max(0, Math.min(100, Math.round(v * 100))) + "%",
-        background: color || "linear-gradient(90deg,#12a37c,#0b6b52)",
-        boxShadow: v > 0 ? "0 0 12px -2px rgba(18,163,124,.55)" : undefined,
-      }}
+      className="h-full rounded-full transition-[width] duration-500 ease-out"
+      style={{ width: Math.max(0, Math.min(100, Math.round(v * 100))) + "%", background: color || T.accent }}
     />
   </div>
 );
 
 /* ---------- anello di progresso ---------- */
 export const Ring = ({
-  v, size = 76, stroke = 8, color = "#b7e64a", track = "rgba(255,255,255,.18)", children,
+  v, size = 76, stroke = 8, color = T.accent, track = "rgba(120,120,128,.16)", children,
 }: { v: number; size?: number; stroke?: number; color?: string; track?: string; children?: ReactNode }) => {
   const r = (size - stroke) / 2, c = 2 * Math.PI * r, p = Math.max(0, Math.min(1, v));
   return (
@@ -112,7 +108,7 @@ export const Ring = ({
         <circle
           cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * (1 - p)}
-          style={{ transition: "stroke-dashoffset .8s cubic-bezier(.22,.8,.3,1)" }}
+          style={{ transition: "stroke-dashoffset .7s cubic-bezier(.22,.8,.3,1)" }}
         />
       </svg>
       <div className="absolute inset-0 grid place-items-center">{children}</div>
@@ -120,16 +116,17 @@ export const Ring = ({
   );
 };
 
-export const rateColor = (r: number | null) => (r === null ? "#c9d8d3" : r >= 0.8 ? "#12a37c" : r >= 0.55 ? "#f4b942" : "#e0454f");
+export const rateColor = roleColor;
 
+/* nota: su iOS è testo secondario, non un cartello — resta leggibile ma sobrio */
 export const Note = ({ children }: { children: ReactNode }) => (
-  <div className="text-[12.5px] leading-[1.55] text-[#7a5a10] bg-[#fff8e6] border border-[#f2e0ab] rounded-[14px] px-3 py-2.5">{children}</div>
+  <div className={`text-[12.5px] leading-[1.55] text-[#8E8E93] px-1 py-1 ${BN}`}>{children}</div>
 );
 
 export const Modal = ({ children, onClose }: { children: ReactNode; onClose: () => void }) => (
-  <div className="fixed inset-0 z-50 bg-[#04120d]/55 backdrop-blur-sm flex items-end sm:items-center justify-center" onClick={onClose}>
+  <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center" onClick={onClose}>
     <div
-      className="bg-[#f7fbf9] w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-t-[26px] sm:rounded-[26px] p-4 pop shadow-2xl"
+      className="bg-white w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-t-[22px] sm:rounded-[22px] p-4 pop shadow-[0_-10px_40px_-18px_rgba(0,0,0,.35)]"
       onClick={(e) => e.stopPropagation()}
     >
       {children}
@@ -141,25 +138,58 @@ export const Modal = ({ children, onClose }: { children: ReactNode; onClose: () 
 export const Chip = ({ children, active, onClick, sub, icon }: { children: ReactNode; active?: boolean; onClick?: () => void; sub?: ReactNode; icon?: string }) => (
   <button
     onClick={onClick}
-    className={`press shrink-0 min-h-[44px] px-3.5 rounded-[14px] text-[13.5px] font-semibold text-left border ${
-      active
-        ? "bg-[#0b6b52] text-white border-[#0b6b52] shadow-[0_10px_22px_-14px_rgba(11,107,82,1)]"
-        : "bg-white text-[#24384a] border-[#dcebe7] hover:border-[#bfe0d5]"
+    className={`press shrink-0 min-h-[44px] px-3.5 rounded-[13px] text-[14px] font-semibold text-left ${
+      active ? "bg-[#0A84FF] text-white" : "bg-[#EFEFF4] text-[#1C1C1E]"
     }`}
   >
     <span className="flex items-center gap-1.5">
       {icon ? <span className="text-[15px] leading-none">{icon}</span> : null}
-      <span className="font-[Outfit,ui-sans-serif]">{children}</span>
+      <span className={SANS}>{children}</span>
     </span>
-    {sub ? <span className={`block text-[10.5px] font-medium leading-tight ${active ? "text-white/75" : "text-[#6b7f8d]"} font-[Hind_Siliguri,ui-sans-serif]`}>{sub}</span> : null}
+    {sub ? <span className={`block text-[11px] font-medium leading-tight ${active ? "text-white/80" : "text-[#8E8E93]"} ${BN}`}>{sub}</span> : null}
   </button>
 );
 
 /* ---------- riga statistica ---------- */
 export const Stat = ({ value, label, bn, tone = "brand" }: { value: ReactNode; label: string; bn?: string; tone?: Tone }) => (
-  <div className="rounded-[16px] p-3" style={{ background: TONE[tone].soft }}>
-    <div className="font-[Outfit,ui-sans-serif] text-[22px] font-bold leading-none tnum" style={{ color: TONE[tone].text }}>{value}</div>
-    <div className="mt-1 text-[11.5px] font-semibold text-[#24384a] uppercase tracking-[0.08em]">{label}</div>
-    {bn ? <div className="text-[11.5px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif] leading-tight">{bn}</div> : null}
+  <div className="rounded-[14px] p-3 bg-[#F2F2F7]">
+    <div className={`${SANS} text-[22px] font-semibold leading-none tnum`} style={{ color: TONE[tone].text }}>{value}</div>
+    <div className="mt-1 text-[11px] font-semibold text-[#8E8E93] uppercase tracking-[0.04em]">{label}</div>
+    {bn ? <div className={`text-[11.5px] text-[#8E8E93] ${BN} leading-tight`}>{bn}</div> : null}
   </div>
+);
+
+/* ---------- riga di elenco raggruppato (stile Impostazioni iOS) ---------- */
+export const Row = ({ icon, title, sub, right, onClick, chevron = true, danger }: {
+  icon?: ReactNode; title: ReactNode; sub?: ReactNode; right?: ReactNode; onClick?: () => void; chevron?: boolean; danger?: boolean;
+}) => (
+  <button onClick={onClick} className="press w-full flex items-center gap-3 min-h-[52px] px-4 text-left active:bg-[#F2F2F7]">
+    {icon ? <span className="w-[30px] h-[30px] rounded-[8px] grid place-items-center text-[16px] shrink-0 bg-[#F2F2F7]">{icon}</span> : null}
+    <span className="min-w-0 flex-1">
+      <span className={`block ${SANS} text-[16px] leading-tight ${danger ? "text-[#FF3B30]" : "text-[#1C1C1E]"}`}>{title}</span>
+      {sub ? <span className={`block text-[12.5px] text-[#8E8E93] ${BN} leading-tight`}>{sub}</span> : null}
+    </span>
+    {right}
+    {chevron ? (
+      <svg width="8" height="13" viewBox="0 0 8 13" fill="none" className="shrink-0 opacity-30">
+        <path d="M1 1l5.5 5.5L1 12" stroke="#3A3A3C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ) : null}
+  </button>
+);
+
+/* ---------- contenitore «gruppo» con separatori interni ---------- */
+export const Group = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
+  <div className={`bg-white rounded-[18px] border border-[#EDEDF0] card-elev overflow-hidden divide-y divide-[#E5E5EA] ${className}`}>{children}</div>
+);
+
+/* ---------- «indietro»: solo il chevron, come nelle barre di navigazione iOS ---------- */
+export const Back = ({ onClick, children }: { onClick: () => void; children?: ReactNode }) => (
+  <button onClick={onClick}
+    className="press -ml-1 inline-flex items-center gap-0.5 min-h-[36px] pl-0.5 pr-2 text-[17px] font-normal text-[#0A84FF] active:opacity-50">
+    <svg width="11" height="18" viewBox="0 0 11 18" fill="none" className="shrink-0">
+      <path d="M9.5 1.5L2 9l7.5 7.5" stroke="#0A84FF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+    <span className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif]">{children || "Indietro"}</span>
+  </button>
 );

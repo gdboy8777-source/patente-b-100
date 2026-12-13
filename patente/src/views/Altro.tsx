@@ -2,95 +2,129 @@ import { useRef, useState } from "react";
 import { EXAM, SOURCES } from "../data/core";
 import { exportJson, importJson, resetAll, setUI, useStore } from "../lib/store";
 import { SFX_NAMES, setSfx, sfx } from "../lib/sfx";
-import { Bi, Btn, Card, Note } from "../lib/ui";
+import { Card, Group, Label, Note, Row } from "../lib/ui";
 import type { Go } from "../lib/nav";
+import Glyph from "../components/Glyph";
+
+/** interruttore iOS: 51×31, verde quando attivo */
+const Switch = ({ on }: { on: boolean }) => (
+  <span className={`relative w-[51px] h-[31px] rounded-full transition-colors shrink-0 ${on ? "bg-[#34C759]" : "bg-[#E5E5EA]"}`}>
+    <span className={`absolute top-[2px] w-[27px] h-[27px] rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,.25)] transition-all ${on ? "left-[22px]" : "left-[2px]"}`} />
+  </span>
+);
 
 export default function Altro({ go }: { go: Go }) {
-  const s = useStore(); const fileRef = useRef<HTMLInputElement>(null); const [msg, setMsg] = useState("");
+  const s = useStore();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [msg, setMsg] = useState("");
   const doExport = () => {
-    const b = new Blob([exportJson()], { type: "application/json" }); const a = document.createElement("a");
-    a.href = URL.createObjectURL(b); a.download = "patenteB_v1-backup.json"; a.click(); setMsg("Esportato · এক্সপোর্ট হয়েছে ✓");
+    const b = new Blob([exportJson()], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b); a.download = "patenteB_backup.json"; a.click();
+    setMsg("Esportato · এক্সপোর্ট হয়েছে ✓");
   };
-  const doImport = (f: File) => { const r = new FileReader(); r.onload = () => { try { importJson(String(r.result)); setMsg("Importato · ইমপোর্ট হয়েছে ✓"); sfx("sfx_notify"); } catch { setMsg("File non valido · ফাইল ঠিক নয় ✗"); } }; r.readAsText(f); };
+  const doImport = (f: File) => {
+    const r = new FileReader();
+    r.onload = () => {
+      try { importJson(String(r.result)); setMsg("Importato · ইমপোর্ট হয়েছে ✓"); sfx("sfx_notify"); }
+      catch { setMsg("File non valido · ফাইল ঠিক নয় ✗"); }
+    };
+    r.readAsText(f);
+  };
+
   return (
-    <div className="space-y-3">
-      <div className="grid grid-cols-1 gap-2.5">
-        {[
-          { v: "car" as const, i: "🚗", it: "Il veicolo", bn: "১০০ যন্ত্রাংশ · ৩D", bg: "from-[#0e5f6b] to-[#0b3d52]" },
-          { v: "sim" as const, i: "🎬", it: "Simulazione", bn: "২০টি পরিস্থিতি · ৩D", bg: "from-[#1f5f3f] to-[#0b3a28]" },
-          { v: "mind" as const, i: "🧠", it: "Mappa mentale", bn: "২৫ টপিকের ম্যাপ", bg: "from-[#3a3f7a] to-[#232450]" },
-        ].map((x) => (
-          <button key={x.v} onClick={() => go(x.v)}
-            className={`press relative overflow-hidden rounded-[20px] grain bg-gradient-to-br ${x.bg} p-4 text-left text-white card-elev`}>
-            <div className="relative flex items-center gap-3">
-              <span className="w-11 h-11 rounded-[14px] bg-white/12 border border-white/15 grid place-items-center text-[20px] shrink-0">{x.i}</span>
-              <span className="flex-1 min-w-0">
-                <span className="block font-[Outfit,ui-sans-serif] text-[16px] font-bold leading-tight">{x.it}</span>
-                <span className="block text-[12px] text-white/70 font-[Hind_Siliguri,ui-sans-serif] leading-tight">{x.bn}</span>
-              </span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="shrink-0 opacity-70"><path d="M9 6l6 6-6 6" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </div>
-          </button>
-        ))}
+    <div className="space-y-5">
+      <div>
+        <Label it="Esplora" bn="ঘুরে দেখো" />
+        <Group>
+          <Row icon={<Glyph n="car" color="#0A84FF" />} title="Il veicolo" sub="১০০ যন্ত্রাংশ · ৩D" onClick={() => go("car")} />
+          <Row icon={<Glyph n="film" color="#34C759" />} title="Simulazione" sub="২০টি পরিস্থিতি · ৩D" onClick={() => go("sim")} />
+          <Row icon={<Glyph n="brain" color="#AF52DE" />} title="Mappa mentale" sub="২৫ টপিকের ম্যাপ" onClick={() => go("mind")} />
+        </Group>
       </div>
-      <Card>
-        <Bi it="Schermo" bn="স্ক্রিন সেটিংস" />
-        {[
-          { k: "dark" as const, it: "Tema scuro", bn: "ডার্ক থিম (রাতে চোখের আরাম)", v: s.ui.dark },
-          { k: "easy" as const, it: "Testo facilitato (DSA)", bn: "সহজ পড়া: বড় ফাঁক, কম ঘন লেখা", v: s.ui.easy },
-          { k: "fix" as const, it: "Correggi subito", bn: "প্রতিটা উত্তরের সঙ্গে সঙ্গে ব্যাখ্যা দেখাও", v: s.ui.fix },
-        ].map((x) => (
-          <button key={x.k} onClick={() => setUI({ [x.k]: !x.v })}
-            className={`press mt-2 w-full flex items-center gap-3 min-h-[52px] rounded-[14px] border px-3 ${x.v ? "bg-[#eaf7f1] border-[#bfe9d5]" : "bg-[#f6f9f8] border-[#e8f2ee]"}`}>
-            <span className="flex-1 text-left">
-              <span className="block font-[Outfit,ui-sans-serif] text-[13.5px] font-semibold text-[#0b1a24]">{x.it}</span>
-              <span className="block text-[12px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif] leading-tight">{x.bn}</span>
-            </span>
-            <span className={`relative w-[46px] h-[27px] rounded-full transition-colors ${x.v ? "bg-[#12a37c]" : "bg-[#cfded8]"}`}>
-              <span className={`absolute top-[3px] w-[21px] h-[21px] rounded-full bg-white shadow transition-all ${x.v ? "left-[22px]" : "left-[3px]"}`} />
-            </span>
-          </button>
-        ))}
-        <div className="grid grid-cols-2 gap-2 mt-2">
-          <Btn kind="sec" onClick={() => go("stat")}>📊 Statistiche</Btn>
-          <Btn kind="sec" onClick={() => go("promemoria")}>⏰ রিমাইন্ডার</Btn>
-        </div>
-      </Card>
-      <Card>
-        <Bi it="Impostazioni suoni" bn="সাউন্ড সেটিংস" />
-        <button onClick={() => { const v = !s.sfx; setSfx(v); if (v) sfx("sfx_notify"); }} className={`press mt-2 w-full flex items-center gap-3 min-h-[52px] rounded-[14px] border px-3 ${s.sfx ? "bg-[#eaf7f1] border-[#bfe9d5]" : "bg-[#f6f9f8] border-[#e8f2ee]"}`}>
-          <span className="flex-1 text-left">
-            <span className="block font-[Outfit,ui-sans-serif] text-[13.5px] font-semibold text-[#0b1a24]">Suoni attivi</span>
-            <span className="block text-[12px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif] leading-tight">সাউন্ড চালু</span>
-          </span>
-          <span className={`relative w-[46px] h-[27px] rounded-full transition-colors ${s.sfx ? "bg-[#12a37c]" : "bg-[#cfded8]"}`}>
-            <span className={`absolute top-[3px] w-[21px] h-[21px] rounded-full bg-white shadow transition-all ${s.sfx ? "left-[22px]" : "left-[3px]"}`} />
-          </span>
-        </button>
-        <label className="block text-[12px] font-semibold text-[#6b7f8d] mt-2">Volume · ভলিউম
-          <input type="range" min={0} max={1} step={0.05} value={s.sfxVol} onChange={(e) => setSfx(s.sfx, parseFloat(e.target.value))} onPointerUp={() => sfx("sfx_tap")} className="w-full h-9 accent-[#12a37c]" />
-        </label>
-        <div className="flex flex-wrap gap-1.5 mt-1.5">{SFX_NAMES.map((n) => <button key={n} onClick={() => sfx(n)} className="press text-[11.5px] font-semibold text-[#0b6b52] bg-[#eef6f2] border border-[#dcebe7] rounded-full px-2.5 min-h-[34px]">{n.replace("sfx_", "")}</button>)}</div>
-        <div className="text-xs text-slate-500 mt-1">Generati con Web Audio, nessun file mp3. · Web Audio দিয়ে তৈরি, mp3 নেই।</div>
-      </Card>
-      <Card>
-        <Bi it="Dati e progressi" bn="ডেটা ও অগ্রগতি (সব localStorage-এ: patenteB_v1)" />
-        <div className="grid grid-cols-2 gap-2 mt-2"><Btn kind="sec" onClick={doExport}>⬇ Esporta</Btn><Btn kind="sec" onClick={() => fileRef.current?.click()}>⬆ Importa</Btn></div>
+
+      <div>
+        <Label it="Schermo" bn="স্ক্রিন" />
+        <Group>
+          <Row icon={<Glyph n="light" color="#FF9F0A" />} title="Tema scuro" sub="ডার্ক থিম" onClick={() => setUI({ dark: !s.ui.dark })} chevron={false} right={<Switch on={s.ui.dark} />} />
+          <Row icon={<Glyph n="book" color="#0A84FF" />} title="Testo facilitato" sub="সহজ পড়া (DSA)" onClick={() => setUI({ easy: !s.ui.easy })} chevron={false} right={<Switch on={s.ui.easy} />} />
+          <Row icon={<Glyph n="check" color="#34C759" />} title="Correggi subito" sub="প্রতিটা উত্তরের সঙ্গে ব্যাখ্যা" onClick={() => setUI({ fix: !s.ui.fix })} chevron={false} right={<Switch on={s.ui.fix} />} />
+        </Group>
+      </div>
+
+      <div>
+        <Label it="Studio" bn="পড়াশোনা" />
+        <Group>
+          <Row icon={<Glyph n="chart" color="#0A84FF" />} title="Statistiche" sub="৭ দিন, দুর্বল টপিক, মক" onClick={() => go("stat")} />
+          <Row icon={<Glyph n="clock" color="#FF9F0A" />} title="Promemoria di studio" sub={s.ui.alert ? `প্রতিদিন ${s.ui.alert}` : "বন্ধ"} onClick={() => go("promemoria")} />
+        </Group>
+      </div>
+
+      <div>
+        <Label it="Suoni" bn="সাউন্ড" />
+        <Group>
+          <Row icon={<Glyph n="headphones" color="#0A84FF" />} title="Suoni attivi" sub="সাউন্ড চালু" chevron={false}
+            onClick={() => { const v = !s.sfx; setSfx(v); if (v) sfx("sfx_notify"); }} right={<Switch on={s.sfx} />} />
+          <div className="px-4 py-3">
+            <label className="flex items-center gap-3">
+              <span className="text-[13px] text-[#8E8E93] w-[54px] shrink-0">Volume</span>
+              <input type="range" min={0} max={1} step={0.05} value={s.sfxVol}
+                onChange={(e) => setSfx(s.sfx, parseFloat(e.target.value))} onPointerUp={() => sfx("sfx_tap")}
+                className="flex-1 h-8 accent-[#34C759]" />
+            </label>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {SFX_NAMES.map((n) => (
+                <button key={n} onClick={() => sfx(n)}
+                  className="press text-[12px] font-medium text-[#0A84FF] bg-[#F2F2F7] rounded-full px-2.5 min-h-[30px]">{n.replace("sfx_", "")}</button>
+              ))}
+            </div>
+            <div className="mt-2 text-[11.5px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">Web Audio দিয়ে তৈরি — কোনো mp3 নেই।</div>
+          </div>
+        </Group>
+      </div>
+
+      <div>
+        <Label it="Dati e progressi" bn="ডেটা ও অগ্রগতি" />
+        <Group>
+          <Row icon={<Glyph n="list" color="#34C759" />} title="Esporta" sub="ব্যাকআপ ফাইল নামাও" onClick={doExport} />
+          <Row icon={<Glyph n="list" color="#0A84FF" />} title="Importa" sub="ব্যাকআপ ফিরিয়ে আনো" onClick={() => fileRef.current?.click()} />
+          <Row title="Azzera tutto" sub="সব মুছো — ফেরানো যাবে না" chevron={false} danger
+            onClick={() => { if (confirm("Cancellare tutto? · সব মুছবে?")) { resetAll(); setMsg("Azzerato · রিসেট"); } }} />
+        </Group>
         <input ref={fileRef} type="file" accept="application/json" className="hidden" onChange={(e) => e.target.files?.[0] && doImport(e.target.files[0])} />
-        <Btn kind="red" className="mt-2" onClick={() => { if (confirm("Cancellare tutto? · সব মুছবে?")) { resetAll(); setMsg("Azzerato · রিসেট"); } }}>🗑 Azzera tutto · সব মুছো</Btn>
-        {msg && <div className="text-sm mt-2 font-semibold">{msg}</div>}
-      </Card>
-      <Card>
-        <Bi it="L'esame in breve" bn="পরীক্ষা এক নজরে" />
-        <ul className="text-sm mt-2 space-y-1">{EXAM.map((e) => <li key={e.it}>• {e.it}<span className="text-slate-600"> — {e.bn}</span></li>)}</ul>
-      </Card>
-      <Card>
-        <Bi it="Fonti ufficiali" bn="সরকারি সূত্র" />
-        <ul className="text-sm mt-2 space-y-2">{SOURCES.map((f) => <li key={f.url} className="break-words"><a className="text-[#0b57a4] underline" href={f.url} target="_blank" rel="noreferrer">{f.name}</a><div className="text-slate-600 text-xs">{f.use}</div></li>)}</ul>
-      </Card>
+        {msg && <div className="mt-2 px-1 text-[13px] font-medium text-[#0A84FF]">{msg}</div>}
+      </div>
+
+      <div>
+        <Label it="L'esame in breve" bn="পরীক্ষা এক নজরে" />
+        <Card>
+          <ul className="space-y-2">
+            {EXAM.map((e) => (
+              <li key={e.it} className="text-[13.5px] leading-[1.45] text-[#1C1C1E]">
+                {e.it}
+                <span className="block text-[12.5px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">{e.bn}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </div>
+
+      <div>
+        <Label it="Fonti ufficiali" bn="সরকারি সূত্র" />
+        <Card>
+          <ul className="space-y-2.5">
+            {SOURCES.map((f) => (
+              <li key={f.url} className="break-words">
+                <a className="text-[14px] text-[#0A84FF]" href={f.url} target="_blank" rel="noreferrer">{f.name}</a>
+                <div className="text-[12px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">{f.use}</div>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </div>
+
       <Note>
-        Cosa è onesto sapere · সৎ তথ্য: (1) le domande quiz sono scritte per questa app, non sono l'elenco ministeriale; (2) alcuni segnali (semafori, strisce, agente) non hanno immagine libera e sono segnati ⚠; (3) il modello 3D dell'auto raggruppa più parti nello stesso oggetto; (4) verifica sempre le norme su normattiva.it. ·
-        (১) প্রশ্নগুলো এই অ্যাপের জন্য লেখা, সরকারি তালিকা নয়; (২) কিছু সাইনের ছবি নেই (⚠); (৩) 3D গাড়িতে কয়েকটি অংশ একই বস্তুতে; (৪) নিয়ম সবসময় normattiva.it-এ মিলিয়ে নাও।
+        সৎ তথ্য: (১) কুইজের প্রশ্ন সরকারি তালিকা থেকেই; অতিরিক্ত ব্যাখ্যা অ্যাপের নিজের। (২) কিছু সাইনের ছবি তালিকায় নেই (⚠)। (৩) 3D মডেলে কয়েকটি অংশ একসঙ্গে। (৪) নিয়ম সবসময় normattiva.it-এ মিলিয়ে নাও।
       </Note>
     </div>
   );

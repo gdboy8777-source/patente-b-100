@@ -18,14 +18,14 @@ export default function Pratica({ go }: { go: Go }) {
   return (
     <div className="space-y-3">
       <Card className="!p-0 overflow-hidden">
-        <div className="relative mesh grain px-4 pt-4 pb-3 text-white">
-          <h1 className="font-[Outfit,ui-sans-serif] text-[21px] font-extrabold leading-tight tracking-[-0.02em]">প্র্যাকটিক্যাল</h1>
-          <p className="text-[12px] text-[#a9d6c2] font-[Hind_Siliguri,ui-sans-serif]">তত্ত্ব পাশের পর আসল ড্রাইভিং ক্লাস ও পরীক্ষা বোঝার জন্য</p>
+        <div className="bg-[#F2F2F7] border-b border-black/[.06] px-4 pt-3.5 pb-3">
+          <h1 className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[21px] font-extrabold leading-tight tracking-[-0.02em]">প্র্যাকটিক্যাল</h1>
+          <p className="text-[12px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">তত্ত্ব পাশের পর আসল ড্রাইভিং ক্লাস ও পরীক্ষা বোঝার জন্য</p>
         </div>
         <div className="flex gap-1.5 overflow-x-auto p-2">
           {TABS.map(([k, bn]) => (
             <button key={k} onClick={() => setTab(k)}
-              className={`press shrink-0 rounded-full px-3 min-h-[38px] text-[12px] font-bold border ${tab === k ? "bg-[#0b6b52] text-white border-[#0b6b52]" : "bg-white text-[#24384a] border-[#dcebe7]"}`}>
+              className={`press shrink-0 rounded-full px-3 min-h-[38px] text-[12px] font-bold border ${tab === k ? "bg-[#0A84FF] text-white border-[#0A84FF]" : "bg-white text-[#3A3A3C] border-[#E5E5EA]"}`}>
               {bn}
             </button>
           ))}
@@ -38,12 +38,12 @@ export default function Pratica({ go }: { go: Go }) {
             <Label it="Giro di controllo prima di partire" bn="রওনার আগে ধাপে ধাপে চেক" />
             <ol className="space-y-2">
               {PREDRIVE.map((x, i) => (
-                <li key={x.it} className="flex gap-2.5 rounded-[12px] bg-[#f7fbf9] px-2.5 py-2">
-                  <span className="w-[22px] h-[22px] rounded-full bg-[#0b6b52] text-white grid place-items-center text-[11px] font-bold shrink-0 tnum">{i + 1}</span>
+                <li key={x.it} className="flex gap-2.5 rounded-[12px] bg-[#F7F7FA] px-2.5 py-2">
+                  <span className="w-[22px] h-[22px] rounded-full bg-[#0A84FF] text-white grid place-items-center text-[11px] font-bold shrink-0 tnum">{i + 1}</span>
                   <span className="min-w-0">
-                    <span className="block font-[Outfit,ui-sans-serif] text-[13px] font-semibold text-[#0b1a24] leading-tight">{x.it}</span>
-                    <span className="block text-[12.5px] text-[#0b6b52] font-[Hind_Siliguri,ui-sans-serif] leading-snug">{x.bn}</span>
-                    <span className="block text-[11.5px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif] leading-snug">{x.tip}</span>
+                    <span className="block font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13px] font-semibold text-[#1C1C1E] leading-tight">{x.it}</span>
+                    <span className="block text-[12.5px] text-[#0A84FF] font-[Hind_Siliguri,ui-sans-serif] leading-snug">{x.bn}</span>
+                    <span className="block text-[11.5px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif] leading-snug">{x.tip}</span>
                   </span>
                 </li>
               ))}
@@ -58,9 +58,9 @@ export default function Pratica({ go }: { go: Go }) {
           <Label it="Comandi principali" bn="মূল কন্ট্রোল — ম্যানুয়াল ও অটোমেটিক" right={<Btn kind="sec" className="!min-h-[34px] !text-[12px]" onClick={() => go("car")}>গাড়ি 3D</Btn>} />
           <div className="space-y-1 mb-3">
             {CAR.slice(0, 26).map((c: any) => (
-              <div key={c.id} className="flex items-baseline gap-2 rounded-[10px] border border-[#eef5f2] px-2.5 py-1.5">
-                <span className="font-[Outfit,ui-sans-serif] text-[13px] font-semibold text-[#0b1a24]">{c.it}</span>
-                <span className="ml-auto text-right text-[12px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif]">{c.bn}</span>
+              <div key={c.id} className="flex items-baseline gap-2 rounded-[10px] border border-[#F2F2F7] px-2.5 py-1.5">
+                <span className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13px] font-semibold text-[#1C1C1E]">{c.it}</span>
+                <span className="ml-auto text-right text-[12px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">{c.bn}</span>
               </div>
             ))}
           </div>
@@ -72,13 +72,13 @@ export default function Pratica({ go }: { go: Go }) {
         <div className="space-y-2.5">
           {MANOEUVRES.map((m) => (
             <Card key={m.id}>
-              <div className="font-[Outfit,ui-sans-serif] text-[14.5px] font-bold text-[#0b1a24]">{m.it}</div>
-              <div className="text-[13px] text-[#0b6b52] font-[Hind_Siliguri,ui-sans-serif] font-semibold">{m.bn}</div>
+              <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[14.5px] font-bold text-[#1C1C1E]">{m.it}</div>
+              <div className="text-[13px] text-[#0A84FF] font-[Hind_Siliguri,ui-sans-serif] font-semibold">{m.bn}</div>
               <ol className="mt-2 space-y-1">
                 {m.steps.map((s, i) => (
-                  <li key={i} className="flex gap-2 text-[12.5px] leading-[1.5] text-[#24384a]">
-                    <span className="tnum font-bold text-[#12a37c] shrink-0">{i + 1}.</span>
-                    <span className="min-w-0"><span>{s}</span><span className="block font-[Hind_Siliguri,ui-sans-serif] text-[#6b7f8d]">{m.bnSteps[i]}</span></span>
+                  <li key={i} className="flex gap-2 text-[12.5px] leading-[1.5] text-[#3A3A3C]">
+                    <span className="tnum font-bold text-[#34C759] shrink-0">{i + 1}.</span>
+                    <span className="min-w-0"><span>{s}</span><span className="block font-[Hind_Siliguri,ui-sans-serif] text-[#8E8E93]">{m.bnSteps[i]}</span></span>
                   </li>
                 ))}
               </ol>
@@ -95,11 +95,11 @@ export default function Pratica({ go }: { go: Go }) {
             <div className="space-y-2">
               {EXAM_PHASES.map((p, i) => (
                 <div key={p.it} className="flex gap-2.5">
-                  <span className="w-[22px] h-[22px] rounded-full bg-[#2f6dbd] text-white grid place-items-center text-[11px] font-bold shrink-0 tnum">{i + 1}</span>
+                  <span className="w-[22px] h-[22px] rounded-full bg-[#0A84FF] text-white grid place-items-center text-[11px] font-bold shrink-0 tnum">{i + 1}</span>
                   <div>
-                    <div className="font-[Outfit,ui-sans-serif] text-[13px] font-semibold text-[#0b1a24]">{p.it}</div>
-                    <div className="text-[12.5px] text-[#0b6b52] font-[Hind_Siliguri,ui-sans-serif]">{p.bn}</div>
-                    <div className="text-[11.5px] text-[#6b7f8d]">{p.detail}</div>
+                    <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13px] font-semibold text-[#1C1C1E]">{p.it}</div>
+                    <div className="text-[12.5px] text-[#0A84FF] font-[Hind_Siliguri,ui-sans-serif]">{p.bn}</div>
+                    <div className="text-[11.5px] text-[#8E8E93]">{p.detail}</div>
                   </div>
                 </div>
               ))}
@@ -109,18 +109,18 @@ export default function Pratica({ go }: { go: Go }) {
             <Label it="Regole e date (dati versionati)" bn="নিয়ম ও তারিখ — কোনটা এখন চালু" />
             <div className="space-y-2">
               {LEGAL.map((l) => (
-                <div key={l.id} className={`rounded-[13px] border p-2.5 ${l.status === "in-vigore" ? "border-[#d5ece2] bg-[#f4fbf8]" : "border-[#f2e0ab] bg-[#fff9ec]"}`}>
+                <div key={l.id} className={`rounded-[13px] border p-2.5 ${l.status === "in-vigore" ? "border-[#DCE8F7] bg-[#F2F7FF]" : "border-[#F4DFB0] bg-[#FFF8E8]"}`}>
                   <div className="flex items-center gap-1.5 mb-1">
-                    <span className={`text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-full px-1.5 py-[1px] ${l.status === "in-vigore" ? "bg-[#12a37c] text-white" : "bg-[#c98a12] text-white"}`}>
+                    <span className={`text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-full px-1.5 py-[1px] ${l.status === "in-vigore" ? "bg-[#34C759] text-white" : "bg-[#c98a12] text-white"}`}>
                       {l.status === "in-vigore" ? "in vigore" : "non in vigore"}
                     </span>
-                    <span className="text-[10px] text-[#8ba3ad]">{l.effective}</span>
+                    <span className="text-[10px] text-[#A1A1A6]">{l.effective}</span>
                   </div>
-                  <div className="text-[12.5px] leading-[1.5] text-[#24384a]">{l.it}</div>
-                  <div className="mt-1 text-[12px] leading-[1.55] text-[#4a6172] font-[Hind_Siliguri,ui-sans-serif]">{l.bn}</div>
-                  {l.note && <div className="mt-1 text-[11.5px] leading-[1.5] text-[#6b7f8d]">{l.note}</div>}
-                  {l.noteBn && <div className="text-[11.5px] leading-[1.55] text-[#6b5220] font-[Hind_Siliguri,ui-sans-serif]">{l.noteBn}</div>}
-                  <a href={l.url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-[11px] text-[#2f6dbd] underline break-words">{l.source}</a>
+                  <div className="text-[12.5px] leading-[1.5] text-[#3A3A3C]">{l.it}</div>
+                  <div className="mt-1 text-[12px] leading-[1.55] text-[#48484A] font-[Hind_Siliguri,ui-sans-serif]">{l.bn}</div>
+                  {l.note && <div className="mt-1 text-[11.5px] leading-[1.5] text-[#8E8E93]">{l.note}</div>}
+                  {l.noteBn && <div className="text-[11.5px] leading-[1.55] text-[#7A5E15] font-[Hind_Siliguri,ui-sans-serif]">{l.noteBn}</div>}
+                  <a href={l.url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-[11px] text-[#0A84FF] underline break-words">{l.source}</a>
                 </div>
               ))}
             </div>

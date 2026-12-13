@@ -94,7 +94,7 @@ for (const [w, h] of SIZES) {
     await pg.getByRole("button", { name: /^Fine/ }).click();
     await pg.waitForTimeout(600);
     const res = await pg.evaluate(() => document.querySelector("#v-gov")?.textContent ?? "");
-    must(/(PASSATO|BOCCIATO)/.test(res), "mock: esito mostrato dopo la consegna");
+    must(/(Promosso|Rimandato)/.test(res), "mock: esito mostrato dopo la consegna");
     must(/Revisione|Nessun errore/.test(res), "mock: revisione disponibile dopo la consegna");
     const saved = await pg.evaluate(() => JSON.parse(localStorage.getItem("patenteB_v2") || "{}"));
     must(Array.isArray(saved.mock) && saved.mock.length === 1 && saved.mock[0].score + saved.mock[0].errors === 30, "localStorage v2: mock salvato (score+errors=30)");
@@ -116,7 +116,7 @@ for (const [w, h] of SIZES) {
     const res2 = await pg.evaluate(() => document.querySelector("#v-gov")?.textContent ?? "");
     const errsN = Number(res2.match(/(\d+)\s*errori/)?.[1] ?? -1);
     must(errsN >= 0, `seconda simulazione: errori contati (${errsN})`);
-    must(errsN <= 3 ? /PASSATO/.test(res2) : /BOCCIATO/.test(res2), `soglia applicata: ${errsN} errori → ${/PASSATO/.test(res2) ? "PASSATO" : "BOCCIATO"}`);
+    must(errsN <= 3 ? /Promosso/.test(res2) : /Rimandato/.test(res2), `soglia applicata: ${errsN} errori → ${/Promosso/.test(res2) ? "Promosso" : "Rimandato"}`);
 
     // 8. migrazione da patenteB_v1
     await pg.evaluate(() => {

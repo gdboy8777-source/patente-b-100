@@ -1,0 +1,14 @@
+import { chromium } from "playwright";
+import { pathToFileURL } from "node:url";
+const b = await chromium.launch({ args:["--no-sandbox"] });
+const pg = await b.newPage({ viewport:{width:390,height:844}, deviceScaleFactor:2 });
+pg.on("pageerror",e=>console.log("ERR",e.message.slice(0,120)));
+await pg.goto(pathToFileURL("/tmp/repo/patente/dist/index.html").href);
+await pg.waitForTimeout(1000);
+await pg.evaluate(()=>{ document.querySelectorAll("button").forEach(x=>{ if(/বাদ দাও/.test(x.textContent||"")) x.click(); }); });
+await pg.waitForTimeout(300);
+const v = process.argv[2]||"oggi";
+await pg.evaluate((v)=>window.goTo(v), v);
+await pg.waitForTimeout(900);
+await pg.screenshot({ path:`/tmp/pv-${v}.png` });
+await b.close(); console.log("ok");

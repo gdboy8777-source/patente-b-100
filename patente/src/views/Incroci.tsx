@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { figSrc, official } from "../lib/official";
 import { sfx, speak } from "../lib/sfx";
 import { logAnswer } from "../lib/store";
-import { Btn, Card, Label, Note, Ring, rateColor } from "../lib/ui";
+import { Btn, Card, Label, Note, Ring, rateColor, Back } from "../lib/ui";
 import type { Go } from "../lib/nav";
 
 type Group = { g: string; fig: number; rows: { id: string; q: string; a: boolean }[] };
@@ -47,7 +47,7 @@ export default function Incroci({ go }: { go: Go }) {
   ); }, [i]);
 
   if (!groups.length) return (
-    <div className="space-y-3"><Btn kind="sec" onClick={() => go("piu")}>‹ আরও</Btn>
+    <div className="space-y-3"><Back onClick={() => go("piu")}>আরও</Back>
       <Card><Note>Nessuna figura di precedenza trovata nella banca importata.</Note></Card></div>
   );
 
@@ -65,19 +65,19 @@ export default function Incroci({ go }: { go: Go }) {
 
   return (
     <div className="space-y-3">
-      <Btn kind="sec" onClick={() => go("piu")}>‹ আরও</Btn>
+      <Back onClick={() => go("piu")}>আরও</Back>
       <Card className="!p-0 overflow-hidden">
         <div className="relative mesh grain px-4 py-4 text-white flex items-center gap-3">
           <div className="flex-1">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#d9f7e9]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#b7e64a]" /> Incroci · মোড়
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FFD60A]" /> Incroci · মোড়
             </div>
-            <h1 className="mt-2 font-[Outfit,ui-sans-serif] text-[21px] font-extrabold leading-tight tracking-[-0.02em]">Chi passa per primo?</h1>
+            <h1 className="mt-2 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[21px] font-extrabold leading-tight tracking-[-0.02em]">Chi passa per primo?</h1>
             <p className="text-[12px] text-[#a9d6c2] font-[Hind_Siliguri,ui-sans-serif]">{groups.length}টি সরকারি ছবি · {groups.reduce((a, g) => a + g.rows.length, 0)}টি বাক্য</p>
           </div>
-          <Ring v={groups.length ? (i / groups.length) : 0} size={64} stroke={7} color="#b7e64a">
+          <Ring v={groups.length ? (i / groups.length) : 0} size={64} stroke={7} color="#FFD60A">
             <div className="text-center">
-              <div className="font-[Outfit,ui-sans-serif] text-[15px] font-extrabold leading-none tnum">{i + 1}</div>
+              <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[15px] font-extrabold leading-none tnum">{i + 1}</div>
               <div className="text-[9px] text-[#a9d6c2] tnum">/ {groups.length}</div>
             </div>
           </Ring>
@@ -85,49 +85,49 @@ export default function Incroci({ go }: { go: Go }) {
       </Card>
 
       <Card className="!p-0 overflow-hidden">
-        <div ref={figRef} className="relative bg-[#f7fbf9] p-3">
-          <img src={figSrc(cur.fig)} alt={`Incrocio ${i + 1}`} className="mx-auto block max-h-[300px] rounded-[14px] border border-[#dcebe7] bg-white" style={{ width: 260 }} />
-          <div className="absolute left-4 top-4 rounded-full bg-[#0b1a24]/80 text-white text-[10px] font-bold px-2 py-0.5 tnum">fig. {i + 1}/{groups.length}</div>
+        <div ref={figRef} className="relative bg-[#F7F7FA] p-3">
+          <img src={figSrc(cur.fig)} alt={`Incrocio ${i + 1}`} className="mx-auto block max-h-[300px] rounded-[14px] border border-[#E5E5EA] bg-white" style={{ width: 260 }} />
+          <div className="absolute left-4 top-4 rounded-full bg-[#1C1C1E]/80 text-white text-[10px] font-bold px-2 py-0.5 tnum">fig. {i + 1}/{groups.length}</div>
         </div>
-        <div className="px-3 py-2 border-t border-[#eef5f2] flex items-center gap-2">
-          <div className="flex-1 text-[11.5px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif]">
+        <div className="px-3 py-2 border-t border-[#F2F2F7] flex items-center gap-2">
+          <div className="flex-1 text-[11.5px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">
             ছবি দেখে প্রতিটি বাক্য সত্য/মিথ্যা বলো — কোন গাড়ি আগে যাবে।
           </div>
           <button onClick={() => speak(cur.rows.map((r) => r.q).join(". "), "it-IT")}
-            className="press shrink-0 min-h-[36px] rounded-full bg-[#eef6f2] border border-[#dcebe7] px-3 text-[12px] font-semibold text-[#0b6b52]">
+            className="press shrink-0 min-h-[36px] rounded-full bg-[#EEF4FF] border border-[#E5E5EA] px-3 text-[12px] font-semibold text-[#0A84FF]">
             🔊 Ascolta
           </button>
         </div>
       </Card>
 
       <Card>
-        <Label it="Affermazioni sulla figura" bn="ছবি সম্পর্কে বাক্য" right={<span className="text-[11px] text-[#8ba3ad] tnum">{answered}/{cur.rows.length}</span>} />
+        <Label it="Affermazioni sulla figura" bn="ছবি সম্পর্কে বাক্য" right={<span className="text-[11px] text-[#A1A1A6] tnum">{answered}/{cur.rows.length}</span>} />
         <div className="mt-2 space-y-2">
           {cur.rows.map((r) => {
             const p = picked[r.id];
             const good = p !== undefined && p === r.a;
             return (
-              <div key={r.id} className={`rounded-[13px] border px-2.5 py-2 ${p === undefined ? "border-[#eef5f2] bg-white" : good ? "border-[#bfe9d5] bg-[#f4fbf8]" : "border-[#f6d3d5] bg-[#fdf5f5]"}`}>
-                <div className="text-[13px] leading-[1.45] text-[#0b1a24]">{r.q}</div>
+              <div key={r.id} className={`rounded-[13px] border px-2.5 py-2 ${p === undefined ? "border-[#F2F2F7] bg-white" : good ? "border-[#D6E7FF] bg-[#F2F7FF]" : "border-[#FFD9D6] bg-[#FFF1F0]"}`}>
+                <div className="text-[13px] leading-[1.45] text-[#1C1C1E]">{r.q}</div>
                 <div className="flex items-center gap-2 mt-1.5">
                   {[true, false].map((v) => (
                     <button key={String(v)} disabled={p !== undefined} onClick={() => pick(r, v)}
                       className={`press flex-1 min-h-[40px] rounded-[11px] border text-[12.5px] font-bold ${
-                        p === undefined ? "bg-white border-[#dcebe7] text-[#0b1a24]"
-                        : p === v ? (good ? "bg-[#12a37c] border-[#12a37c] text-white" : "bg-[#e0454f] border-[#e0454f] text-white")
-                        : v === r.a && p !== undefined ? "bg-[#eaf7f1] border-[#bfe9d5] text-[#0b6b52]" : "bg-white border-[#eef5f2] text-[#9fb9b2]"}`}>
+                        p === undefined ? "bg-white border-[#E5E5EA] text-[#1C1C1E]"
+                        : p === v ? (good ? "bg-[#34C759] border-[#34C759] text-white" : "bg-[#FF3B30] border-[#FF3B30] text-white")
+                        : v === r.a && p !== undefined ? "bg-[#EEF4FF] border-[#D6E7FF] text-[#0A84FF]" : "bg-white border-[#F2F2F7] text-[#9fb9b2]"}`}>
                       {v ? "Vero · সত্য" : "Falso · মিথ্যা"}
                     </button>
                   ))}
                   {p !== undefined && (
                     <button onClick={() => setShot((s) => (s === r.id ? null : r.id))}
-                      className="press shrink-0 min-h-[40px] rounded-[11px] bg-[#eef6f2] border border-[#dcebe7] px-2.5 text-[12px] font-semibold text-[#0b6b52]">🔊</button>
+                      className="press shrink-0 min-h-[40px] rounded-[11px] bg-[#EEF4FF] border border-[#E5E5EA] px-2.5 text-[12px] font-semibold text-[#0A84FF]">🔊</button>
                   )}
                 </div>
                 {shot === r.id && (
                   <div className="mt-1.5 flex items-center gap-2">
                     <Btn kind="sec" className="!min-h-[34px] text-[11.5px]" onClick={() => speak(r.q, "it-IT")}>Ascolta in italiano</Btn>
-                    <span className="text-[10.5px] text-[#8ba3ad]">risposta giusta: {r.a ? "Vero" : "Falso"}</span>
+                    <span className="text-[10.5px] text-[#A1A1A6]">risposta giusta: {r.a ? "Vero" : "Falso"}</span>
                   </div>
                 )}
               </div>
@@ -135,18 +135,18 @@ export default function Incroci({ go }: { go: Go }) {
           })}
         </div>
         {done && (
-          <div className="mt-2 rounded-[12px] bg-[#f7fbf9] border border-[#eef5f2] px-2.5 py-2 flex items-center gap-2">
+          <div className="mt-2 rounded-[12px] bg-[#F7F7FA] border border-[#F2F2F7] px-2.5 py-2 flex items-center gap-2">
             <span className="text-[12px] font-semibold" style={{ color: rateColor(rightNow / cur.rows.length) }}>{rightNow}/{cur.rows.length} giuste</span>
-            <span className="text-[11px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif]">এই মোড় শেষ — পরের ছবিতে যাও</span>
-            <button onClick={next} className="press ml-auto min-h-[38px] rounded-[11px] bg-[#0b6b52] px-3 text-[12.5px] font-bold text-white">পরের ›</button>
+            <span className="text-[11px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">এই মোড় শেষ — পরের ছবিতে যাও</span>
+            <button onClick={next} className="press ml-auto min-h-[38px] rounded-[11px] bg-[#0A84FF] px-3 text-[12.5px] font-bold text-white">পরের ›</button>
           </div>
         )}
       </Card>
 
       <Card>
         <div className="flex items-center gap-3">
-          <div className="font-[Outfit,ui-sans-serif] text-[24px] font-extrabold tnum text-[#0b6b52]">{ok}</div>
-          <div className="flex-1 text-[12px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif]">মোট সঠিক · {played}টি ছবি দেখা হয়েছে</div>
+          <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[24px] font-extrabold tnum text-[#0A84FF]">{ok}</div>
+          <div className="flex-1 text-[12px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">মোট সঠিক · {played}টি ছবি দেখা হয়েছে</div>
           <Btn kind="sec" onClick={() => go("gov", { topic: 14, n: 10 })}>১০ প্রশ্ন</Btn>
         </div>
         <Note>ছবিগুলো সরকারি PDF-এর (argomento 14 «Esempi di precedenza agli incroci» ও একই ধরনের মোড়ের বাক্য)। অ্যাপ শুধু ছবি আর বাক্য দেখায় — নতুন প্রশ্ন লেখে না।</Note>

@@ -34,10 +34,10 @@ export default function Quiz({ go }: { go: Go }) {
           { v: "20:00", l: "Minuti", b: "মিনিট" },
           { v: "3", l: "Errori max", b: "সর্বোচ্চ ভুল" },
         ].map((x) => (
-          <div key={x.l} className="bg-white rounded-[18px] border border-[#dcebe7] card-elev px-2 py-3 text-center">
-            <div className="font-[Outfit,ui-sans-serif] text-[21px] font-extrabold leading-none tnum text-[#0b6b52]">{x.v}</div>
-            <div className="mt-1 text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#8ba3ad]">{x.l}</div>
-            <div className="text-[11px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif] leading-tight">{x.b}</div>
+          <div key={x.l} className="bg-white rounded-[18px] border border-[#E5E5EA] card-elev px-2 py-3 text-center">
+            <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[21px] font-extrabold leading-none tnum text-[#0A84FF]">{x.v}</div>
+            <div className="mt-1 text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#A1A1A6]">{x.l}</div>
+            <div className="text-[11px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif] leading-tight">{x.b}</div>
           </div>
         ))}
       </div>
@@ -45,9 +45,9 @@ export default function Quiz({ go }: { go: Go }) {
       <div className="relative mesh grain overflow-hidden rounded-[24px] p-5 text-white hero-glow">
         <div className="relative">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/20 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#d9f7e9]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#b7e64a]" /> Esame · পরীক্ষা
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FFD60A]" /> Esame · পরীক্ষা
           </div>
-          <h1 className="mt-2.5 font-[Outfit,ui-sans-serif] text-[23px] font-extrabold leading-[1.15] tracking-[-0.025em]">
+          <h1 className="mt-2.5 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[23px] font-extrabold leading-[1.15] tracking-[-0.025em]">
             Simulazione d'esame
           </h1>
           <p className="text-[12.5px] text-[#a9d6c2] font-[Hind_Siliguri,ui-sans-serif]">হুবহু আসল নিয়মে ৩০টি প্রশ্ন</p>
@@ -59,7 +59,7 @@ export default function Quiz({ go }: { go: Go }) {
             <ul className="mt-2.5 space-y-2 text-[12.5px] leading-[1.5]">
               {EXAM.map((e) => (
                 <li key={e.it} className="flex gap-2">
-                  <span className="mt-[7px] w-1 h-1 rounded-full bg-[#b7e64a] shrink-0" />
+                  <span className="mt-[7px] w-1 h-1 rounded-full bg-[#FFD60A] shrink-0" />
                   <span>
                     <span className="text-white">{e.it}</span>
                     <span className="block text-[#a9d6c2] font-[Hind_Siliguri,ui-sans-serif]">{e.bn}</span>
@@ -76,7 +76,7 @@ export default function Quiz({ go }: { go: Go }) {
           <div className="mt-3 flex items-center gap-1.5 flex-wrap">
             <span className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#a9d6c2] mr-1">Ultime</span>
             {s.mock.slice(-6).map((m, i) => (
-              <span key={i} className="w-7 h-7 grid place-items-center rounded-[9px] font-[Outfit,ui-sans-serif] text-[12px] font-bold text-white tnum" style={{ background: m.errors <= 2 ? "#12a37c" : m.errors <= 3 ? "#f4b942" : "#e0454f" }} title={`${m.score}/30 · ${m.date}`}>{m.errors}</span>
+              <span key={i} className="w-7 h-7 grid place-items-center rounded-[9px] font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[12px] font-bold text-white tnum" style={{ background: m.errors <= 2 ? "#34C759" : m.errors <= 3 ? "#f4b942" : "#FF3B30" }} title={`${m.score}/30 · ${m.date}`}>{m.errors}</span>
             ))}
           </div>
         )}
@@ -92,19 +92,19 @@ export default function Quiz({ go }: { go: Go }) {
             </Btn>
           ))}
         </div>
-        <p className="mt-2.5 text-[12px] leading-[1.5] text-[#6b7f8d]">
+        <p className="mt-2.5 text-[12px] leading-[1.5] text-[#8E8E93]">
           Priorità: errori recenti → argomenti rossi → schede scadute → domande mai viste.
           <span className="block font-[Hind_Siliguri,ui-sans-serif]">আগে ভুল প্রশ্ন, তারপর দুর্বল টপিক, তারপর পুরনো কার্ড, শেষে নতুন।</span>
         </p>
         <Btn kind="red" full className="mt-3" disabled={!s.wrong.length} onClick={startDrill}>
           Ripasso errori · {s.wrong.length} ভুল
         </Btn>
-        <div className="mt-2.5 rounded-[14px] border border-[#f2e0ab] bg-[#fff8e6] px-3 py-2.5">
+        <div className="mt-2.5 rounded-[14px] border border-[#F4DFB0] bg-[#FFF8E6] px-3 py-2.5">
           <div className="flex items-center gap-2">
             <span className="text-[15px]">🪤</span>
             <div className="flex-1 min-w-0">
-              <div className="font-[Outfit,ui-sans-serif] text-[13px] font-bold text-[#7a5a10]">Modalità trappole · ফাঁদ</div>
-              <div className="text-[11.5px] text-[#8a7332] leading-tight font-[Hind_Siliguri,ui-sans-serif]">
+              <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13px] font-bold text-[#8A6A12]">Modalità trappole · ফাঁদ</div>
+              <div className="text-[11.5px] text-[#7E6A2C] leading-tight font-[Hind_Siliguri,ui-sans-serif]">
                 {trapCount()} domande con «sempre / mai / solo / nessun» · {trapCount()}টি ফাঁদ-প্রশ্ন
               </div>
             </div>
@@ -117,10 +117,10 @@ export default function Quiz({ go }: { go: Go }) {
       <Card>
         <Label it="Pratica per argomento" bn="টপিক ধরে অনুশীলন · সঙ্গে সঙ্গে উত্তর" />
         <div className="flex items-center gap-2 mb-2.5">
-          <span className="text-[12px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif]">প্রতি বার</span>
+          <span className="text-[12px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">প্রতি বার</span>
           <div className="flex gap-1.5 ml-auto">
             {[10, 15, 20, 30].map((x) => (
-              <button key={x} onClick={() => setN(x)} className={`press w-10 h-9 rounded-[11px] font-[Outfit,ui-sans-serif] text-[13px] font-bold tnum border ${n === x ? "bg-[#0b6b52] text-white border-[#0b6b52]" : "bg-white text-[#24384a] border-[#dcebe7]"}`}>{x}</button>
+              <button key={x} onClick={() => setN(x)} className={`press w-10 h-9 rounded-[11px] font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13px] font-bold tnum border ${n === x ? "bg-[#0A84FF] text-white border-[#0A84FF]" : "bg-white text-[#3A3A3C] border-[#E5E5EA]"}`}>{x}</button>
             ))}
           </div>
         </div>
@@ -129,24 +129,24 @@ export default function Quiz({ go }: { go: Go }) {
             const r = topicRate(s, t.id); const cnt = QUESTIONS.filter((q) => q.t === t.id).length;
             return (
               <button key={t.id} onClick={() => start({ qs: shuffle(QUESTIONS.filter((q) => q.t === t.id)).slice(0, n), mock: false, title: `${t.id}. ${t.it}` })}
-                className="press group w-full flex items-center gap-3 text-left rounded-[14px] border border-[#e8f2ee] px-3 min-h-[52px] bg-white hover:border-[#bfe0d5] hover:bg-[#f9fdfb]">
-                <span className="w-[26px] h-[26px] rounded-[9px] grid place-items-center font-[Outfit,ui-sans-serif] text-[11.5px] font-bold tnum shrink-0" style={{ background: r === null ? "#f1f6f4" : "#eaf7f1", color: rateColor(r) }}>{t.id}</span>
+                className="press group w-full flex items-center gap-3 text-left rounded-[14px] border border-[#E5E5EA] px-3 min-h-[52px] bg-white hover:border-[#CFE0F5] hover:bg-[#f9fdfb]">
+                <span className="w-[26px] h-[26px] rounded-[9px] grid place-items-center font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[11.5px] font-bold tnum shrink-0" style={{ background: r === null ? "#f1f6f4" : "#EEF4FF", color: rateColor(r) }}>{t.id}</span>
                 <span className="flex-1 min-w-0">
-                  <span className="block font-[Outfit,ui-sans-serif] text-[13.5px] font-semibold text-[#0b1a24] leading-tight">
+                  <span className="block font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13.5px] font-semibold text-[#1C1C1E] leading-tight">
                     {t.it}{EXAM_DOUBLE.includes(t.id) ? <span className="ml-1.5 text-[10px] font-bold text-[#c98a12] bg-[#fdf3dd] px-1.5 py-[1px] rounded-full align-middle">×2</span> : null}
                   </span>
-                  <span className="block text-[12px] text-[#6b7f8d] leading-tight font-[Hind_Siliguri,ui-sans-serif] truncate">{t.bn}</span>
+                  <span className="block text-[12px] text-[#8E8E93] leading-tight font-[Hind_Siliguri,ui-sans-serif] truncate">{t.bn}</span>
                 </span>
                 <span className="text-right shrink-0">
-                  <span className="block font-[Outfit,ui-sans-serif] text-[12.5px] font-bold tnum" style={{ color: rateColor(r) }}>{r === null ? "—" : Math.round(r * 100) + "%"}</span>
-                  <span className="block text-[10.5px] text-[#8ba3ad] tnum">{cnt}</span>
+                  <span className="block font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[12.5px] font-bold tnum" style={{ color: rateColor(r) }}>{r === null ? "—" : Math.round(r * 100) + "%"}</span>
+                  <span className="block text-[10.5px] text-[#A1A1A6] tnum">{cnt}</span>
                 </span>
               </button>
             );
           })}
         </div>
-        <div className="mt-2 text-[11.5px] text-[#6b7f8d]">
-          🖼 <b className="text-[#0b1a24]">{QUESTIONS.filter((q) => q.fig).length}</b> domande con figura · ছবিসহ প্রশ্ন
+        <div className="mt-2 text-[11.5px] text-[#8E8E93]">
+          🖼 <b className="text-[#1C1C1E]">{QUESTIONS.filter((q) => q.fig).length}</b> domande con figura · ছবিসহ প্রশ্ন
         </div>
         <div className="mt-3"><Note>Banca dati: {QUESTIONS.length} domande scritte per questa app (non è l'elenco ufficiale ministeriale). Quiz ufficiale: ilportaledellautomobilista.it/it/quiz-patente · প্রশ্নগুলো এই অ্যাপের জন্য লেখা, সরকারি তালিকা নয়।</Note></div>
       </Card>
@@ -195,9 +195,9 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
       <div className="space-y-3.5">
         <div className={`relative overflow-hidden rounded-[26px] p-5 text-white grain ${pass ? "mesh" : "bg-[#3a1116]"}`} style={pass ? undefined : { backgroundImage: "radial-gradient(circle at 80% 10%, rgba(224,69,79,.45), transparent 55%), linear-gradient(150deg,#3a1116,#511a20)" }}>
           <div className="relative flex items-center gap-4">
-            <Ring v={score / N} size={92} stroke={9} color={pass ? "#b7e64a" : "#ff9aa1"} track="rgba(255,255,255,.16)">
+            <Ring v={score / N} size={92} stroke={9} color={pass ? "#FFD60A" : "#ff9aa1"} track="rgba(255,255,255,.16)">
               <div className="text-center">
-                <div className="font-[Outfit,ui-sans-serif] text-[24px] font-extrabold leading-none tnum">{score}</div>
+                <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[24px] font-extrabold leading-none tnum">{score}</div>
                 <div className="text-[10px] font-bold uppercase tracking-[0.1em] opacity-70">su {N}</div>
               </div>
             </Ring>
@@ -205,7 +205,7 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
               <div className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em]">
                 {mock ? (pass ? "PROMOSSO · পাস" : "BOCCIATO · ফেল") : "RISULTATO · ফল"}
               </div>
-              <div className="mt-2 font-[Outfit,ui-sans-serif] text-[22px] font-extrabold leading-tight tracking-[-0.02em]">
+              <div className="mt-2 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[22px] font-extrabold leading-tight tracking-[-0.02em]">
                 {mock ? (pass ? "Ce l'hai fatta" : "Non ancora") : "Allenamento finito"}
                 <span className="sr-only">{mock ? (pass ? "promosso" : "bocciato") : "risultato corrette"}</span>
               </div>
@@ -217,15 +217,15 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
           </div>
           <div className="relative mt-4 grid grid-cols-3 gap-2">
             <div className="rounded-[14px] bg-white/10 border border-white/12 px-2.5 py-2">
-              <div className="font-[Outfit,ui-sans-serif] text-[17px] font-bold leading-none tnum">{Math.floor(spent / 60)}:{String(spent % 60).padStart(2, "0")}</div>
+              <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[17px] font-bold leading-none tnum">{Math.floor(spent / 60)}:{String(spent % 60).padStart(2, "0")}</div>
               <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white/60">Tempo · সময়</div>
             </div>
             <div className="rounded-[14px] bg-white/10 border border-white/12 px-2.5 py-2">
-              <div className="font-[Outfit,ui-sans-serif] text-[17px] font-bold leading-none tnum">{Math.round((score / N) * 100)}%</div>
+              <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[17px] font-bold leading-none tnum">{Math.round((score / N) * 100)}%</div>
               <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white/60">Corrette · ঠিক</div>
             </div>
             <div className="rounded-[14px] bg-white/10 border border-white/12 px-2.5 py-2">
-              <div className="font-[Outfit,ui-sans-serif] text-[17px] font-bold leading-none tnum">{errors}/{N}</div>
+              <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[17px] font-bold leading-none tnum">{errors}/{N}</div>
               <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white/60">Errori · ভুল</div>
             </div>
           </div>
@@ -249,13 +249,13 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
               <Label it="Argomenti da rivedere" bn="যে টপিকে ভুল হয়েছে" />
               <div className="space-y-1.5">
                 {rows.map(([t, v]) => (
-                  <div key={t} className="flex items-center gap-3 rounded-[14px] bg-[#fdf5f5] border border-[#f6e2e4] px-3 py-2">
-                    <span className="w-[26px] h-[26px] rounded-[9px] bg-white grid place-items-center font-[Outfit,ui-sans-serif] text-[11.5px] font-bold text-[#c0353f] tnum shrink-0">{t}</span>
+                  <div key={t} className="flex items-center gap-3 rounded-[14px] bg-[#FFF1F0] border border-[#f6e2e4] px-3 py-2">
+                    <span className="w-[26px] h-[26px] rounded-[9px] bg-white grid place-items-center font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[11.5px] font-bold text-[#D70015] tnum shrink-0">{t}</span>
                     <span className="flex-1 min-w-0">
-                      <span className="block font-[Outfit,ui-sans-serif] text-[13.5px] font-semibold text-[#0b1a24] leading-tight">{topicName(Number(t)).it}</span>
-                      <span className="block text-[12px] text-[#6b7f8d] leading-tight font-[Hind_Siliguri,ui-sans-serif]">{topicName(Number(t)).bn}</span>
+                      <span className="block font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13.5px] font-semibold text-[#1C1C1E] leading-tight">{topicName(Number(t)).it}</span>
+                      <span className="block text-[12px] text-[#8E8E93] leading-tight font-[Hind_Siliguri,ui-sans-serif]">{topicName(Number(t)).bn}</span>
                     </span>
-                    <span className="font-[Outfit,ui-sans-serif] text-[13px] font-bold text-[#c0353f] tnum shrink-0">{v.e}/{v.n}</span>
+                    <span className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13px] font-bold text-[#D70015] tnum shrink-0">{v.e}/{v.n}</span>
                   </div>
                 ))}
               </div>
@@ -272,7 +272,7 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
           <Card key={q.id}>
             <div className="text-xs text-slate-500">#{k + 1} · {topicName(q.t).it}</div>
             {q.fig && (
-              <div className="my-2 rounded-[14px] bg-[#f7fbf9] border border-[#eef5f2] flex items-center justify-center" style={{ height: 116 }}>
+              <div className="my-2 rounded-[14px] bg-[#F7F7FA] border border-[#F2F2F7] flex items-center justify-center" style={{ height: 116 }}>
                 <img src={figImg(q)} alt={figAlt(q)} className="max-w-full max-h-full p-2 object-contain" />
               </div>
             )}
@@ -293,51 +293,51 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
       {/* barra di stato */}
       <div className="flex items-center gap-2.5">
         <button onClick={() => setAsk("exit")} aria-label="Esci"
-          className="press w-10 h-10 rounded-[13px] bg-white border border-[#dcebe7] grid place-items-center shrink-0">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#24384a" strokeWidth="2.2" strokeLinecap="round" /></svg>
+          className="press w-10 h-10 rounded-[13px] bg-white border border-[#E5E5EA] grid place-items-center shrink-0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#3A3A3C" strokeWidth="2.2" strokeLinecap="round" /></svg>
         </button>
         <div className="flex-1 min-w-0">
-          <div className="font-[Outfit,ui-sans-serif] text-[13.5px] font-bold text-[#0b1a24] leading-tight truncate">{run.title}</div>
-          <div className="text-[11.5px] text-[#6b7f8d] leading-tight">
-            Domanda <b className="text-[#0b6b52] tnum">{i + 1}</b>/{N} · উত্তর দেওয়া <b className="tnum">{done}</b>
+          <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13.5px] font-bold text-[#1C1C1E] leading-tight truncate">{run.title}</div>
+          <div className="text-[11.5px] text-[#8E8E93] leading-tight">
+            Domanda <b className="text-[#0A84FF] tnum">{i + 1}</b>/{N} · উত্তর দেওয়া <b className="tnum">{done}</b>
           </div>
         </div>
         {mock && (
-          <div className={`px-3 py-2 rounded-[13px] font-[Outfit,ui-sans-serif] font-extrabold text-[17px] tnum shrink-0 border ${left < 120 ? "bg-[#fdeeee] text-[#c0353f] border-[#f6d3d5]" : "bg-[#eaf7f1] text-[#0b6b52] border-[#c8e9db]"}`}>
+          <div className={`px-3 py-2 rounded-[13px] font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] font-extrabold text-[17px] tnum shrink-0 border ${left < 120 ? "bg-[#FFF1F0] text-[#D70015] border-[#FFD9D6]" : "bg-[#EEF4FF] text-[#0A84FF] border-[#CFE3FF]"}`}>
             {mm}:{ss}
           </div>
         )}
       </div>
-      <div className="h-1 rounded-full bg-[#e8f3ee] overflow-hidden">
-        <div className="h-full rounded-full bg-gradient-to-r from-[#12a37c] to-[#0b6b52] transition-[width] duration-500" style={{ width: `${(done / N) * 100}%` }} />
+      <div className="h-1 rounded-full bg-[#E5E5EA] overflow-hidden">
+        <div className="h-full rounded-full bg-gradient-to-r from-[#34C759] to-[#0A84FF] transition-[width] duration-500" style={{ width: `${(done / N) * 100}%` }} />
       </div>
 
       {/* affermazione */}
       <Card className="!rounded-[24px] !p-5 min-h-[180px] flex flex-col justify-center">
         {q.fig && (
-          <div className="mb-3 rounded-[16px] bg-[#f7fbf9] border border-[#eef5f2] flex items-center justify-center" style={{ height: 148 }}>
+          <div className="mb-3 rounded-[16px] bg-[#F7F7FA] border border-[#F2F2F7] flex items-center justify-center" style={{ height: 148 }}>
             <img src={figImg(q)} alt={figAlt(q)} className="max-w-full max-h-full p-2 object-contain" />
           </div>
         )}
-        <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8ba3ad] mb-2">
+        <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#A1A1A6] mb-2">
           {q.fig ? "Segnale in figura · ছবির সাইন" : "Affermazione · উক্তি"}
         </div>
-        <div className="font-[Outfit,ui-sans-serif] text-[19px] font-semibold leading-[1.42] tracking-[-0.015em] text-[#0b1a24]">{q.q}</div>
-        <div className="mt-2.5 font-[Hind_Siliguri,ui-sans-serif] text-[14px] leading-[1.6] text-[#6b7f8d]">{q.bn}</div>
+        <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[19px] font-semibold leading-[1.42] tracking-[-0.015em] text-[#1C1C1E]">{q.q}</div>
+        <div className="mt-2.5 font-[Hind_Siliguri,ui-sans-serif] text-[14px] leading-[1.6] text-[#8E8E93]">{q.bn}</div>
       </Card>
 
       {/* vero / falso */}
       <div className="grid grid-cols-2 gap-3">
         {[true, false].map((v) => {
           const sel = ans[i] === v, show = !mock && answered, ok = q.a === v;
-          const base = "press relative overflow-hidden rounded-[20px] min-h-[88px] flex flex-col items-center justify-center gap-0.5 font-[Outfit,ui-sans-serif] font-extrabold text-[19px] tracking-[-0.01em] border-2 transition-colors";
+          const base = "press relative overflow-hidden rounded-[20px] min-h-[88px] flex flex-col items-center justify-center gap-0.5 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] font-extrabold text-[19px] tracking-[-0.01em] border-2 transition-colors";
           const cls = show
-            ? ok ? "bg-[#12a37c] text-white border-[#12a37c] shadow-[0_12px_26px_-16px_rgba(18,163,124,1)]"
-                 : sel ? "bg-[#e0454f] text-white border-[#e0454f] shadow-[0_12px_26px_-16px_rgba(224,69,79,1)]"
-                       : "bg-white text-[#b6c8cf] border-[#e8f2ee]"
-            : sel ? "bg-[#0b6b52] text-white border-[#0b6b52]"
-                   : v ? "bg-white text-[#0b6b52] border-[#bfe0d5] hover:bg-[#f4fbf8]"
-                        : "bg-white text-[#c0353f] border-[#f2cfd2] hover:bg-[#fdf7f7]";
+            ? ok ? "bg-[#34C759] text-white border-[#34C759] shadow-[0_12px_26px_-16px_rgba(18,163,124,1)]"
+                 : sel ? "bg-[#FF3B30] text-white border-[#FF3B30] shadow-[0_12px_26px_-16px_rgba(224,69,79,1)]"
+                       : "bg-white text-[#C7C7CC] border-[#E5E5EA]"
+            : sel ? "bg-[#0A84FF] text-white border-[#0A84FF]"
+                   : v ? "bg-white text-[#0A84FF] border-[#CFE0F5] hover:bg-[#F2F7FF]"
+                        : "bg-white text-[#D70015] border-[#FFD9D6] hover:bg-[#FFF1F0]";
           return (
             <button key={String(v)} onClick={() => pick(v)} className={`${base} ${cls}`}>
               <span className="flex items-center gap-1.5">
@@ -356,23 +356,23 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
 
       {/* feedback */}
       {!mock && answered && (
-        <Card className={`pop !rounded-[20px] ${right ? "!bg-[#f1fbf6] !border-[#bfe9d5]" : "!bg-[#fdf5f5] !border-[#f6d3d5]"}`}>
+        <Card className={`pop !rounded-[20px] ${right ? "!bg-[#EAF7EE] !border-[#D6E7FF]" : "!bg-[#FFF1F0] !border-[#FFD9D6]"}`}>
           <div className="flex items-center gap-2">
-            <span className={`w-7 h-7 rounded-full grid place-items-center shrink-0 ${right ? "bg-[#12a37c]" : "bg-[#e0454f]"}`}>
+            <span className={`w-7 h-7 rounded-full grid place-items-center shrink-0 ${right ? "bg-[#34C759]" : "bg-[#FF3B30]"}`}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                 {right ? <path d="M4 12.5l5 5L20 6.5" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
                        : <path d="M6 6l12 12M18 6L6 18" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" />}
               </svg>
             </span>
-            <div className="font-[Outfit,ui-sans-serif] text-[14.5px] font-bold" style={{ color: right ? "#0b6b52" : "#c0353f" }}>
+            <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[14.5px] font-bold" style={{ color: right ? "#0A84FF" : "#D70015" }}>
               {right ? "Corretto · ঠিক" : "Sbagliato · ভুল"}
             </div>
-            {!right && <span className="ml-auto text-[11.5px] font-semibold text-[#6b7f8d]">Risposta giusta: <b className="text-[#0b1a24]">{q.a ? "VERO" : "FALSO"}</b></span>}
+            {!right && <span className="ml-auto text-[11.5px] font-semibold text-[#8E8E93]">Risposta giusta: <b className="text-[#1C1C1E]">{q.a ? "VERO" : "FALSO"}</b></span>}
           </div>
           <div className="mt-2.5 space-y-2">
-            {q.ref && <div className="inline-block text-[11px] font-semibold text-[#0b6b52] bg-white border border-[#d3ebe1] rounded-full px-2.5 py-1">📖 {q.ref}</div>}
-            {q.why && q.why !== q.ref && <div className="text-[13px] leading-[1.55] text-[#24384a]">{q.why}</div>}
-            {q.bnWhy && <div className="font-[Hind_Siliguri,ui-sans-serif] text-[13px] leading-[1.65] text-[#4a6172]">{q.bnWhy}</div>}
+            {q.ref && <div className="inline-block text-[11px] font-semibold text-[#0A84FF] bg-white border border-[#d3ebe1] rounded-full px-2.5 py-1">📖 {q.ref}</div>}
+            {q.why && q.why !== q.ref && <div className="text-[13px] leading-[1.55] text-[#3A3A3C]">{q.why}</div>}
+            {q.bnWhy && <div className="font-[Hind_Siliguri,ui-sans-serif] text-[13px] leading-[1.65] text-[#48484A]">{q.bnWhy}</div>}
           </div>
         </Card>
       )}
@@ -381,12 +381,12 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
       <div className="grid grid-cols-10 gap-1" aria-label="griglia domande">
         {ans.map((a, k) => {
           const cur = k === i;
-          const bg = a === null ? "#eef5f2" : mock ? "#bcd4ec" : a === qs[k].a ? "#a9e3c8" : "#f6c3c9";
+          const bg = a === null ? "#F2F2F7" : mock ? "#CFE3FF" : a === qs[k].a ? "#CDEFD9" : "#FFD9D6";
           return (
             <button key={k} onClick={() => setI(k)} title={`Domanda ${k + 1}`}
-              className={`press relative min-h-[30px] rounded-[8px] font-[Outfit,ui-sans-serif] text-[11.5px] font-bold tnum ${cur ? "ring-2 ring-[#0b6b52] ring-offset-1 text-[#0b1a24]" : "text-[#4a6172]"}`}
+              className={`press relative min-h-[30px] rounded-[8px] font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[11.5px] font-bold tnum ${cur ? "ring-2 ring-[#0A84FF] ring-offset-1 text-[#1C1C1E]" : "text-[#48484A]"}`}
               style={{ background: bg }}>{k + 1}
-              {qs[k].fig ? <span className="absolute top-[2px] right-[2px] w-1 h-1 rounded-full bg-[#2f6dbd]" /> : null}
+              {qs[k].fig ? <span className="absolute top-[2px] right-[2px] w-1 h-1 rounded-full bg-[#0A84FF]" /> : null}
             </button>
           );
         })}
@@ -394,15 +394,15 @@ function QuizRun({ run, onExit, onRedo }: { run: Run; onExit: () => void; onRedo
 
       {ask && (
         <Modal onClose={() => setAsk(null)}>
-          <div className="font-[Outfit,ui-sans-serif] text-[17px] font-bold text-[#0b1a24]">
+          <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[17px] font-bold text-[#1C1C1E]">
             {ask === "exit" ? "Uscire dal quiz?" : "Finire adesso?"}
           </div>
-          <div className="mt-1 text-[13px] text-[#4a6172] leading-snug">
+          <div className="mt-1 text-[13px] text-[#48484A] leading-snug">
             {ask === "exit"
               ? "Le risposte già date restano salvate nel progresso."
               : `${N - done} domande senza risposta: in esame sarebbero errori.`}
           </div>
-          <div className="mt-1 text-[12.5px] text-[#6b7f8d] leading-snug font-[Hind_Siliguri,ui-sans-serif]">
+          <div className="mt-1 text-[12.5px] text-[#8E8E93] leading-snug font-[Hind_Siliguri,ui-sans-serif]">
             {ask === "exit" ? "যা উত্তর দিয়েছ, সেগুলো সেভ থাকবে।" : `${N - done}টি প্রশ্নের উত্তর নেই — পরীক্ষায় এগুলো ভুল ধরা হতো।`}
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2">

@@ -13,16 +13,16 @@ export default function Segnali({ go }: { go: Go }) {
   return (
     <div className="space-y-3">
       <Card className="!p-0 overflow-hidden">
-        <div className="relative mesh grain px-4 pt-4 pb-3 text-white">
+        <div className="bg-[#F2F2F7] border-b border-black/[.06] px-4 pt-3.5 pb-3">
           <div className="relative">
-            <h1 className="font-[Outfit,ui-sans-serif] text-[21px] font-extrabold leading-tight tracking-[-0.02em]">সাইন ও ছবি</h1>
-            <p className="text-[12px] text-[#a9d6c2] font-[Hind_Siliguri,ui-sans-serif]">সরকারি ছবি, সংকেত আর শব্দ — একসঙ্গে</p>
+            <h1 className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[21px] font-extrabold leading-tight tracking-[-0.02em]">সাইন ও ছবি</h1>
+            <p className="text-[12px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">সরকারি ছবি, সংকেত আর শব্দ — একসঙ্গে</p>
           </div>
         </div>
         <div className="grid grid-cols-3 gap-1 p-2">
           {([["figure", "সরকারি ছবি", "Figure"], ["segnali", "সাইন-টপিক", "Segnali"], ["parole", "শব্দ", "Parole"]] as [Tab, string, string][]).map(([k, bn, it]) => (
             <button key={k} onClick={() => setTab(k)}
-              className={`press min-h-[46px] rounded-[12px] border text-[12px] font-bold ${tab === k ? "bg-[#0b6b52] text-white border-[#0b6b52]" : "bg-white text-[#24384a] border-[#dcebe7]"}`}>
+              className={`press min-h-[46px] rounded-[12px] border text-[12px] font-bold ${tab === k ? "bg-[#0A84FF] text-white border-[#0A84FF]" : "bg-white text-[#3A3A3C] border-[#E5E5EA]"}`}>
               <span className="font-[Hind_Siliguri,ui-sans-serif]">{bn}</span>
               <span className="block text-[9.5px] uppercase tracking-[0.08em] opacity-60">{it}</span>
             </button>
@@ -78,23 +78,23 @@ export function FigureGallery() {
       <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
         {FIG_CATS.map((c) => (
           <button key={c.k} onClick={() => { setCat(c.k); setOpen(null); }}
-            className={`press shrink-0 rounded-full px-3 min-h-[38px] text-[12px] font-bold border ${cat === c.k ? "bg-[#0b6b52] text-white border-[#0b6b52]" : "bg-white text-[#24384a] border-[#dcebe7]"}`}>
+            className={`press shrink-0 rounded-full px-3 min-h-[38px] text-[12px] font-bold border ${cat === c.k ? "bg-[#0A84FF] text-white border-[#0A84FF]" : "bg-white text-[#3A3A3C] border-[#E5E5EA]"}`}>
             {c.bn}
           </button>
         ))}
       </div>
-      <div className="text-[12px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif]">
-        এই দলে <b className="text-[#0b1a24] tnum">{list.length}</b>টি সরকারি ছবি · চেনা <b className="text-[#0b6b52] tnum">{list.filter((x) => known(x.f)).length}</b>
+      <div className="text-[12px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">
+        এই দলে <b className="text-[#1C1C1E] tnum">{list.length}</b>টি সরকারি ছবি · চেনা <b className="text-[#0A84FF] tnum">{list.filter((x) => known(x.f)).length}</b>
       </div>
       <div className="grid grid-cols-3 gap-2 stagger">
         {list.map((x, i) => (
           <button key={x.f} onClick={() => setOpen(i)} className="press bg-white rounded-[14px] border border-[#e4f0ea] card-elev p-1.5 relative">
-            <div className="rounded-[10px] bg-[#f7fbf9] flex items-center justify-center overflow-hidden" style={{ height: 78 }}>
+            <div className="rounded-[10px] bg-[#F7F7FA] flex items-center justify-center overflow-hidden" style={{ height: 78 }}>
               <img src={figSrc(x.f)} alt="figura del listato ministeriale" className="max-w-full max-h-full object-contain" />
             </div>
-            <div className="mt-1 text-[9.5px] text-[#8ba3ad] tnum text-center">{x.qs.length} dom.</div>
+            <div className="mt-1 text-[9.5px] text-[#A1A1A6] tnum text-center">{x.qs.length} dom.</div>
             {known(x.f) !== undefined && (
-              <span className={`absolute top-1 right-1 w-4 h-4 rounded-full grid place-items-center ${known(x.f) ? "bg-[#12a37c]" : "bg-[#e0454f]"}`}>
+              <span className={`absolute top-1 right-1 w-4 h-4 rounded-full grid place-items-center ${known(x.f) ? "bg-[#34C759]" : "bg-[#FF3B30]"}`}>
                 <svg width="8" height="8" viewBox="0 0 24 24" fill="none">{known(x.f) ? <path d="M4 12.5l5 5L20 6.5" stroke="#fff" strokeWidth="4" strokeLinecap="round" /> : <path d="M6 6l12 12M18 6L6 18" stroke="#fff" strokeWidth="4" strokeLinecap="round" />}</svg>
               </span>
             )}
@@ -104,19 +104,19 @@ export function FigureGallery() {
       {item && (
         <Modal onClose={() => setOpen(null)}>
           <div className="flex items-center justify-between mb-2">
-            <div className="text-[12px] text-[#8ba3ad] tnum">{open! + 1} / {list.length}</div>
+            <div className="text-[12px] text-[#A1A1A6] tnum">{open! + 1} / {list.length}</div>
             <Btn kind="sec" className="!min-h-[34px] !px-2.5 !text-[12px]" onClick={() => setOpen(null)}>✕</Btn>
           </div>
-          <div className="rounded-[16px] bg-[#f7fbf9] border border-[#eef5f2] grid place-items-center" style={{ height: 190 }}>
+          <div className="rounded-[16px] bg-[#F7F7FA] border border-[#F2F2F7] grid place-items-center" style={{ height: 190 }}>
             <img src={figSrc(item.f)} alt="figura del listato ministeriale" className="max-w-full max-h-full object-contain p-2" />
           </div>
-          <div className="mt-2 text-[10.5px] text-[#8ba3ad]">Figura ufficiale del listato · সরকারি ছবি</div>
-          <div className="mt-2 text-[12px] font-bold text-[#0b6b52]">Affermazioni collegate · এই ছবির প্রশ্নগুলো</div>
+          <div className="mt-2 text-[10.5px] text-[#A1A1A6]">Figura ufficiale del listato · সরকারি ছবি</div>
+          <div className="mt-2 text-[12px] font-bold text-[#0A84FF]">Affermazioni collegate · এই ছবির প্রশ্নগুলো</div>
           <div className="mt-1 space-y-1.5 max-h-[38vh] overflow-y-auto pr-1">
             {item.qs.map((q) => (
-              <div key={q.id} className="rounded-[10px] border border-[#eef5f2] px-2 py-1.5">
-                <div className="text-[12px] leading-[1.4] text-[#0b1a24]">{q.q}</div>
-                <div className="mt-0.5 text-[10px] text-[#8ba3ad] tnum">#{q.id} · {q.a ? "VERO" : "FALSO"} · {topicName(q.t).it}</div>
+              <div key={q.id} className="rounded-[10px] border border-[#F2F2F7] px-2 py-1.5">
+                <div className="text-[12px] leading-[1.4] text-[#1C1C1E]">{q.q}</div>
+                <div className="mt-0.5 text-[10px] text-[#A1A1A6] tnum">#{q.id} · {q.a ? "VERO" : "FALSO"} · {topicName(q.t).it}</div>
               </div>
             ))}
           </div>
@@ -139,10 +139,10 @@ function TopicSigns({ go }: { go: Go }) {
       {TOPICS.map((t) => (
         <Card key={t.id} className="!p-3">
           <div className="flex items-start gap-2">
-            <span className="w-[26px] h-[26px] rounded-[8px] bg-[#eaf7f1] text-[#0b6b52] grid place-items-center text-[11.5px] font-bold tnum shrink-0">{t.id}</span>
+            <span className="w-[26px] h-[26px] rounded-[8px] bg-[#EEF4FF] text-[#0A84FF] grid place-items-center text-[11.5px] font-bold tnum shrink-0">{t.id}</span>
             <div className="flex-1 min-w-0">
-              <div className="font-[Outfit,ui-sans-serif] text-[13.5px] font-bold text-[#0b1a24] leading-tight">{t.it}</div>
-              <div className="text-[12px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif] leading-snug">{TOPIC_BN[t.id]?.line}</div>
+              <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13.5px] font-bold text-[#1C1C1E] leading-tight">{t.it}</div>
+              <div className="text-[12px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif] leading-snug">{TOPIC_BN[t.id]?.line}</div>
             </div>
           </div>
           <div className="mt-2">
@@ -162,17 +162,17 @@ function Parole() {
   return (
     <div className="space-y-2.5">
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="শব্দ খোঁজো… es. precedenza"
-        className="w-full min-h-[44px] rounded-[13px] bg-white border border-[#dcebe7] px-3 text-[14px] text-[#0b1a24] outline-none focus:border-[#12a37c]" />
-      <div className="text-[12px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif]">{list.length} শব্দ · চেনা <b className="text-[#0b6b52] tnum">{words.filter(([it]) => s.vocab["w:" + it]).length}</b></div>
+        className="w-full min-h-[44px] rounded-[13px] bg-white border border-[#E5E5EA] px-3 text-[14px] text-[#1C1C1E] outline-none focus:border-[#34C759]" />
+      <div className="text-[12px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">{list.length} শব্দ · চেনা <b className="text-[#0A84FF] tnum">{words.filter(([it]) => s.vocab["w:" + it]).length}</b></div>
       <div className="space-y-1">
         {list.map(([it, bn]) => (
-          <div key={it} className="flex items-center gap-2 rounded-[12px] border border-[#eef5f2] bg-white px-2.5 py-2">
+          <div key={it} className="flex items-center gap-2 rounded-[12px] border border-[#F2F2F7] bg-white px-2.5 py-2">
             <div className="min-w-0 flex-1">
-              <div className="font-[Outfit,ui-sans-serif] text-[13.5px] font-semibold text-[#0b1a24] leading-tight">{it}</div>
-              <div className="text-[12px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif] leading-snug">{bn}</div>
+              <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13.5px] font-semibold text-[#1C1C1E] leading-tight">{it}</div>
+              <div className="text-[12px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif] leading-snug">{bn}</div>
             </div>
             <button onClick={() => update((st) => { st.vocab["w:" + it] = !st.vocab["w:" + it]; })}
-              className={`press shrink-0 w-9 h-9 rounded-full border grid place-items-center ${s.vocab["w:" + it] ? "bg-[#12a37c] border-[#12a37c]" : "bg-white border-[#dcebe7]"}`}
+              className={`press shrink-0 w-9 h-9 rounded-full border grid place-items-center ${s.vocab["w:" + it] ? "bg-[#34C759] border-[#34C759]" : "bg-white border-[#E5E5EA]"}`}
               aria-label={s.vocab["w:" + it] ? "so" : "da imparare"}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke={s.vocab["w:" + it] ? "#fff" : "#c3d9d1"} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>

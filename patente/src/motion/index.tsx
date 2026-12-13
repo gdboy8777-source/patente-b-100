@@ -125,7 +125,7 @@ export const GrowBar: React.FC<{ v: number; gradient?: string; delay?: number }>
   useEffect(() => { const id = setTimeout(() => setW(Math.max(0, Math.min(1, v))), delay); return () => clearTimeout(id); }, [v, delay]);
   return (
     <div className="h-full rounded-full transition-[width] duration-700 ease-out"
-      style={{ width: `${w * 100}%`, background: gradient || "linear-gradient(90deg,#12a37c,#0b6b52)" }} />
+      style={{ width: `${w * 100}%`, background: gradient || "linear-gradient(90deg,#34C759,#0A84FF)" }} />
   );
 };
 

@@ -1,7 +1,7 @@
 // Promemoria di studio: orario + notifica locale (Notification API), tutto offline.
 import { useEffect, useState } from "react";
 import { answeredToday, setUI, useStore } from "../lib/store";
-import { Btn, Card, Label, Note } from "../lib/ui";
+import { Btn, Card, Label, Note, Back } from "../lib/ui";
 import type { Go } from "../lib/nav";
 
 const KEY = "patenteB_promemoria"; // ultimo giorno in cui la notifica è partita
@@ -45,30 +45,30 @@ export default function Reminder({ go }: { go: Go }) {
 
   return (
     <div className="space-y-3">
-      <Btn kind="sec" onClick={() => go("piu")}>‹ আরও</Btn>
+      <Back onClick={() => go("piu")}>আরও</Back>
       <Card className="!p-0 overflow-hidden">
         <div className="relative mesh grain px-4 py-4 text-white">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#d9f7e9]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#b7e64a]" /> Promemoria · রিমাইন্ডার
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FFD60A]" /> Promemoria · রিমাইন্ডার
           </div>
-          <h1 className="mt-2 font-[Outfit,ui-sans-serif] text-[21px] font-extrabold leading-tight tracking-[-0.02em]">Ricordami di studiare</h1>
+          <h1 className="mt-2 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[21px] font-extrabold leading-tight tracking-[-0.02em]">Ricordami di studiare</h1>
           <p className="text-[12px] text-[#a9d6c2] font-[Hind_Siliguri,ui-sans-serif]">রোজ একই সময়ে মনে করিয়ে দেবে — ইন্টারনেট ছাড়াই</p>
         </div>
       </Card>
 
       <Card>
-        <Label it="Orario del promemoria" bn="সময় বেছে নাও" right={<span className="text-[11px] text-[#8ba3ad] tnum">{now.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}</span>} />
+        <Label it="Orario del promemoria" bn="সময় বেছে নাও" right={<span className="text-[11px] text-[#A1A1A6] tnum">{now.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}</span>} />
         <div className="grid grid-cols-2 gap-2 mt-2">
           {presets.map((p) => (
             <button key={p} onClick={() => setUI({ alert: on && s.ui.alert === p ? "" : p })}
-              className={`press min-h-[48px] rounded-[13px] border text-[15px] font-bold tnum ${s.ui.alert === p ? "bg-[#0b6b52] border-[#0b6b52] text-white" : "bg-white border-[#dcebe7] text-[#0b1a24]"}`}>
+              className={`press min-h-[48px] rounded-[13px] border text-[15px] font-bold tnum ${s.ui.alert === p ? "bg-[#0A84FF] border-[#0A84FF] text-white" : "bg-white border-[#E5E5EA] text-[#1C1C1E]"}`}>
               {p}
             </button>
           ))}
         </div>
-        <label className="block text-[12px] font-semibold text-[#6b7f8d] mt-2">Altro orario · অন্য সময়
+        <label className="block text-[12px] font-semibold text-[#8E8E93] mt-2">Altro orario · অন্য সময়
           <input type="time" value={s.ui.alert} onChange={(e) => setUI({ alert: e.target.value })}
-            className="mt-1 w-full min-h-[46px] rounded-[12px] border border-[#dcebe7] px-3 text-[15px] tnum" />
+            className="mt-1 w-full min-h-[46px] rounded-[12px] border border-[#E5E5EA] px-3 text-[15px] tnum" />
         </label>
         <div className="flex gap-2 mt-2">
           <Btn className="flex-1" onClick={() => setUI({ alert: "" })}>Spegni · বন্ধ</Btn>
@@ -84,8 +84,8 @@ export default function Reminder({ go }: { go: Go }) {
       <Card>
         <Label it="Oggi" bn="আজকের হিসাব" />
         <div className="mt-1 flex items-center gap-3">
-          <div className="font-[Outfit,ui-sans-serif] text-[26px] font-extrabold tnum text-[#0b6b52]">{answeredToday(s)}</div>
-          <div className="text-[12px] text-[#6b7f8d] font-[Hind_Siliguri,ui-sans-serif]">আজকের উত্তর{sent ? ` · আজকের রিমাইন্ডার পাঠানো হয়েছে (${sent})` : ""}</div>
+          <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[26px] font-extrabold tnum text-[#0A84FF]">{answeredToday(s)}</div>
+          <div className="text-[12px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">আজকের উত্তর{sent ? ` · আজকের রিমাইন্ডার পাঠানো হয়েছে (${sent})` : ""}</div>
         </div>
         <Btn className="mt-2 w-full" onClick={() => go("gov", { n: 10 })}>১০ প্রশ্ন দিয়ে শুরু</Btn>
       </Card>
