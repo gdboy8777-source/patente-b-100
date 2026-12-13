@@ -60,7 +60,7 @@ for (const [w, h] of SIZES) {
     const piu = await pg.evaluate(() => document.querySelector("#v-piu")?.textContent ?? "");
     must(/7020/.test(piu), "banca ufficiale: 7.020 affermazioni mostrate");
     must(/715/.test(piu), "banca ufficiale: 715 quesiti mostrati");
-    must(/320/.test(piu), "banca ufficiale: 320 figure mostrate");
+    must(/349/.test(piu), "banca ufficiale: 349 figure mostrate");
 
     // 5. figure ufficiali caricate (data URI jpeg) nella galleria
     await pg.evaluate(() => window.goTo("segnali"));
@@ -495,6 +495,20 @@ for (const [w, h] of SIZES) {
     must(/Foglio risposte/.test(esito), "esame: foglio risposte 1..30");
     const exSaved = await pg.evaluate(() => { const st = JSON.parse(localStorage.getItem("patenteB_v2") || "{}"); return (st.mock || []).length; });
     must(exSaved >= 1, `esame: risultato salvato fra i mock (${exSaved})`);
+
+    // 10a-ter. figure recuperate: ogni quiz che cita un segnale deve mostrarne uno
+    for (const id of ["19992", "21501"]) {
+      await pg.goto("about:blank");
+      await pg.goto(URL_ + "#q=" + id);
+      await pg.waitForTimeout(700);
+      await pg.evaluate(() => { document.querySelectorAll("button").forEach((x) => { if (/বাদ দাও/.test(x.textContent || "")) x.click(); }); });
+      await pg.waitForTimeout(600);
+      const ok = await pg.evaluate((qid) => {
+        const t = document.querySelector("#v-gov")?.textContent || "";
+        return { imgs: document.querySelectorAll("#v-gov img").length, has: t.includes(qid) };
+      }, id);
+      must(ok.has && ok.imgs >= 1, `figure: il quiz #${id} mostra la figura ufficiale (${ok.imgs})`);
+    }
 
     // 10a-bis. home con serie, missioni e cuori
     await pg.evaluate(() => window.goTo("oggi"));

@@ -207,7 +207,7 @@ export default function GovQuiz({ go }: { go: Go }) {
         </div>
       </Card>
       <Note>
-        Fonte: MIT, «210926_Conseguimento A-B italiano» — il listato in esercizio (7.020 affermazioni, 715 quesiti, 320 figure).
+        Fonte: MIT, «210926_Conseguimento A-B italiano» — il listato in esercizio (7.020 affermazioni, 715 quesiti, 349 figure).
         Testi e risposte non sono modificati. · সূত্র: ইতালিয়ান পরিবহন মন্ত্রণালয়ের (MIT) সরকারি listato; প্রশ্ন ও উত্তর অপরিবর্তিত।
       </Note>
       <button onClick={() => go("nuovo")} className="press w-full text-left rounded-2xl border-2 border-[#FFE9A8] bg-[#FFF8E1] px-3 py-2.5">

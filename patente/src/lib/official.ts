@@ -1,7 +1,8 @@
 // BANCA UFFICIALE — listato ministeriale A-B
 // Fonte: Portale dell'Automobilista, file «210926_Conseguimento A-B italiano.pdf»
 // (listato in uso per le prove di teoria delle patenti A1-A2-A-B1-B-B96-BE).
-// Le 320 figure sono estratte dallo stesso PDF ufficiale (JPEG, ridimensionate a 160 px).
+// Le 349 figure sono estratte dallo stesso PDF ufficiale (JPEG, ridimensionate a 160 px);
+// le ultime 29 sono state recuperate a mano dai quiz che citavano il segnale senza immagine.
 import { OFF_META, OFF_FIGS, OFF_ROWS } from "../data/official_bank";
 
 export type OffQ = {

@@ -100,6 +100,9 @@ export default function Oggi({ go, tour }: { go: Go; tour: () => void }) {
         <div className="mt-1 text-[11px] font-bold text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">
           {goalReached ? "আজকের লক্ষ্য শেষ — স্ট্রিক ধরে রাখা হয়েছে 🔥" : `আর ${Math.max(0, goal - xp)} XP — স্ট্রিক বাঁচাতে আজ খেলো`} · মাইলস্টোন {nextMile} দিন
         </div>
+        <div className="mt-1 text-[10.5px] font-bold text-[#B8B8B8] font-[Hind_Siliguri,ui-sans-serif]">
+          অ্যাপের নিয়ম: হার্ট ৫টা, ৪ ঘণ্টায় ১টা ফেরত · ১ XP প্রতি সঠিক উত্তর · অ্যাপের হিসাব, মন্ত্রণালয়ের নয়
+        </div>
       </Card>
 
       {/* ---- tre missioni del giorno, con ricompensa da riscuotere ---- */}
