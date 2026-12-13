@@ -58,34 +58,34 @@ export default function Stat({ go }: { go: Go }) {
     <div className="space-y-3">
       <Back onClick={() => go("piu")}>আরও</Back>
       <Card className="!p-0 overflow-hidden">
-        <div className="relative mesh grain px-4 py-4 text-white flex items-center gap-3">
+        <div className="relative bg-[#F7F7F7] border-b-2 border-[#E5E5E5] px-4 py-4 flex items-center gap-3">
           <div className="flex-1">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-white/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#d9f7e9]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FFD60A]" /> Statistiche · পরিসংখ্যান
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-white border-2 border-[#E5E5E5] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#AFAFAF]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FFC800]" /> Statistiche · পরিসংখ্যান
             </div>
-            <h1 className="mt-2 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[21px] font-extrabold leading-tight tracking-[-0.02em]">I miei progressi</h1>
-            <p className="text-[12px] text-[#a9d6c2] font-[Hind_Siliguri,ui-sans-serif]">সপ্তাহ · টপিক · মক · নিয়ম — সব এক পাতায়</p>
+            <h1 className="mt-2 text-[21px] font-extrabold leading-tight tracking-[-0.02em] text-[#3C3C3C]">I miei progressi</h1>
+            <p className="text-[12px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">সপ্তাহ · টপিক · মক · নিয়ম — সব এক পাতায়</p>
           </div>
-          <Ring v={weekPct ?? 0} size={72} stroke={8} color="#FFD60A">
+          <Ring v={weekPct ?? 0} size={72} stroke={8} color="#FFC800">
             <div className="text-center">
-              <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[17px] font-extrabold leading-none tnum">{weekPct === null ? "—" : Math.round(weekPct * 100) + "%"}</div>
-              <div className="text-[9px] font-bold uppercase tracking-[0.1em] text-[#a9d6c2]">৭ দিন</div>
+              <div className="text-[17px] font-extrabold leading-none tnum text-[#3C3C3C]">{weekPct === null ? "—" : Math.round(weekPct * 100) + "%"}</div>
+              <div className="text-[9px] font-extrabold uppercase tracking-[0.1em] text-[#AFAFAF]">৭ দিন</div>
             </div>
           </Ring>
         </div>
       </Card>
 
       <Card>
-        <Label it="Ultimi 7 giorni" bn="শেষ ৭ দিন" right={<span className="text-[11px] text-[#A1A1A6] tnum">{weekN} risposte</span>} />
+        <Label it="Ultimi 7 giorni" bn="শেষ ৭ দিন" right={<span className="text-[11px] text-[#B8B8B8] tnum">{weekN} risposte</span>} />
         <div className="mt-2 flex items-end gap-1.5 h-[86px]">
           {perDay.map((x, i) => {
             const h = x.pct === null ? 4 : Math.max(6, Math.round(x.pct * 80));
             const d = new Date(x.d + "T12:00:00");
             return (
               <div key={x.d} className="flex-1 flex flex-col items-center gap-1">
-                <div className="text-[9px] text-[#A1A1A6] tnum">{x.n ? x.n : ""}</div>
-                <div className="w-full rounded-[5px]" style={{ height: h, background: x.pct === null ? "#F2F2F7" : rateColor(x.pct) }} title={`${x.ok}/${x.n}`} />
-                <div className="text-[9.5px] text-[#A1A1A6]">{wd[d.getDay()]}{i === 6 ? "*" : ""}</div>
+                <div className="text-[9px] text-[#B8B8B8] tnum">{x.n ? x.n : ""}</div>
+                <div className="w-full rounded-[5px]" style={{ height: h, background: x.pct === null ? "#F7F7F7" : rateColor(x.pct) }} title={`${x.ok}/${x.n}`} />
+                <div className="text-[9.5px] text-[#B8B8B8]">{wd[d.getDay()]}{i === 6 ? "*" : ""}</div>
               </div>
             );
           })}
@@ -94,27 +94,27 @@ export default function Stat({ go }: { go: Go }) {
       </Card>
 
       <Card>
-        <Label it="Argomenti più deboli" bn="দুর্বল টপিক" right={<span className="text-[11px] text-[#A1A1A6] tnum">{topics.length} টপিক পরীক্ষিত</span>} />
+        <Label it="Argomenti più deboli" bn="দুর্বল টপিক" right={<span className="text-[11px] text-[#B8B8B8] tnum">{topics.length} টপিক পরীক্ষিত</span>} />
         {topics.length === 0 ? <Note>টপিক-ভিত্তিক ফলাফল দেখতে «প্রশ্ন ধরে» প্র্যাকটিস করো।</Note> : (
           <div className="mt-1.5 space-y-1.5">
             {(weak.length ? weak : topics.slice(0, 5)).map((x) => {
               const r = x.c / x.n;
               return (
                 <button key={x.t} onClick={() => go("gov", { topic: x.t, n: 10 })}
-                  className="press w-full text-left rounded-[11px] border border-[#F2F2F7] px-2 py-1.5">
+                  className="press w-full text-left rounded-[11px] border border-[#F7F7F7] px-2 py-1.5">
                   <div className="flex items-center gap-2">
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[12px] font-semibold text-[#1C1C1E] truncate">{x.t}. {topicName(x.t).it}</span>
-                      <span className="block text-[10.5px] text-[#A1A1A6] truncate font-[Hind_Siliguri,ui-sans-serif]">{TOPIC_BN[x.t]?.title ?? topicName(x.t).bn}</span>
+                      <span className="block text-[12px] font-semibold text-[#3C3C3C] truncate">{x.t}. {topicName(x.t).it}</span>
+                      <span className="block text-[10.5px] text-[#B8B8B8] truncate font-[Hind_Siliguri,ui-sans-serif]">{TOPIC_BN[x.t]?.title ?? topicName(x.t).bn}</span>
                     </span>
                     <span className="text-[11px] font-bold tnum shrink-0" style={{ color: rateColor(r) }}>{Math.round(r * 100)}%</span>
-                    <span className="text-[10px] text-[#A1A1A6] tnum shrink-0">{x.c}/{x.n}</span>
+                    <span className="text-[10px] text-[#B8B8B8] tnum shrink-0">{x.c}/{x.n}</span>
                   </div>
                   <div className="mt-1"><Bar v={r} h={4} color={rateColor(r)} /></div>
                 </button>
               );
             })}
-            <div className="text-[10.5px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">
+            <div className="text-[10.5px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">
               {weak.length ? "লাল/হলুদ টপিকগুলোয় আগে অনুশীলন করো।" : `সব পরীক্ষিত টপিক ৭০%-এর উপরে (${strong}টি ৮৫%-এর উপরে)।`}
             </div>
           </div>
@@ -122,24 +122,24 @@ export default function Stat({ go }: { go: Go }) {
       </Card>
 
       <Card>
-        <Label it="Simulazioni d'esame" bn="মক পরীক্ষা" right={<span className="text-[11px] text-[#A1A1A6] tnum">{s.mock.length} totali</span>} />
+        <Label it="Simulazioni d'esame" bn="মক পরীক্ষা" right={<span className="text-[11px] text-[#B8B8B8] tnum">{s.mock.length} totali</span>} />
         {s.mock.length === 0 ? <Note>এখনো কোনো মক দাওনি — ৩০ প্রশ্ন / ২০ মিনিট।</Note> : (
           <>
             <div className="grid grid-cols-3 gap-2 mt-1.5">
               {[{ v: best ?? "—", l: "best", b: "সেরা" }, { v: avg ?? "—", l: "media", b: "গড়" }, { v: s.mock.filter((m) => m.errors <= 3).length, l: "passate", b: "পাশ" }].map((x) => (
-                <div key={x.l} className="rounded-[12px] bg-[#F7F7FA] border border-[#F2F2F7] px-2 py-2 text-center">
-                  <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[16px] font-bold tnum text-[#1C1C1E]">{x.v}</div>
-                  <div className="text-[9.5px] uppercase tracking-[0.06em] text-[#A1A1A6]">{x.l}</div>
-                  <div className="text-[10px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">{x.b}</div>
+                <div key={x.l} className="rounded-[12px] bg-[#FAFAFA] border border-[#F7F7F7] px-2 py-2 text-center">
+                  <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[16px] font-bold tnum text-[#3C3C3C]">{x.v}</div>
+                  <div className="text-[9.5px] uppercase tracking-[0.06em] text-[#B8B8B8]">{x.l}</div>
+                  <div className="text-[10px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">{x.b}</div>
                 </div>
               ))}
             </div>
             <div className="mt-2 space-y-1">
               {mocks.map((m, i) => (
                 <div key={i} className="flex items-center gap-2 text-[11.5px]">
-                  <span className="text-[#A1A1A6] tnum w-[74px] shrink-0">{m.date}</span>
-                  <span className="flex-1"><Bar v={m.score / 30} h={5} color={m.errors <= 3 ? "#34C759" : "#FF3B30"} /></span>
-                  <span className="tnum font-bold shrink-0" style={{ color: m.errors <= 3 ? "#0A84FF" : "#D70015" }}>{m.score}/30</span>
+                  <span className="text-[#B8B8B8] tnum w-[74px] shrink-0">{m.date}</span>
+                  <span className="flex-1"><Bar v={m.score / 30} h={5} color={m.errors <= 3 ? "#58CC02" : "#FF4B4B"} /></span>
+                  <span className="tnum font-bold shrink-0" style={{ color: m.errors <= 3 ? "#58CC02" : "#EA2B2B" }}>{m.score}/30</span>
                 </div>
               ))}
             </div>
@@ -148,17 +148,17 @@ export default function Stat({ go }: { go: Go }) {
       </Card>
 
       <Card>
-        <Label it="Regole controllate" bn="নিয়মের চেক" right={<span className="text-[11px] text-[#A1A1A6] tnum">{checks.length}/{MAESTRO_RULES.length}</span>} />
+        <Label it="Regole controllate" bn="নিয়মের চেক" right={<span className="text-[11px] text-[#B8B8B8] tnum">{checks.length}/{MAESTRO_RULES.length}</span>} />
         {checks.length === 0 ? <Note>«Il maestro» → নিয়ম → ✔ ৩টা চেক প্রশ্ন দিয়ে শুরু করো।</Note> : (
           <div className="mt-1.5 space-y-1">
             {checks.slice(0, 6).map((x) => (
               <div key={x.id} className="flex items-center gap-2 text-[11.5px]">
-                <span className="flex-1 truncate text-[#3A3A3C]">{MAESTRO_RULES.find((r) => r.id === x.id)?.bn}</span>
-                <span className="text-[10px] text-[#A1A1A6] tnum">{x.r}/{x.n}</span>
+                <span className="flex-1 truncate text-[#4B4B4B]">{MAESTRO_RULES.find((r) => r.id === x.id)?.bn}</span>
+                <span className="text-[10px] text-[#B8B8B8] tnum">{x.r}/{x.n}</span>
                 <span className="text-[11px] font-bold tnum" style={{ color: rateColor(x.pct) }}>{Math.round(x.pct * 100)}%</span>
               </div>
             ))}
-            <div className="text-[10.5px] text-[#A1A1A6] font-[Hind_Siliguri,ui-sans-serif]">
+            <div className="text-[10.5px] text-[#B8B8B8] font-[Hind_Siliguri,ui-sans-serif]">
               {(RULE_QUIZ as Record<string, unknown>) && `${Object.keys(RULE_QUIZ).length} নিয়মের মধ্যে ${checks.length}টি চেক করা হয়েছে।`}
             </div>
           </div>

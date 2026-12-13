@@ -27,7 +27,7 @@ const P: Record<GlyphName, string> = {
   dice: "M5 4.5h14A1.5 1.5 0 0120.5 6v12a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 18V6A1.5 1.5 0 015 4.5zM8 9h.01M12 12h.01M16 15h.01M16 9h.01M8 15h.01",
 };
 
-export default function Glyph({ n, size = 20, color = "#8E8E93", stroke = 1.7 }: { n: GlyphName; size?: number; color?: string; stroke?: number }) {
+export default function Glyph({ n, size = 20, color = "#AFAFAF", stroke = 1.7 }: { n: GlyphName; size?: number; color?: string; stroke?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d={P[n]} />

@@ -23,6 +23,7 @@ import Stat from "./views/Stat";
 import Reminder from "./views/Reminder";
 import Incroci from "./views/Incroci";
 import Esame from "./views/Esame";
+import Lezione from "./views/Lezione";
 import Trappole from "./views/Trappole";
 import Maestro, { MaestroBar } from "./views/Maestro";
 import Coach from "./components/Coach";
@@ -59,10 +60,11 @@ const TITLES: Record<ViewId, [string, string]> = {
   promemoria: ["Promemoria", "রিমাইন্ডার"],
   incroci: ["Incroci", "মোড়ে আগে যাওয়া"],
   esame: ["Il mio esame", "পুরো রিহার্সাল"],
+  lezione: ["Lezione", "পাঠ"],
 };
 
 const Icon = ({ n, on }: { n: string; on: boolean }) => {
-  const c = on ? "#0A84FF" : "#8E8E93";
+  const c = on ? "#58CC02" : "#AFAFAF";
   const s = { width: 25, height: 25, fill: "none", stroke: c, strokeWidth: on ? 2 : 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   switch (n) {
     case "today":
@@ -108,7 +110,7 @@ export default function App() {
     const el = document.documentElement;
     el.setAttribute("data-ui", [s.ui.dark ? "dark" : "", s.ui.easy ? "easy" : ""].filter(Boolean).join(" "));
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", s.ui.dark ? "#000000" : "#0B1F38");
+    if (meta) meta.setAttribute("content", s.ui.dark ? "#000000" : "#0b1f38");
   }, [s.ui.dark, s.ui.easy]);
   useEffect(() => {
     const b = document.getElementById("boot");
@@ -124,12 +126,12 @@ export default function App() {
         <div className="glass border-b border-black/[.06]">
           <div className="max-w-2xl mx-auto px-4 h-[52px] flex items-center gap-2">
             <div className="flex-1 min-w-0">
-              <div className="font-[Hind_Siliguri,Noto_Sans_Bengali,ui-sans-serif] text-[15px] font-semibold text-[#1C1C1E] leading-[1.25]">
+              <div className="font-[Hind_Siliguri,Noto_Sans_Bengali,ui-sans-serif] text-[15px] font-semibold text-[#3C3C3C] leading-[1.25]">
                 {TITLES[view][0]}
               </div>
             </div>
             <button onClick={() => setTour(true)} aria-label="Guida"
-              className="press w-7 h-7 rounded-full grid place-items-center shrink-0 bg-[#F2F2F7] text-[#0A84FF] text-[13px] font-semibold">?</button>
+              className="press w-7 h-7 rounded-full grid place-items-center shrink-0 bg-[#F7F7F7] text-[#58CC02] text-[13px] font-semibold">?</button>
           </div>
         </div>
       </header>
@@ -158,6 +160,7 @@ export default function App() {
           {view === "promemoria" && <Reminder {...props} />}
           {view === "incroci" && <Incroci {...props} />}
           {view === "esame" && <Esame {...props} />}
+          {view === "lezione" && <Lezione {...props} />}
         </section>
         {view !== "oggi" && view !== "gov" && view !== "impara" && (
           <div className="mt-3.5"><Coach where={view} go={go} compact /></div>
@@ -176,7 +179,7 @@ export default function App() {
                   className="press relative min-h-[48px] flex flex-col items-center justify-center gap-[3px]">
                   <Icon n={n.icon} on={on} />
                   <span className="font-[Hind_Siliguri,Noto_Sans_Bengali,ui-sans-serif] text-[10.5px] font-medium leading-none"
-                    style={{ color: on ? "#0A84FF" : "#8E8E93" }}>{n.bn}</span>
+                    style={{ color: on ? "#58CC02" : "#AFAFAF" }}>{n.bn}</span>
                 </button>
               );
             })}

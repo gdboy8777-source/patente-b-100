@@ -1,0 +1,26 @@
+import { chromium } from "playwright";
+import { pathToFileURL } from "node:url";
+const b = await chromium.launch({ args:["--no-sandbox"] });
+const pg = await b.newPage({ viewport:{width:390,height:844}, deviceScaleFactor:2 });
+const errs=[]; pg.on("pageerror",e=>errs.push(e.message.slice(0,120)));
+await pg.goto(pathToFileURL("/tmp/repo/patente/dist/index.html").href);
+await pg.waitForTimeout(1000);
+await pg.evaluate(()=>{ document.querySelectorAll("button").forEach(x=>{ if(/বাদ দাও/.test(x.textContent||"")) x.click(); }); });
+const shot = async (n,full=false) => { await pg.waitForTimeout(700); await pg.screenshot({ path:`/home/user/qa-shots/${n}.png`, fullPage:full }); };
+await shot("70-dl-oggi");
+await pg.evaluate(()=>window.goTo("lezione",{topics:[1],title:"Lezione 1"})); await shot("71-dl-lezione");
+await pg.evaluate(()=>{const x=[...document.querySelectorAll("#v-lezione button")].find(b=>/^VERO/.test((b.textContent||"").trim())); x&&x.click();}); await shot("72-dl-lezione-giusto");
+await pg.evaluate(()=>{const x=[...document.querySelectorAll("#v-lezione button")].find(b=>/Continua/.test(b.textContent||"")); x&&x.click();}); await pg.waitForTimeout(300);
+await pg.evaluate(()=>{const x=[...document.querySelectorAll("#v-lezione button")].filter(b=>/^VERO/.test((b.textContent||"").trim()))[0]; x&&x.click();}); await shot("73-dl-lezione-2");
+await pg.evaluate(()=>window.goTo("impara")); await shot("74-dl-impara");
+await pg.evaluate(()=>window.goTo("gov")); await shot("75-dl-quiz");
+await pg.evaluate(()=>window.goTo("stat")); await shot("76-dl-stat");
+await pg.evaluate(()=>window.goTo("piu")); await shot("77-dl-piu");
+await pg.evaluate(()=>window.goTo("segnali")); await shot("78-dl-segnali");
+// tema scuro
+await pg.evaluate(()=>window.goTo("altro")); await pg.waitForTimeout(500);
+await pg.evaluate(()=>{const x=[...document.querySelectorAll("#v-altro button")].find(b=>/Tema scuro/.test(b.textContent||"")); x&&x.click();});
+await pg.evaluate(()=>window.goTo("oggi")); await shot("79-dl-scuro-oggi");
+await pg.evaluate(()=>window.goTo("lezione",{topics:[1],title:"Lezione 1"})); await shot("80-dl-scuro-lezione");
+console.log(errs.length?("ERR "+errs.join(" | ")):"ok");
+await b.close();

@@ -496,6 +496,32 @@ for (const [w, h] of SIZES) {
     const exSaved = await pg.evaluate(() => { const st = JSON.parse(localStorage.getItem("patenteB_v2") || "{}"); return (st.mock || []).length; });
     must(exSaved >= 1, `esame: risultato salvato fra i mock (${exSaved})`);
 
+    // 10c-bis. Lezione in stile Duolingo: una domanda per schermata, cuori, feedback
+    await pg.evaluate(() => window.goTo("lezione", { topics: [1], title: "Lezione 1" }));
+    await pg.waitForTimeout(700);
+    const lz0 = await pg.evaluate(() => (document.querySelector("#v-lezione")?.textContent || ""));
+    must(/1\/10/.test(lz0) && /VERO/.test(lz0) && /FALSO/.test(lz0), "lezione: una domanda per schermata con VERO/FALSO");
+    must(/♥|5/.test(lz0), "lezione: cuori visibili");
+    const lzFb = await pg.evaluate(async () => {
+      const b = [...document.querySelectorAll("#v-lezione button")].find((x) => /^VERO/.test((x.textContent || "").trim()));
+      b && b.click();
+      await new Promise((r) => setTimeout(r, 500));
+      const t = document.querySelector("#v-lezione")?.textContent || "";
+      return { cont: /Continua/.test(t), fb: /Ottimo!|Risposta giusta/.test(t), still: /1\/10/.test(t) };
+    });
+    must(lzFb.cont && lzFb.fb, "lezione: feedback con «Continua» dopo la risposta");
+    must(lzFb.still, "lezione: la domanda non cambia da sola");
+    const lzNext = await pg.evaluate(async () => {
+      const b = [...document.querySelectorAll("#v-lezione button")].find((x) => /Continua/.test(x.textContent || ""));
+      b && b.click();
+      await new Promise((r) => setTimeout(r, 500));
+      return (document.querySelector("#v-lezione")?.textContent || "");
+    });
+    must(/2\/10/.test(lzNext), "lezione: «Continua» passa alla domanda dopo");
+    const lzXp = await pg.evaluate(() => { const st = JSON.parse(localStorage.getItem("patenteB_v2") || "{}"); return { xp: st.xp || 0, streak: (st.streak || {}).n || 0 }; });
+    must(lzXp.xp >= 1, `lezione: XP registrati (${lzXp.xp})`);
+    must(lzXp.streak >= 1, `lezione: serie aggiornata (${lzXp.streak})`);
+
     // 10d. condividi spiegazione + link condiviso + «পাঠ» dalla regola
     const shareRes = await pg.evaluate(async () => {
       const b = [...document.querySelectorAll("#v-gov button")].find((x) => /📤 শেয়ার/.test(x.textContent || ""));

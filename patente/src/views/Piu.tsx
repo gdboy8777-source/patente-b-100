@@ -29,13 +29,13 @@ export default function Piu({ go }: { go: Go }) {
       <div className="grid grid-cols-1 gap-2">
         {items.map((x) => (
           <button key={x.v} onClick={() => go(x.v)}
-            className="press flex items-center gap-3 text-left bg-white rounded-[14px] border border-[#EDEDF0] px-3 min-h-[58px] active:bg-[#F2F2F7]">
-            <span className="w-[30px] h-[30px] rounded-[8px] bg-[#F2F2F7] grid place-items-center shrink-0"><Glyph n={x.i} size={17} color="#0A84FF" /></span>
+            className="press flex items-center gap-3 text-left bg-white rounded-[14px] border border-[#E5E5E5] px-3 min-h-[58px] active:bg-[#F7F7F7]">
+            <span className="w-[30px] h-[30px] rounded-[8px] bg-[#F7F7F7] grid place-items-center shrink-0"><Glyph n={x.i} size={17} color="#58CC02" /></span>
             <span className="flex-1 min-w-0">
-              <span className="block font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[15px] font-medium text-[#1C1C1E] leading-tight truncate">{x.it}</span>
-              <span className="block text-[12px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif] leading-tight truncate">{x.bn}</span>
+              <span className="block font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[15px] font-medium text-[#3C3C3C] leading-tight truncate">{x.it}</span>
+              <span className="block text-[12px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif] leading-tight truncate">{x.bn}</span>
             </span>
-            <svg width="8" height="13" viewBox="0 0 8 13" fill="none" className="shrink-0 opacity-25"><path d="M1 1l5.5 5.5L1 12" stroke="#3A3A3C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none" className="shrink-0 opacity-25"><path d="M1 1l5.5 5.5L1 12" stroke="#4B4B4B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         ))}
       </div>
@@ -43,9 +43,9 @@ export default function Piu({ go }: { go: Go }) {
         <Label it="L'esame in breve" bn="পরীক্ষা এক নজরে" />
         <ul className="space-y-1.5">
           {EXAM.map((e) => (
-            <li key={e.it} className="text-[12.5px] leading-[1.5] text-[#3A3A3C]">
+            <li key={e.it} className="text-[12.5px] leading-[1.5] text-[#4B4B4B]">
               • {e.it}
-              <span className="block text-[12px] text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">{e.bn}</span>
+              <span className="block text-[12px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">{e.bn}</span>
             </li>
           ))}
         </ul>
@@ -61,13 +61,13 @@ export default function Piu({ go }: { go: Go }) {
             ["VERO", OFFICIAL_META.vero],
             ["FALSO", OFFICIAL_META.n - OFFICIAL_META.vero],
           ].map(([l, v]) => (
-            <div key={String(l)} className="flex items-baseline gap-1 rounded-[10px] bg-[#F7F7FA] px-2 py-1.5">
-              <span className="text-[#8E8E93] font-[Hind_Siliguri,ui-sans-serif]">{l}</span>
-              <span className="ml-auto font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] font-bold tnum text-[#0A84FF]">{v}</span>
+            <div key={String(l)} className="flex items-baseline gap-1 rounded-[10px] bg-[#FAFAFA] px-2 py-1.5">
+              <span className="text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">{l}</span>
+              <span className="ml-auto font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] font-bold tnum text-[#58CC02]">{v}</span>
             </div>
           ))}
         </div>
-        <div className="mt-2 text-[11.5px] text-[#8E8E93] leading-[1.5]">
+        <div className="mt-2 text-[11.5px] text-[#AFAFAF] leading-[1.5]">
           Fonte: MIT / Portale dell'Automobilista, «210926_Conseguimento A-B italiano» (listato in esercizio).
           La banca è separata da qualsiasi domanda scritta dall'app.
         </div>
@@ -77,8 +77,8 @@ export default function Piu({ go }: { go: Go }) {
         <ul className="space-y-2">
           {SOURCES.map((f) => (
             <li key={f.url} className="break-words">
-              <a className="text-[#0A84FF] underline text-[12.5px]" href={f.url} target="_blank" rel="noreferrer">{f.name}</a>
-              <div className="text-[11.5px] text-[#8E8E93]">{f.use} · ইন্টারনেট দরকার</div>
+              <a className="text-[#58CC02] underline text-[12.5px]" href={f.url} target="_blank" rel="noreferrer">{f.name}</a>
+              <div className="text-[11.5px] text-[#AFAFAF]">{f.use} · ইন্টারনেট দরকার</div>
             </li>
           ))}
         </ul>
@@ -88,13 +88,13 @@ export default function Piu({ go }: { go: Go }) {
         <div className="space-y-1">
           {PLAN.map((d) => (
             <div key={d.n} className="flex gap-2 text-[12px]">
-              <span className="tnum font-bold text-[#A1A1A6] w-[16px] shrink-0">{d.n}</span>
-              <span className="text-[#3A3A3C] font-[Hind_Siliguri,ui-sans-serif]">{d.bn}</span>
+              <span className="tnum font-bold text-[#B8B8B8] w-[16px] shrink-0">{d.n}</span>
+              <span className="text-[#4B4B4B] font-[Hind_Siliguri,ui-sans-serif]">{d.bn}</span>
             </div>
           ))}
         </div>
       </Card>
-      <div className="text-center text-[11px] text-[#A1A1A6]">
+      <div className="text-center text-[11px] text-[#B8B8B8]">
         Progresso salvato in locale · {Object.keys(s.leitner).length} carte in ripasso
       </div>
       <div className="hidden"><Btn onClick={() => go("oggi")}>home</Btn></div>

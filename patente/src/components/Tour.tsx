@@ -14,19 +14,19 @@ export default function Tour({ onClose, figs }: { onClose: () => void; figs: num
   const s = STEPS[i];
   const last = i === STEPS.length - 1;
   return (
-    <div className="fixed inset-0 z-[60] bg-[#1C1C1E]/55 backdrop-blur-sm grid place-items-end sm:place-items-center p-3">
+    <div className="fixed inset-0 z-[60] bg-[#3C3C3C]/55 backdrop-blur-sm grid place-items-end sm:place-items-center p-3">
       <div className="w-full max-w-md bg-white rounded-[24px] p-5 shadow-2xl">
         <div className="flex items-center gap-2">
           <div className="flex gap-1">
             {STEPS.map((_, k) => (
-              <span key={k} className={`h-1.5 rounded-full transition-all ${k === i ? "w-5 bg-[#34C759]" : "w-1.5 bg-[#E5E5EA]"}`} />
+              <span key={k} className={`h-1.5 rounded-full transition-all ${k === i ? "w-5 bg-[#58CC02]" : "w-1.5 bg-[#E5E5E5]"}`} />
             ))}
           </div>
-          <button onClick={onClose} className="press ml-auto text-[12px] font-semibold text-[#A1A1A6] min-h-[34px] px-2">বাদ দাও</button>
+          <button onClick={onClose} className="press ml-auto text-[12px] font-semibold text-[#B8B8B8] min-h-[34px] px-2">বাদ দাও</button>
         </div>
         <div className="mt-3 text-[30px] leading-none">{s.i}</div>
-        <div className="mt-2 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[19px] font-extrabold text-[#1C1C1E] leading-tight">{s.t}</div>
-        <div className="mt-1.5 text-[13.5px] leading-[1.6] text-[#48484A] font-[Hind_Siliguri,ui-sans-serif]">
+        <div className="mt-2 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[19px] font-extrabold text-[#3C3C3C] leading-tight">{s.t}</div>
+        <div className="mt-1.5 text-[13.5px] leading-[1.6] text-[#4B4B4B] font-[Hind_Siliguri,ui-sans-serif]">
           {s.b.replace("{N}", String(figs))}
         </div>
         <div className="mt-4 grid grid-cols-2 gap-2">

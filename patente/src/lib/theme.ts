@@ -2,21 +2,22 @@
 // Regola: superfici bianche pulite, un solo accento (blu di sistema iOS), testo
 // nero quasi pieno, secondario grigio; ombre appena percettibili.
 export const T = {
-  accent: "#0a84ff",       // tint di sistema
-  accentPress: "#0060df",
-  green: "#34c759",
-  red: "#ff3b30",
-  orange: "#ff9f0a",
-  yellow: "#ffd60a",
-  purple: "#af52de",
-  teal: "#30b0c7",
-  ink: "#1c1c1e",          // label
-  ink2: "#3a3a3c",
-  mut: "#8e8e93",          // secondaryLabel
-  line: "#e5e5ea",         // separator opaco
-  fill: "#f2f2f7",         // systemGroupedBackground
+  accent: "#58CC02",       // tint di sistema
+  accentPress: "#46A302",
+  blue: "#1CB0F6",
+  green: "#58CC02",
+  red: "#FF4B4B",
+  orange: "#FF9600",
+  yellow: "#FFC800",
+  purple: "#CE82FF",
+  teal: "#1CB0F6",
+  ink: "#3C3C3C",          // label
+  ink2: "#4B4B4B",
+  mut: "#AFAFAF",          // secondaryLabel
+  line: "#E5E5E5",         // separator opaco
+  fill: "#F7F7F7",         // systemGroupedBackground
   card: "#ffffff",
-  fill2: "#efeff4",
+  fill2: "#EAEAEA",
 };
 
 export const FONT = {

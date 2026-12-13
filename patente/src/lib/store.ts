@@ -36,6 +36,10 @@ export type State = {
   log: { id: string; d: string; ok: boolean }[];
   // Preferenze schermo: tema scuro, testo facilitato (DSA), promemoria di studio.
   ui: { dark: boolean; easy: boolean; alert: string; fix: boolean }; // alert = "HH:MM", "" = spento; fix = «Correggi subito»
+  // Gamification in stile Duolingo: serie di giorni, obiettivo giornaliero, XP.
+  streak: { n: number; last: string; best: number };
+  goal: number;         // XP al giorno (10 = 5 domande, 20 = 10, 30 = 15, 50 = 25)
+  xp: number;           // XP totali
 };
 
 export const todayStr = (d = new Date()) => {
@@ -50,6 +54,7 @@ const fresh = (): State => ({
   v: 2, start: todayStr(), tour: false, done: {}, signs: {}, topic: {}, leitner: {},
   vocab: {}, simDone: {}, carDone: {}, sfx: true, sfxVol: 0.5, wrong: [], mistakes: {}, mock: [], verified: {}, checks: {}, log: [],
   ui: { dark: false, easy: false, alert: "", fix: true },
+  streak: { n: 0, last: "", best: 0 }, goal: 20, xp: 0,
 });
 
 /** Migra lo schema vecchio (patenteB_v1) senza perdere nulla. */
@@ -70,6 +75,11 @@ export function migrate(o: any): State {
   if (o.ui && typeof o.ui === "object") {
     out.ui = { dark: !!o.ui.dark, easy: !!o.ui.easy, alert: typeof o.ui.alert === "string" && /^\d{2}:\d{2}$/.test(o.ui.alert) ? o.ui.alert : "", fix: o.ui.fix !== false };
   }
+  if (o.streak && typeof o.streak === "object") {
+    out.streak = { n: Math.max(0, Number(o.streak.n) || 0), last: typeof o.streak.last === "string" ? o.streak.last : "", best: Math.max(0, Number(o.streak.best) || 0) };
+  }
+  if (typeof o.goal === "number" && o.goal > 0) out.goal = o.goal;
+  if (typeof o.xp === "number" && o.xp >= 0) out.xp = o.xp;
   if (typeof o.sfx === "boolean") out.sfx = o.sfx;
   if (typeof o.sfxVol === "number") out.sfxVol = o.sfxVol;
   // le domande erano "q0001…": la banca è cambiata, gli id vecchi non esistono più.
@@ -115,6 +125,29 @@ export function importJson(txt: string) {
 }
 export function resetAll() { state = fresh(); persist(); subs.forEach((f) => f()); }
 
+/** XP guadagnati oggi (1 per risposta giusta). */
+export const xpToday = (s: State) => s.log.filter((x) => x.d === todayStr() && x.ok).length;
+
+/** Aggiorna la serie di giorni: chiamata a ogni risposta. */
+export function bumpStreak(s: State) {
+  const t = todayStr();
+  if (s.streak.last === t) return;
+  const y = addDays(t, -1);
+  s.streak.n = s.streak.last === y ? s.streak.n + 1 : 1;
+  s.streak.last = t;
+  s.streak.best = Math.max(s.streak.best, s.streak.n);
+}
+
+/** Registra una risposta «giocata»: XP + serie. */
+export function award(id: string, ok: boolean) {
+  update((s) => {
+    s.log.push({ id, d: todayStr(), ok });
+    if (s.log.length > 4000) s.log = s.log.slice(-4000);
+    if (ok) s.xp += 1;
+    bumpStreak(s);
+  });
+}
+
 /** Imposta una preferenza schermo (tema / testo facilitato / promemoria). */
 export function setUI(patch: Partial<State["ui"]>) {
   update((s) => { s.ui = { ...fresh().ui, ...s.ui, ...patch }; });
@@ -125,10 +158,8 @@ export const answeredToday = (s: State) => s.log.filter((x) => x.d === todayStr(
 
 /** Aggiunge una risposta al registro «domanda per domanda» (solo pratica). */
 export function logAnswer(id: string, ok: boolean) {
-  update((s) => {
-    s.log.push({ id, d: todayStr(), ok });
-    if (s.log.length > 4000) s.log = s.log.slice(-4000);
-  });
+  // XP e serie si muovono insieme al registro risposte
+  award(id, ok);
 }
 
 /** Registra una risposta del mini-check di una regola (r = id regola, ok = giusta). */

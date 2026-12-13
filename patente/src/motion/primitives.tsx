@@ -8,15 +8,15 @@ import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoCon
 export const C = {
   ink: "#08191a",
   cream: "#f6f1e4",
-  lime: "#FFD60A",
-  brand: "#0A84FF",
-  brand2: "#34C759",
-  coral: "#FF3B30",
+  lime: "#FFC800",
+  brand: "#58CC02",
+  brand2: "#58CC02",
+  coral: "#FF4B4B",
   gold: "#f4b942",
-  sky: "#0A84FF",
+  sky: "#58CC02",
   crust: "#c8791f",
   cheese: "#f6c65b",
-  sauce: "#FF3B30",
+  sauce: "#FF4B4B",
   pep: "#b8252f",
 };
 
@@ -161,7 +161,7 @@ export const Bubble: React.FC<{
                 fontWeight: 700,
                 letterSpacing: "-0.015em",
                 lineHeight: 1.28,
-                color: light ? "#1C1C1E" : "#f4fff9",
+                color: light ? "#3C3C3C" : "#f4fff9",
                 opacity: tr(f, delay + i * 2.4, delay + i * 2.4 + 8),
                 transform: `translateY(${(1 - tr(f, delay + i * 2.4, delay + i * 2.4 + 8)) * 8}px)`,
               }}
