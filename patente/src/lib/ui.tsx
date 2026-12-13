@@ -4,11 +4,11 @@ import { roleColor, T } from "./theme";
 
 /* ---------- token di stile condivisi (iOS) ---------- */
 const TONE = {
-  brand: { bg: T.accent, soft: "rgba(10,132,255,.10)", text: T.accent },
-  sky: { bg: T.accent, soft: "rgba(10,132,255,.10)", text: T.accent },
-  coral: { bg: T.red, soft: "rgba(255,59,48,.10)", text: "#EA2B2B" },
-  gold: { bg: T.orange, soft: "rgba(255,159,10,.12)", text: "#8a6a12" },
-  ink: { bg: T.ink, soft: "rgba(28,28,30,.06)", text: T.ink },
+  brand: { bg: T.accent, soft: "rgba(88,204,2,.12)", text: "#58A700" },
+  sky: { bg: T.blue, soft: "rgba(28,176,246,.12)", text: "#1899D6" },
+  coral: { bg: T.red, soft: "rgba(255,75,75,.12)", text: "#EA2B2B" },
+  gold: { bg: T.orange, soft: "rgba(255,150,0,.14)", text: "#8a6a12" },
+  ink: { bg: T.ink, soft: "rgba(60,60,60,.06)", text: T.ink },
 } as const;
 export type Tone = keyof typeof TONE;
 
@@ -29,7 +29,7 @@ export const Bi = ({ it, bn, big, center }: { it: ReactNode; bn?: ReactNode; big
 export const Label = ({ it, bn, right }: { it?: string; bn?: string; right?: ReactNode }) => (
   <div className="flex items-end justify-between gap-3 mb-2 px-1">
     <div className="min-w-0">
-      {it ? <h2 className={`${SANS} text-[12px] font-extrabold uppercase tracking-[0.1em] text-[#AFAFAF]`}>{it}</h2> : null}
+      {it ? <h2 className={`${SANS} text-[12px] font-extrabold uppercase tracking-[0.08em] text-[#AFAFAF]`}>{it}</h2> : null}
       {bn ? <div className={`text-[12.5px] text-[#AFAFAF] ${BN} leading-tight`}>{bn}</div> : null}
     </div>
     {right}
@@ -39,7 +39,7 @@ export const Label = ({ it, bn, right }: { it?: string; bn?: string; right?: Rea
 export const Card = ({ children, className = "", pad = true, hover }: { children: ReactNode; className?: string; pad?: boolean; hover?: boolean }) => (
   <div
     className={
-      "relative bg-white rounded-[18px] border border-[#E5E5E5] card-elev " +
+      "relative bg-white rounded-2xl border-2 border-[#E5E5E5] card-elev " +
       (pad ? "p-4 " : "") +
       (hover ? "card-hover " : "") +
       className
@@ -54,21 +54,22 @@ export const Btn = ({
   children, onClick, kind = "pri", className = "", disabled, title, full,
 }: { children: ReactNode; onClick?: () => void; kind?: BtnKind; className?: string; disabled?: boolean; title?: string; full?: boolean }) => {
   // pulsanti iOS: riempimento pieno per l'azione principale, grigio per la secondaria
+  // Duolingo: ogni bottone ha un bordo inferiore di 4px che si «schiaccia» al tocco
   const k: Record<BtnKind, string> = {
-    pri: "text-white bg-[#58CC02] active:bg-[#46A302]",
-    lime: "text-[#3C3C3C] bg-[#FFC800]",
-    sec: "bg-[#EAEAEA] text-[#58CC02]",
-    red: "text-white bg-[#FF4B4B]",
-    blue: "text-white bg-[#58CC02]",
-    dark: "text-white bg-[#3C3C3C]",
-    ghost: "bg-transparent text-[#58CC02]",
+    pri: "text-white bg-[#58CC02] border-[#46A302] active:bg-[#46A302]",
+    lime: "text-[#4B4B4B] bg-[#FFC800] border-[#E6A800] active:bg-[#E6A800]",
+    sec: "bg-white text-[#1CB0F6] border-[#E5E5E5] active:bg-[#F7F7F7]",
+    red: "text-white bg-[#FF4B4B] border-[#EA2B2B] active:bg-[#EA2B2B]",
+    blue: "text-white bg-[#1CB0F6] border-[#1899D6] active:bg-[#1899D6]",
+    dark: "text-white bg-[#3C3C3C] border-[#2B2B2B] active:bg-[#2B2B2B]",
+    ghost: "bg-transparent text-[#1CB0F6] border-transparent",
   };
   return (
     <button
       title={title}
       disabled={disabled}
       onClick={() => { sfx("sfx_tap"); onClick && onClick(); }}
-      className={`${SANS} min-h-[50px] px-4 rounded-2xl font-extrabold text-[15px] uppercase tracking-[0.04em] disabled:opacity-40 ${
+      className={`${SANS} min-h-[52px] px-4 rounded-2xl font-extrabold text-[15px] uppercase tracking-[0.05em] disabled:opacity-40 border-2 border-b-[4px] active:border-b-2 active:translate-y-[2px] transition-[background-color,border-width,transform] ${
         full ? "w-full " : ""
       }${k[kind]} ${className}`}
     >

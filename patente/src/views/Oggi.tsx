@@ -5,7 +5,7 @@ import { LESSONS } from "../data/lessons";
 import { OFFICIAL_META, official } from "../lib/official";
 import { dayNumber, lessonDone, useStore, xpToday } from "../lib/store";
 import { Btn, Card, Label, Note } from "../lib/ui";
-import PathCard, { PathLine, type NodeState } from "../components/PathCard";
+import PathCard, { PathLine, UnitBanner, type NodeState } from "../components/PathCard";
 
 import type { Go } from "../lib/nav";
 
@@ -95,10 +95,11 @@ export default function Oggi({ go, tour }: { go: Go; tour: () => void }) {
         </button>
       </Card>
 
-      {/* ---- percorso a nodi ---- */}
-      <Card className="!p-4">
-        <Label it="Il tuo percorso" bn="তোমার ১৬ দিনের পথ" right={<Btn kind="sec" className="!min-h-[32px] !text-[12px] !px-3" onClick={() => go("impara")}>সব পাঠ</Btn>} />
-        <div className="mt-1 flex flex-col items-center gap-0.5">
+      {/* ---- percorso a nodi, con la fascia di sezione di Duolingo ---- */}
+      <div>
+        <UnitBanner it={`Unità · percorso ${next.n}/16`} bn="তোমার ১৬ দিনের পথ" cta="সব পাঠ" onClick={() => go("impara")} />
+      </div>
+      <div className="flex flex-col items-center gap-0.5 -mt-1">
           {near.map((l, i) => (
             <div key={l.n} className="w-full flex flex-col items-center">
               {i > 0 && <PathLine />}
@@ -109,11 +110,10 @@ export default function Oggi({ go, tour }: { go: Go; tour: () => void }) {
             </div>
           ))}
         </div>
-        <div className="mt-2 grid grid-cols-2 gap-2">
-          <Btn onClick={() => go("lezione", { topics: next.topics, title: `Lezione ${next.n}` })}>Lezione · পাঠ</Btn>
+        <div className="mt-3 grid grid-cols-2 gap-2 w-full">
+          <Btn onClick={() => go("lezione", { topics: next.topics, title: `Lezione ${next.n}` })}>Lezione</Btn>
           <Btn kind="sec" onClick={() => go("impara", { n: next.n })}>পড়ে শেখো</Btn>
         </div>
-      </Card>
 
       {/* ---- a che punto sei ---- */}
       <div className="grid grid-cols-3 gap-2.5">

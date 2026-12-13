@@ -11,7 +11,7 @@ import { TOPICS, topicName } from "../data/core";
 import { nav } from "../lib/nav";
 import { sfx } from "../lib/sfx";
 import { Btn, Card, Label, Note } from "../lib/ui";
-import PathCard, { PathLine } from "../components/PathCard";
+import PathCard, { PathLine, UnitBanner } from "../components/PathCard";
 import type { Go } from "../lib/nav";
 
 /** Piccola verifica di comprensione: 3 affermazioni ufficiali del tema del giorno. */
@@ -74,7 +74,8 @@ export default function Impara({ go }: { go: Go }) {
           </div>
         </div>
         <div className="p-3">
-          <div className="flex flex-col items-center">
+          <UnitBanner it={`Unità · percorso ${done}/16`} bn="১৬ দিনের পাঠ" tone="purple" cta="আজ" onClick={() => go("oggi")} />
+          <div className="mt-3 flex flex-col items-center">
             {LESSONS.map((l, k) => (
               <div key={l.n} className="w-full flex flex-col items-center">
                 {k > 0 && <PathLine />}
@@ -87,7 +88,7 @@ export default function Impara({ go }: { go: Go }) {
           </div>
           <button onClick={() => go("lezione", { topics: L.topics, title: `Lezione ${L.n}` })}
             className="press mt-2 w-full min-h-[48px] rounded-2xl bg-[#58CC02] text-white text-[15px] font-extrabold uppercase tracking-[0.04em] border-b-[4px] border-[#46A302] active:border-b-0 active:mt-3">
-            Lezione · পাঠ দিয়ে শেখো
+            Lezione 
           </button>
         </div>
       </Card>

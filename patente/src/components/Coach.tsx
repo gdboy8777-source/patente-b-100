@@ -23,7 +23,7 @@ export default function Coach({ where, go, compact = false }: {
   // versione compatta: una pill richiudibile, non un altro blocco lungo
   if (compact && !open)
     return (
-      <button onClick={() => setOpen(true)} className="press w-full flex items-center gap-2.5 rounded-full bg-white border border-[#E5E5E5] card-elev px-2.5 py-1.5 text-left">
+      <button onClick={() => setOpen(true)} className="press w-full flex items-center gap-2.5 rounded-2xl bg-white border-2 border-[#E5E5E5] card-elev px-2.5 py-1.5 text-left">
         <Mascot mode={line.mood as any} size={30} />
         <span className="flex-1 min-w-0">
           <span className="block font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[11px] font-semibold uppercase tracking-[0.06em] text-[#AFAFAF]">Maestro Pizza</span>
@@ -34,7 +34,7 @@ export default function Coach({ where, go, compact = false }: {
     );
   return (
     <div className="pop">
-      <div className="rounded-[18px] border border-[#E5E5E5] bg-white card-elev p-3.5">
+      <div className="rounded-2xl border-2 border-[#E5E5E5] bg-white card-elev p-3.5">
         <div className="flex items-start gap-3">
           <div className="shrink-0"><Mascot mode={line.mood as any} size={44} /></div>
           <div className="flex-1 min-w-0">
@@ -50,12 +50,12 @@ export default function Coach({ where, go, compact = false }: {
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
               {line.actions.slice(0, 2).map((a) => (
                 <button key={a.it} onClick={() => go(a.go, a.params)}
-                  className="press inline-flex items-center rounded-full bg-[#58CC02] text-white px-3 min-h-[32px] text-[12.5px] font-semibold">
+                  className="press inline-flex items-center rounded-xl bg-[#58CC02] text-white px-3.5 min-h-[36px] text-[12.5px] font-extrabold uppercase tracking-[0.04em] border-2 border-[#58CC02] border-b-[4px] border-b-[#46A302] active:border-b-2 active:translate-y-[2px]">
                   {a.it}<span className="ml-1 text-white/70 font-[Hind_Siliguri,ui-sans-serif]">{a.bn}</span>
                 </button>
               ))}
               <button onClick={() => setN(n + 1)}
-                className="press inline-flex items-center rounded-full bg-[#F7F7F7] text-[#58CC02] px-3 min-h-[32px] text-[12.5px] font-semibold">Altro</button>
+                className="press inline-flex items-center rounded-xl bg-white text-[#1CB0F6] px-3 min-h-[36px] text-[12.5px] font-extrabold uppercase tracking-[0.04em] border-2 border-[#E5E5E5] border-b-[4px] active:border-b-2 active:translate-y-[2px]">Altro</button>
             </div>
           </div>
         </div>

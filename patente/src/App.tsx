@@ -126,7 +126,7 @@ export default function App() {
         <div className="glass border-b border-black/[.06]">
           <div className="max-w-2xl mx-auto px-4 h-[52px] flex items-center gap-2">
             <div className="flex-1 min-w-0">
-              <div className="font-[Hind_Siliguri,Noto_Sans_Bengali,ui-sans-serif] text-[15px] font-semibold text-[#3C3C3C] leading-[1.25]">
+              <div className="font-[Hind_Siliguri,Noto_Sans_Bengali,ui-sans-serif] text-[16px] font-extrabold text-[#3C3C3C] leading-[1.25]">
                 {TITLES[view][0]}
               </div>
             </div>
@@ -176,10 +176,13 @@ export default function App() {
               const on = primary === n.id;
               return (
                 <button key={n.id} onClick={() => go(n.id)} aria-current={on ? "page" : undefined}
-                  className="press relative min-h-[48px] flex flex-col items-center justify-center gap-[3px]">
+                  className="press relative min-h-[52px] flex flex-col items-center justify-center gap-[3px]">
+                  {/* linguetta colorata sopra l'icona attiva, come nella tab bar di Duolingo */}
+                  <span aria-hidden className="absolute top-0 h-[4px] rounded-b-md transition-all"
+                    style={{ width: on ? 34 : 0, background: "#58CC02", opacity: on ? 1 : 0 }} />
                   <Icon n={n.icon} on={on} />
-                  <span className="font-[Hind_Siliguri,Noto_Sans_Bengali,ui-sans-serif] text-[10.5px] font-medium leading-none"
-                    style={{ color: on ? "#58CC02" : "#AFAFAF" }}>{n.bn}</span>
+                  <span className="font-[Hind_Siliguri,Noto_Sans_Bengali,ui-sans-serif] text-[11px] leading-none"
+                    style={{ color: on ? "#58CC02" : "#AFAFAF", fontWeight: on ? 800 : 600 }}>{n.bn}</span>
                 </button>
               );
             })}

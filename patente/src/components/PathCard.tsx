@@ -13,7 +13,7 @@ export default function PathCard({
   return (
     <div className="relative flex flex-col items-center" style={{ transform: `translateX(${offset}px)` }}>
       {state === "current" && (
-        <div className="mb-1 rounded-xl bg-white border-2 border-[#E5E5E5] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.06em] text-[#58CC02] shadow-[0_2px_0_#E5E5E5]">
+        <div className="floaty mb-1 rounded-xl bg-white border-2 border-[#E5E5E5] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.06em] text-[#58CC02] shadow-[0_2px_0_#E5E5E5]">
           Inizia
         </div>
       )}
@@ -34,3 +34,23 @@ export default function PathCard({
 export const PathLine = () => (
   <div className="mx-auto w-[6px] h-4 rounded-full" style={{ background: "#E5E5E5" }} />
 );
+
+/** fascia di sezione: la banda colorata che apre ogni gruppo di lezioni */
+export const UnitBanner = ({ it, bn, tone = "green", onClick, cta }: {
+  it: string; bn: string; tone?: "green" | "purple" | "blue"; onClick?: () => void; cta?: string;
+}) => {
+  const c = tone === "purple" ? { bg: "#CE82FF", sh: "#A568CC", ink: "#fff" } : tone === "blue" ? { bg: "#1CB0F6", sh: "#1899D6", ink: "#fff" } : { bg: "#58CC02", sh: "#46A302", ink: "#fff" };
+  return (
+    <div className="w-full rounded-2xl px-4 py-3 flex items-center gap-3" style={{ background: c.bg, boxShadow: `0 4px 0 ${c.sh}`, color: c.ink }}>
+      <div className="flex-1 min-w-0">
+        <div className="text-[11px] font-extrabold uppercase tracking-[0.1em] opacity-80">{it}</div>
+        <div className="text-[15px] font-extrabold leading-tight font-[Hind_Siliguri,ui-sans-serif]">{bn}</div>
+      </div>
+      {cta && (
+        <button onClick={onClick} className="press shrink-0 rounded-xl bg-white/25 border-2 border-white/40 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.06em]">
+          {cta}
+        </button>
+      )}
+    </div>
+  );
+};
