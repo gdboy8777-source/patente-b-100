@@ -40,7 +40,7 @@ export default function Nuovo2024({ go }: { go: Go }) {
       <Card>
         <Label it="Filtri" bn="ফিল্টার" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca nel testo… / শব্দ খোঁজো"
-          className="w-full min-h-[42px] rounded-[12px] border border-[#E5E5E5] px-3 text-[13.5px] outline-none focus:border-[#58CC02]" />
+          className="w-full min-h-[42px] rounded-xl border-2 border-[#E5E5E5] px-3 text-[13.5px] outline-none focus:border-[#58CC02]" />
         <div className="mt-2 flex gap-1.5 overflow-x-auto pb-1">
           <button onClick={() => setT(0)} className={`press shrink-0 rounded-full px-3 min-h-[34px] text-[11.5px] font-bold border ${!t ? "bg-[#58CC02] text-white border-[#58CC02]" : "bg-white border-[#E5E5E5] text-[#4B4B4B]"}`}>Tutti · {all.length}</button>
           {TOPICS.map((x) => (
@@ -56,7 +56,7 @@ export default function Nuovo2024({ go }: { go: Go }) {
       </Note>
       <div className="space-y-1">
         {list.slice(0, 300).map((r, i) => (
-          <div key={r.g + i} className="rounded-[11px] border border-[#F7F7F7] bg-white px-2.5 py-1.5">
+          <div key={r.g + i} className="rounded-xl border-2 border-[#E5E5E5] bg-white px-2.5 py-1.5">
             <div className="flex items-center gap-1.5 text-[9.5px] text-[#B8B8B8] tnum">
               <span>quesito {r.g}</span><span>·</span><span>arg. {r.t}</span>
               <span className="ml-auto font-bold" style={{ color: r.a ? "#58CC02" : "#EA2B2B" }}>{r.a ? "VERO" : "FALSO"}</span>

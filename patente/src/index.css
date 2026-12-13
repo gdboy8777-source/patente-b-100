@@ -101,6 +101,7 @@ html[data-ui~="dark"] [class*="bg-[#d7ffb8]" i] { background-color: #26392A !imp
 html[data-ui~="dark"] [class*="bg-[#e5e5e5]" i],
 html[data-ui~="dark"] [class*="bg-[#eaeaea]" i],
 html[data-ui~="dark"] [class*="bg-[#f2f2f7]" i] { background-color: #37464F !important; }
+html[data-ui~="dark"] [class*="bg-[#fff1c2]" i] { background-color: #3A3020 !important; }
 html[data-ui~="dark"] [class*="bg-[#ddf4ff]" i] { background-color: #16394A !important; }
 html[data-ui~="dark"] [class*="bg-[#f7f7f7]" i] { background-color: #202F36 !important; }
 html[data-ui~="dark"] [class*="border-[#e5e5e5]" i],

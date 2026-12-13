@@ -29,7 +29,7 @@ export default function Car() {
     <div className="space-y-3">
       <Card className="!p-0 overflow-hidden">
         <div className="relative mesh grain p-3">
-          <div className="relative rounded-[18px] overflow-hidden bg-white/8 border border-white/15">
+          <div className="relative rounded-2xl overflow-hidden bg-white/8 border border-white/15">
             <div className="w-full h-[290px] sm:h-[360px]"><canvas ref={cv} className="w-full h-full block" /></div>
             <div className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/25 backdrop-blur px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white/90">
               <span className="w-1.5 h-1.5 rounded-full bg-[#FFC800]" /> veicolo 3D
@@ -41,7 +41,7 @@ export default function Car() {
                 { on: expl, set: () => { const v = !expl; setExpl(v); sc.current?.setExplode(v); }, i: "🧩", l: "Separa" },
               ].map((b) => (
                 <button key={b.l} onClick={b.set} aria-pressed={b.on} title={b.l}
-                  className={`press w-10 h-10 rounded-[12px] grid place-items-center text-[15px] border backdrop-blur ${b.on ? "bg-[#FFC800] border-[#FFC800] text-[#0b1220]" : "bg-black/30 border-white/25 text-white"}`}>{b.i}</button>
+                  className={`press w-10 h-10 rounded-xl grid place-items-center text-[15px] border backdrop-blur ${b.on ? "bg-[#FFC800] border-[#FFC800] text-[#0b1220]" : "bg-black/30 border-white/25 text-white"}`}>{b.i}</button>
               ))}
             </div>
           </div>
@@ -77,7 +77,7 @@ export default function Car() {
       <div className="space-y-1.5">
         {CAR.filter((p) => p.ch === ch).map((p) => (
           <button key={p.id} onClick={() => pick(p.id)}
-            className={`press w-full text-left flex items-center gap-2.5 rounded-[14px] border px-3 py-2.5 min-h-[52px] transition-colors ${sel === p.id ? "border-[#58CC02] bg-[#f2faf6] shadow-[0_0_0_3px_rgba(18,163,124,.12)]" : "border-[#E5E5E5] bg-white hover:border-[#CFEFB4]"}`}>
+            className={`press w-full text-left flex items-center gap-2.5 rounded-2xl border px-3 py-2.5 min-h-[52px] transition-colors ${sel === p.id ? "border-[#58CC02] bg-[#f2faf6] shadow-[0_0_0_3px_rgba(18,163,124,.12)]" : "border-[#E5E5E5] bg-white hover:border-[#CFEFB4]"}`}>
             <span className="flex-1 min-w-0">
               <span className="block font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13.5px] font-semibold text-[#3C3C3C] leading-tight">{p.it}</span>
               <span className="block text-[12px] text-[#AFAFAF] leading-tight font-[Hind_Siliguri,ui-sans-serif] truncate">{p.bn}</span>

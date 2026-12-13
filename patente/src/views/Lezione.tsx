@@ -3,7 +3,7 @@
 // con «Continua». Domande ufficiali MIT (nessun testo inventato).
 import { useMemo, useRef, useState } from "react";
 import { figSrc, official, type OffQ } from "../lib/official";
-import { logAnswer, useStore } from "../lib/store";
+import { heartsNow, logAnswer, loseHeart, useStore } from "../lib/store";
 import { sfx, speak } from "../lib/sfx";
 import { topicName } from "../data/core";
 import { TOPIC_BN } from "../data/words";
@@ -13,7 +13,6 @@ import { RULE_TOPICS } from "../data/ruleQuiz";
 import { nav, type Go } from "../lib/nav";
 import { T } from "../lib/theme";
 
-const HEARTS = 5;
 const LEN = 10;
 
 
@@ -30,7 +29,7 @@ export default function Lezione({ go, qs: seed, title }: { go: Go; qs?: OffQ[]; 
   }, [seed]);
   const [i, setI] = useState(0);
   const [ans, setAns] = useState<(boolean | null)[]>([]);
-  const [hearts, setHearts] = useState(HEARTS);
+  const [hearts, setHearts] = useState(() => heartsNow(s).n);
   const [phase, setPhase] = useState<"ask" | "correct" | "wrong" | "over" | "done">("ask");
   const [gloss, setGloss] = useState(false);
   const startedXp = useRef(s.xp);
@@ -45,7 +44,7 @@ export default function Lezione({ go, qs: seed, title }: { go: Go; qs?: OffQ[]; 
     const ok = v === q.a;
     setAns((a) => [...a, v]);
     logAnswer(q.id, ok);
-    if (ok) { sfx("sfx_ok"); setPhase("correct"); } else { sfx("sfx_wrong"); setPhase("wrong"); setHearts((h) => Math.max(0, h - 1)); }
+    if (ok) { sfx("sfx_ok"); setPhase("correct"); } else { sfx("sfx_wrong"); setPhase("wrong"); loseHeart(); setHearts((h) => Math.max(0, h - 1)); }
   };
 
   const next = () => {
@@ -69,7 +68,7 @@ export default function Lezione({ go, qs: seed, title }: { go: Go; qs?: OffQ[]; 
             {phase === "done" ? "Lezione completata!" : "Hai finito i cuori"}
           </h1>
           <p className="mt-1 text-[14px] font-bold text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">
-            {phase === "done" ? `সব ঠিক — ${wins}/${total} সঠিক` : "আরও ৫টা প্রশ্ন দিয়ে আবার চেষ্টা করো"}
+            {phase === "done" ? `সব ঠিক — ${wins}/${total} সঠিক` : "হার্ট শেষ — ৪ ঘণ্টায় একটা ফেরত আসে, বা আজকের লক্ষ্য পূরণ করো"}
           </p>
         </div>
         <div className="mt-5 grid grid-cols-3 gap-2.5">
@@ -86,7 +85,7 @@ export default function Lezione({ go, qs: seed, title }: { go: Go; qs?: OffQ[]; 
           ))}
         </div>
         <div className="mt-4 space-y-2">
-          <button onClick={() => { setI(0); setAns([]); setHearts(HEARTS); setPhase("ask"); }}
+          <button onClick={() => { setI(0); setAns([]); setHearts(heartsNow(s).n); setPhase("ask"); }}
             className="w-full min-h-[50px] rounded-2xl bg-[#58CC02] text-white font-extrabold uppercase text-[15px] tracking-[0.04em] border-b-[4px] border-[#46A302] active:border-b-0 active:mt-[4px]">
             Ripeti
           </button>

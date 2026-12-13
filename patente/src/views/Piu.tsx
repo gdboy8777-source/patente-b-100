@@ -29,8 +29,8 @@ export default function Piu({ go }: { go: Go }) {
       <div className="grid grid-cols-1 gap-2">
         {items.map((x) => (
           <button key={x.v} onClick={() => go(x.v)}
-            className="press flex items-center gap-3 text-left bg-white rounded-[14px] border border-[#E5E5E5] px-3 min-h-[58px] active:bg-[#F7F7F7]">
-            <span className="w-[30px] h-[30px] rounded-[8px] bg-[#F7F7F7] grid place-items-center shrink-0"><Glyph n={x.i} size={17} color="#58CC02" /></span>
+            className="press flex items-center gap-3 text-left bg-white rounded-2xl border-2 border-[#E5E5E5] px-3 min-h-[58px] active:bg-[#F7F7F7]">
+            <span className="w-[30px] h-[30px] rounded-lg bg-[#F7F7F7] grid place-items-center shrink-0"><Glyph n={x.i} size={17} color="#58CC02" /></span>
             <span className="flex-1 min-w-0">
               <span className="block font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[15px] font-medium text-[#3C3C3C] leading-tight truncate">{x.it}</span>
               <span className="block text-[12px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif] leading-tight truncate">{x.bn}</span>
@@ -61,7 +61,7 @@ export default function Piu({ go }: { go: Go }) {
             ["VERO", OFFICIAL_META.vero],
             ["FALSO", OFFICIAL_META.n - OFFICIAL_META.vero],
           ].map(([l, v]) => (
-            <div key={String(l)} className="flex items-baseline gap-1 rounded-[10px] bg-[#FAFAFA] px-2 py-1.5">
+            <div key={String(l)} className="flex items-baseline gap-1 rounded-xl bg-[#FAFAFA] px-2 py-1.5">
               <span className="text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">{l}</span>
               <span className="ml-auto font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] font-bold tnum text-[#58CC02]">{v}</span>
             </div>

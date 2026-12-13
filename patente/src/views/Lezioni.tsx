@@ -61,8 +61,8 @@ export default function Lezioni({ go }: { go: Go }) {
             const m = clipMeta(x);
             return (
               <button key={x} onClick={() => setId(x)}
-                className={`press w-full flex items-center gap-3 text-left rounded-[14px] border px-3 py-2.5 min-h-[54px] transition-colors ${id === x ? "border-[#58CC02] bg-[#f2faf6]" : "border-[#E5E5E5] bg-white hover:border-[#CFEFB4]"}`}>
-                <span className={`w-[30px] h-[30px] rounded-[10px] grid place-items-center font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[12px] font-bold shrink-0 ${s.done["clip:" + x] ? "bg-[#58CC02] text-white" : "bg-[#f2f8f5] text-[#58CC02]"}`}>
+                className={`press w-full flex items-center gap-3 text-left rounded-2xl border px-3 py-2.5 min-h-[54px] transition-colors ${id === x ? "border-[#58CC02] bg-[#f2faf6]" : "border-[#E5E5E5] bg-white hover:border-[#CFEFB4]"}`}>
+                <span className={`w-[30px] h-[30px] rounded-xl grid place-items-center font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[12px] font-bold shrink-0 ${s.done["clip:" + x] ? "bg-[#58CC02] text-white" : "bg-[#f2f8f5] text-[#58CC02]"}`}>
                   {s.done["clip:" + x] ? "✓" : i + 1}
                 </span>
                 <span className="flex-1 min-w-0">

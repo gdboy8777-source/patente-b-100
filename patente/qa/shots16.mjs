@@ -1,0 +1,23 @@
+import { chromium } from "playwright";
+import { pathToFileURL } from "node:url";
+const b = await chromium.launch({ args:["--no-sandbox"] });
+const pg = await b.newPage({ viewport:{width:390,height:844}, deviceScaleFactor:2 });
+const errs=[]; pg.on("pageerror",e=>errs.push(e.message.slice(0,120)));
+await pg.goto(pathToFileURL("/tmp/repo/patente/dist/index.html").href);
+await pg.waitForTimeout(900);
+await pg.evaluate(()=>{ document.querySelectorAll("button").forEach(x=>{ if(/বাদ দাও/.test(x.textContent||"")) x.click(); }); });
+// popolo un po' di dati: una decina di risposte e un paio di giorni passati
+await pg.evaluate(()=>window.goTo("gov",{mode:"never",n:10})); await pg.waitForTimeout(600);
+await pg.evaluate(async()=>{for(let i=0;i<10;i++){const x=[...document.querySelectorAll("#v-gov button")].filter(b=>/^(VERO|FALSO)/.test((b.textContent||"").trim())); const p=x[i%2]; if(!p) break; p.click(); await new Promise(r=>setTimeout(r,120));}});
+await pg.evaluate(()=>window.goTo("oggi")); await pg.waitForTimeout(800);
+await pg.screenshot({ path:"/home/user/qa-shots/81-up-oggi.png" });
+await pg.evaluate(()=>window.scrollTo(0,760)); await pg.waitForTimeout(300);
+await pg.screenshot({ path:"/home/user/qa-shots/82-up-oggi-path.png" });
+await pg.evaluate(()=>window.goTo("vocab")); await pg.waitForTimeout(600);
+await pg.screenshot({ path:"/home/user/qa-shots/83-up-vocab.png" });
+await pg.evaluate(()=>window.goTo("promemoria")); await pg.waitForTimeout(600);
+await pg.screenshot({ path:"/home/user/qa-shots/84-up-reminder.png" });
+await pg.evaluate(()=>window.goTo("incroci")); await pg.waitForTimeout(600);
+await pg.screenshot({ path:"/home/user/qa-shots/85-up-incroci.png" });
+console.log(errs.length?("ERR "+errs.join(" | ")):"ok");
+await b.close();

@@ -140,7 +140,7 @@ export default function Esame({ go }: { go: Go }) {
                 { v: fin.blank, l: "in bianco", b: "উত্তর নেই" },
                 { v: `${Math.floor(fin.secs / 60)}'${String(fin.secs % 60).padStart(2, "0")}"`, l: "tempo", b: "সময়" },
               ].map((x) => (
-                <div key={x.l} className="rounded-[12px] bg-white/12 border border-white/15 px-2 py-1.5">
+                <div key={x.l} className="rounded-xl bg-white/12 border border-white/15 px-2 py-1.5">
                   <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[15px] font-bold tnum">{x.v}</div>
                   <div className="text-[9.5px] uppercase tracking-[0.06em] opacity-80">{x.l}</div>
                   <div className="text-[10px] opacity-70 font-[Hind_Siliguri,ui-sans-serif]">{x.b}</div>
@@ -155,7 +155,7 @@ export default function Esame({ go }: { go: Go }) {
             {qs.map((q, k) => {
               const my = ans[k];
               const bg = my === null ? "#F7F7F7" : my === q.a ? "#cdefd9" : "#FFDFE0";
-              return <button key={q.id} onClick={() => setReview(true)} className="press min-h-[34px] rounded-[9px] text-[11.5px] font-bold tnum" style={{ background: bg }}>{k + 1}</button>;
+              return <button key={q.id} onClick={() => setReview(true)} className="press min-h-[34px] rounded-lg text-[11.5px] font-bold tnum" style={{ background: bg }}>{k + 1}</button>;
             })}
           </div>
           <div className="grid grid-cols-2 gap-2 mt-2">
@@ -167,7 +167,7 @@ export default function Esame({ go }: { go: Go }) {
           const my = ans[k];
           const ok = my === q.a;
           return (
-            <Card key={q.id} className={`!rounded-[18px] ${ok ? "!border-[#E3F6D2]" : "!border-[#FFDFE0]"}`}>
+            <Card key={q.id} className={`!rounded-2xl ${ok ? "!border-[#E3F6D2]" : "!border-[#FFDFE0]"}`}>
               <div className="flex items-center gap-2 text-[10.5px] text-[#B8B8B8] tnum">
                 <span>{k + 1} · #{q.id} · arg. {q.t}</span>
                 <span className={`ml-auto font-bold ${ok ? "text-[#58CC02]" : "text-[#EA2B2B]"}`}>{my === null ? "—" : my ? "VERO" : "FALSO"} / {q.a ? "VERO" : "FALSO"}</span>
@@ -187,11 +187,11 @@ export default function Esame({ go }: { go: Go }) {
   const mm = String(Math.floor(left / 60)).padStart(2, "0"), ss = String(left % 60).padStart(2, "0");
   return (
     <div className="space-y-2.5">
-      <div className="rounded-[16px] border border-[#E5E5E5] bg-white overflow-hidden card-elev">
+      <div className="rounded-2xl border-2 border-[#E5E5E5] bg-white overflow-hidden card-elev">
         <div className="flex items-center gap-2 bg-[#3C3C3C] px-3 py-2 text-white">
           <span className="w-2 h-2 rounded-full bg-[#FFC800]" />
           <span className="text-[11px] font-bold uppercase tracking-[0.12em]">Esame teorico B</span>
-          <span className="ml-auto font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] font-extrabold text-[16px] tnum px-2 py-0.5 rounded-[8px]" style={{ background: left < 120 ? "#D33131" : "rgba(255,255,255,.14)" }}>{mm}:{ss}</span>
+          <span className="ml-auto font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] font-extrabold text-[16px] tnum px-2 py-0.5 rounded-lg" style={{ background: left < 120 ? "#D33131" : "rgba(255,255,255,.14)" }}>{mm}:{ss}</span>
         </div>
         <div className="px-3 py-2 flex items-center gap-2 text-[10.5px] text-[#AFAFAF] tnum border-b border-[#F7F7F7]">
           <span>domanda <b className="text-[#3C3C3C]">{i + 1}</b> / 30</span>
@@ -199,7 +199,7 @@ export default function Esame({ go }: { go: Go }) {
         </div>
         <div className="p-3">
           {q.f >= 0 && (
-            <div className="mb-2 rounded-[12px] border border-[#F7F7F7] bg-[#FAFAFA] flex items-center justify-center" style={{ height: 168 }}>
+            <div className="mb-2 rounded-xl border-2 border-[#E5E5E5] bg-[#FAFAFA] flex items-center justify-center" style={{ height: 168 }}>
               <img src={figSrc(q.f)} alt="figura ufficiale" className="max-w-full max-h-full object-contain p-1" />
             </div>
           )}
@@ -213,7 +213,7 @@ export default function Esame({ go }: { go: Go }) {
               const sel = ans[i] === v;
               return (
                 <button key={String(v)} onClick={() => pick(v)} aria-pressed={sel}
-                  className={`press min-h-[64px] rounded-[14px] border-2 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[17px] font-extrabold flex flex-col items-center justify-center ${sel ? "bg-[#58CC02] text-white border-[#58CC02]" : v ? "bg-white text-[#58CC02] border-[#CFEFB4]" : "bg-white text-[#EA2B2B] border-[#FFDFE0]"}`}>
+                  className={`press min-h-[64px] rounded-2xl border-2 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[17px] font-extrabold flex flex-col items-center justify-center ${sel ? "bg-[#58CC02] text-white border-[#58CC02]" : v ? "bg-white text-[#58CC02] border-[#CFEFB4]" : "bg-white text-[#EA2B2B] border-[#FFDFE0]"}`}>
                   {v ? "VERO" : "FALSO"}
                   <span className="text-[10.5px] font-medium opacity-70 font-[Hind_Siliguri,ui-sans-serif]">{v ? "সত্য" : "মিথ্যা"}</span>
                 </button>
@@ -228,7 +228,7 @@ export default function Esame({ go }: { go: Go }) {
           const cur = k === i;
           const bg = a === null ? "#ffffff" : "#D7EFFF";
           return (
-            <button key={k} onClick={() => setI(k)} className={`press min-h-[34px] rounded-[9px] border text-[11.5px] font-bold tnum ${cur ? "border-[#58CC02] ring-2 ring-[#58CC02]/25" : "border-[#E5E5E5]"}`} style={{ background: bg }}>{k + 1}</button>
+            <button key={k} onClick={() => setI(k)} className={`press min-h-[34px] rounded-lg border text-[11.5px] font-bold tnum ${cur ? "border-[#58CC02] ring-2 ring-[#58CC02]/25" : "border-[#E5E5E5]"}`} style={{ background: bg }}>{k + 1}</button>
           );
         })}
       </div>

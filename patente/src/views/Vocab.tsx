@@ -42,7 +42,7 @@ export default function Vocab({ go }: { go: Go }) {
                 <circle cx="11" cy="11" r="7" stroke="#8fc4ad" strokeWidth="2.2" /><path d="M16.5 16.5L21 21" stroke="#8fc4ad" strokeWidth="2.2" strokeLinecap="round" />
               </svg>
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca · খোঁজো…"
-                className="w-full min-h-[44px] rounded-[13px] bg-white/95 pl-9 pr-3 text-[14px] text-[#3C3C3C] placeholder:text-[#B8B8B8] border border-white/40 outline-none focus:bg-white" />
+                className="w-full min-h-[44px] rounded-xl bg-white/95 pl-9 pr-3 text-[14px] text-[#3C3C3C] placeholder:text-[#B8B8B8] border border-white/40 outline-none focus:bg-white" />
             </div>
             <Btn kind="lime" className="shrink-0" disabled={!list.length} onClick={() => { setFc(0); setFlip(false); }}>Flashcard</Btn>
           </div>
@@ -52,8 +52,8 @@ export default function Vocab({ go }: { go: Go }) {
             { on: unk, set: () => setUnk(!unk), l: "Da imparare", b: "শিখিনি" },
             { on: due, set: () => setDue(!due), l: "Da ripassare", b: "আজকের" },
           ].map((x) => (
-            <button key={x.l} onClick={x.set} className={`press flex-1 flex items-center justify-center gap-1.5 px-2 min-h-[40px] rounded-[12px] border text-[11.5px] font-semibold min-w-0 truncate transition-colors ${x.on ? "bg-[#eef4ff] border-[#D7FFB8] text-[#58CC02]" : "bg-white border-[#E5E5E5] text-[#AFAFAF]"}`}>
-              <span className={`w-4 h-4 rounded-[5px] border-2 grid place-items-center shrink-0 ${x.on ? "bg-[#58CC02] border-[#58CC02]" : "border-[#c3d9d1]"}`}>
+            <button key={x.l} onClick={x.set} className={`press flex-1 flex items-center justify-center gap-1.5 px-2 min-h-[40px] rounded-xl border text-[11.5px] font-semibold min-w-0 truncate transition-colors ${x.on ? "bg-[#eef4ff] border-[#D7FFB8] text-[#58CC02]" : "bg-white border-[#E5E5E5] text-[#AFAFAF]"}`}>
+              <span className={`w-4 h-4 rounded-lg border-2 grid place-items-center shrink-0 ${x.on ? "bg-[#58CC02] border-[#58CC02]" : "border-[#c3d9d1]"}`}>
                 {x.on ? <svg width="9" height="9" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg> : null}
               </span>
               {x.l}
@@ -73,7 +73,7 @@ export default function Vocab({ go }: { go: Go }) {
         {list.map((w, i) => {
           const done = !!s.vocab[w.id];
           return (
-            <div key={w.id} className={`group bg-white rounded-[18px] border card-elev p-3 flex gap-2.5 items-start transition-colors ${done ? "border-[#D7EFFF] bg-[#fbfefc]" : "border-[#e4f0ea]"}`}>
+            <div key={w.id} className={`group bg-white rounded-2xl border card-elev p-3 flex gap-2.5 items-start transition-colors ${done ? "border-[#D7EFFF] bg-[#fbfefc]" : "border-[#e4f0ea]"}`}>
               <button className="flex-1 min-w-0 text-left min-h-[44px]" onClick={() => { setFc(i); setFlip(false); }}>
                 <div className="flex items-baseline gap-2">
                   <span className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[15px] font-semibold text-[#3C3C3C] leading-tight">{w.it}</span>
@@ -81,7 +81,7 @@ export default function Vocab({ go }: { go: Go }) {
                 </div>
                 <div className="mt-0.5 font-[Hind_Siliguri,ui-sans-serif] text-[13px] text-[#4B4B4B] leading-snug">{w.bn}</div>
                 {w.tip && (
-                  <div className="mt-1.5 flex gap-1.5 text-[11.5px] leading-snug text-[#8a6a12] bg-[#FFF8E1] border border-[#efe2c2] rounded-[10px] px-2 py-1.5">
+                  <div className="mt-1.5 flex gap-1.5 text-[11.5px] leading-snug text-[#8a6a12] bg-[#FFF8E1] border border-[#efe2c2] rounded-xl px-2 py-1.5">
                     <span className="shrink-0">💡</span><span className="font-[Hind_Siliguri,ui-sans-serif]">{w.tip}</span>
                   </div>
                 )}

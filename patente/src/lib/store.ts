@@ -38,6 +38,8 @@ export type State = {
   ui: { dark: boolean; easy: boolean; alert: string; fix: boolean }; // alert = "HH:MM", "" = spento; fix = «Correggi subito»
   // Gamification in stile Duolingo: serie di giorni, obiettivo giornaliero, XP.
   streak: { n: number; last: string; best: number };
+  hearts: { n: number; at: number }; // cuori disponibili + quando è iniziata la ricarica
+  quests: { d: string; done: string[] }; // missioni giornaliere già riscosse
   goal: number;         // XP al giorno (10 = 5 domande, 20 = 10, 30 = 15, 50 = 25)
   xp: number;           // XP totali
 };
@@ -55,6 +57,8 @@ const fresh = (): State => ({
   vocab: {}, simDone: {}, carDone: {}, sfx: true, sfxVol: 0.5, wrong: [], mistakes: {}, mock: [], verified: {}, checks: {}, log: [],
   ui: { dark: false, easy: false, alert: "", fix: true },
   streak: { n: 0, last: "", best: 0 }, goal: 20, xp: 0,
+  hearts: { n: 5, at: 0 },
+  quests: { d: "", done: [] },
 });
 
 /** Migra lo schema vecchio (patenteB_v1) senza perdere nulla. */
@@ -79,6 +83,8 @@ export function migrate(o: any): State {
     out.streak = { n: Math.max(0, Number(o.streak.n) || 0), last: typeof o.streak.last === "string" ? o.streak.last : "", best: Math.max(0, Number(o.streak.best) || 0) };
   }
   if (typeof o.goal === "number" && o.goal > 0) out.goal = o.goal;
+  if (o.quests && typeof o.quests.d === "string" && Array.isArray(o.quests.done)) out.quests = { d: o.quests.d, done: o.quests.done.filter((x: any) => typeof x === "string") };
+  if (o.hearts && typeof o.hearts.n === "number") out.hearts = { n: Math.max(0, Math.min(5, o.hearts.n)), at: Number(o.hearts.at) || 0 };
   if (typeof o.xp === "number" && o.xp >= 0) out.xp = o.xp;
   if (typeof o.sfx === "boolean") out.sfx = o.sfx;
   if (typeof o.sfxVol === "number") out.sfxVol = o.sfxVol;
@@ -125,8 +131,74 @@ export function importJson(txt: string) {
 }
 export function resetAll() { state = fresh(); persist(); subs.forEach((f) => f()); }
 
+/** Le tre missioni del giorno, calcolate dai dati veri (niente numeri inventati). */
+export function quests(s: State) {
+  const t = todayStr();
+  const xp = xpToday(s);
+  const claimed = s.quests.d === t ? s.quests.done : [];
+  return [
+    { id: "xp", it: "Guadagna 10 XP", bn: "১০ XP কামাও", v: Math.min(10, xp), goal: 10, xp: 5 },
+    { id: "mock", it: "Una simulazione d'esame", bn: "একটা মক দাও", v: Math.min(1, s.mock.filter((m) => m.date === t).length), goal: 1, xp: 10 },
+    { id: "zero", it: "Zero errori aperti", bn: "ভুলের খাতা খালি করো", v: s.wrong.length === 0 ? 1 : 0, goal: 1, xp: 15 },
+  ].map((q) => ({ ...q, claimed: claimed.includes(q.id), ok: q.v >= q.goal }));
+}
+
+/** Riscuote la ricompensa di una missione (una volta al giorno). */
+export function claimQuest(id: string, xp: number) {
+  update((st) => {
+    const t = todayStr();
+    if (st.quests.d !== t) st.quests = { d: t, done: [] };
+    if (st.quests.done.includes(id)) return;
+    st.quests.done.push(id);
+    st.xp += xp;
+  });
+}
+
+/** Cuori disponibili ora: se ne rigenera uno ogni 4 ore (max 5). */
+export const HEART_MS = 4 * 60 * 60 * 1000;
+export function heartsNow(s: State) {
+  const h = s.hearts || { n: 5, at: 0 };
+  if (h.n >= 5) return { n: 5, next: 0 };
+  const base = h.at || Date.now();
+  const gained = Math.floor((Date.now() - base) / HEART_MS);
+  const n = Math.min(5, h.n + Math.max(0, gained));
+  const next = n >= 5 ? 0 : HEART_MS - ((Date.now() - base) % HEART_MS);
+  return { n, next };
+}
+
+/** Perde un cuore (risposta sbagliata in lezione). */
+export function loseHeart() {
+  update((st) => {
+    const cur = heartsNow(st);
+    st.hearts = { n: Math.max(0, cur.n - 1), at: Date.now() };
+  });
+}
+
 /** XP guadagnati oggi (1 per risposta giusta). */
 export const xpToday = (s: State) => s.log.filter((x) => x.d === todayStr() && x.ok).length;
+
+/** Andamento degli ultimi n giorni: XP guadagnati, obiettivo raggiunto. */
+export const lastDays = (s: State, n = 7) =>
+  Array.from({ length: n }, (_, k) => {
+    const d = addDays(todayStr(), k - (n - 1));
+    const xp = s.log.filter((x) => x.d === d && x.ok).length;
+    return { d, xp, ok: xp >= (s.goal || 20) };
+  });
+
+/** Serie calcolata dai giorni con almeno una risposta (regge anche i dati vecchi). */
+export function streakFrom(s: State): { n: number; best: number; days: { d: string; xp: number; ok: boolean }[] } {
+  const win = lastDays(s, 30);
+  let n = 0;
+  const today = todayStr();
+  for (let k = win.length - 1; k >= 0; k--) {
+    const day = win[k];
+    // oggi senza attività non spezza la serie: si può ancora studiare stasera
+    if (day.d === today && day.xp === 0) continue;
+    if (day.xp > 0) n++;
+    else break;
+  }
+  return { n, best: Math.max(s.streak.best, n), days: win.slice(-7) };
+}
 
 /** Aggiorna la serie di giorni: chiamata a ogni risposta. */
 export function bumpStreak(s: State) {

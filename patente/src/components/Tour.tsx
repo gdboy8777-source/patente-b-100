@@ -15,7 +15,7 @@ export default function Tour({ onClose, figs }: { onClose: () => void; figs: num
   const last = i === STEPS.length - 1;
   return (
     <div className="fixed inset-0 z-[60] bg-[#3C3C3C]/55 backdrop-blur-sm grid place-items-end sm:place-items-center p-3">
-      <div className="w-full max-w-md bg-white rounded-[24px] p-5 shadow-2xl">
+      <div className="w-full max-w-md bg-white rounded-[25px] p-5 shadow-2xl">
         <div className="flex items-center gap-2">
           <div className="flex gap-1">
             {STEPS.map((_, k) => (

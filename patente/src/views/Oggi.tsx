@@ -3,7 +3,7 @@
 // accessi a segnali / pratica / esame.
 import { LESSONS } from "../data/lessons";
 import { OFFICIAL_META, official } from "../lib/official";
-import { dayNumber, lessonDone, useStore, xpToday } from "../lib/store";
+import { claimQuest, dayNumber, heartsNow, lessonDone, quests, streakFrom, useStore, xpToday } from "../lib/store";
 import { Btn, Card, Label, Note } from "../lib/ui";
 import PathCard, { PathLine, UnitBanner, type NodeState } from "../components/PathCard";
 
@@ -23,6 +23,13 @@ export default function Oggi({ go, tour }: { go: Go; tour: () => void }) {
 
   const xp = xpToday(s);
   const goal = s.goal || 20;
+  const wk = streakFrom(s);
+  const hp = heartsNow(s);
+  const qs = quests(s);
+  const WD = ["D", "L", "M", "M", "G", "V", "S"];
+  const goalReached = xp >= goal;
+  const milestones = [7, 14, 30, 50, 100];
+  const nextMile = milestones.find((m) => m > wk.n) ?? 365;
   const pct = Math.min(100, Math.round((xp / goal) * 100));
 
   // ---- UNA sola azione consigliata ----
@@ -51,9 +58,85 @@ export default function Oggi({ go, tour }: { go: Go; tour: () => void }) {
         </div>
         <div className="ml-auto flex items-center gap-1.5">
           <span className="text-[22px] leading-none">❤️</span>
-          <span className="text-[20px] font-extrabold tnum" style={{ color: "#FF4B4B" }}>5</span>
+          <span className="text-[20px] font-extrabold tnum" style={{ color: "#FF4B4B" }}>{hp.n}</span>
+          {hp.n < 5 && hp.next > 0 && (
+            <span className="text-[10.5px] font-extrabold text-[#AFAFAF] tnum">
+              {Math.floor(hp.next / 3600000)}h{String(Math.floor((hp.next % 3600000) / 60000)).padStart(2, "0")}
+            </span>
+          )}
         </div>
       </div>
+
+      {/* ---- calendario della serie: ৭ দিন, আজকের ঘরটা বড় ---- */}
+      <Card className="!p-4">
+        <div className="flex items-center gap-2">
+          <span className="text-[18px] leading-none">📅</span>
+          <div className="text-[12px] font-extrabold uppercase tracking-[0.06em] text-[#AFAFAF]">La mia serie · <span className="font-[Hind_Siliguri,ui-sans-serif] normal-case">আমার স্ট্রিক</span></div>
+          <span className="ml-auto text-[11px] font-extrabold text-[#AFAFAF] tnum">{wk.n} 🔥 · best {wk.best}</span>
+        </div>
+        <div className="mt-2.5 flex items-end justify-between gap-1">
+          {wk.days.map((d) => {
+            const isToday = d.d === new Date().toISOString().slice(0, 10);
+            const dow = new Date(d.d + "T12:00:00").getDay();
+            return (
+              <div key={d.d} className="flex flex-col items-center gap-1">
+                <div className={`grid place-items-center rounded-2xl border-2 ${
+                  d.ok ? "bg-[#FFC800] border-[#E6A800]" : d.xp > 0 ? "bg-[#FFF1C2] border-[#E6A800]" : "bg-[#F7F7F7] border-[#E5E5E5]"
+                } ${isToday ? "!border-[#FF9600] shadow-[0_3px_0_#E6A800]" : "shadow-[0_2px_0_#E5E5E5]"}`}
+                  style={{ width: isToday ? 38 : 30, height: isToday ? 38 : 30 }}>
+                  <span className="text-[14px] leading-none" style={{ opacity: d.xp > 0 ? 1 : 0.35 }}>{d.ok ? "🔥" : d.xp > 0 ? "✦" : "·"}</span>
+                </div>
+                <span className="text-[9.5px] font-extrabold text-[#AFAFAF]">{WD[dow]}</span>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-2 flex items-center gap-2">
+          <div className="flex-1 h-[10px] rounded-full bg-[#E5E5E5] overflow-hidden">
+            <div className="h-full rounded-full" style={{ width: Math.min(100, (wk.n / nextMile) * 100) + "%", background: "#FF9600" }} />
+          </div>
+          <span className="text-[10.5px] font-extrabold text-[#AFAFAF] tnum">{wk.n}/{nextMile}</span>
+        </div>
+        <div className="mt-1 text-[11px] font-bold text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">
+          {goalReached ? "আজকের লক্ষ্য শেষ — স্ট্রিক ধরে রাখা হয়েছে 🔥" : `আর ${Math.max(0, goal - xp)} XP — স্ট্রিক বাঁচাতে আজ খেলো`} · মাইলস্টোন {nextMile} দিন
+        </div>
+      </Card>
+
+      {/* ---- tre missioni del giorno, con ricompensa da riscuotere ---- */}
+      <Card className="!p-4">
+        <div className="flex items-center gap-2">
+          <span className="text-[18px] leading-none">🎯</span>
+          <div className="text-[12px] font-extrabold uppercase tracking-[0.06em] text-[#AFAFAF]">Missioni di oggi</div>
+          <span className="ml-auto text-[11px] font-extrabold text-[#AFAFAF] tnum">{qs.filter((q) => q.claimed).length}/3</span>
+        </div>
+        <div className="mt-2 space-y-1.5">
+          {qs.map((q) => (
+            <div key={q.id} className="flex items-center gap-2.5 rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-2.5 py-2">
+              <span className={`w-[26px] h-[26px] rounded-lg grid place-items-center text-[13px] shrink-0 border-2 ${
+                q.claimed ? "bg-[#D7FFB8] border-[#A5ED6E]" : q.ok ? "bg-[#FFF1C2] border-[#E6A800]" : "bg-white border-[#E5E5E5]"
+              }`}>
+                {q.claimed ? "✓" : q.ok ? "🎁" : "·"}
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="text-[11.5px] font-extrabold text-[#3C3C3C] leading-tight font-[Hind_Siliguri,ui-sans-serif]">{q.bn}</div>
+                <div className="mt-1 h-[8px] rounded-full bg-[#E5E5E5] overflow-hidden">
+                  <div className="h-full rounded-full" style={{ width: Math.min(100, (q.v / q.goal) * 100) + "%", background: q.claimed ? "#58CC02" : "#FFC800" }} />
+                </div>
+              </div>
+              {q.claimed ? (
+                <span className="text-[10.5px] font-extrabold text-[#58A700] shrink-0">+{q.xp} XP</span>
+              ) : q.ok ? (
+                <button onClick={() => claimQuest(q.id, q.xp)}
+                  className="press shrink-0 rounded-xl bg-[#FFC800] text-[#4B4B4B] px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.04em] border-2 border-[#E6A800] border-b-[4px] active:border-b-2 active:translate-y-[2px]">
+                  নাও
+                </button>
+              ) : (
+                <span className="text-[10.5px] font-extrabold text-[#AFAFAF] shrink-0 tnum">{q.v}/{q.goal}</span>
+              )}
+            </div>
+          ))}
+        </div>
+      </Card>
 
       <Card className="!p-4">
         <div className="flex items-center gap-4">

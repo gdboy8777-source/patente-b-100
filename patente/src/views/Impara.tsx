@@ -23,7 +23,7 @@ function Check({ topic, onDone }: { topic: number[]; onDone: (ok: number, n: num
   return (
     <div className="space-y-2">
       {qs.map((q, k) => (
-        <div key={q.id} className="rounded-[14px] border border-[#E5E5E5] p-2.5">
+        <div key={q.id} className="rounded-2xl border-2 border-[#E5E5E5] p-2.5">
           {q.f >= 0 && <img src={figSrc(q.f)} alt="figura ufficiale" className="h-16 mx-auto object-contain mb-1.5" />}
           <div className="text-[13px] leading-[1.4] text-[#3C3C3C]">{q.q}</div>
           <div className="mt-2 grid grid-cols-2 gap-2">
@@ -33,7 +33,7 @@ function Check({ topic, onDone }: { topic: number[]; onDone: (ok: number, n: num
               const good = q.a === v;
               return (
                 <button key={String(v)} onClick={() => { if (sub) return; const a = ans.slice(); a[k] = v; setAns(a); }}
-                  className={`press min-h-[40px] rounded-[11px] border text-[12.5px] font-bold ${show ? (good ? "bg-[#58CC02] text-white border-[#58CC02]" : sel ? "bg-[#FF4B4B] text-white border-[#FF4B4B]" : "bg-white text-[#D4D4D4] border-[#E5E5E5]") : sel ? "bg-[#58CC02] text-white border-[#58CC02]" : "bg-white border-[#E5E5E5] text-[#4B4B4B]"}`}>
+                  className={`press min-h-[40px] rounded-xl border text-[12.5px] font-bold ${show ? (good ? "bg-[#58CC02] text-white border-[#58CC02]" : sel ? "bg-[#FF4B4B] text-white border-[#FF4B4B]" : "bg-white text-[#D4D4D4] border-[#E5E5E5]") : sel ? "bg-[#58CC02] text-white border-[#58CC02]" : "bg-white border-[#E5E5E5] text-[#4B4B4B]"}`}>
                   {v ? "VERO" : "FALSO"}
                 </button>
               );
@@ -43,7 +43,7 @@ function Check({ topic, onDone }: { topic: number[]; onDone: (ok: number, n: num
       ))}
       {!sub
         ? <Btn full disabled={ans.some((a) => a === null)} onClick={() => { setSub(true); onDone(ok, qs.length); sfx(ok === qs.length ? "sfx_correct" : "sfx_notify"); }}>Controlla · চেক করো</Btn>
-        : <div className="rounded-[12px] bg-[#f2f7ff] border border-[#EEF9E4] p-2.5 text-[13px] font-[Hind_Siliguri,ui-sans-serif] text-[#4B4B4B]">
+        : <div className="rounded-xl bg-[#f2f7ff] border-2 border-[#D7FFB8] p-2.5 text-[13px] font-[Hind_Siliguri,ui-sans-serif] text-[#4B4B4B]">
             {ok === qs.length ? "সব ঠিক! পাঠটা বুঝেছ।" : `${qs.length}টির মধ্যে ${ok}টি ঠিক। ভুলগুলো আবার পড়ো, তারপর পরের ধাপে যাও।`}
           </div>}
     </div>
@@ -102,7 +102,7 @@ export default function Impara({ go }: { go: Go }) {
         </div>
         <div className="mt-2 flex flex-wrap gap-1">
           {L.topics.slice(0, 8).map((t) => (
-            <button key={t} onClick={() => go("gov", { topic: t, n: 15 })} className="press text-[11px] font-semibold text-[#58CC02] bg-[#eef4ff] border border-[#E5E5E5] rounded-full px-2 py-1">
+            <button key={t} onClick={() => go("gov", { topic: t, n: 15 })} className="press text-[11px] font-semibold text-[#58CC02] bg-[#eef4ff] border-2 border-[#E5E5E5] rounded-full px-2 py-1">
               {t}. {TOPIC_BN[t]?.title ?? topicName(t).bn}
             </button>
           ))}
@@ -129,7 +129,7 @@ export default function Impara({ go }: { go: Go }) {
                 <div className="text-[11px] text-[#AFAFAF] leading-snug">{cap.it}</div>
                 <div className="mt-1 flex flex-wrap gap-1">
                   {cap.words.slice(0, 4).map((w) => (
-                    <button key={w} onClick={() => speak(w, "it-IT")} className="press text-[10.5px] rounded-full bg-white border border-[#dcece6] text-[#58CC02] px-1.5 py-[1px]">🔊 {w}</button>
+                    <button key={w} onClick={() => speak(w, "it-IT")} className="press text-[10.5px] rounded-full bg-white border-2 border-[#D7FFB8] text-[#58CC02] px-1.5 py-[1px]">🔊 {w}</button>
                   ))}
                   <button onClick={() => go("maestro")} className="press ml-auto text-[10.5px] font-bold text-[#58CC02] underline underline-offset-2">সব অধ্যায়</button>
                 </div>
@@ -143,7 +143,7 @@ export default function Impara({ go }: { go: Go }) {
         <Label it="1 · Parole nuove" bn="১ · নতুন ইতালিয়ান শব্দ" />
         <div className="space-y-1">
           {L.words.map((w) => (
-            <div key={w} className="flex items-baseline gap-2 rounded-[10px] bg-[#FAFAFA] px-2.5 py-1.5">
+            <div key={w} className="flex items-baseline gap-2 rounded-xl bg-[#FAFAFA] px-2.5 py-1.5">
               <span className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13.5px] font-bold text-[#3C3C3C]">{w}</span>
               <span className="text-[12.5px] text-[#4B4B4B] font-[Hind_Siliguri,ui-sans-serif] ml-auto text-right">{WORDS[w] ?? "—"}</span>
             </div>
@@ -167,7 +167,7 @@ export default function Impara({ go }: { go: Go }) {
         <Label it="Esempio visivo · figure ufficiali" bn="সরকারি ছবি দিয়ে উদাহরণ" />
         <div className="grid grid-cols-3 gap-2">
           {official().filter((q) => L.topics.includes(q.t) && q.f >= 0).slice(0, 3).map((q) => (
-            <div key={q.id} className="rounded-[12px] bg-[#FAFAFA] border border-[#F7F7F7] p-1.5">
+            <div key={q.id} className="rounded-xl bg-[#FAFAFA] border-2 border-[#E5E5E5] p-1.5">
               <div className="h-[74px] grid place-items-center"><img src={figSrc(q.f)} alt="figura ufficiale" className="max-h-full object-contain" /></div>
               <div className="mt-1 text-[10.5px] leading-[1.3] text-[#AFAFAF] line-clamp-3">{q.q}</div>
             </div>

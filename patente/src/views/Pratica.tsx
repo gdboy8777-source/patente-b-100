@@ -38,7 +38,7 @@ export default function Pratica({ go }: { go: Go }) {
             <Label it="Giro di controllo prima di partire" bn="রওনার আগে ধাপে ধাপে চেক" />
             <ol className="space-y-2">
               {PREDRIVE.map((x, i) => (
-                <li key={x.it} className="flex gap-2.5 rounded-[12px] bg-[#FAFAFA] px-2.5 py-2">
+                <li key={x.it} className="flex gap-2.5 rounded-xl bg-[#FAFAFA] px-2.5 py-2">
                   <span className="w-[22px] h-[22px] rounded-full bg-[#58CC02] text-white grid place-items-center text-[11px] font-bold shrink-0 tnum">{i + 1}</span>
                   <span className="min-w-0">
                     <span className="block font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13px] font-semibold text-[#3C3C3C] leading-tight">{x.it}</span>
@@ -58,7 +58,7 @@ export default function Pratica({ go }: { go: Go }) {
           <Label it="Comandi principali" bn="মূল কন্ট্রোল — ম্যানুয়াল ও অটোমেটিক" right={<Btn kind="sec" className="!min-h-[34px] !text-[12px]" onClick={() => go("car")}>গাড়ি 3D</Btn>} />
           <div className="space-y-1 mb-3">
             {CAR.slice(0, 26).map((c: any) => (
-              <div key={c.id} className="flex items-baseline gap-2 rounded-[10px] border border-[#F7F7F7] px-2.5 py-1.5">
+              <div key={c.id} className="flex items-baseline gap-2 rounded-xl border-2 border-[#E5E5E5] px-2.5 py-1.5">
                 <span className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13px] font-semibold text-[#3C3C3C]">{c.it}</span>
                 <span className="ml-auto text-right text-[12px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">{c.bn}</span>
               </div>
@@ -109,7 +109,7 @@ export default function Pratica({ go }: { go: Go }) {
             <Label it="Regole e date (dati versionati)" bn="নিয়ম ও তারিখ — কোনটা এখন চালু" />
             <div className="space-y-2">
               {LEGAL.map((l) => (
-                <div key={l.id} className={`rounded-[13px] border p-2.5 ${l.status === "in-vigore" ? "border-[#E3F6D2] bg-[#f2f7ff]" : "border-[#FFE9A8] bg-[#FFF8E1]"}`}>
+                <div key={l.id} className={`rounded-xl border p-2.5 ${l.status === "in-vigore" ? "border-[#E3F6D2] bg-[#f2f7ff]" : "border-[#FFE9A8] bg-[#FFF8E1]"}`}>
                   <div className="flex items-center gap-1.5 mb-1">
                     <span className={`text-[9.5px] font-bold uppercase tracking-[0.08em] rounded-full px-1.5 py-[1px] ${l.status === "in-vigore" ? "bg-[#58CC02] text-white" : "bg-[#c98a12] text-white"}`}>
                       {l.status === "in-vigore" ? "in vigore" : "non in vigore"}

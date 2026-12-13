@@ -43,7 +43,7 @@ export default function Mind({ go }: { go: Go }) {
           return (
             <Card key={g.id} className="!p-0 overflow-hidden">
               <div className="flex items-center gap-3 px-3.5 py-3 border-b border-[#F7F7F7]">
-                <span className="w-8 h-8 rounded-[11px] grid place-items-center shrink-0" style={{ background: (r === null ? "#F7F7F7" : rateColor(r)) + "22" }}>
+                <span className="w-8 h-8 rounded-xl grid place-items-center shrink-0" style={{ background: (r === null ? "#F7F7F7" : rateColor(r)) + "22" }}>
                   <span className="w-2.5 h-2.5 rounded-full" style={{ background: g.topics.length ? rateColor(r) : "#58CC02" }} />
                 </span>
                 <div className="flex-1 min-w-0">
@@ -75,8 +75,8 @@ export default function Mind({ go }: { go: Go }) {
                     const tr = topicRate(s, t); const tn = topicName(t); const cnt2 = s.topic[t]?.n ?? 0;
                     return (
                       <button key={t} onClick={() => go("quiz", { topic: t, n: 15 })}
-                        className="press w-full flex items-center gap-2.5 text-left rounded-[12px] px-2 py-2 min-h-[46px] hover:bg-[#FAFAFA] transition-colors">
-                        <span className="w-[26px] h-[26px] rounded-[9px] grid place-items-center font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[11.5px] font-bold tnum shrink-0" style={{ background: tr === null ? "#f1f6f4" : "#eef4ff", color: tr === null ? "#B8B8B8" : rateColor(tr) }}>{t}</span>
+                        className="press w-full flex items-center gap-2.5 text-left rounded-xl px-2 py-2 min-h-[46px] hover:bg-[#FAFAFA] transition-colors">
+                        <span className="w-[26px] h-[26px] rounded-lg grid place-items-center font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[11.5px] font-bold tnum shrink-0" style={{ background: tr === null ? "#f1f6f4" : "#eef4ff", color: tr === null ? "#B8B8B8" : rateColor(tr) }}>{t}</span>
                         <span className="flex-1 min-w-0">
                           <span className="block font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13px] font-semibold text-[#3C3C3C] leading-tight">{tn.it}</span>
                           <span className="block text-[11.5px] text-[#AFAFAF] leading-tight font-[Hind_Siliguri,ui-sans-serif] truncate">{tn.bn} · {cnt2} প্রশ্ন</span>

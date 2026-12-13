@@ -24,18 +24,18 @@ export default function SimView() {
     <div className="space-y-3">
       <Card className="!p-0 overflow-hidden">
         <div className="relative mesh grain p-3">
-          <div className="relative rounded-[18px] overflow-hidden bg-[#dff0e2] border border-white/15">
+          <div className="relative rounded-2xl overflow-hidden bg-[#dff0e2] border border-white/15">
             <div className="h-[250px] sm:h-[330px]"><canvas ref={cv} className="w-full h-full block" /></div>
             <div className="absolute top-2.5 left-2.5 rounded-full bg-black/30 backdrop-blur px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white/90">
               {cur.id} · 3D
             </div>
             <div className="absolute bottom-2.5 right-2.5 flex gap-1.5">
               <button onClick={() => { sc.current?.restart(); sfx(cur.sfx); }} aria-label="Riavvia" title="Riavvia"
-                className="press w-10 h-10 rounded-[12px] grid place-items-center bg-black/30 border border-white/25 text-white backdrop-blur">
+                className="press w-10 h-10 rounded-xl grid place-items-center bg-black/30 border border-white/25 text-white backdrop-blur">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 10a8 8 0 1114 5" stroke="#fff" strokeWidth="2.1" strokeLinecap="round" /><path d="M4 4v6h6" stroke="#fff" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </button>
               <button onClick={() => sc.current?.resetCam()} aria-label="Camera" title="Camera"
-                className="press w-10 h-10 rounded-[12px] grid place-items-center bg-black/30 border border-white/25 text-white backdrop-blur">
+                className="press w-10 h-10 rounded-xl grid place-items-center bg-black/30 border border-white/25 text-white backdrop-blur">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M3 8.5A2.5 2.5 0 015.5 6h1.7l1.2-2h6.2l1.2 2h1.7A2.5 2.5 0 0121 8.5v8A2.5 2.5 0 0118.5 19h-13A2.5 2.5 0 013 16.5z" stroke="#fff" strokeWidth="1.9" /><circle cx="12" cy="12.5" r="3.2" stroke="#fff" strokeWidth="1.9" /></svg>
               </button>
             </div>
@@ -53,7 +53,7 @@ export default function SimView() {
         </div>
         <div className="mt-2 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[17px] font-bold leading-tight tracking-[-0.015em] text-[#3C3C3C]">{cur.it}</div>
         <div className="text-[13px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif] leading-snug">{cur.bn}</div>
-        <div className="mt-3 rounded-[16px] bg-[#f4faf7] border border-[#e2f0e9] p-3">
+        <div className="mt-3 rounded-2xl bg-[#f4faf7] border border-[#e2f0e9] p-3">
           <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[14px] font-semibold leading-snug text-[#3C3C3C]">{cur.qi}</div>
           <div className="mt-1 text-[13px] text-[#4B4B4B] leading-snug font-[Hind_Siliguri,ui-sans-serif]">{cur.qb}</div>
         </div>
@@ -65,7 +65,7 @@ export default function SimView() {
               : "border-[#e4f0ea] bg-white hover:border-[#CFEFB4]";
             return (
               <button key={i} onClick={() => { if (pickd !== null) return; setPickd(i); sfx(ok ? "sfx_correct" : "sfx_wrong"); if (ok) update((x) => { x.simDone[cur.id] = true; }); }}
-                className={`press w-full text-left rounded-[16px] border-2 p-3 min-h-[52px] transition-colors ${cls}`}>
+                className={`press w-full text-left rounded-2xl border-2 p-3 min-h-[52px] transition-colors ${cls}`}>
                 <div className="flex items-start gap-2.5">
                   <span className={`mt-[2px] w-[22px] h-[22px] rounded-full grid place-items-center shrink-0 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[11.5px] font-bold border ${shown && ok ? "bg-[#58CC02] border-[#58CC02] text-white" : shown && mine ? "bg-[#FF4B4B] border-[#FF4B4B] text-white" : "border-[#E5E5E5] text-[#B8B8B8]"}`}>
                     {shown && ok ? "✓" : shown && mine ? "✗" : String.fromCharCode(65 + i)}
@@ -91,7 +91,7 @@ export default function SimView() {
                 </li>
               ))}
             </ol>
-            <div className="rounded-[14px] bg-[#eef4fc] border border-[#dbe7f8] px-3 py-2 text-[12.5px] leading-snug text-[#46A302]"><b>Norma · ধারা:</b> {cur.rule}</div>
+            <div className="rounded-2xl bg-[#eef4fc] border border-[#dbe7f8] px-3 py-2 text-[12.5px] leading-snug text-[#46A302]"><b>Norma · ধারা:</b> {cur.rule}</div>
             <div className="flex flex-wrap gap-1.5">{cur.words.map((w) => <span key={w} className="inline-flex items-center gap-1 bg-[#f4faf7] border border-[#e2f0e9] rounded-full pl-3 text-[12.5px]">{w}<Speak text={w} /></span>)}</div>
           </div>
         )}
@@ -104,8 +104,8 @@ export default function SimView() {
       <div className="grid grid-cols-1 gap-2 stagger">
         {list.map((x) => (
           <button key={x.id} onClick={() => show(x)}
-            className={`press w-full text-left bg-white rounded-[16px] border p-3 flex items-center gap-3 transition-colors ${cur.id === x.id ? "border-[#58CC02] shadow-[0_0_0_3px_rgba(18,163,124,.12)]" : "border-[#e4f0ea] hover:border-[#CFEFB4]"}`}>
-            <span className="w-[38px] h-[38px] rounded-[12px] grid place-items-center shrink-0 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[12px] font-bold bg-[#f2f8f5] text-[#58CC02] tnum">{x.id.replace("s", "")}</span>
+            className={`press w-full text-left bg-white rounded-2xl border p-3 flex items-center gap-3 transition-colors ${cur.id === x.id ? "border-[#58CC02] shadow-[0_0_0_3px_rgba(18,163,124,.12)]" : "border-[#e4f0ea] hover:border-[#CFEFB4]"}`}>
+            <span className="w-[38px] h-[38px] rounded-xl grid place-items-center shrink-0 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[12px] font-bold bg-[#f2f8f5] text-[#58CC02] tnum">{x.id.replace("s", "")}</span>
             <span className="flex-1 min-w-0">
               <span className="block font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13.5px] font-semibold leading-tight text-[#3C3C3C] truncate">{x.it}</span>
               <span className="block text-[11.5px] text-[#AFAFAF] leading-tight font-[Hind_Siliguri,ui-sans-serif] truncate">{x.bn}</span>

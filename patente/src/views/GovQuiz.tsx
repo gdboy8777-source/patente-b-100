@@ -54,8 +54,8 @@ export default function GovQuiz({ go }: { go: Go }) {
             const r = done && done.n ? done.c / done.n : null;
             return (
               <button key={t.id} onClick={() => start(practice(t.id, n), false, `${t.id}. ${t.it}`)}
-                className="press flex items-center gap-3 text-left rounded-[14px] border border-[#E5E5E5] px-3 min-h-[56px] bg-white hover:border-[#CFEFB4]">
-                <span className="w-[27px] h-[27px] rounded-[9px] grid place-items-center font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[11.5px] font-bold tnum shrink-0" style={{ background: "#eef4ff", color: rateColor(r) }}>{t.id}</span>
+                className="press flex items-center gap-3 text-left rounded-2xl border-2 border-[#E5E5E5] px-3 min-h-[56px] bg-white hover:border-[#CFEFB4]">
+                <span className="w-[27px] h-[27px] rounded-lg grid place-items-center font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[11.5px] font-bold tnum shrink-0" style={{ background: "#eef4ff", color: rateColor(r) }}>{t.id}</span>
                 <span className="flex-1 min-w-0">
                   <span className="block font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13.5px] font-semibold text-[#3C3C3C] leading-tight">{t.it}</span>
                   <span className="block text-[12px] text-[#AFAFAF] leading-tight font-[Hind_Siliguri,ui-sans-serif] truncate">{TOPIC_BN[t.id]?.title ?? t.bn}</span>
@@ -72,7 +72,7 @@ export default function GovQuiz({ go }: { go: Go }) {
           <span className="text-[12px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">প্রতি বার</span>
           <div className="flex gap-1.5 ml-auto">
             {[10, 15, 20, 30].map((x) => (
-              <button key={x} onClick={() => setN(x)} className={`press w-10 h-9 rounded-[11px] font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13px] font-bold tnum border ${n === x ? "bg-[#58CC02] text-white border-[#58CC02]" : "bg-white text-[#4B4B4B] border-[#E5E5E5]"}`}>{x}</button>
+              <button key={x} onClick={() => setN(x)} className={`press w-10 h-9 rounded-xl font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13px] font-bold tnum border ${n === x ? "bg-[#58CC02] text-white border-[#58CC02]" : "bg-white text-[#4B4B4B] border-[#E5E5E5]"}`}>{x}</button>
             ))}
           </div>
         </div>
@@ -98,7 +98,7 @@ export default function GovQuiz({ go }: { go: Go }) {
               {all.filter((q) => s.mistakes[q.id]).slice(0, 80).map((q) => {
                 const m = s.mistakes[q.id];
                 return (
-                  <div key={q.id} className="rounded-[12px] border border-[#F7F7F7] px-2.5 py-2">
+                  <div key={q.id} className="rounded-xl border-2 border-[#E5E5E5] px-2.5 py-2">
                     <div className="flex items-center gap-2 text-[10.5px] text-[#B8B8B8]">
                       <span className="tnum">#{q.id}</span><span>· {topicName(q.t).it}</span>
                       <span className="ml-auto tnum">×{m.n}</span>
@@ -140,7 +140,7 @@ export default function GovQuiz({ go }: { go: Go }) {
             { v: OFFICIAL_META.withFig, l: "con figura", b: "ছবিসহ" },
             { v: OFFICIAL_META.figs, l: "figure", b: "ছবি" },
           ].map((x) => (
-            <div key={x.l} className="rounded-[12px] bg-[#F7F7F7] px-2 py-2 text-center">
+            <div key={x.l} className="rounded-xl bg-[#F7F7F7] px-2 py-2 text-center">
               <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[17px] font-semibold leading-none tnum text-[#3C3C3C]">{x.v}</div>
               <div className="mt-1 text-[10px] font-medium uppercase tracking-[0.03em] text-[#AFAFAF]">{x.l}</div>
               <div className="text-[10.5px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">{x.b}</div>
@@ -177,7 +177,7 @@ export default function GovQuiz({ go }: { go: Go }) {
           { t: "Parole trappola", b: "sempre / mai / solo", i: "hook", f: () => start(traps(20), false, "Parole trappola") },
           { t: "Domande mai viste", b: `যেগুলো এখনো আসেনি · ${neverSeenCount()}`, i: "sprout", f: () => start(neverSeen(20), false, "Domande mai viste · নতুন প্রশ্ন") },
         ].map((x) => (
-          <button key={x.t} onClick={x.f} className="press text-left bg-white rounded-[18px] border border-[#E5E5E5] card-elev p-3 min-h-[92px]">
+          <button key={x.t} onClick={x.f} className="press text-left bg-white rounded-2xl border-2 border-[#E5E5E5] card-elev p-3 min-h-[92px]">
             <Glyph n={x.i as GlyphName} size={22} color="#58CC02" />
             <div className="mt-1.5 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13px] font-bold text-[#3C3C3C] leading-tight">{x.t}</div>
             <div className="text-[11.5px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif] leading-tight">{x.b}</div>
@@ -192,7 +192,7 @@ export default function GovQuiz({ go }: { go: Go }) {
             const c = all.filter((q) => q.t === t.id).length;
             const fig = all.filter((q) => q.t === t.id && q.f >= 0).length;
             return (
-              <button key={t.id} onClick={() => start(practice(t.id, n), false, `${t.id}. ${t.it}`)} className="press w-full flex items-center gap-2 min-h-[34px] rounded-[9px] px-1 hover:bg-[#FAFAFA] text-left">
+              <button key={t.id} onClick={() => start(practice(t.id, n), false, `${t.id}. ${t.it}`)} className="press w-full flex items-center gap-2 min-h-[34px] rounded-lg px-1 hover:bg-[#FAFAFA] text-left">
                 <span className="w-[19px] shrink-0 text-[10.5px] font-extrabold tnum text-[#AFAFAF]">{t.id}</span>
                 <span className="flex-1 min-w-0 truncate text-[12px] text-[#4B4B4B]">{t.it}</span>
                 {fig > 0 && <span className="text-[10px] text-[#1CB0F6] tnum shrink-0">{fig} img</span>}
@@ -210,7 +210,7 @@ export default function GovQuiz({ go }: { go: Go }) {
         Fonte: MIT, «210926_Conseguimento A-B italiano» — il listato in esercizio (7.020 affermazioni, 715 quesiti, 320 figure).
         Testi e risposte non sono modificati. · সূত্র: ইতালিয়ান পরিবহন মন্ত্রণালয়ের (MIT) সরকারি listato; প্রশ্ন ও উত্তর অপরিবর্তিত।
       </Note>
-      <button onClick={() => go("nuovo")} className="press w-full text-left rounded-[14px] border border-[#FFE9A8] bg-[#FFF8E1] px-3 py-2.5">
+      <button onClick={() => go("nuovo")} className="press w-full text-left rounded-2xl border-2 border-[#FFE9A8] bg-[#FFF8E1] px-3 py-2.5">
         <span className="block font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[12.5px] font-bold text-[#8a6a12]">Nuovo listato 2024 · 7.185 affermazioni — pubblicato, non ancora in esercizio</span>
         <span className="block text-[11.5px] text-[#7e6a2c] font-[Hind_Siliguri,ui-sans-serif]">২০২৪-এর নতুন তালিকা দেখো (এখনো পরীক্ষায় আসে না) →</span>
       </button>
@@ -310,7 +310,7 @@ function QuizRun({ run, onExit, onRedo, go, onStart }: { run: Run; onExit: () =>
           </div>
           <div className="mt-3 grid grid-cols-3 gap-2">
             {[{ v: res.errors, l: "errori", b: "ভুল" }, { v: res.blank, l: "vuote", b: "উত্তর নেই" }, { v: `${Math.floor(spent / 60)}′${String(spent % 60).padStart(2, "0")}″`, l: "tempo", b: "সময়" }].map((x) => (
-              <div key={x.l} className="rounded-[12px] bg-[#F7F7F7] py-1.5 text-center">
+              <div key={x.l} className="rounded-xl bg-[#F7F7F7] py-1.5 text-center">
                 <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[16px] font-semibold tnum text-[#3C3C3C]">{x.v}</div>
                 <div className="text-[10px] font-medium uppercase tracking-[0.03em] text-[#AFAFAF]">{x.l}</div>
                 <div className="text-[10.5px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">{x.b}</div>
@@ -346,7 +346,7 @@ function QuizRun({ run, onExit, onRedo, go, onStart }: { run: Run; onExit: () =>
               const ok = ans[k] === qq.a;
               return (
                 <button key={qq.id} onClick={() => setFocus(k)}
-                  className={`press min-h-[34px] rounded-[9px] text-[11.5px] font-bold tnum ${focus === k ? "ring-2 ring-[#58CC02] ring-offset-1" : ""}`}
+                  className={`press min-h-[34px] rounded-lg text-[11.5px] font-bold tnum ${focus === k ? "ring-2 ring-[#58CC02] ring-offset-1" : ""}`}
                   style={{ background: ans[k] === null ? "#F7F7F7" : ok ? "#cdefd9" : "#FFDFE0" }}>{k + 1}</button>
               );
             })}
@@ -354,7 +354,7 @@ function QuizRun({ run, onExit, onRedo, go, onStart }: { run: Run; onExit: () =>
           {focus !== null && (() => {
             const qq = qs[focus];
             return (
-              <div className="mt-2 rounded-[12px] border border-[#F7F7F7] p-2">
+              <div className="mt-2 rounded-xl border-2 border-[#E5E5E5] p-2">
                 <div className="flex items-center gap-2 text-[10px] text-[#B8B8B8] tnum">
                   <span>#{qq.id} · {qq.t}. {topicName(qq.t).it}</span>
                   <span className={`ml-auto font-bold ${ans[focus] === qq.a ? "text-[#58CC02]" : "text-[#EA2B2B]"}`}>
@@ -380,14 +380,14 @@ function QuizRun({ run, onExit, onRedo, go, onStart }: { run: Run; onExit: () =>
         {wrong.map(({ q, k }) => (
           <Card key={q.id}>
             <div className="text-[10.5px] text-[#B8B8B8] tnum">#{q.id} · {q.t}. {topicName(q.t).it}</div>
-            {q.f >= 0 && <div className="my-2 rounded-[14px] bg-[#FAFAFA] border border-[#F7F7F7] flex items-center justify-center" style={{ height: 116 }}>
+            {q.f >= 0 && <div className="my-2 rounded-2xl bg-[#FAFAFA] border-2 border-[#E5E5E5] flex items-center justify-center" style={{ height: 116 }}>
               <img src={figSrc(q.f)} alt="figura ufficiale" className="max-w-full max-h-full object-contain" />
             </div>}
             <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[15px] font-semibold leading-[1.4] text-[#3C3C3C]">{q.q}</div>
             <div className="mt-2 text-[12.5px]">
               <b>Tua risposta:</b> {ans[k] === null ? "—" : ans[k] ? "VERO" : "FALSO"} · <b className="text-[#58CC02]">Corretta: {q.a ? "VERO" : "FALSO"}</b>
             </div>
-            <div className="mt-1.5 rounded-[10px] bg-[#f2f7ff] border border-[#EEF9E4] p-2 text-[12.5px] leading-[1.55] text-[#4B4B4B]">
+            <div className="mt-1.5 rounded-xl bg-[#f2f7ff] border-2 border-[#D7FFB8] p-2 text-[12.5px] leading-[1.55] text-[#4B4B4B]">
               <div className="font-bold text-[#58CC02] mb-1">Parole chiave · শব্দগুলো</div>
               <Gloss q={q.q} />
             </div>
@@ -407,22 +407,22 @@ function QuizRun({ run, onExit, onRedo, go, onStart }: { run: Run; onExit: () =>
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2.5">
-        <button onClick={() => setAsk("exit")} aria-label="Esci" className="press w-10 h-10 rounded-[13px] bg-white border border-[#E5E5E5] grid place-items-center shrink-0">
+        <button onClick={() => setAsk("exit")} aria-label="Esci" className="press w-10 h-10 rounded-xl bg-white border-2 border-[#E5E5E5] grid place-items-center shrink-0">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#4B4B4B" strokeWidth="2.2" strokeLinecap="round" /></svg>
         </button>
         <div className="flex-1 min-w-0">
           <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13.5px] font-bold text-[#3C3C3C] leading-tight truncate">{run.title}</div>
           <div className="text-[11.5px] text-[#AFAFAF] leading-tight">Domanda <b className="text-[#58CC02] tnum">{i + 1}</b>/{N} · risposte <b className="tnum">{done}</b></div>
         </div>
-        {mock && <div className={`px-3 py-2 rounded-[13px] font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] font-extrabold text-[17px] tnum shrink-0 border ${left < 120 ? "bg-[#FFF0F0] text-[#EA2B2B] border-[#FFDFE0]" : "bg-[#eef4ff] text-[#58CC02] border-[#D7EFFF]"}`}>{mm}:{ss}</div>}
+        {mock && <div className={`px-3 py-2 rounded-xl font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] font-extrabold text-[17px] tnum shrink-0 border ${left < 120 ? "bg-[#FFF0F0] text-[#EA2B2B] border-[#FFDFE0]" : "bg-[#eef4ff] text-[#58CC02] border-[#D7EFFF]"}`}>{mm}:{ss}</div>}
       </div>
       <div className="h-1 rounded-full bg-[#E5E5E5] overflow-hidden">
         <div className="h-full rounded-full bg-gradient-to-r from-[#58CC02] to-[#58CC02] transition-[width] duration-500" style={{ width: `${(done / N) * 100}%` }} />
       </div>
 
-      <Card className="!rounded-[24px] !p-5 min-h-[190px] flex flex-col justify-center">
+      <Card className="!rounded-[25px] !p-5 min-h-[190px] flex flex-col justify-center">
         {q.f >= 0 && (
-          <div className="mb-3 rounded-[16px] bg-[#FAFAFA] border border-[#F7F7F7] flex items-center justify-center" style={{ height: 150 }}>
+          <div className="mb-3 rounded-2xl bg-[#FAFAFA] border-2 border-[#E5E5E5] flex items-center justify-center" style={{ height: 150 }}>
             <img src={figSrc(q.f)} alt="figura ufficiale del listato" className="max-w-full max-h-full object-contain p-1" />
           </div>
         )}
@@ -446,7 +446,7 @@ function QuizRun({ run, onExit, onRedo, go, onStart }: { run: Run; onExit: () =>
             : sel ? "bg-[#58CC02] text-white border-[#58CC02]" : v ? "bg-white text-[#58CC02] border-[#CFEFB4]" : "bg-white text-[#EA2B2B] border-[#FFDFE0]";
           return (
             <button key={String(v)} onClick={() => pick(v)} aria-pressed={sel}
-              className={`press min-h-[86px] rounded-[20px] flex flex-col items-center justify-center gap-0.5 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] font-extrabold text-[19px] border-2 transition-colors ${cls}`}>
+              className={`press min-h-[86px] rounded-2xl flex flex-col items-center justify-center gap-0.5 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] font-extrabold text-[19px] border-2 transition-colors ${cls}`}>
               {v ? "VERO" : "FALSO"}
               <span className="text-[11.5px] font-medium opacity-70 font-[Hind_Siliguri,ui-sans-serif]">{v ? "সত্য" : "মিথ্যা"}</span>
             </button>
@@ -455,7 +455,7 @@ function QuizRun({ run, onExit, onRedo, go, onStart }: { run: Run; onExit: () =>
       </div>
 
       {!mock && answered && (
-        <Card className={`pop !rounded-[20px] ${right ? "!bg-[#eaf7ee] !border-[#D7FFB8]" : "!bg-[#FFF0F0] !border-[#FFDFE0]"}`}>
+        <Card className={`pop !rounded-2xl ${right ? "!bg-[#eaf7ee] !border-[#D7FFB8]" : "!bg-[#FFF0F0] !border-[#FFDFE0]"}`}>
           <div className="flex items-center gap-2">
             <span className={`w-7 h-7 rounded-full grid place-items-center shrink-0 ${right ? "bg-[#58CC02]" : "bg-[#FF4B4B]"}`}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
@@ -471,14 +471,14 @@ function QuizRun({ run, onExit, onRedo, go, onStart }: { run: Run; onExit: () =>
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             <button onClick={() => speak(q.a ? "La risposta corretta è vero." : "La risposta corretta è falso.", "it-IT")}
-              className="press min-h-[32px] rounded-full bg-white border border-[#E5E5E5] px-2.5 text-[11px] font-semibold text-[#58CC02]">🔊 Perché</button>
+              className="press min-h-[32px] rounded-full bg-white border-2 border-[#E5E5E5] px-2.5 text-[11px] font-semibold text-[#58CC02]">🔊 Perché</button>
             <button onClick={() => go("maestro", { rule: ruleForTopic(q.t) })}
-              className="press min-h-[32px] rounded-full bg-white border border-[#E5E5E5] px-2.5 text-[11px] font-semibold text-[#58CC02]">🎧 নিয়ম শোনো</button>
+              className="press min-h-[32px] rounded-full bg-white border-2 border-[#E5E5E5] px-2.5 text-[11px] font-semibold text-[#58CC02]">🎧 নিয়ম শোনো</button>
             <button onClick={() => onStart(qs.filter((x) => x.t === q.t && x.id !== q.id).slice(0, 5), `Ripasso: ${topicName(q.t).it}`)}
               disabled={!qs.some((x) => x.t === q.t && x.id !== q.id)}
-              className="press min-h-[32px] rounded-full bg-white border border-[#E5E5E5] px-2.5 text-[11px] font-semibold text-[#58CC02] disabled:opacity-40">↻ একই টপিক</button>
+              className="press min-h-[32px] rounded-full bg-white border-2 border-[#E5E5E5] px-2.5 text-[11px] font-semibold text-[#58CC02] disabled:opacity-40">↻ একই টপিক</button>
             <button onClick={async () => { const r = await shareQuestion(q, topicName(q.t).it); setShared(r); setTimeout(() => setShared(null), 2200); }}
-              className="press min-h-[32px] rounded-full bg-white border border-[#E5E5E5] px-2.5 text-[11px] font-semibold text-[#58CC02]">📤 শেয়ার</button>
+              className="press min-h-[32px] rounded-full bg-white border-2 border-[#E5E5E5] px-2.5 text-[11px] font-semibold text-[#58CC02]">📤 শেয়ার</button>
             {!mock && i < N - 1 && (
               <button onClick={() => setI(i + 1)} className="press ml-auto min-h-[32px] rounded-full bg-[#58CC02] px-3 text-[11.5px] font-bold text-white">পরের ›</button>
             )}
@@ -487,7 +487,7 @@ function QuizRun({ run, onExit, onRedo, go, onStart }: { run: Run; onExit: () =>
       )}
 
       {shared && (
-        <div className="pop rounded-[12px] bg-[#eaf7ee] border border-[#D7FFB8] px-2.5 py-1.5 text-[11.5px] font-semibold text-[#58CC02]">
+        <div className="pop rounded-xl bg-[#eaf7ee] border border-[#D7FFB8] px-2.5 py-1.5 text-[11.5px] font-semibold text-[#58CC02]">
           {shared === "share" ? "শেয়ার শিট খোলা হয়েছে" : shared === "copy" ? "কপি হয়েছে — paste করে পাঠাও" : "লিংক ও লেখা তৈরি হয়েছে (clipboard ব্লকড)"}
         </div>
       )}
@@ -498,7 +498,7 @@ function QuizRun({ run, onExit, onRedo, go, onStart }: { run: Run; onExit: () =>
           const bg = a === null ? "#F7F7F7" : mock ? "#D7EFFF" : a === qs[k].a ? "#cdefd9" : "#FFDFE0";
           return (
             <button key={k} onClick={() => setI(k)} title={`Domanda ${k + 1}`}
-              className={`press min-h-[30px] rounded-[8px] font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[11.5px] font-bold tnum ${cur ? "ring-2 ring-[#58CC02] ring-offset-1" : ""}`}
+              className={`press min-h-[30px] rounded-lg font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[11.5px] font-bold tnum ${cur ? "ring-2 ring-[#58CC02] ring-offset-1" : ""}`}
               style={{ background: bg }}>{k + 1}</button>
           );
         })}

@@ -61,14 +61,14 @@ export default function Reminder({ go }: { go: Go }) {
         <div className="grid grid-cols-2 gap-2 mt-2">
           {presets.map((p) => (
             <button key={p} onClick={() => setUI({ alert: on && s.ui.alert === p ? "" : p })}
-              className={`press min-h-[48px] rounded-[13px] border text-[15px] font-bold tnum ${s.ui.alert === p ? "bg-[#58CC02] border-[#58CC02] text-white" : "bg-white border-[#E5E5E5] text-[#3C3C3C]"}`}>
+              className={`press min-h-[48px] rounded-xl border text-[15px] font-bold tnum ${s.ui.alert === p ? "bg-[#58CC02] border-[#58CC02] text-white" : "bg-white border-[#E5E5E5] text-[#3C3C3C]"}`}>
               {p}
             </button>
           ))}
         </div>
         <label className="block text-[12px] font-semibold text-[#AFAFAF] mt-2">Altro orario · অন্য সময়
           <input type="time" value={s.ui.alert} onChange={(e) => setUI({ alert: e.target.value })}
-            className="mt-1 w-full min-h-[46px] rounded-[12px] border border-[#E5E5E5] px-3 text-[15px] tnum" />
+            className="mt-1 w-full min-h-[46px] rounded-xl border-2 border-[#E5E5E5] px-3 text-[15px] tnum" />
         </label>
         <div className="flex gap-2 mt-2">
           <Btn className="flex-1" onClick={() => setUI({ alert: "" })}>Spegni · বন্ধ</Btn>

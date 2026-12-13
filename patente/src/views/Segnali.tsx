@@ -22,7 +22,7 @@ export default function Segnali({ go }: { go: Go }) {
         <div className="grid grid-cols-3 gap-1 p-2">
           {([["figure", "সরকারি ছবি", "Figure"], ["segnali", "সাইন-টপিক", "Segnali"], ["parole", "শব্দ", "Parole"]] as [Tab, string, string][]).map(([k, bn, it]) => (
             <button key={k} onClick={() => setTab(k)}
-              className={`press min-h-[46px] rounded-[12px] border text-[12px] font-bold ${tab === k ? "bg-[#58CC02] text-white border-[#58CC02]" : "bg-white text-[#4B4B4B] border-[#E5E5E5]"}`}>
+              className={`press min-h-[46px] rounded-xl border text-[12px] font-bold ${tab === k ? "bg-[#58CC02] text-white border-[#58CC02]" : "bg-white text-[#4B4B4B] border-[#E5E5E5]"}`}>
               <span className="font-[Hind_Siliguri,ui-sans-serif]">{bn}</span>
               <span className="block text-[9.5px] uppercase tracking-[0.08em] opacity-60">{it}</span>
             </button>
@@ -88,8 +88,8 @@ export function FigureGallery() {
       </div>
       <div className="grid grid-cols-3 gap-2 stagger">
         {list.map((x, i) => (
-          <button key={x.f} onClick={() => setOpen(i)} className="press bg-white rounded-[14px] border border-[#e4f0ea] card-elev p-1.5 relative">
-            <div className="rounded-[10px] bg-[#FAFAFA] flex items-center justify-center overflow-hidden" style={{ height: 78 }}>
+          <button key={x.f} onClick={() => setOpen(i)} className="press bg-white rounded-2xl border border-[#e4f0ea] card-elev p-1.5 relative">
+            <div className="rounded-xl bg-[#FAFAFA] flex items-center justify-center overflow-hidden" style={{ height: 78 }}>
               <img src={figSrc(x.f)} alt="figura del listato ministeriale" className="max-w-full max-h-full object-contain" />
             </div>
             <div className="mt-1 text-[9.5px] text-[#B8B8B8] tnum text-center">{x.qs.length} dom.</div>
@@ -107,14 +107,14 @@ export function FigureGallery() {
             <div className="text-[12px] text-[#B8B8B8] tnum">{open! + 1} / {list.length}</div>
             <Btn kind="sec" className="!min-h-[34px] !px-2.5 !text-[12px]" onClick={() => setOpen(null)}>✕</Btn>
           </div>
-          <div className="rounded-[16px] bg-[#FAFAFA] border border-[#F7F7F7] grid place-items-center" style={{ height: 190 }}>
+          <div className="rounded-2xl bg-[#FAFAFA] border-2 border-[#E5E5E5] grid place-items-center" style={{ height: 190 }}>
             <img src={figSrc(item.f)} alt="figura del listato ministeriale" className="max-w-full max-h-full object-contain p-2" />
           </div>
           <div className="mt-2 text-[10.5px] text-[#B8B8B8]">Figura ufficiale del listato · সরকারি ছবি</div>
           <div className="mt-2 text-[12px] font-bold text-[#58CC02]">Affermazioni collegate · এই ছবির প্রশ্নগুলো</div>
           <div className="mt-1 space-y-1.5 max-h-[38vh] overflow-y-auto pr-1">
             {item.qs.map((q) => (
-              <div key={q.id} className="rounded-[10px] border border-[#F7F7F7] px-2 py-1.5">
+              <div key={q.id} className="rounded-xl border-2 border-[#E5E5E5] px-2 py-1.5">
                 <div className="text-[12px] leading-[1.4] text-[#3C3C3C]">{q.q}</div>
                 <div className="mt-0.5 text-[10px] text-[#B8B8B8] tnum">#{q.id} · {q.a ? "VERO" : "FALSO"} · {topicName(q.t).it}</div>
               </div>
@@ -139,7 +139,7 @@ function TopicSigns({ go }: { go: Go }) {
       {TOPICS.map((t) => (
         <Card key={t.id} className="!p-3">
           <div className="flex items-start gap-2">
-            <span className="w-[26px] h-[26px] rounded-[8px] bg-[#eef4ff] text-[#58CC02] grid place-items-center text-[11.5px] font-bold tnum shrink-0">{t.id}</span>
+            <span className="w-[26px] h-[26px] rounded-lg bg-[#eef4ff] text-[#58CC02] grid place-items-center text-[11.5px] font-bold tnum shrink-0">{t.id}</span>
             <div className="flex-1 min-w-0">
               <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13.5px] font-bold text-[#3C3C3C] leading-tight">{t.it}</div>
               <div className="text-[12px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif] leading-snug">{TOPIC_BN[t.id]?.line}</div>
@@ -162,11 +162,11 @@ function Parole() {
   return (
     <div className="space-y-2.5">
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="শব্দ খোঁজো… es. precedenza"
-        className="w-full min-h-[44px] rounded-[13px] bg-white border border-[#E5E5E5] px-3 text-[14px] text-[#3C3C3C] outline-none focus:border-[#58CC02]" />
+        className="w-full min-h-[44px] rounded-xl bg-white border-2 border-[#E5E5E5] px-3 text-[14px] text-[#3C3C3C] outline-none focus:border-[#58CC02]" />
       <div className="text-[12px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">{list.length} শব্দ · চেনা <b className="text-[#58CC02] tnum">{words.filter(([it]) => s.vocab["w:" + it]).length}</b></div>
       <div className="space-y-1">
         {list.map(([it, bn]) => (
-          <div key={it} className="flex items-center gap-2 rounded-[12px] border border-[#F7F7F7] bg-white px-2.5 py-2">
+          <div key={it} className="flex items-center gap-2 rounded-xl border-2 border-[#E5E5E5] bg-white px-2.5 py-2">
             <div className="min-w-0 flex-1">
               <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[13.5px] font-semibold text-[#3C3C3C] leading-tight">{it}</div>
               <div className="text-[12px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif] leading-snug">{bn}</div>

@@ -84,7 +84,7 @@ export default function Stat({ go }: { go: Go }) {
             return (
               <div key={x.d} className="flex-1 flex flex-col items-center gap-1">
                 <div className="text-[9px] text-[#B8B8B8] tnum">{x.n ? x.n : ""}</div>
-                <div className="w-full rounded-[5px]" style={{ height: h, background: x.pct === null ? "#F7F7F7" : rateColor(x.pct) }} title={`${x.ok}/${x.n}`} />
+                <div className="w-full rounded-lg" style={{ height: h, background: x.pct === null ? "#F7F7F7" : rateColor(x.pct) }} title={`${x.ok}/${x.n}`} />
                 <div className="text-[9.5px] text-[#B8B8B8]">{wd[d.getDay()]}{i === 6 ? "*" : ""}</div>
               </div>
             );
@@ -101,7 +101,7 @@ export default function Stat({ go }: { go: Go }) {
               const r = x.c / x.n;
               return (
                 <button key={x.t} onClick={() => go("gov", { topic: x.t, n: 10 })}
-                  className="press w-full text-left rounded-[11px] border border-[#F7F7F7] px-2 py-1.5">
+                  className="press w-full text-left rounded-xl border-2 border-[#E5E5E5] px-2 py-1.5">
                   <div className="flex items-center gap-2">
                     <span className="min-w-0 flex-1">
                       <span className="block text-[12px] font-semibold text-[#3C3C3C] truncate">{x.t}. {topicName(x.t).it}</span>
@@ -127,7 +127,7 @@ export default function Stat({ go }: { go: Go }) {
           <>
             <div className="grid grid-cols-3 gap-2 mt-1.5">
               {[{ v: best ?? "—", l: "best", b: "সেরা" }, { v: avg ?? "—", l: "media", b: "গড়" }, { v: s.mock.filter((m) => m.errors <= 3).length, l: "passate", b: "পাশ" }].map((x) => (
-                <div key={x.l} className="rounded-[12px] bg-[#FAFAFA] border border-[#F7F7F7] px-2 py-2 text-center">
+                <div key={x.l} className="rounded-xl bg-[#FAFAFA] border-2 border-[#E5E5E5] px-2 py-2 text-center">
                   <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[16px] font-bold tnum text-[#3C3C3C]">{x.v}</div>
                   <div className="text-[9.5px] uppercase tracking-[0.06em] text-[#B8B8B8]">{x.l}</div>
                   <div className="text-[10px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">{x.b}</div>

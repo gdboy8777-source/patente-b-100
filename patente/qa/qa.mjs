@@ -309,7 +309,7 @@ for (const [w, h] of SIZES) {
       const el = document.querySelector("#v-maestro");
       const t = el?.textContent || "";
       // rispondo a tutte le domande visibili: 3 domande × 3 opzioni
-      const opts = [...el.querySelectorAll("button")].filter((b) => b.className.includes("text-left") && b.className.includes("rounded-[8px]"));
+      const opts = [...el.querySelectorAll("button")].filter((b) => b.className.includes("text-left") && /rounded-(lg|xl|2xl|\[)/.test(b.className));
       opts[0]?.click(); await new Promise((r) => setTimeout(r, 120));
       const after = el?.textContent || "";
       return {
@@ -339,7 +339,7 @@ for (const [w, h] of SIZES) {
     const save = await pg.evaluate(async () => {
       const el = document.querySelector("#v-maestro");
       if (!el) return { checks: -1, first: null, why: "vista assente" };
-      const opts = [...el.querySelectorAll("button")].filter((b) => b.className.includes("text-left") && b.className.includes("rounded-[8px]"));
+      const opts = [...el.querySelectorAll("button")].filter((b) => b.className.includes("text-left") && /rounded-(lg|xl|2xl|\[)/.test(b.className));
       // rispondo alla prima domanda di ognuna delle 3 (indice 0, 3, 6)
       [0, 3, 6].forEach((i) => opts[i] && opts[i].click());
       await new Promise((r) => setTimeout(r, 300));
@@ -496,6 +496,25 @@ for (const [w, h] of SIZES) {
     const exSaved = await pg.evaluate(() => { const st = JSON.parse(localStorage.getItem("patenteB_v2") || "{}"); return (st.mock || []).length; });
     must(exSaved >= 1, `esame: risultato salvato fra i mock (${exSaved})`);
 
+    // 10a-bis. home con serie, missioni e cuori
+    await pg.evaluate(() => window.goTo("oggi"));
+    await pg.waitForTimeout(700);
+    const hm = await pg.evaluate(() => (document.querySelector("#v-oggi")?.textContent || ""));
+    must(/Missioni di oggi/.test(hm), "oggi: tre missioni del giorno");
+    must(/La mia serie/.test(hm), "oggi: calendario della serie");
+    const qClaim = await pg.evaluate(async () => {
+      const b = [...document.querySelectorAll("#v-oggi button")].find((x) => /^নাও$/.test((x.textContent || "").trim()));
+      if (!b) return { has: false };
+      const before = JSON.parse(localStorage.getItem("patenteB_v2") || "{}").xp || 0;
+      b.click();
+      await new Promise((r) => setTimeout(r, 400));
+      const after = JSON.parse(localStorage.getItem("patenteB_v2") || "{}").xp || 0;
+      const st = JSON.parse(localStorage.getItem("patenteB_v2") || "{}");
+      return { has: true, before, after, claimed: (st.quests?.done || []).length };
+    });
+    must(qClaim.has && qClaim.after > qClaim.before, `oggi: missione riscossa (+XP ${qClaim.before}→${qClaim.after})`);
+    must(qClaim.has && qClaim.claimed >= 1, `oggi: missione segnata come riscossa (${qClaim.claimed})`);
+
     // 10c-bis. Lezione in stile Duolingo: una domanda per schermata, cuori, feedback
     await pg.evaluate(() => window.goTo("lezione", { topics: [1], title: "Lezione 1" }));
     await pg.waitForTimeout(700);
@@ -521,6 +540,22 @@ for (const [w, h] of SIZES) {
     const lzXp = await pg.evaluate(() => { const st = JSON.parse(localStorage.getItem("patenteB_v2") || "{}"); return { xp: st.xp || 0, streak: (st.streak || {}).n || 0 }; });
     must(lzXp.xp >= 1, `lezione: XP registrati (${lzXp.xp})`);
     must(lzXp.streak >= 1, `lezione: serie aggiornata (${lzXp.streak})`);
+    const hearts = await pg.evaluate(async () => {
+      const read = () => JSON.parse(localStorage.getItem("patenteB_v2") || "{}").hearts?.n ?? 5;
+      const before = read();
+      // sbaglio di proposito finché un cuore non se ne va
+      for (let k = 0; k < 14 && read() === before; k++) {
+        const tiles = [...document.querySelectorAll("#v-lezione button")].filter((x) => /^(VERO|FALSO)/.test((x.textContent || "").trim()));
+        const btn = tiles[k % Math.max(1, tiles.length)];
+        if (!btn) break;
+        btn.click();
+        await new Promise((r) => setTimeout(r, 280));
+        const cont = [...document.querySelectorAll("#v-lezione button")].find((x) => /Continua/.test(x.textContent || ""));
+        if (cont) { cont.click(); await new Promise((r) => setTimeout(r, 240)); }
+      }
+      return { before, after: read() };
+    });
+    must(hearts.after < hearts.before, `lezione: cuore perso con la risposta sbagliata (${hearts.before}→${hearts.after})`);
 
     // 10d. condividi spiegazione + link condiviso + «পাঠ» dalla regola
     const shareRes = await pg.evaluate(async () => {

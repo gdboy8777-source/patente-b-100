@@ -40,10 +40,10 @@ export default function Piano({ go }: { go: Go }) {
               </div>
             </Ring>
           </div>
-          <div className="relative mt-3 rounded-[14px] bg-white/10 border border-white/15 px-3 py-2 flex items-center gap-2">
+          <div className="relative mt-3 rounded-2xl bg-white/10 border border-white/15 px-3 py-2 flex items-center gap-2">
             <span className="text-[11.5px] font-semibold text-[#d9f7e9]">Inizio · শুরু</span>
             <input type="date" value={s.start} onChange={(e) => update((x) => { x.start = e.target.value; })}
-              className="ml-auto min-h-[34px] rounded-[9px] bg-white/95 px-2 text-[12.5px] font-semibold text-[#3C3C3C] border-0 outline-none" />
+              className="ml-auto min-h-[34px] rounded-lg bg-white/95 px-2 text-[12.5px] font-semibold text-[#3C3C3C] border-0 outline-none" />
           </div>
         </div>
       </Card>
@@ -58,7 +58,7 @@ export default function Piano({ go }: { go: Go }) {
             <Card key={d.n} className={`!p-0 overflow-hidden ${isToday ? "!border-[#58CC02] shadow-[0_0_0_2px_rgba(18,163,124,.18),0_14px_30px_-22px_rgba(11,107,82,.9)]" : ""}`}>
               <button className="w-full text-left min-h-[44px] px-3 py-3" onClick={() => setOpen(isOpen ? 0 : d.n)} aria-expanded={isOpen}>
                 <div className="flex items-center gap-3">
-                  <div className={`relative w-[46px] h-[46px] rounded-[15px] grid place-items-center shrink-0 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] font-extrabold text-[17px] tnum ${
+                  <div className={`relative w-[46px] h-[46px] rounded-2xl grid place-items-center shrink-0 font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] font-extrabold text-[17px] tnum ${
                     full ? "bg-[#58CC02] text-white" : isToday ? "mesh text-white" : isPast ? "bg-[#F7F7F7] text-[#B8B8B8]" : "bg-[#f4f8f6] text-[#4B4B4B]"
                   }`}>
                     {full ? <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg> : d.n}
@@ -87,7 +87,7 @@ export default function Piano({ go }: { go: Go }) {
                     const total = caps.reduce((a, c) => a + (Number(String(c.dur).split(":")[0]) * 60 + Number(String(c.dur).split(":")[1]) || 0), 0);
                     const cur = pl.track && caps.some((c) => c.src === pl.track!.src) && pl.playing;
                     return (
-                      <div className="mb-2.5 rounded-[13px] border border-[#CFEFB4] bg-[#f4fbf7] p-2.5">
+                      <div className="mb-2.5 rounded-xl border border-[#CFEFB4] bg-[#f4fbf7] p-2.5">
                         <div className="flex items-center gap-2">
                           <span className="text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#58CC02]">মাস্টার · দিন {d.n}</span>
                           <span className="ml-auto text-[10px] text-[#B8B8B8] tnum">{caps.length} ট্র্যাক · {Math.round(total / 60)} মিনিট</span>
@@ -95,7 +95,7 @@ export default function Piano({ go }: { go: Go }) {
                         <div className="mt-1 space-y-1">
                           {caps.map((c) => (
                             <button key={c.src.slice(-24)} onClick={() => player.play(c.src, c.bn, c.it, "capitolo")}
-                              className="press w-full flex items-center gap-2 text-left rounded-[9px] bg-white border border-[#e2eee8] px-2 py-1.5">
+                              className="press w-full flex items-center gap-2 text-left rounded-lg bg-white border border-[#e2eee8] px-2 py-1.5">
                               <span className={`w-6 h-6 shrink-0 rounded-full grid place-items-center text-[9px] ${cur && pl.track?.src === c.src ? "bg-[#FFC800] text-[#0b1220]" : "bg-[#58CC02] text-white"}`}>▶</span>
                               <span className="min-w-0 flex-1">
                                 <span className="block text-[11.5px] font-[Hind_Siliguri,ui-sans-serif] font-semibold text-[#3C3C3C] truncate">{c.bn}</span>
@@ -106,7 +106,7 @@ export default function Piano({ go }: { go: Go }) {
                           ))}
                         </div>
                         <button onClick={() => player.playAll(caps.map((c) => ({ src: c.src, title: c.bn, sub: c.it, kind: "capitolo" as const })))}
-                          className="press mt-1.5 w-full min-h-[34px] rounded-[9px] bg-[#58CC02] text-white text-[11.5px] font-bold">
+                          className="press mt-1.5 w-full min-h-[34px] rounded-lg bg-[#58CC02] text-white text-[11.5px] font-bold">
                           ▶ দিনের সব অডিও একসাথে
                         </button>
                       </div>
@@ -125,8 +125,8 @@ export default function Piano({ go }: { go: Go }) {
                     {ROUTINE.map((r, i) => {
                       const on = !!s.done[ids[i]];
                       return (
-                        <label key={i} className={`flex gap-2.5 items-start rounded-[13px] px-2 py-2 min-h-[44px] cursor-pointer ${on ? "bg-[#f2faf6]" : "hover:bg-[#FAFAFA]"}`}>
-                          <span className={`mt-[2px] w-[21px] h-[21px] rounded-[7px] border-2 grid place-items-center shrink-0 ${on ? "bg-[#58CC02] border-[#58CC02]" : "border-[#c3d9d1] bg-white"}`}>
+                        <label key={i} className={`flex gap-2.5 items-start rounded-xl px-2 py-2 min-h-[44px] cursor-pointer ${on ? "bg-[#f2faf6]" : "hover:bg-[#FAFAFA]"}`}>
+                          <span className={`mt-[2px] w-[21px] h-[21px] rounded-lg border-2 grid place-items-center shrink-0 ${on ? "bg-[#58CC02] border-[#58CC02]" : "border-[#c3d9d1] bg-white"}`}>
                             {on ? <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></svg> : null}
                             <input type="checkbox" className="sr-only" checked={on} onChange={(e) => update((x) => { x.done[ids[i]] = e.target.checked; })} />
                           </span>
@@ -142,7 +142,7 @@ export default function Piano({ go }: { go: Go }) {
                   {d.notes.length > 0 && (
                     <div className="mt-2 space-y-1.5">
                       {d.notes.map((nn, i) => (
-                        <div key={i} className="rounded-[13px] bg-[#f4faf7] border border-[#e2f0e9] px-3 py-2">
+                        <div key={i} className="rounded-xl bg-[#f4faf7] border border-[#e2f0e9] px-3 py-2">
                           <div className="font-[system-ui,_-apple-system,_Segoe_UI,Roboto,Helvetica,Arial,sans-serif] text-[12.5px] font-semibold text-[#0b1220] leading-snug">{nn.it}</div>
                           <div className="text-[11.5px] text-[#AFAFAF] leading-snug font-[Hind_Siliguri,ui-sans-serif]">{nn.bn}</div>
                         </div>

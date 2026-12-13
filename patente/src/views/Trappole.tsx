@@ -61,7 +61,7 @@ export default function Trappole({ go }: { go: Go }) {
                   </button>
                   {on && (
                     <div className="mt-2.5 space-y-2">
-                      <div className="rounded-[12px] bg-[#FFF8E1] border border-[#FFE9A8] p-2.5 text-[12.5px] leading-[1.6] text-[#7a5e15] font-[Hind_Siliguri,ui-sans-serif]">
+                      <div className="rounded-xl bg-[#FFF8E1] border-2 border-[#FFE9A8] p-2.5 text-[12.5px] leading-[1.6] text-[#7a5e15] font-[Hind_Siliguri,ui-sans-serif]">
                         {c.tip}
                       </div>
                       {[{ l: "VERO example", ex: c.vero, ok: true }, { l: "FALSO example", ex: c.falso, ok: false }].map((b) => (
@@ -69,7 +69,7 @@ export default function Trappole({ go }: { go: Go }) {
                           <div key={b.l}>
                             <div className="text-[10px] font-bold uppercase tracking-[0.1em]" style={{ color: b.ok ? "#58CC02" : "#EA2B2B" }}>{b.ok ? "VERO · সত্য" : "FALSO · মিথ্যা"}</div>
                             {b.ex.map((e) => (
-                              <div key={e.g + e.q} className="mt-1 rounded-[10px] border border-[#F7F7F7] px-2 py-1.5">
+                              <div key={e.g + e.q} className="mt-1 rounded-xl border-2 border-[#E5E5E5] px-2 py-1.5">
                                 {e.fig >= 0 && <img src={figSrc(e.fig)} alt="figura ufficiale" className="h-16 object-contain mb-1" />}
                                 <div className="text-[12.5px] leading-[1.45] text-[#3C3C3C]">{e.q}</div>
                                 <div className="mt-0.5 text-[10px] text-[#B8B8B8] tnum">#{e.g} · {topicName(e.t).it}</div>
@@ -100,8 +100,8 @@ export default function Trappole({ go }: { go: Go }) {
                   <span className="text-[#58CC02]">VERO</span><span className="text-[#D4D4D4]">·</span><span className="text-[#EA2B2B]">FALSO</span>
                   <span className="ml-auto text-[9.5px] text-[#B8B8B8] normal-case tracking-normal">top {p.t}</span>
                 </div>
-                <div className="mt-1.5 rounded-[9px] bg-[#f2f7ff] border border-[#E3F6D2] px-2 py-1.5 text-[12.5px] leading-[1.45] text-[#3C3C3C]">{p.v}</div>
-                <div className="mt-1 rounded-[9px] bg-[#FFF0F0] border border-[#FFDFE0] px-2 py-1.5 text-[12.5px] leading-[1.45] text-[#3C3C3C]">{p.f}</div>
+                <div className="mt-1.5 rounded-lg bg-[#f2f7ff] border-2 border-[#D7FFB8] px-2 py-1.5 text-[12.5px] leading-[1.45] text-[#3C3C3C]">{p.v}</div>
+                <div className="mt-1 rounded-lg bg-[#FFF0F0] border-2 border-[#FFDFE0] px-2 py-1.5 text-[12.5px] leading-[1.45] text-[#3C3C3C]">{p.f}</div>
                 <div className="mt-1.5 flex flex-wrap gap-1 items-center">
                   <span className="text-[10.5px] text-[#B8B8B8] font-[Hind_Siliguri,ui-sans-serif]">পার্থক্য:</span>
                   {p.dv.map((w, k) => <span key={"a" + k} className="text-[11px] font-bold text-[#58CC02] bg-[#eef4ff] rounded px-1.5 py-[1px]">{String(w)}</span>)}
@@ -123,11 +123,11 @@ export default function Trappole({ go }: { go: Go }) {
           <div className="space-y-2">
             {TRAP_PAIRS.filter((p) => p.num).map((p, i) => (
               <Card key={i} className="!p-3">
-                <div className="rounded-[9px] bg-[#f2f7ff] border border-[#E3F6D2] px-2 py-1.5">
+                <div className="rounded-lg bg-[#f2f7ff] border-2 border-[#D7FFB8] px-2 py-1.5">
                   <span className="text-[10px] font-bold text-[#58CC02]">VERO</span>
                   <div className="text-[12.5px] leading-[1.45] text-[#3C3C3C]">{p.v}</div>
                 </div>
-                <div className="mt-1 rounded-[9px] bg-[#FFF0F0] border border-[#FFDFE0] px-2 py-1.5">
+                <div className="mt-1 rounded-lg bg-[#FFF0F0] border-2 border-[#FFDFE0] px-2 py-1.5">
                   <span className="text-[10px] font-bold text-[#EA2B2B]">FALSO</span>
                   <div className="text-[12.5px] leading-[1.45] text-[#3C3C3C]">{p.f}</div>
                 </div>
@@ -151,12 +151,12 @@ export default function Trappole({ go }: { go: Go }) {
               <Card key={i} className="!p-3">
                 <div className="text-[13px] leading-[1.45] text-[#3C3C3C] font-semibold">{s.q}</div>
                 <div className="mt-2 grid grid-cols-2 gap-2">
-                  <div className="rounded-[10px] border border-[#E3F6D2] bg-[#f2f7ff] p-1.5 text-center">
+                  <div className="rounded-xl border-2 border-[#D7FFB8] bg-[#f2f7ff] p-1.5 text-center">
                     <img src={figSrc(s.fv)} alt="figura ufficiale del quesito (VERO)" className="h-[104px] mx-auto object-contain" />
                     <div className="mt-1 text-[10.5px] font-bold text-[#58CC02]">VERO (সত্য)</div>
                     <div className="text-[9px] text-[#B8B8B8]">figura del quesito</div>
                   </div>
-                  <div className="rounded-[10px] border border-[#FFDFE0] bg-[#FFF0F0] p-1.5 text-center">
+                  <div className="rounded-xl border-2 border-[#FFDFE0] bg-[#FFF0F0] p-1.5 text-center">
                     <img src={figSrc(s.ff)} alt="figura ufficiale del quesito (FALSO)" className="h-[104px] mx-auto object-contain" />
                     <div className="mt-1 text-[10.5px] font-bold text-[#EA2B2B]">FALSO (মিথ্যা)</div>
                     <div className="text-[9px] text-[#B8B8B8]">figura del quesito</div>

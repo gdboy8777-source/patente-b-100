@@ -86,7 +86,7 @@ export default function Incroci({ go }: { go: Go }) {
 
       <Card className="!p-0 overflow-hidden">
         <div ref={figRef} className="relative bg-[#FAFAFA] p-3">
-          <img src={figSrc(cur.fig)} alt={`Incrocio ${i + 1}`} className="mx-auto block max-h-[300px] rounded-[14px] border border-[#E5E5E5] bg-white" style={{ width: 260 }} />
+          <img src={figSrc(cur.fig)} alt={`Incrocio ${i + 1}`} className="mx-auto block max-h-[300px] rounded-2xl border-2 border-[#E5E5E5] bg-white" style={{ width: 260 }} />
           <div className="absolute left-4 top-4 rounded-full bg-[#3C3C3C]/80 text-white text-[10px] font-bold px-2 py-0.5 tnum">fig. {i + 1}/{groups.length}</div>
         </div>
         <div className="px-3 py-2 border-t border-[#F7F7F7] flex items-center gap-2">
@@ -94,7 +94,7 @@ export default function Incroci({ go }: { go: Go }) {
             ছবি দেখে প্রতিটি বাক্য সত্য/মিথ্যা বলো — কোন গাড়ি আগে যাবে।
           </div>
           <button onClick={() => speak(cur.rows.map((r) => r.q).join(". "), "it-IT")}
-            className="press shrink-0 min-h-[36px] rounded-full bg-[#eef4ff] border border-[#E5E5E5] px-3 text-[12px] font-semibold text-[#58CC02]">
+            className="press shrink-0 min-h-[36px] rounded-full bg-[#eef4ff] border-2 border-[#E5E5E5] px-3 text-[12px] font-semibold text-[#58CC02]">
             🔊 Ascolta
           </button>
         </div>
@@ -107,12 +107,12 @@ export default function Incroci({ go }: { go: Go }) {
             const p = picked[r.id];
             const good = p !== undefined && p === r.a;
             return (
-              <div key={r.id} className={`rounded-[13px] border px-2.5 py-2 ${p === undefined ? "border-[#F7F7F7] bg-white" : good ? "border-[#D7FFB8] bg-[#f2f7ff]" : "border-[#FFDFE0] bg-[#FFF0F0]"}`}>
+              <div key={r.id} className={`rounded-xl border px-2.5 py-2 ${p === undefined ? "border-[#F7F7F7] bg-white" : good ? "border-[#D7FFB8] bg-[#f2f7ff]" : "border-[#FFDFE0] bg-[#FFF0F0]"}`}>
                 <div className="text-[13px] leading-[1.45] text-[#3C3C3C]">{r.q}</div>
                 <div className="flex items-center gap-2 mt-1.5">
                   {[true, false].map((v) => (
                     <button key={String(v)} disabled={p !== undefined} onClick={() => pick(r, v)}
-                      className={`press flex-1 min-h-[40px] rounded-[11px] border text-[12.5px] font-bold ${
+                      className={`press flex-1 min-h-[40px] rounded-xl border text-[12.5px] font-bold ${
                         p === undefined ? "bg-white border-[#E5E5E5] text-[#3C3C3C]"
                         : p === v ? (good ? "bg-[#58CC02] border-[#58CC02] text-white" : "bg-[#FF4B4B] border-[#FF4B4B] text-white")
                         : v === r.a && p !== undefined ? "bg-[#eef4ff] border-[#D7FFB8] text-[#58CC02]" : "bg-white border-[#F7F7F7] text-[#9fb9b2]"}`}>
@@ -121,7 +121,7 @@ export default function Incroci({ go }: { go: Go }) {
                   ))}
                   {p !== undefined && (
                     <button onClick={() => setShot((s) => (s === r.id ? null : r.id))}
-                      className="press shrink-0 min-h-[40px] rounded-[11px] bg-[#eef4ff] border border-[#E5E5E5] px-2.5 text-[12px] font-semibold text-[#58CC02]">🔊</button>
+                      className="press shrink-0 min-h-[40px] rounded-xl bg-[#eef4ff] border-2 border-[#E5E5E5] px-2.5 text-[12px] font-semibold text-[#58CC02]">🔊</button>
                   )}
                 </div>
                 {shot === r.id && (
@@ -135,10 +135,10 @@ export default function Incroci({ go }: { go: Go }) {
           })}
         </div>
         {done && (
-          <div className="mt-2 rounded-[12px] bg-[#FAFAFA] border border-[#F7F7F7] px-2.5 py-2 flex items-center gap-2">
+          <div className="mt-2 rounded-xl bg-[#FAFAFA] border-2 border-[#E5E5E5] px-2.5 py-2 flex items-center gap-2">
             <span className="text-[12px] font-semibold" style={{ color: rateColor(rightNow / cur.rows.length) }}>{rightNow}/{cur.rows.length} giuste</span>
             <span className="text-[11px] text-[#AFAFAF] font-[Hind_Siliguri,ui-sans-serif]">এই মোড় শেষ — পরের ছবিতে যাও</span>
-            <button onClick={next} className="press ml-auto min-h-[38px] rounded-[11px] bg-[#58CC02] px-3 text-[12.5px] font-bold text-white">পরের ›</button>
+            <button onClick={next} className="press ml-auto min-h-[38px] rounded-xl bg-[#58CC02] px-3 text-[12.5px] font-bold text-white">পরের ›</button>
           </div>
         )}
       </Card>

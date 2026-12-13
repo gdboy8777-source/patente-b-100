@@ -38,7 +38,7 @@ export function MaestroBar() {
   const pct = Math.min(100, ((s.t || 0) / Math.max(1, s.dur || e?.sec || 1)) * 100);
   return (
     <div className="fixed left-0 right-0 z-40 px-2 pointer-events-none" style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 60px)" }}>
-      <div className="pointer-events-auto mx-auto max-w-[560px] rounded-[14px] bg-white/92 backdrop-blur-xl border border-black/[.06] shadow-[0_10px_30px_-14px_rgba(0,0,0,.45)] overflow-hidden">
+      <div className="pointer-events-auto mx-auto max-w-[560px] rounded-2xl bg-white/92 backdrop-blur-xl border border-black/[.06] shadow-[0_10px_30px_-14px_rgba(0,0,0,.45)] overflow-hidden">
         <div className="flex items-center gap-2.5 px-2.5 py-2">
           <button onClick={() => (s.playing ? player.pause() : player.resume())} aria-label={s.playing ? "Pausa" : "Ascolta"}
             className="press w-7 h-7 shrink-0 grid place-items-center text-[#58CC02]">
@@ -85,7 +85,7 @@ function RuleCheck({ id }: { id: string }) {
   if (!qs.length) return null;
   const done = Object.keys(sel).length;
   return (
-    <div className="mt-2 rounded-[12px] border border-[#FFE9A8] bg-[#FFF8E1] p-2.5">
+    <div className="mt-2 rounded-xl border-2 border-[#FFE9A8] bg-[#FFF8E1] p-2.5">
       <div className="flex items-center gap-1.5">
         <span className="text-[9px] font-bold uppercase tracking-[0.1em] text-[#8a6a12] bg-[#fdf3dd] rounded px-1.5 py-[1px]">
           অ্যাপের লেখা প্রশ্ন — সরকারি নয়
@@ -105,7 +105,7 @@ function RuleCheck({ id }: { id: string }) {
                   const show = picked !== undefined;
                   return (
                     <button key={oi} onClick={() => pick(qi, oi)}
-                      className={`press text-left text-[11.5px] font-[Hind_Siliguri,ui-sans-serif] rounded-[8px] px-2 py-[5px] border leading-snug ${
+                      className={`press text-left text-[11.5px] font-[Hind_Siliguri,ui-sans-serif] rounded-lg px-2 py-[5px] border leading-snug ${
                         show && right ? "bg-[#eef4ff] border-[#8fd0b6] text-[#0b5b46] font-semibold"
                           : show && isPicked ? "bg-[#FFF0F0] border-[#f0b6b9] text-[#9c2a33]"
                             : "bg-white border-[#F0E0B8] text-[#4a3d17]"}`}>
@@ -275,7 +275,7 @@ export default function Maestro({ go }: { go: Go }) {
       </Note>
       <button
         onClick={() => player.playAll(list.map((c) => ({ src: c.src, title: c.bn, sub: c.it, kind: tab === "capitoli" ? "capitolo" : "regola" })))}
-        className="press w-full min-h-[46px] rounded-[14px] bg-[#58CC02] text-white text-[13px] font-bold flex items-center justify-center gap-2">
+        className="press w-full min-h-[46px] rounded-2xl bg-[#58CC02] text-white text-[13px] font-bold flex items-center justify-center gap-2">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z" /></svg>
         প্লে অল — {tab === "capitoli" ? `সব ${MAESTRO.length} অধ্যায়` : `সব ${MAESTRO_RULES.length} নিয়ম`} · {Math.round(list.reduce((a, c) => a + c.sec, 0) / 60)} মিনিট
       </button>
@@ -302,7 +302,7 @@ export default function Maestro({ go }: { go: Go }) {
                 const isWeak = pct < 67;
                 return (
                   <button key={x.id} onClick={() => player.play(MAESTRO_RULES.find((r) => r.id === x.id)!.src, x.bn, x.it, "regola")}
-                    className={`press w-full flex items-center gap-2 text-left rounded-[10px] px-2 py-1.5 border ${isWeak ? "bg-[#FFF0F0] border-[#FFDFE0]" : "bg-[#f2f7ff] border-[#E3F6D2]"}`}>
+                    className={`press w-full flex items-center gap-2 text-left rounded-xl px-2 py-1.5 border ${isWeak ? "bg-[#FFF0F0] border-[#FFDFE0]" : "bg-[#f2f7ff] border-[#E3F6D2]"}`}>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[11.5px] font-[Hind_Siliguri,ui-sans-serif] font-semibold text-[#3C3C3C] truncate">{x.bn}</span>
                       <span className="block text-[10px] text-[#B8B8B8] truncate">{x.it}</span>
